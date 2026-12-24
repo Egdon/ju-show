@@ -1,0 +1,57 @@
+[
+  {
+    "w": 720,
+    "h": 1280,
+    "stretch": 1,
+    "count": 4320,
+    "maxError": 0.00007663485949649385,
+    "maxGpu": 0.000018729086605162593,
+    "wrongPixels": 0,
+    "canvasMismatches": 0,
+    "float32Mismatches": 0
+  },
+  {
+    "w": 720,
+    "h": 1558,
+    "stretch": 1,
+    "count": 4320,
+    "maxError": 0.00007663485961018068,
+    "maxGpu": 0.000022138396843729424,
+    "wrongPixels": 0,
+    "canvasMismatches": 0,
+    "float32Mismatches": 0
+  },
+  {
+    "w": 1179,
+    "h": 1280,
+    "stretch": 1.396,
+    "count": 4320,
+    "maxError": 0.0000863049264125948,
+    "maxGpu": 0.000021893439964060235,
+    "wrongPixels": 0,
+    "canvasMismatches": 1,
+    "float32Mismatches": 0
+  },
+  {
+    "w": 2277,
+    "h": 1280,
+    "stretch": 1.55,
+    "count": 4320,
+    "maxError": 0.0001038865069062922,
+    "maxGpu": 0.00002322877151073044,
+    "wrongPixels": 0,
+    "canvasMismatches": 0,
+    "float32Mismatches": 0
+  },
+  {
+    "w": 2818,
+    "h": 1280,
+    "stretch": 1.55,
+    "count": 4320,
+    "maxError": 0.00010607491267933256,
+    "maxGpu": 0.000018935682078335958,
+    "wrongPixels": 0,
+    "canvasMismatches": 0,
+    "float32Mismatches": 0
+  }
+]

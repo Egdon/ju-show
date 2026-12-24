@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "id": "gate",
+      "passed": 200,
+      "small": 991,
+      "big": 3175,
+      "ratio": 3.204,
+      "minSteps": 281,
+      "maxSteps": 468,
+      "meanMs": 0.579
+    },
+    {
+      "id": "screw",
+      "passed": 200,
+      "small": 18,
+      "big": 54,
+      "ratio": 3,
+      "minSteps": 18,
+      "maxSteps": 108,
+      "meanMs": 0.445
+    },
+    {
+      "id": "harvest",
+      "passed": 200,
+      "small": 38,
+      "big": 130,
+      "ratio": 3.421,
+      "minSteps": 1479,
+      "maxSteps": 3165,
+      "meanMs": 2.08
+    },
+    {
+      "id": "bus",
+      "passed": 200,
+      "small": 8,
+      "big": 32,
+      "ratio": 4,
+      "minSteps": 8,
+      "maxSteps": 52,
+      "meanMs": 0.231
+    },
+    {
+      "id": "rescue",
+      "passed": 200,
+      "small": 344,
+      "big": 1185,
+      "ratio": 3.445,
+      "minSteps": 18,
+      "maxSteps": 28,
+      "meanMs": 0.297
+    },
+    {
+      "id": "tower",
+      "passed": 200,
+      "small": 4,
+      "big": 13,
+      "ratio": 3.25,
+      "minSteps": 4,
+      "maxSteps": 20,
+      "meanMs": 0.042
+    }
+  ],
+  "checks": {
+    "campaign": 200,
+    "daily": 366
+  }
+}

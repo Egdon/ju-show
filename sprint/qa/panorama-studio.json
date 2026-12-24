@@ -1,0 +1,818 @@
+{
+  "panorama-home-1": {
+    "calls": 11,
+    "triangles": 49896,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-home-3": {
+    "calls": 11,
+    "triangles": 49896,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-home-5": {
+    "calls": 11,
+    "triangles": 49896,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-home-6": {
+    "calls": 11,
+    "triangles": 51060,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-home-11": {
+    "calls": 11,
+    "triangles": 49644,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-home-16": {
+    "calls": 11,
+    "triangles": 51824,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-home-26": {
+    "calls": 11,
+    "triangles": 51060,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-tour-0": {
+    "calls": 11,
+    "triangles": 49316,
+    "textures": 1,
+    "geometries": 12,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-tour-1": {
+    "calls": 11,
+    "triangles": 50480,
+    "textures": 1,
+    "geometries": 12,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-tour-2": {
+    "calls": 11,
+    "triangles": 49064,
+    "textures": 1,
+    "geometries": 12,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-tour-3": {
+    "calls": 11,
+    "triangles": 51384,
+    "textures": 1,
+    "geometries": 13,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-tour-lit": {
+    "calls": 11,
+    "triangles": 51244,
+    "textures": 1,
+    "geometries": 13,
+    "page": "home",
+    "t": 0
+  },
+  "panorama-gate-1-0": {
+    "calls": 13,
+    "triangles": 12754,
+    "textures": 6,
+    "geometries": 19,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.017777777777777778
+  },
+  "panorama-gate-1-1": {
+    "calls": 17,
+    "triangles": 25640,
+    "textures": 6,
+    "geometries": 24,
+    "page": "play",
+    "t": 14.121333333333293,
+    "score": 1080,
+    "progress": 0.4707111111111098
+  },
+  "panorama-gate-1-2": {
+    "calls": 13,
+    "triangles": 26276,
+    "textures": 6,
+    "geometries": 25,
+    "page": "play",
+    "t": 24.544666666667045,
+    "score": 1291,
+    "progress": 0.8933333333333333
+  },
+  "panorama-gate-2-0": {
+    "calls": 13,
+    "triangles": 12754,
+    "textures": 6,
+    "geometries": 21,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.013333333333333332
+  },
+  "panorama-gate-2-1": {
+    "calls": 15,
+    "triangles": 25170,
+    "textures": 6,
+    "geometries": 23,
+    "page": "play",
+    "t": 18.82666666666676,
+    "score": 1184,
+    "progress": 0.470666666666669
+  },
+  "panorama-gate-2-2": {
+    "calls": 13,
+    "triangles": 26836,
+    "textures": 6,
+    "geometries": 24,
+    "page": "play",
+    "t": 32.92200000000069,
+    "score": 3741,
+    "progress": 0.9199999999999999
+  },
+  "panorama-gate-3-0": {
+    "calls": 13,
+    "triangles": 13062,
+    "textures": 6,
+    "geometries": 21,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 3,
+    "progress": 0.013008130081300813
+  },
+  "panorama-gate-3-1": {
+    "calls": 15,
+    "triangles": 25328,
+    "textures": 6,
+    "geometries": 23,
+    "page": "play",
+    "t": 19.29333333333345,
+    "score": 1345,
+    "progress": 0.47056910569105975
+  },
+  "panorama-gate-3-2": {
+    "calls": 14,
+    "triangles": 26766,
+    "textures": 6,
+    "geometries": 24,
+    "page": "play",
+    "t": 33.68866666666732,
+    "score": 3979,
+    "progress": 0.921951219512195
+  },
+  "panorama-gate-4-0": {
+    "calls": 13,
+    "triangles": 13062,
+    "textures": 6,
+    "geometries": 21,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 3,
+    "progress": 0.012698412698412698
+  },
+  "panorama-gate-4-1": {
+    "calls": 14,
+    "triangles": 25472,
+    "textures": 6,
+    "geometries": 22,
+    "page": "play",
+    "t": 19.754666666666807,
+    "score": 1336,
+    "progress": 0.4703492063492097
+  },
+  "panorama-gate-4-2": {
+    "calls": 15,
+    "triangles": 26822,
+    "textures": 6,
+    "geometries": 24,
+    "page": "play",
+    "t": 35.288666666667226,
+    "score": 3584,
+    "progress": 0.810463492063507
+  },
+  "panorama-screw-1-0": {
+    "calls": 21,
+    "triangles": 18178,
+    "textures": 15,
+    "geometries": 33,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-screw-1-1": {
+    "calls": 21,
+    "triangles": 15214,
+    "textures": 15,
+    "geometries": 33,
+    "page": "play",
+    "t": 2.186000000000002,
+    "score": 350,
+    "progress": 0.5
+  },
+  "panorama-screw-1-2": {
+    "calls": 18,
+    "triangles": 12494,
+    "textures": 15,
+    "geometries": 33,
+    "page": "play",
+    "t": 5.022666666666659,
+    "score": 725,
+    "progress": 0.8333333333333334
+  },
+  "panorama-screw-2-0": {
+    "calls": 23,
+    "triangles": 21802,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-screw-2-1": {
+    "calls": 20,
+    "triangles": 14490,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 9.736666666666643,
+    "score": 1115,
+    "progress": 0.48148148148148145
+  },
+  "panorama-screw-2-2": {
+    "calls": 17,
+    "triangles": 11964,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 17.154000000000007,
+    "score": 1985,
+    "progress": 0.8148148148148148
+  },
+  "panorama-screw-3-0": {
+    "calls": 23,
+    "triangles": 17966,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-screw-3-1": {
+    "calls": 23,
+    "triangles": 14082,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 6.950666666666653,
+    "score": 910,
+    "progress": 0.47619047619047616
+  },
+  "panorama-screw-3-2": {
+    "calls": 17,
+    "triangles": 11978,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 12.687333333333298,
+    "score": 1635,
+    "progress": 0.8333333333333334
+  },
+  "panorama-screw-4-0": {
+    "calls": 24,
+    "triangles": 20852,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-screw-4-1": {
+    "calls": 19,
+    "triangles": 13952,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 8.289333333333316,
+    "score": 950,
+    "progress": 0.4888888888888889
+  },
+  "panorama-screw-4-2": {
+    "calls": 17,
+    "triangles": 12110,
+    "textures": 16,
+    "geometries": 35,
+    "page": "play",
+    "t": 14.934666666666622,
+    "score": 1760,
+    "progress": 0.8222222222222222
+  },
+  "panorama-harvest-1-0": {
+    "calls": 10,
+    "triangles": 27029,
+    "textures": 16,
+    "geometries": 36,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-harvest-1-1": {
+    "calls": 16,
+    "triangles": 33054,
+    "textures": 16,
+    "geometries": 41,
+    "page": "play",
+    "t": 21.307333333333546,
+    "score": 440,
+    "progress": 0.48590163934426234
+  },
+  "panorama-harvest-1-2": {
+    "calls": 17,
+    "triangles": 37520,
+    "textures": 16,
+    "geometries": 42,
+    "page": "play",
+    "t": 41.746000000000194,
+    "score": 835,
+    "progress": 0.8141
+  },
+  "panorama-harvest-2-0": {
+    "calls": 10,
+    "triangles": 24825,
+    "textures": 16,
+    "geometries": 39,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-harvest-2-1": {
+    "calls": 24,
+    "triangles": 40022,
+    "textures": 22,
+    "geometries": 50,
+    "page": "play",
+    "t": 36.2580000000005,
+    "score": 1680,
+    "progress": 0.4790769230769231
+  },
+  "panorama-harvest-2-2": {
+    "calls": 24,
+    "triangles": 44014,
+    "textures": 22,
+    "geometries": 50,
+    "page": "play",
+    "t": 55.61933333333274,
+    "score": 2976,
+    "progress": 0.8109375
+  },
+  "panorama-harvest-3-0": {
+    "calls": 10,
+    "triangles": 22721,
+    "textures": 16,
+    "geometries": 46,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-harvest-3-1": {
+    "calls": 23,
+    "triangles": 35180,
+    "textures": 22,
+    "geometries": 50,
+    "page": "play",
+    "t": 40.86000000000024,
+    "score": 1820,
+    "progress": 0.4711836734693878
+  },
+  "panorama-harvest-3-2": {
+    "calls": 24,
+    "triangles": 41702,
+    "textures": 22,
+    "geometries": 50,
+    "page": "play",
+    "t": 64.40199999999892,
+    "score": 3073,
+    "progress": 0.8103412809724171
+  },
+  "panorama-harvest-4-0": {
+    "calls": 10,
+    "triangles": 16729,
+    "textures": 16,
+    "geometries": 46,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-harvest-4-1": {
+    "calls": 23,
+    "triangles": 28278,
+    "textures": 22,
+    "geometries": 50,
+    "page": "play",
+    "t": 37.23866666666711,
+    "score": 1840,
+    "progress": 0.4710258620689656
+  },
+  "panorama-harvest-4-2": {
+    "calls": 23,
+    "triangles": 35478,
+    "textures": 22,
+    "geometries": 50,
+    "page": "play",
+    "t": 65.2473333333322,
+    "score": 3304,
+    "progress": 0.8122479094933596
+  },
+  "panorama-bus-1-0": {
+    "calls": 10,
+    "triangles": 49492,
+    "textures": 16,
+    "geometries": 54,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-bus-1-1": {
+    "calls": 9,
+    "triangles": 30668,
+    "textures": 16,
+    "geometries": 54,
+    "page": "play",
+    "t": 3.8159999999999963,
+    "score": 23,
+    "progress": 0.4791666666666667
+  },
+  "panorama-bus-1-2": {
+    "calls": 8,
+    "triangles": 17332,
+    "textures": 16,
+    "geometries": 54,
+    "page": "play",
+    "t": 6.598666666666654,
+    "score": 39,
+    "progress": 0.8125
+  },
+  "panorama-bus-2-0": {
+    "calls": 13,
+    "triangles": 59540,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-bus-2-1": {
+    "calls": 11,
+    "triangles": 59094,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 7.2519999999999865,
+    "score": 113,
+    "progress": 0.4708333333333333
+  },
+  "panorama-bus-2-2": {
+    "calls": 10,
+    "triangles": 47864,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 10.989333333333304,
+    "score": 195,
+    "progress": 0.8125
+  },
+  "panorama-bus-3-0": {
+    "calls": 13,
+    "triangles": 59546,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-bus-3-1": {
+    "calls": 12,
+    "triangles": 59446,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 5.297333333333326,
+    "score": 85,
+    "progress": 0.4722222222222222
+  },
+  "panorama-bus-3-2": {
+    "calls": 10,
+    "triangles": 38100,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 9.090666666666648,
+    "score": 146,
+    "progress": 0.8111111111111111
+  },
+  "panorama-bus-4-0": {
+    "calls": 13,
+    "triangles": 59302,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-bus-4-1": {
+    "calls": 12,
+    "triangles": 59508,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 5.219999999999992,
+    "score": 74,
+    "progress": 0.47435897435897434
+  },
+  "panorama-bus-4-2": {
+    "calls": 10,
+    "triangles": 34428,
+    "textures": 16,
+    "geometries": 57,
+    "page": "play",
+    "t": 7.757333333333318,
+    "score": 127,
+    "progress": 0.8141025641025641
+  },
+  "panorama-rescue-1-0": {
+    "calls": 15,
+    "triangles": 37509,
+    "textures": 17,
+    "geometries": 70,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-rescue-1-1": {
+    "calls": 14,
+    "triangles": 29059,
+    "textures": 17,
+    "geometries": 71,
+    "page": "play",
+    "t": 9.024666666666645,
+    "score": 0,
+    "progress": 0.47368421052631576
+  },
+  "panorama-rescue-1-2": {
+    "calls": 7,
+    "triangles": 20909,
+    "textures": 17,
+    "geometries": 71,
+    "page": "play",
+    "t": 15.773999999999953,
+    "score": 157,
+    "progress": 0.8462745098039216
+  },
+  "panorama-rescue-2-0": {
+    "calls": 22,
+    "triangles": 41797,
+    "textures": 24,
+    "geometries": 79,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-rescue-2-1": {
+    "calls": 19,
+    "triangles": 32781,
+    "textures": 24,
+    "geometries": 79,
+    "page": "play",
+    "t": 11.863333333333301,
+    "score": 0,
+    "progress": 0.4769230769230769
+  },
+  "panorama-rescue-2-2": {
+    "calls": 13,
+    "triangles": 30165,
+    "textures": 24,
+    "geometries": 79,
+    "page": "play",
+    "t": 19.123333333333438,
+    "score": 516,
+    "progress": 0.8130030959752321
+  },
+  "panorama-rescue-3-0": {
+    "calls": 16,
+    "triangles": 38949,
+    "textures": 17,
+    "geometries": 79,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-rescue-3-1": {
+    "calls": 12,
+    "triangles": 29766,
+    "textures": 17,
+    "geometries": 79,
+    "page": "play",
+    "t": 10.321333333333307,
+    "score": 0,
+    "progress": 0.4923076923076923
+  },
+  "panorama-rescue-3-2": {
+    "calls": 9,
+    "triangles": 22783,
+    "textures": 17,
+    "geometries": 79,
+    "page": "play",
+    "t": 14.814666666666621,
+    "score": 154,
+    "progress": 0.8116838487972509
+  },
+  "panorama-rescue-4-0": {
+    "calls": 23,
+    "triangles": 39180,
+    "textures": 24,
+    "geometries": 79,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "panorama-rescue-4-1": {
+    "calls": 19,
+    "triangles": 31521,
+    "textures": 24,
+    "geometries": 79,
+    "page": "play",
+    "t": 7.254666666666651,
+    "score": 0,
+    "progress": 0.48333333333333334
+  },
+  "panorama-rescue-4-2": {
+    "calls": 15,
+    "triangles": 28720,
+    "textures": 24,
+    "geometries": 79,
+    "page": "play",
+    "t": 14.281333333333292,
+    "score": 298,
+    "progress": 0.8102292768959436
+  },
+  "panorama-tower-1-0": {
+    "calls": 24,
+    "triangles": 29987,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 0,
+    "score": 5,
+    "progress": 0
+  },
+  "panorama-tower-1-1": {
+    "calls": 23,
+    "triangles": 28745,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 1.7753333333333357,
+    "score": 16,
+    "progress": 0.5448000000000001
+  },
+  "panorama-tower-1-2": {
+    "calls": 22,
+    "triangles": 29061,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 3.517333333333331,
+    "score": 30,
+    "progress": 0.8300000000000001
+  },
+  "panorama-tower-2-0": {
+    "calls": 25,
+    "triangles": 35819,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 0,
+    "score": 8,
+    "progress": 0
+  },
+  "panorama-tower-2-1": {
+    "calls": 22,
+    "triangles": 32856,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 4.977333333333326,
+    "score": 1062,
+    "progress": 0.4936473791695031
+  },
+  "panorama-tower-2-2": {
+    "calls": 22,
+    "triangles": 31372,
+    "textures": 26,
+    "geometries": 101,
+    "page": "play",
+    "t": 7.0966666666666525,
+    "score": 5384,
+    "progress": 0.8953846153846154
+  },
+  "panorama-tower-3-0": {
+    "calls": 25,
+    "triangles": 32979,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 0,
+    "score": 9,
+    "progress": 0
+  },
+  "panorama-tower-3-1": {
+    "calls": 23,
+    "triangles": 31168,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 3.5666666666666638,
+    "score": 173,
+    "progress": 0.5609281767955802
+  },
+  "panorama-tower-3-2": {
+    "calls": 22,
+    "triangles": 29950,
+    "textures": 26,
+    "geometries": 101,
+    "page": "play",
+    "t": 4.980666666666659,
+    "score": 447,
+    "progress": 0.8640000000000001
+  },
+  "panorama-tower-4-0": {
+    "calls": 25,
+    "triangles": 32637,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 0,
+    "score": 9,
+    "progress": 0
+  },
+  "panorama-tower-4-1": {
+    "calls": 23,
+    "triangles": 30832,
+    "textures": 26,
+    "geometries": 100,
+    "page": "play",
+    "t": 2.861333333333333,
+    "score": 213,
+    "progress": 0.5665866420437058
+  },
+  "panorama-tower-4-2": {
+    "calls": 22,
+    "triangles": 29541,
+    "textures": 26,
+    "geometries": 101,
+    "page": "play",
+    "t": 4.275333333333328,
+    "score": 449,
+    "progress": 0.848888888888889
+  }
+}

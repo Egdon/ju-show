@@ -1,0 +1,130 @@
+{
+  "low-home": {
+    "calls": 9,
+    "triangles": 11882,
+    "textures": 2,
+    "geometries": 9,
+    "page": "home",
+    "t": 0
+  },
+  "low-gate-0": {
+    "calls": 13,
+    "triangles": 12034,
+    "textures": 7,
+    "geometries": 21,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.017777777777777778
+  },
+  "low-gate-1": {
+    "calls": 14,
+    "triangles": 13194,
+    "textures": 7,
+    "geometries": 23,
+    "page": "play",
+    "t": 1.9440000000000028,
+    "score": 15,
+    "progress": 0.0648000000000001
+  },
+  "low-screw-0": {
+    "calls": 13,
+    "triangles": 6108,
+    "textures": 12,
+    "geometries": 27,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "low-screw-1": {
+    "calls": 14,
+    "triangles": 4878,
+    "textures": 12,
+    "geometries": 28,
+    "page": "play",
+    "t": 1.4106666666666678,
+    "score": 205,
+    "progress": 0.3333333333333333
+  },
+  "low-harvest-0": {
+    "calls": 9,
+    "triangles": 13099,
+    "textures": 12,
+    "geometries": 32,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "low-harvest-1": {
+    "calls": 8,
+    "triangles": 12367,
+    "textures": 12,
+    "geometries": 32,
+    "page": "play",
+    "t": 1.466666666666668,
+    "score": 0,
+    "progress": 0.017901639344262334
+  },
+  "low-bus-0": {
+    "calls": 13,
+    "triangles": 24508,
+    "textures": 17,
+    "geometries": 40,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "low-bus-1": {
+    "calls": 13,
+    "triangles": 24520,
+    "textures": 17,
+    "geometries": 40,
+    "page": "play",
+    "t": 1.4386666666666679,
+    "score": 18,
+    "progress": 0.075
+  },
+  "low-rescue-0": {
+    "calls": 15,
+    "triangles": 21625,
+    "textures": 18,
+    "geometries": 52,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "low-rescue-1": {
+    "calls": 14,
+    "triangles": 20425,
+    "textures": 18,
+    "geometries": 53,
+    "page": "play",
+    "t": 1.3806666666666678,
+    "score": 0,
+    "progress": 0.23684210526315788
+  },
+  "low-tower-0": {
+    "calls": 17,
+    "triangles": 19541,
+    "textures": 18,
+    "geometries": 67,
+    "page": "play",
+    "t": 0,
+    "score": 8,
+    "progress": 0
+  },
+  "low-tower-1": {
+    "calls": 17,
+    "triangles": 19355,
+    "textures": 18,
+    "geometries": 67,
+    "page": "play",
+    "t": 1.3806666666666676,
+    "score": 30,
+    "progress": 0.10673927842069436
+  }
+}

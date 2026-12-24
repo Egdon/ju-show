@@ -1,0 +1,51 @@
+# 依赖与构建产物（npm ci / npm run build 可重新生成）
+node_modules/
+/sprint/dist/
+/outputs/
+/闪开朕来通关.html
+/sprint/qa/scene-full.json
+__pycache__/
+*.pyc
+
+# 录像与参考视频
+*.mp4
+*.webm
+*.mov
+*.mkv
+/research/refs/videos/
+
+# 仓库是公开的，以下内容不能对外分发，只留本机
+# 第三方行业报告
+/research/sources/*.pdf
+# 含其他游戏的画面
+/research/redesign/moodboards/
+/research/refs/对照资料/
+/research/refs/视频对照.html
+# 来源清单里没有登记授权，游戏也没有用到
+/research/redesign/audio-lab/raw_sources/oga_music/Warped.mp3
+/research/redesign/audio-lab/raw_sources/oga_music/fight.ogg
+/research/redesign/audio-lab/raw_sources/oga_music/TremLoadingloopl.wav
+/research/redesign/audio-lab/raw_sources/oga_music/song18.mp3
+/research/redesign/audio-lab/raw_sources/wikimedia/cat_notrip_pd.ogg
+
+# 音频软件的波形缓存
+*.sfk
+
+# 旧版备份。只保留 2.1 的源码：tests/recovery.test.ts 用它验证旧存档兼容
+/sprint/legacy-*/*
+!/sprint/legacy-v2.1/src/
+!/sprint/legacy-v2.1/package.json
+!/sprint/legacy-v2.1/assets/
+/sprint/legacy-v2.1/assets/*
+!/sprint/legacy-v2.1/assets/copy-zh.json
+
+# 密钥与本机配置
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+.claude/settings.local.json
+.omc/
+.DS_Store
+Thumbs.db

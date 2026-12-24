@@ -1,0 +1,8 @@
+
+> ju-show@3.0.0 test:retained
+> node --expose-gc tools/retained.mjs
+
+stock wx peak 19848304 turns 5/30/180 17003880 18576200 19833624 5→30 9.25% 30→180 6.77% new links 0
+stock tt peak 19846368 turns 5/30/180 17004144 18574344 19831688 5→30 9.23% 30→180 6.77% new links 0
+jitless wx peak 14432064 turns 5/30/180 13638096 14289760 14432064 5→30 4.78% 30→180 1.00% new links 0
+jitless tt peak 14431664 turns 5/30/180 13637504 14289360 14431664 5→30 4.78% 30→180 1.00% new links 0

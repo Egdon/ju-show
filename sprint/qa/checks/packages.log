@@ -1,0 +1,200 @@
+
+> ju-show@3.0.0 test:packages
+> node --test tools/test-native.mjs tools/test-native-gl.mjs
+
+TAP version 13
+# Subtest: wx / webgl2 low tier: real JS draw submissions for 6 modes under budget
+ok 1 - wx / webgl2 low tier: real JS draw submissions for 6 modes under budget
+  ---
+  duration_ms: 750.688081
+  type: 'test'
+  ...
+# Subtest: wx / angle low tier: real JS draw submissions for 6 modes under budget
+ok 2 - wx / angle low tier: real JS draw submissions for 6 modes under budget
+  ---
+  duration_ms: 603.480373
+  type: 'test'
+  ...
+# Subtest: wx / mid tier can be downgraded on a memory warning and handles orientation changes
+ok 3 - wx / mid tier can be downgraded on a memory warning and handles orientation changes
+  ---
+  duration_ms: 253.324447
+  type: 'test'
+  ...
+# Subtest: wx / 30 switches keep native surface, stable hook counts and stable GL resource pool
+ok 4 - wx / 30 switches keep native surface, stable hook counts and stable GL resource pool
+  ---
+  duration_ms: 2018.935656
+  type: 'test'
+  ...
+# Subtest: tt / webgl2 low tier: real JS draw submissions for 6 modes under budget
+ok 5 - tt / webgl2 low tier: real JS draw submissions for 6 modes under budget
+  ---
+  duration_ms: 647.164475
+  type: 'test'
+  ...
+# Subtest: tt / angle low tier: real JS draw submissions for 6 modes under budget
+ok 6 - tt / angle low tier: real JS draw submissions for 6 modes under budget
+  ---
+  duration_ms: 587.690498
+  type: 'test'
+  ...
+# Subtest: tt / mid tier can be downgraded on a memory warning and handles orientation changes
+ok 7 - tt / mid tier can be downgraded on a memory warning and handles orientation changes
+  ---
+  duration_ms: 240.735779
+  type: 'test'
+  ...
+# Subtest: tt / 30 switches keep native surface, stable hook counts and stable GL resource pool
+ok 8 - tt / 30 switches keep native surface, stable hook counts and stable GL resource pool
+  ---
+  duration_ms: 1995.188197
+  type: 'test'
+  ...
+# Subtest: wx / high detail actor clips in all packages and appearance-preserving quality demotion
+ok 9 - wx / high detail actor clips in all packages and appearance-preserving quality demotion
+  ---
+  duration_ms: 1552.641264
+  type: 'test'
+  ...
+# Subtest: tt / high detail actor clips in all packages and appearance-preserving quality demotion
+ok 10 - tt / high detail actor clips in all packages and appearance-preserving quality demotion
+  ---
+  duration_ms: 1489.905861
+  type: 'test'
+  ...
+# Subtest: wx / fallback home turntable, seasonal lantern light and return to the real campaign
+ok 11 - wx / fallback home turntable, seasonal lantern light and return to the real campaign
+  ---
+  duration_ms: 144.410505
+  type: 'test'
+  ...
+# Subtest: wx / angle home turntable, seasonal lantern light and return to the real campaign
+ok 12 - wx / angle home turntable, seasonal lantern light and return to the real campaign
+  ---
+  duration_ms: 275.824567
+  type: 'test'
+  ...
+# Subtest: wx / webgl2 home turntable, seasonal lantern light and return to the real campaign
+ok 13 - wx / webgl2 home turntable, seasonal lantern light and return to the real campaign
+  ---
+  duration_ms: 267.729387
+  type: 'test'
+  ...
+# Subtest: tt / fallback home turntable, seasonal lantern light and return to the real campaign
+ok 14 - tt / fallback home turntable, seasonal lantern light and return to the real campaign
+  ---
+  duration_ms: 130.075306
+  type: 'test'
+  ...
+# Subtest: tt / angle home turntable, seasonal lantern light and return to the real campaign
+ok 15 - tt / angle home turntable, seasonal lantern light and return to the real campaign
+  ---
+  duration_ms: 273.662256
+  type: 'test'
+  ...
+# Subtest: tt / webgl2 home turntable, seasonal lantern light and return to the real campaign
+ok 16 - tt / webgl2 home turntable, seasonal lantern light and return to the real campaign
+  ---
+  duration_ms: 269.041981
+  type: 'test'
+  ...
+# Subtest: wx / package budgets, legal headers, assets, correct manifest case
+ok 17 - wx / package budgets, legal headers, assets, correct manifest case
+  ---
+  duration_ms: 7.067749
+  type: 'test'
+  ...
+# Subtest: wx / Canvas fallback, all six live modes and shared settings, no automatic media playback
+ok 18 - wx / Canvas fallback, all six live modes and shared settings, no automatic media playback
+  ---
+  duration_ms: 707.785025
+  type: 'test'
+  ...
+# Subtest: wx / launch query, settings migration, multitouch power and pause checkpoint
+ok 19 - wx / launch query, settings migration, multitouch power and pause checkpoint
+  ---
+  duration_ms: 189.486033
+  type: 'test'
+  ...
+# Subtest: wx / invalid shared state never unlocks a level or grants inventory
+ok 20 - wx / invalid shared state never unlocks a level or grants inventory
+  ---
+  duration_ms: 30.57665
+  type: 'test'
+  ...
+# Subtest: wx / unavailable split pack can be retried or left, no save or reward lost
+ok 21 - wx / unavailable split pack can be retried or left, no save or reward lost
+  ---
+  duration_ms: 73.160751
+  type: 'test'
+  ...
+# Subtest: wx / primary route preloads the next mode once and emits only approved event data
+ok 22 - wx / primary route preloads the next mode once and emits only approved event data
+  ---
+  duration_ms: 236.443561
+  type: 'test'
+  ...
+# Subtest: tt / package budgets, legal headers, assets, correct manifest case
+ok 23 - tt / package budgets, legal headers, assets, correct manifest case
+  ---
+  duration_ms: 4.167557
+  type: 'test'
+  ...
+# Subtest: tt / Canvas fallback, all six live modes and shared settings, no automatic media playback
+ok 24 - tt / Canvas fallback, all six live modes and shared settings, no automatic media playback
+  ---
+  duration_ms: 634.186932
+  type: 'test'
+  ...
+# Subtest: tt / launch query, settings migration, multitouch power and pause checkpoint
+ok 25 - tt / launch query, settings migration, multitouch power and pause checkpoint
+  ---
+  duration_ms: 155.980865
+  type: 'test'
+  ...
+# Subtest: tt / invalid shared state never unlocks a level or grants inventory
+ok 26 - tt / invalid shared state never unlocks a level or grants inventory
+  ---
+  duration_ms: 23.241048
+  type: 'test'
+  ...
+# Subtest: tt / unavailable split pack can be retried or left, no save or reward lost
+ok 27 - tt / unavailable split pack can be retried or left, no save or reward lost
+  ---
+  duration_ms: 69.517701
+  type: 'test'
+  ...
+# Subtest: tt / primary route preloads the next mode once and emits only approved event data
+ok 28 - tt / primary route preloads the next mode once and emits only approved event data
+  ---
+  duration_ms: 214.183838
+  type: 'test'
+  ...
+# Subtest: Standalone H5 distribution embeds all inputs and only local assets
+ok 29 - Standalone H5 distribution embeds all inputs and only local assets
+  ---
+  duration_ms: 14.195505
+  type: 'test'
+  ...
+# Subtest: wx / only a first-finger confirmed tap can start an empty-slot video
+ok 30 - wx / only a first-finger confirmed tap can start an empty-slot video
+  ---
+  duration_ms: 410.750502
+  type: 'test'
+  ...
+# Subtest: tt / only a first-finger confirmed tap can start an empty-slot video
+ok 31 - tt / only a first-finger confirmed tap can start an empty-slot video
+  ---
+  duration_ms: 391.188639
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11619.68659

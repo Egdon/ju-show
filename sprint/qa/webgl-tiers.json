@@ -1,0 +1,516 @@
+{
+  "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "fps": 30,
+  "rows": [
+    {
+      "quality": "low",
+      "w": 540,
+      "h": 960,
+      "scene": {
+        "home": {
+          "frames": 75,
+          "triangles": 11882,
+          "calls": 9
+        },
+        "gate": {
+          "frames": 842,
+          "triangles": 19658,
+          "calls": 17
+        },
+        "won": {
+          "frames": 366,
+          "triangles": 11378,
+          "calls": 8
+        },
+        "screw": {
+          "frames": 693,
+          "triangles": 11838,
+          "calls": 17
+        },
+        "harvest": {
+          "frames": 1630,
+          "triangles": 19584,
+          "calls": 17
+        },
+        "bus": {
+          "frames": 451,
+          "triangles": 24550,
+          "calls": 13
+        },
+        "rescue": {
+          "frames": 666,
+          "triangles": 22179,
+          "calls": 17
+        },
+        "tower": {
+          "frames": 309,
+          "triangles": 19541,
+          "calls": 17
+        }
+      },
+      "msaa": false,
+      "density": [
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 960
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 806
+        },
+        {
+          "factor": 0.7,
+          "width": 378,
+          "height": 672
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 806
+        },
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 960
+        }
+      ],
+      "cleared": [
+        "gate",
+        "screw",
+        "harvest",
+        "bus",
+        "rescue",
+        "tower"
+      ],
+      "changes": 4,
+      "checked": 5032
+    },
+    {
+      "quality": "low",
+      "w": 960,
+      "h": 540,
+      "scene": {
+        "home": {
+          "frames": 75,
+          "triangles": 11882,
+          "calls": 9
+        },
+        "gate": {
+          "frames": 842,
+          "triangles": 19658,
+          "calls": 17
+        },
+        "won": {
+          "frames": 366,
+          "triangles": 11378,
+          "calls": 8
+        },
+        "screw": {
+          "frames": 693,
+          "triangles": 11838,
+          "calls": 17
+        },
+        "harvest": {
+          "frames": 1630,
+          "triangles": 20826,
+          "calls": 17
+        },
+        "bus": {
+          "frames": 451,
+          "triangles": 24548,
+          "calls": 13
+        },
+        "rescue": {
+          "frames": 666,
+          "triangles": 22803,
+          "calls": 17
+        },
+        "tower": {
+          "frames": 309,
+          "triangles": 20993,
+          "calls": 17
+        }
+      },
+      "msaa": false,
+      "density": [
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 304
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 255
+        },
+        {
+          "factor": 0.7,
+          "width": 378,
+          "height": 213
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 255
+        },
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 304
+        }
+      ],
+      "cleared": [
+        "gate",
+        "screw",
+        "harvest",
+        "bus",
+        "rescue",
+        "tower"
+      ],
+      "changes": 4,
+      "checked": 5032
+    },
+    {
+      "quality": "med",
+      "w": 540,
+      "h": 960,
+      "scene": {
+        "home": {
+          "frames": 75,
+          "triangles": 14796,
+          "calls": 9
+        },
+        "gate": {
+          "frames": 842,
+          "triangles": 30940,
+          "calls": 17
+        },
+        "won": {
+          "frames": 366,
+          "triangles": 14408,
+          "calls": 8
+        },
+        "screw": {
+          "frames": 693,
+          "triangles": 14622,
+          "calls": 25
+        },
+        "harvest": {
+          "frames": 1630,
+          "triangles": 27648,
+          "calls": 17
+        },
+        "bus": {
+          "frames": 451,
+          "triangles": 39550,
+          "calls": 13
+        },
+        "rescue": {
+          "frames": 670,
+          "triangles": 29169,
+          "calls": 23
+        },
+        "tower": {
+          "frames": 309,
+          "triangles": 30169,
+          "calls": 25
+        }
+      },
+      "msaa": false,
+      "density": [
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 960
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 806
+        },
+        {
+          "factor": 0.7,
+          "width": 378,
+          "height": 672
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 806
+        },
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 960
+        }
+      ],
+      "cleared": [
+        "gate",
+        "screw",
+        "harvest",
+        "bus",
+        "rescue",
+        "tower"
+      ],
+      "changes": 4,
+      "checked": 5036
+    },
+    {
+      "quality": "med",
+      "w": 960,
+      "h": 540,
+      "scene": {
+        "home": {
+          "frames": 75,
+          "triangles": 14796,
+          "calls": 9
+        },
+        "gate": {
+          "frames": 842,
+          "triangles": 30940,
+          "calls": 17
+        },
+        "won": {
+          "frames": 366,
+          "triangles": 14408,
+          "calls": 8
+        },
+        "screw": {
+          "frames": 693,
+          "triangles": 14622,
+          "calls": 25
+        },
+        "harvest": {
+          "frames": 1630,
+          "triangles": 29916,
+          "calls": 17
+        },
+        "bus": {
+          "frames": 451,
+          "triangles": 39550,
+          "calls": 13
+        },
+        "rescue": {
+          "frames": 670,
+          "triangles": 30131,
+          "calls": 23
+        },
+        "tower": {
+          "frames": 309,
+          "triangles": 32837,
+          "calls": 25
+        }
+      },
+      "msaa": false,
+      "density": [
+        {
+          "factor": 1,
+          "width": 850,
+          "height": 478
+        },
+        {
+          "factor": 0.84,
+          "width": 714,
+          "height": 402
+        },
+        {
+          "factor": 0.7,
+          "width": 595,
+          "height": 335
+        },
+        {
+          "factor": 0.84,
+          "width": 714,
+          "height": 402
+        },
+        {
+          "factor": 1,
+          "width": 850,
+          "height": 478
+        }
+      ],
+      "cleared": [
+        "gate",
+        "screw",
+        "harvest",
+        "bus",
+        "rescue",
+        "tower"
+      ],
+      "changes": 4,
+      "checked": 5036
+    },
+    {
+      "quality": "high",
+      "w": 540,
+      "h": 960,
+      "scene": {
+        "home": {
+          "frames": 75,
+          "triangles": 28242,
+          "calls": 9
+        },
+        "gate": {
+          "frames": 842,
+          "triangles": 37330,
+          "calls": 18
+        },
+        "won": {
+          "frames": 366,
+          "triangles": 27854,
+          "calls": 8
+        },
+        "screw": {
+          "frames": 693,
+          "triangles": 21802,
+          "calls": 25
+        },
+        "harvest": {
+          "frames": 1630,
+          "triangles": 39732,
+          "calls": 18
+        },
+        "bus": {
+          "frames": 451,
+          "triangles": 59550,
+          "calls": 13
+        },
+        "rescue": {
+          "frames": 685,
+          "triangles": 40835,
+          "calls": 23
+        },
+        "tower": {
+          "frames": 309,
+          "triangles": 33151,
+          "calls": 25
+        }
+      },
+      "msaa": true,
+      "density": [
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 960
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 806
+        },
+        {
+          "factor": 0.7,
+          "width": 378,
+          "height": 672
+        },
+        {
+          "factor": 0.84,
+          "width": 454,
+          "height": 806
+        },
+        {
+          "factor": 1,
+          "width": 540,
+          "height": 960
+        }
+      ],
+      "cleared": [
+        "gate",
+        "screw",
+        "harvest",
+        "bus",
+        "rescue",
+        "tower"
+      ],
+      "changes": 4,
+      "checked": 5051
+    },
+    {
+      "quality": "high",
+      "w": 960,
+      "h": 540,
+      "scene": {
+        "home": {
+          "frames": 75,
+          "triangles": 28242,
+          "calls": 9
+        },
+        "gate": {
+          "frames": 842,
+          "triangles": 37330,
+          "calls": 18
+        },
+        "won": {
+          "frames": 366,
+          "triangles": 27854,
+          "calls": 8
+        },
+        "screw": {
+          "frames": 693,
+          "triangles": 21802,
+          "calls": 25
+        },
+        "harvest": {
+          "frames": 1630,
+          "triangles": 42000,
+          "calls": 18
+        },
+        "bus": {
+          "frames": 451,
+          "triangles": 59550,
+          "calls": 13
+        },
+        "rescue": {
+          "frames": 685,
+          "triangles": 41797,
+          "calls": 23
+        },
+        "tower": {
+          "frames": 309,
+          "triangles": 35819,
+          "calls": 25
+        }
+      },
+      "msaa": true,
+      "density": [
+        {
+          "factor": 1,
+          "width": 960,
+          "height": 540
+        },
+        {
+          "factor": 0.84,
+          "width": 806,
+          "height": 454
+        },
+        {
+          "factor": 0.7,
+          "width": 672,
+          "height": 378
+        },
+        {
+          "factor": 0.84,
+          "width": 806,
+          "height": 454
+        },
+        {
+          "factor": 1,
+          "width": 960,
+          "height": 540
+        }
+      ],
+      "cleared": [
+        "gate",
+        "screw",
+        "harvest",
+        "bus",
+        "rescue",
+        "tower"
+      ],
+      "changes": 4,
+      "checked": 5051
+    }
+  ]
+}

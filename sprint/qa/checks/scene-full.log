@@ -1,0 +1,268 @@
+
+> ju-show@2.2.0 verify:full
+> node --expose-gc --import tsx tools/bench.ts --full
+
+gate low frames 658688 max draws 16 max triangles 23891 at {
+  value: 23891,
+  level: 128,
+  width: 2277,
+  frame: 657,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 128, seed: 4104794706 }
+}
+screw low frames 468664 max draws 17 max triangles 14244 at {
+  value: 14244,
+  level: 1,
+  width: 2277,
+  frame: 195,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 1, seed: 3970099980 }
+}
+harvest low frames 1651976 max draws 18 max triangles 22142 at {
+  value: 22142,
+  level: 18,
+  width: 2277,
+  frame: 2659,
+  run: 'pilot',
+  address: { channel: 'daily', stage: 18, seed: 858167690 }
+}
+bus low frames 286572 max draws 13 max triangles 24550 at {
+  value: 24550,
+  level: 2,
+  width: 720,
+  frame: 107,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+rescue low frames 331998 max draws 17 max triangles 23270 at {
+  value: 23270,
+  level: 91,
+  width: 2277,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 91, seed: 3941450003 }
+}
+tower low frames 201732 max draws 17 max triangles 23565 at {
+  value: 23565,
+  level: 156,
+  width: 2277,
+  frame: 2,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 156, seed: 3600469669 }
+}
+home low frames 120400 max draws 10 max triangles 17482 at {
+  value: 17482,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+city low frames 120400 max draws 10 max triangles 10015 at {
+  value: 10015,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+tour low frames 120400 max draws 10 max triangles 17482 at {
+  value: 17482,
+  level: 16,
+  width: 2277,
+  frame: 100,
+  run: 'lobby',
+  address: undefined
+}
+won low frames 120400 max draws 9 max triangles 14966 at {
+  value: 14966,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+lost low frames 120400 max draws 10 max triangles 14292 at {
+  value: 14292,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+gate med frames 658688 max draws 24 max triangles 37970 at {
+  value: 37970,
+  level: 60,
+  width: 720,
+  frame: 734,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 60, seed: 1707363491 }
+}
+screw med frames 468664 max draws 26 max triangles 28838 at {
+  value: 28838,
+  level: 144,
+  width: 2277,
+  frame: 19,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 144, seed: 1095135952 }
+}
+harvest med frames 1651976 max draws 18 max triangles 32116 at {
+  value: 32116,
+  level: 14,
+  width: 2277,
+  frame: 2671,
+  run: 'pilot',
+  address: { channel: 'campaign', stage: 70, seed: 3663629127 }
+}
+bus med frames 286572 max draws 13 max triangles 39550 at {
+  value: 39550,
+  level: 2,
+  width: 720,
+  frame: 22,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+rescue med frames 333722 max draws 23 max triangles 30852 at {
+  value: 30852,
+  level: 25,
+  width: 2277,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 25, seed: 1739072730 }
+}
+tower med frames 201732 max draws 25 max triangles 35217 at {
+  value: 35217,
+  level: 156,
+  width: 2277,
+  frame: 2,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 156, seed: 3600469669 }
+}
+home med frames 120400 max draws 11 max triangles 32254 at {
+  value: 32254,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+city med frames 120400 max draws 10 max triangles 26162 at {
+  value: 26162,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+tour med frames 120400 max draws 11 max triangles 32254 at {
+  value: 32254,
+  level: 16,
+  width: 2277,
+  frame: 100,
+  run: 'lobby',
+  address: undefined
+}
+won med frames 120400 max draws 10 max triangles 28826 at {
+  value: 28826,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+lost med frames 120400 max draws 11 max triangles 26262 at {
+  value: 26262,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+gate high frames 658688 max draws 25 max triangles 47807 at {
+  value: 47807,
+  level: 60,
+  width: 720,
+  frame: 734,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 60, seed: 1707363491 }
+}
+screw high frames 468664 max draws 26 max triangles 42162 at {
+  value: 42162,
+  level: 144,
+  width: 2277,
+  frame: 41,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 144, seed: 1095135952 }
+}
+harvest high frames 1651976 max draws 25 max triangles 50486 at {
+  value: 50486,
+  level: 121,
+  width: 2277,
+  frame: 2431,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 121, seed: 1557394840 }
+}
+bus high frames 286572 max draws 13 max triangles 59550 at {
+  value: 59550,
+  level: 2,
+  width: 720,
+  frame: 49,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+rescue high frames 337570 max draws 23 max triangles 42912 at {
+  value: 42912,
+  level: 18,
+  width: 2277,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'campaign', stage: 174, seed: 254429578 }
+}
+tower high frames 201732 max draws 25 max triangles 37023 at {
+  value: 37023,
+  level: 156,
+  width: 2277,
+  frame: 2,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 156, seed: 3600469669 }
+}
+home high frames 120400 max draws 11 max triangles 52016 at {
+  value: 52016,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+city high frames 120400 max draws 10 max triangles 31734 at {
+  value: 31734,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+tour high frames 120400 max draws 11 max triangles 52016 at {
+  value: 52016,
+  level: 16,
+  width: 2277,
+  frame: 100,
+  run: 'lobby',
+  address: undefined
+}
+won high frames 120400 max draws 10 max triangles 48204 at {
+  value: 48204,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+lost high frames 120400 max draws 11 max triangles 45640 at {
+  value: 45640,
+  level: 16,
+  width: 2277,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}

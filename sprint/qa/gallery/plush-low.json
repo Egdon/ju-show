@@ -1,0 +1,62 @@
+{
+  "plush-low-0": {
+    "calls": 2,
+    "triangles": 9300,
+    "textures": 0,
+    "geometries": 2
+  },
+  "plush-low-1": {
+    "calls": 2,
+    "triangles": 9370,
+    "textures": 0,
+    "geometries": 3
+  },
+  "plush-low-2": {
+    "calls": 2,
+    "triangles": 9440,
+    "textures": 0,
+    "geometries": 4
+  },
+  "plush-low-3": {
+    "calls": 3,
+    "triangles": 9688,
+    "textures": 0,
+    "geometries": 6
+  },
+  "plush-low-4": {
+    "calls": 2,
+    "triangles": 9324,
+    "textures": 0,
+    "geometries": 7
+  },
+  "plush-low-5": {
+    "calls": 2,
+    "triangles": 9324,
+    "textures": 0,
+    "geometries": 8
+  },
+  "plush-low-6": {
+    "calls": 2,
+    "triangles": 9880,
+    "textures": 0,
+    "geometries": 9
+  },
+  "plush-low-7": {
+    "calls": 2,
+    "triangles": 9300,
+    "textures": 0,
+    "geometries": 9
+  },
+  "plush-low-8": {
+    "calls": 2,
+    "triangles": 9300,
+    "textures": 0,
+    "geometries": 9
+  },
+  "plush-low-9": {
+    "calls": 2,
+    "triangles": 9300,
+    "textures": 0,
+    "geometries": 9
+  }
+}

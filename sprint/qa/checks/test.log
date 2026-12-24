@@ -1,0 +1,1908 @@
+
+> ju-show@3.0.0 test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: advice • story L8 and L17 step up from the earlier spikes and are fully solvable
+ok 1 - advice • story L8 and L17 step up from the earlier spikes and are fully solvable
+  ---
+  duration_ms: 143.242606
+  type: 'test'
+  ...
+# Subtest: advice • the fourth unmatched pin requests a socket, fifth loss counts only undetached screws
+ok 2 - advice • the fourth unmatched pin requests a socket, fifth loss counts only undetached screws
+  ---
+  duration_ms: 8.266333
+  type: 'test'
+  ...
+# Subtest: advice • a blocked tap asks for the tow, one free bay asks for a bay, full lot offers a useful reorder
+ok 3 - advice • a blocked tap asks for the tow, one free bay asks for a bay, full lot offers a useful reorder
+  ---
+  duration_ms: 8.386783
+  type: 'test'
+  ...
+# Subtest: advice • rescue uses the real stone target, keeps time advice past 99%, and never recommends an active freeze
+ok 4 - advice • rescue uses the real stone target, keeps time advice past 99%, and never recommends an active freeze
+  ---
+  duration_ms: 26.243024
+  type: 'test'
+  ...
+# Subtest: advice • tower inspects a reachable guard, enables undo during a failed leap, reports its exact strength deficit
+ok 5 - advice • tower inspects a reachable guard, enables undo during a failed leap, reports its exact strength deficit
+  ---
+  duration_ms: 3.82617
+  type: 'test'
+  ...
+# Subtest: advice • the L5 trial is tied to construction and survives checkpointing without refilling
+ok 6 - advice • the L5 trial is tied to construction and survives checkpointing without refilling
+  ---
+  duration_ms: 70.094438
+  type: 'test'
+  ...
+# Subtest: advice • harvest distinguishes an unfinished camp from an actual boss and retains advice at a sliver of health
+ok 7 - advice • harvest distinguishes an unfinished camp from an actual boss and retains advice at a sliver of health
+  ---
+  duration_ms: 42.736138
+  type: 'test'
+  ...
+# Subtest: advice • actual player actions emit chain counts independently from audio pitch
+ok 8 - advice • actual player actions emit chain counts independently from audio pitch
+  ---
+  duration_ms: 160.463968
+  type: 'test'
+  ...
+# Subtest: T1 / listed instruction and cringe patterns never enter a runtime module
+ok 9 - T1 / listed instruction and cringe patterns never enter a runtime module
+  ---
+  duration_ms: 25.557097
+  type: 'test'
+  ...
+# Subtest: T2 / no long Chinese copy in HUD and mode code
+ok 10 - T2 / no long Chinese copy in HUD and mode code
+  ---
+  duration_ms: 1.664432
+  type: 'test'
+  ...
+# Subtest: T3 / short and clean localized copy, power slots, literal HUD budget for all six
+ok 11 - T3 / short and clean localized copy, power slots, literal HUD budget for all six
+  ---
+  duration_ms: 1271.213558
+  type: 'test'
+  ...
+# Subtest: T4 / second order dynamics are instantiated and used by the shell and every live mode
+ok 12 - T4 / second order dynamics are instantiated and used by the shell and every live mode
+  ---
+  duration_ms: 1.45009
+  type: 'test'
+  ...
+# Subtest: T5 / spring stability including a 250 millisecond spike at 15, 30, 60 and 120 Hz
+ok 13 - T5 / spring stability including a 250 millisecond spike at 15, 30, 60 and 120 Hz
+  ---
+  duration_ms: 2.609395
+  type: 'test'
+  ...
+# Subtest: T6 / tier one never stalls; charged impacts and climaxes scale; motion reduction suppresses shake and stops
+ok 14 - T6 / tier one never stalls; charged impacts and climaxes scale; motion reduction suppresses shake and stops
+  ---
+  duration_ms: 1.559505
+  type: 'test'
+  ...
+# Subtest: T7 / four screws launch inside 0.2s, runner fires during the first finger move and input waits at most 120ms
+ok 15 - T7 / four screws launch inside 0.2s, runner fires during the first finger move and input waits at most 120ms
+  ---
+  duration_ms: 0.994134
+  type: 'test'
+  ...
+# Subtest: T8 / shipped assets all reach consumers, with model provenance and runtime glyph coverage
+ok 16 - T8 / shipped assets all reach consumers, with model provenance and runtime glyph coverage
+  ---
+  duration_ms: 2621.827041
+  type: 'test'
+  ...
+# Subtest: T9 / terminal frame already has equal retry and continue buttons, share fallback never grants
+ok 17 - T9 / terminal frame already has equal retry and continue buttons, share fallback never grants
+  ---
+  duration_ms: 12.385865
+  type: 'test'
+  ...
+# Subtest: T10 / all 1,200 free stages have legal solutions and the second has 3–5.5x real workload
+ok 18 - T10 / all 1,200 free stages have legal solutions and the second has 3–5.5x real workload
+  ---
+  duration_ms: 1191.633257
+  type: 'test'
+  ...
+# Subtest: bank / separate owners, no parser retention, lazy GLB downgrade and final destruction
+ok 19 - bank / separate owners, no parser retention, lazy GLB downgrade and final destruction
+  ---
+  duration_ms: 198.520782
+  type: 'test'
+  ...
+# Subtest: bank / scene leases reuse materials while isolating simultaneous rig uniforms
+ok 20 - bank / scene leases reuse materials while isolating simultaneous rig uniforms
+  ---
+  duration_ms: 116.355628
+  type: 'test'
+  ...
+# Subtest: shared mesh / clones are local and batching releases only the local input
+ok 21 - shared mesh / clones are local and batching releases only the local input
+  ---
+  duration_ms: 3.467979
+  type: 'test'
+  ...
+# Subtest: bus • 200 seeded layouts, independent parking proof and real 30/60 Hz play agree
+ok 22 - bus • 200 seeded layouts, independent parking proof and real 30/60 Hz play agree
+  ---
+  duration_ms: 701.270479
+  type: 'test'
+  ...
+# Subtest: bus • early lots, campaign override, color conservation and stable alternate seeds
+ok 23 - bus • early lots, campaign override, color conservation and stable alternate seeds
+  ---
+  duration_ms: 14.913094
+  type: 'test'
+  ...
+# Subtest: bus • blocked taps rebound without consuming a bay, four valid taps reserve four distinct spaces synchronously
+ok 24 - bus • blocked taps rebound without consuming a bay, four valid taps reserve four distinct spaces synchronously
+  ---
+  duration_ms: 2.426608
+  type: 'test'
+  ...
+# Subtest: bus • warning period allows an extra bay or a 20-passenger reorder, revival preserves every passenger
+ok 25 - bus • warning period allows an extra bay or a 20-passenger reorder, revival preserves every passenger
+  ---
+  duration_ms: 2.745477
+  type: 'test'
+  ...
+# Subtest: bus • tow remembers the blocked car, stacked bays emerge in order and two ice neighbors release their lock
+ok 26 - bus • tow remembers the blocked car, stacked bays emerge in order and two ice neighbors release their lock
+  ---
+  duration_ms: 4.597959
+  type: 'test'
+  ...
+# Subtest: bus • saves during dispatch, flight and last-seat departure are stable, malformed checkpoints restart cleanly
+ok 27 - bus • saves during dispatch, flight and last-seat departure are stable, malformed checkpoints restart cleanly
+  ---
+  duration_ms: 10.389785
+  type: 'test'
+  ...
+# Subtest: bus • canvas fallback, high and low instancing, wide phones and resize use the same input and model anchors
+ok 28 - bus • canvas fallback, high and low instancing, wide phones and resize use the same input and model anchors
+  ---
+  duration_ms: 994.650619
+  type: 'test'
+  ...
+# Subtest: bus • four seasonal docks, real round kitten tiers and the departing paper carp respond to progression
+ok 29 - bus • four seasonal docks, real round kitten tiers and the departing paper carp respond to progression
+  ---
+  duration_ms: 35.726443
+  type: 'test'
+  ...
+# Subtest: bus • every passenger, car and contact shadow fits all three quality budgets through a seven-slot rush
+ok 30 - bus • every passenger, car and contact shadow fits all three quality budgets through a seven-slot rush
+  ---
+  duration_ms: 273.087209
+  type: 'test'
+  ...
+# Subtest: bus • the animated lantern including crown, silk tails and ribbons clears the whole outside rail in every tier and aspect
+ok 31 - bus • the animated lantern including crown, silk tails and ribbons clears the whole outside rail in every tier and aspect
+  ---
+  duration_ms: 83.476641
+  type: 'test'
+  ...
+# Subtest: bus • distant grade preserves foreground paint and only attenuates distant contrast
+ok 32 - bus • distant grade preserves foreground paint and only attenuates distant contrast
+  ---
+  duration_ms: 2.330506
+  type: 'test'
+  ...
+# Subtest: bus • an exiting car temporarily covers the bay lettering underneath, without occupying the next bay
+ok 33 - bus • an exiting car temporarily covers the bay lettering underneath, without occupying the next bay
+  ---
+  duration_ms: 0.222982
+  type: 'test'
+  ...
+# Subtest: bus • overlapping touch areas prefer a free exit within 0.22 but never extend the outside hit radius
+ok 34 - bus • overlapping touch areas prefer a free exit within 0.22 but never extend the outside hit radius
+  ---
+  duration_ms: 0.240351
+  type: 'test'
+  ...
+# Subtest: bus • every direction and all seven bays have continuous Bézier velocity, clear aisle centres and a forward docking tangent
+ok 35 - bus • every direction and all seven bays have continuous Bézier velocity, clear aisle centres and a forward docking tangent
+  ---
+  duration_ms: 41.771374
+  type: 'test'
+  ...
+# Subtest: bus • a moving car’s actual 3D steering and HUD pose agree in portrait and wide shots without changing its reservation or travel time
+ok 36 - bus • a moving car’s actual 3D steering and HUD pose agree in portrait and wide shots without changing its reservation or travel time
+  ---
+  duration_ms: 28.607513
+  type: 'test'
+  ...
+# Subtest: draft / 24 reachable distinct rewards and their exact payouts for a single free card
+ok 37 - draft / 24 reachable distinct rewards and their exact payouts for a single free card
+  ---
+  duration_ms: 6.692828
+  type: 'test'
+  ...
+# Subtest: draft / first lane follows the main build, no repeats or capped stats, repair at low health even after rerolls
+ok 38 - draft / first lane follows the main build, no repeats or capped stats, repair at low health even after rerolls
+  ---
+  duration_ms: 156.391613
+  type: 'test'
+  ...
+# Subtest: draft / all six pairs pay exactly once, bought-together and sequential school unlocks match
+ok 39 - draft / all six pairs pay exactly once, bought-together and sequential school unlocks match
+  ---
+  duration_ms: 5.36334
+  type: 'test'
+  ...
+# Subtest: draft / checkpoints retain a pending reroll and reject corrupt inputs or repeated clicks
+ok 40 - draft / checkpoints retain a pending reroll and reject corrupt inputs or repeated clicks
+  ---
+  duration_ms: 0.802015
+  type: 'test'
+  ...
+# Subtest: draft / full card targets, free cashout and explicit opt-in video labels on first frame
+ok 41 - draft / full card targets, free cashout and explicit opt-in video labels on first frame
+  ---
+  duration_ms: 272.801492
+  type: 'test'
+  ...
+# Subtest: city • all six panels agree with combat and economy at every adjacent level
+ok 42 - city • all six panels agree with combat and economy at every adjacent level
+  ---
+  duration_ms: 641.861938
+  type: 'test'
+  ...
+# Subtest: city • locked and max landmarks have no build action, shortfall and successful payment are exact
+ok 43 - city • locked and max landmarks have no build action, shortfall and successful payment are exact
+  ---
+  duration_ms: 47.298563
+  type: 'test'
+  ...
+# Subtest: signin • the WebGL mascot is unobstructed and all locked outfits preview without granting anything
+ok 44 - signin • the WebGL mascot is unobstructed and all locked outfits preview without granting anything
+  ---
+  duration_ms: 89.413588
+  type: 'test'
+  ...
+# Subtest: signin • gift is independent of preview, one-day trial expires and day two grants permanent wear
+ok 45 - signin • gift is independent of preview, one-day trial expires and day two grants permanent wear
+  ---
+  duration_ms: 83.830137
+  type: 'test'
+  ...
+# Subtest: signin • days seven and fourteen keep all checks until midnight, then weekly gifts start on slot one
+ok 46 - signin • days seven and fourteen keep all checks until midnight, then weekly gifts start on slot one
+  ---
+  duration_ms: 300.008271
+  type: 'test'
+  ...
+# Subtest: signin • Canvas-only preview draws the project poster and distinguishes accessories
+ok 47 - signin • Canvas-only preview draws the project poster and distinguishes accessories
+  ---
+  duration_ms: 21.076027
+  type: 'test'
+  ...
+# Subtest: optics / latch matches the canvas in all views, including roll and two redraws at the same time
+ok 48 - optics / latch matches the canvas in all views, including roll and two redraws at the same time
+  ---
+  duration_ms: 196.35368
+  type: 'test'
+  ...
+# Subtest: optics / wet glaze follows the closest rows, a colour reversal and a spent gate
+ok 49 - optics / wet glaze follows the closest rows, a colour reversal and a spent gate
+  ---
+  duration_ms: 6.852438
+  type: 'test'
+  ...
+# Subtest: optics / separate pooled buckets retain metallic vs enamel properties
+ok 50 - optics / separate pooled buckets retain metallic vs enamel properties
+  ---
+  duration_ms: 23.832183
+  type: 'test'
+  ...
+# Subtest: optics / warning lane and cat body attenuate particles and hold pending labels until the alert ends
+ok 51 - optics / warning lane and cat body attenuate particles and hold pending labels until the alert ends
+  ---
+  duration_ms: 7.500476
+  type: 'test'
+  ...
+# Subtest: optics / labels shrink when necessary without flattening to less than 84 percent
+ok 52 - optics / labels shrink when necessary without flattening to less than 84 percent
+  ---
+  duration_ms: 2.872804
+  type: 'test'
+  ...
+# Subtest: economy / twelfth completed ad increases payout, never bypasses consent; 25 closes the offer
+ok 53 - economy / twelfth completed ad increases payout, never bypasses consent; 25 closes the offer
+  ---
+  duration_ms: 90.84047
+  type: 'test'
+  ...
+# Subtest: release / unconfigured dev unit offers explicitly cancellable simulation, not free native grants
+ok 54 - release / unconfigured dev unit offers explicitly cancellable simulation, not free native grants
+  ---
+  duration_ms: 0.707672
+  type: 'test'
+  ...
+# Subtest: economy / a fresh player returns tomorrow to a real, immutable offline quote
+ok 55 - economy / a fresh player returns tomorrow to a real, immutable offline quote
+  ---
+  duration_ms: 54.021159
+  type: 'test'
+  ...
+# Subtest: city / real runner reads starting ranks, columns, armour, vitality, healing and energy independently
+ok 56 - city / real runner reads starting ranks, columns, armour, vitality, healing and energy independently
+  ---
+  duration_ms: 3.204057
+  type: 'test'
+  ...
+# Subtest: commercial transition / next checks the interstitial once and waits for dismissal, x3 suppresses it
+ok 57 - commercial transition / next checks the interstitial once and waits for dismissal, x3 suppresses it
+  ---
+  duration_ms: 190.800683
+  type: 'test'
+  ...
+# Subtest: sharing / a loss uses the authored near-miss line and never a made-up provincial rank
+ok 58 - sharing / a loss uses the authored near-miss line and never a made-up provincial rank
+  ---
+  duration_ms: 1.584943
+  type: 'test'
+  ...
+# Subtest: director / first 20 rows, deterministic 5-stage chapters to 1000
+ok 59 - director / first 20 rows, deterministic 5-stage chapters to 1000
+  ---
+  duration_ms: 15.550382
+  type: 'test'
+  ...
+# Subtest: director / local midnight boundary, same deterministic daily and one 15-crown reward
+ok 60 - director / local midnight boundary, same deterministic daily and one 15-crown reward
+  ---
+  duration_ms: 1.78345
+  type: 'test'
+  ...
+# Subtest: director / URL whitelist rejects tampering, inherited names, unknown modes and repeated fields
+ok 61 - director / URL whitelist rejects tampering, inherited names, unknown modes and repeated fields
+  ---
+  duration_ms: 3.118597
+  type: 'test'
+  ...
+# Subtest: storage / v1 migration preserves settings, progress and tally and ignores incompatible scene objects
+ok 62 - storage / v1 migration preserves settings, progress and tally and ignores incompatible scene objects
+  ---
+  duration_ms: 1.908868
+  type: 'test'
+  ...
+# Subtest: storage / forged saves, bad checkpoint seeds, oversized blobs, infinite or string economies
+ok 63 - storage / forged saves, bad checkpoint seeds, oversized blobs, infinite or string economies
+  ---
+  duration_ms: 0.69484
+  type: 'test'
+  ...
+# Subtest: economy / welcome rewards, permanent cosmetics, duplicates rejected and weekly rollover
+ok 64 - economy / welcome rewards, permanent cosmetics, duplicates rejected and weekly rollover
+  ---
+  duration_ms: 0.703423
+  type: 'test'
+  ...
+# Subtest: economy / upgrades never backdate interest, 8 → 12 hours, reward mults, rank uses voluntary local attribution
+ok 65 - economy / upgrades never backdate interest, 8 → 12 hours, reward mults, rank uses voluntary local attribution
+  ---
+  duration_ms: 1.521165
+  type: 'test'
+  ...
+# Subtest: reward / 1.5 second cancellable web preview is idempotent
+ok 66 - reward / 1.5 second cancellable web preview is idempotent
+  ---
+  duration_ms: 0.886465
+  type: 'test'
+  ...
+# Subtest: reward / first 3 stages and first 3 minutes are protected. 120s cooldown and 90s reward gap
+ok 67 - reward / first 3 stages and first 3 minutes are protected. 120s cooldown and 90s reward gap
+  ---
+  duration_ms: 2.224781
+  type: 'test'
+  ...
+# Subtest: quality / benchmark tiers, safe areas, dpr cap and multi-touch cancellation
+ok 68 - quality / benchmark tiers, safe areas, dpr cap and multi-touch cancellation
+  ---
+  duration_ms: 1.419221
+  type: 'test'
+  ...
+# Subtest: bridge / only one subpackage load even with concurrent callers and retry after error
+ok 69 - bridge / only one subpackage load even with concurrent callers and retry after error
+  ---
+  duration_ms: 1.121865
+  type: 'test'
+  ...
+# Subtest: telemetry / bounded local log accepts 14 known event ids, transport is optional
+ok 70 - telemetry / bounded local log accepts 14 known event ids, transport is optional
+  ---
+  duration_ms: 1.293483
+  type: 'test'
+  ...
+# Subtest: economy / welcome starts producing immediately, never overwrites an existing wallet or grants a retroactive trial
+ok 71 - economy / welcome starts producing immediately, never overwrites an existing wallet or grants a retroactive trial
+  ---
+  duration_ms: 11.539672
+  type: 'test'
+  ...
+# Subtest: economy / the 24 h preview crosses midnight, expires at the exact deadline and never renews on load
+ok 72 - economy / the 24 h preview crosses midnight, expires at the exact deadline and never renews on load
+  ---
+  duration_ms: 2.248107
+  type: 'test'
+  ...
+# Subtest: economy / first week grants reduced tools, weekly slots rotate without re-equipping or granting skins twice
+ok 73 - economy / first week grants reduced tools, weekly slots rotate without re-equipping or granting skins twice
+  ---
+  duration_ms: 2.836138
+  type: 'test'
+  ...
+# Subtest: economy / all six upgrade comparisons equal the effects granted to a new match, including the 5 and 10 thresholds
+ok 74 - economy / all six upgrade comparisons equal the effects granted to a new match, including the 5 and 10 thresholds
+  ---
+  duration_ms: 2.33342
+  type: 'test'
+  ...
+# Subtest: economy / frozen offline base keeps fractional and surplus income across upgrades and save/load
+ok 75 - economy / frozen offline base keeps fractional and surplus income across upgrades and save/load
+  ---
+  duration_ms: 1.686627
+  type: 'test'
+  ...
+# Subtest: economy / practice first clears use exactly 75% of the matching campaign stage and one crown
+ok 76 - economy / practice first clears use exactly 75% of the matching campaign stage and one crown
+  ---
+  duration_ms: 44.116565
+  type: 'test'
+  ...
+# Subtest: economy / equipped day-seven and twelve-video lucky bonuses apply to settlement only and never grant free tools
+ok 77 - economy / equipped day-seven and twelve-video lucky bonuses apply to settlement only and never grant free tools
+  ---
+  duration_ms: 6.922498
+  type: 'test'
+  ...
+# Subtest: endless / wall payout and additional waves have independent caps, with no duplicate crowns or replay payout
+ok 78 - endless / wall payout and additional waves have independent caps, with no duplicate crowns or replay payout
+  ---
+  duration_ms: 0.611124
+  type: 'test'
+  ...
+# Subtest: emperor / full 24-joint gameplay faces keep geometry and animation budget on every tier
+ok 79 - emperor / full 24-joint gameplay faces keep geometry and animation budget on every tier
+  ---
+  duration_ms: 182.646521
+  type: 'test'
+  ...
+# Subtest: emperor / shades settle and lift, tears are wide paired streams, the pupils themselves turn red
+ok 80 - emperor / shades settle and lift, tears are wide paired streams, the pupils themselves turn red
+  ---
+  duration_ms: 77.86291
+  type: 'test'
+  ...
+# Subtest: emperor / impulses lift both paws, release the crown and conserve body volume
+ok 81 - emperor / impulses lift both paws, release the crown and conserve body volume
+  ---
+  duration_ms: 76.071912
+  type: 'test'
+  ...
+# Subtest: game / first 20 campaign stages actually play through, each claim is stable and no modal blocks free progression
+ok 82 - game / first 20 campaign stages actually play through, each claim is stable and no modal blocks free progression
+  ---
+  duration_ms: 787.961392
+  type: 'test'
+  ...
+# Subtest: game / menu, live HUD, help, each power slot, pause, exit, reload and free restart for each mode
+ok 83 - game / menu, live HUD, help, each power slot, pause, exit, reload and free restart for each mode
+  ---
+  duration_ms: 867.15535
+  type: 'test'
+  ...
+# Subtest: game / no double grant, stale run, free retry or early ad close grant
+ok 84 - game / no double grant, stale run, free retry or early ad close grant
+  ---
+  duration_ms: 39.289641
+  type: 'test'
+  ...
+# Subtest: game / crossing midnight, optional local ranking and city do not manufacture records
+ok 85 - game / crossing midnight, optional local ranking and city do not manufacture records
+  ---
+  duration_ms: 148.468399
+  type: 'test'
+  ...
+# Subtest: game / late subpackage completion cannot replace a newer scene
+ok 86 - game / late subpackage completion cannot replace a newer scene
+  ---
+  duration_ms: 0.644279
+  type: 'test'
+  ...
+# Stage load failed Error: offline (fixture)
+#     at Object.f.port.enter (/home/egdon/workspace/game/wechat-game/sprint/tests/game.test.ts:238:11)
+#     at Game.begin (/home/egdon/workspace/game/wechat-game/sprint/src/game.ts:400:36)
+#     at Game.start (/home/egdon/workspace/game/wechat-game/sprint/src/game.ts:519:29)
+#     at Game.activate (/home/egdon/workspace/game/wechat-game/sprint/src/game.ts:760:22)
+#     at TestContext.<anonymous> (/home/egdon/workspace/game/wechat-game/sprint/tests/game.test.ts:240:5)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: game / close mid-ad, no phantom fish or advancing the level from a sharing link
+ok 87 - game / close mid-ad, no phantom fish or advancing the level from a sharing link
+  ---
+  duration_ms: 10.52464
+  type: 'test'
+  ...
+# Subtest: review regression / an incoming link and daily challenge cannot erase a campaign checkpoint
+ok 88 - review regression / an incoming link and daily challenge cannot erase a campaign checkpoint
+  ---
+  duration_ms: 3.705383
+  type: 'test'
+  ...
+# Subtest: review regression / retry after interrupted subpackage load resumes supplied state
+ok 89 - review regression / retry after interrupted subpackage load resumes supplied state
+  ---
+  duration_ms: 5.330326
+  type: 'test'
+  ...
+# Subtest: review regression / completing the prior puzzle across midnight never spends the new first-clear
+ok 90 - review regression / completing the prior puzzle across midnight never spends the new first-clear
+  ---
+  duration_ms: 15.109291
+  type: 'test'
+  ...
+# Subtest: video-marked stock needs intentional tap, dragging out never starts a simulated ad
+ok 91 - video-marked stock needs intentional tap, dragging out never starts a simulated ad
+  ---
+  duration_ms: 9.714119
+  type: 'test'
+  ...
+# Subtest: configured but unavailable ads never convert a blocked fallback into free inventory
+ok 92 - configured but unavailable ads never convert a blocked fallback into free inventory
+  ---
+  duration_ms: 4.689769
+  type: 'test'
+  ...
+# Subtest: a shared campaign practice win returns to the owner’s in-progress campaign instead of resetting it
+ok 93 - a shared campaign practice win returns to the owner’s in-progress campaign instead of resetting it
+  ---
+  duration_ms: 13.174766
+  type: 'test'
+  ...
+# Subtest: midnight cannot convert yesterday’s capped empty slot into a down-triggered video
+ok 94 - midnight cannot convert yesterday’s capped empty slot into a down-triggered video
+  ---
+  duration_ms: 7.491993
+  type: 'test'
+  ...
+# Subtest: video that becomes ready during a press does not start without a new tap, including revival
+ok 95 - video that becomes ready during a press does not start without a new tap, including revival
+  ---
+  duration_ms: 19.651934
+  type: 'test'
+  ...
+# Subtest: a completed preview counts on its finish date, not the initial click date
+ok 96 - a completed preview counts on its finish date, not the initial click date
+  ---
+  duration_ms: 5.685946
+  type: 'test'
+  ...
+# Subtest: gate / 200 normal dragged routes and 200 campaign encounters, no boosts
+ok 97 - gate / 200 normal dragged routes and 200 campaign encounters, no boosts
+  ---
+  duration_ms: 1363.656858
+  type: 'test'
+  ...
+# Subtest: gate / one steering action opens a rising six-gate chain and can eliminate the entire first swarm
+ok 98 - gate / one steering action opens a rising six-gate chain and can eliminate the entire first swarm
+  ---
+  duration_ms: 3.372391
+  type: 'test'
+  ...
+# Subtest: gate / failure is physical, restartable. A valid revival returns a shield and only works once
+ok 99 - gate / failure is physical, restartable. A valid revival returns a shield and only works once
+  ---
+  duration_ms: 12.671415
+  type: 'test'
+  ...
+# Subtest: gate / all three powers have different effects, no pause exploit
+ok 100 - gate / all three powers have different effects, no pause exploit
+  ---
+  duration_ms: 11.388536
+  type: 'test'
+  ...
+# Subtest: gate / serialized snapshot restores numeric gates, shields and totals across quality levels
+ok 101 - gate / serialized snapshot restores numeric gates, shields and totals across quality levels
+  ---
+  duration_ms: 12.048872
+  type: 'test'
+  ...
+# Subtest: gate / lane choice, charge and attack interval are input-dependent
+ok 102 - gate / lane choice, charge and attack interval are input-dependent
+  ---
+  duration_ms: 0.487377
+  type: 'test'
+  ...
+# Subtest: gate / a warned boss lane is avoidable; remaining in it damages the captain directly
+ok 103 - gate / a warned boss lane is avoidable; remaining in it damages the captain directly
+  ---
+  duration_ms: 3.766169
+  type: 'test'
+  ...
+# Subtest: gate / first run evolves through four primaries, feeds into the entrance and charges each vault once
+ok 104 - gate / first run evolves through four primaries, feeds into the entrance and charges each vault once
+  ---
+  duration_ms: 12.246071
+  type: 'test'
+  ...
+# Subtest: gate / plasma pierces a live second rank, never an unspawned foe or a barricade
+ok 105 - gate / plasma pierces a live second rank, never an unspawned foe or a barricade
+  ---
+  duration_ms: 0.722312
+  type: 'test'
+  ...
+# Subtest: gate / crowded upgrades stay legible on both themes without optional graphics helpers
+ok 106 - gate / crowded upgrades stay legible on both themes without optional graphics helpers
+  ---
+  duration_ms: 1417.419832
+  type: 'test'
+  ...
+# Subtest: gate / forward run, banked turns, ground contacts and a delayed victory spin on the actual rig
+ok 107 - gate / forward run, banked turns, ground contacts and a delayed victory spin on the actual rig
+  ---
+  duration_ms: 403.506041
+  type: 'test'
+  ...
+# Subtest: harvest • 200 reproducible layout/economy graphs have a paid route with no ad powers
+ok 108 - harvest • 200 reproducible layout/economy graphs have a paid route with no ad powers
+  ---
+  duration_ms: 973.330699
+  type: 'test'
+  ...
+# Subtest: harvest • real joystick route wins seeded free levels and chapter finales at both frame rates
+ok 109 - harvest • real joystick route wins seeded free levels and chapter finales at both frame rates
+  ---
+  duration_ms: 1430.771417
+  type: 'test'
+  ...
+# Subtest: harvest • intro waits for first contact, maps ground taps, stops on release, never traps a partial payment
+ok 110 - harvest • intro waits for first contact, maps ground taps, stops on release, never traps a partial payment
+  ---
+  duration_ms: 3.145304
+  type: 'test'
+  ...
+# Subtest: harvest • each pickup and sale paces the sound ladder without blocking movement
+ok 111 - harvest • each pickup and sale paces the sound ladder without blocking movement
+  ---
+  duration_ms: 6.567715
+  type: 'test'
+  ...
+# Subtest: harvest • 30 s axe, 45 s crew, and immediate magnet are effective only when useful
+ok 112 - harvest • 30 s axe, 45 s crew, and immediate magnet are effective only when useful
+  ---
+  duration_ms: 14.036878
+  type: 'test'
+  ...
+# Subtest: harvest • chapter 5 pays for four axes and grants the free trial once
+ok 113 - harvest • chapter 5 pays for four axes and grants the free trial once
+  ---
+  duration_ms: 7.965512
+  type: 'test'
+  ...
+# Subtest: harvest • layer 45 sways under steering, and the king is visible after the pack cashes out
+ok 114 - harvest • layer 45 sways under steering, and the king is visible after the pack cashes out
+  ---
+  duration_ms: 16.113963
+  type: 'test'
+  ...
+# Subtest: harvest • timeout and revive retain all work, reset danger and move back to safety
+ok 115 - harvest • timeout and revive retain all work, reset danger and move back to safety
+  ---
+  duration_ms: 31.684971
+  type: 'test'
+  ...
+# Subtest: harvest • malformed or foreign checkpoints cannot change the starting state
+ok 116 - harvest • malformed or foreign checkpoints cannot change the starting state
+  ---
+  duration_ms: 5.573829
+  type: 'test'
+  ...
+# Subtest: harvest • boards preserve simulation and world/target projection on all quality tiers
+ok 117 - harvest • boards preserve simulation and world/target projection on all quality tiers
+  ---
+  duration_ms: 558.478635
+  type: 'test'
+  ...
+# Subtest: harvest • direct fallback supports a complete playable run with motion reduction
+ok 118 - harvest • direct fallback supports a complete playable run with motion reduction
+  ---
+  duration_ms: 899.502097
+  type: 'test'
+  ...
+# Subtest: harvest • kitchen adds two spaces per level before crew doubling and leaves daily play identical
+ok 119 - harvest • kitchen adds two spaces per level before crew doubling and leaves daily play identical
+  ---
+  duration_ms: 38.778106
+  type: 'test'
+  ...
+# Subtest: harvest • doubled late-game inventory saves beyond 90 items and remains a single 45-tier visual tower
+ok 120 - harvest • doubled late-game inventory saves beyond 90 items and remains a single 45-tier visual tower
+  ---
+  duration_ms: 9.260193
+  type: 'test'
+  ...
+# Subtest: harvest • real mascot, crowds, full settlements and peak deliveries fit all render tiers
+ok 121 - harvest • real mascot, crowds, full settlements and peak deliveries fit all render tiers
+  ---
+  duration_ms: 617.292825
+  type: 'test'
+  ...
+# Subtest: harvest • chapter art keeps costs, bodies, gestures and daily seeds independent from the seasonal switch
+ok 122 - harvest • chapter art keeps costs, bodies, gestures and daily seeds independent from the seasonal switch
+  ---
+  duration_ms: 11.912942
+  type: 'test'
+  ...
+# Subtest: harvest • first thaw opens the market and wakes lamps, guard waves leave the peripheral lantern visible, reduced motion holds its pose
+ok 123 - harvest • first thaw opens the market and wakes lamps, guard waves leave the peripheral lantern visible, reduced motion holds its pose
+  ---
+  duration_ms: 36.653942
+  type: 'test'
+  ...
+# Subtest: harvest • tall boosted loads and the king leave a safe berth for the full carp silhouette
+ok 124 - harvest • tall boosted loads and the king leave a safe berth for the full carp silhouette
+  ---
+  duration_ms: 107.036423
+  type: 'test'
+  ...
+# Subtest: harvest • shaded scenery retains a separate program, the crossing trail softens around the face
+ok 125 - harvest • shaded scenery retains a separate program, the crossing trail softens around the face
+  ---
+  duration_ms: 2.346313
+  type: 'test'
+  ...
+# Subtest: harvest • the same cash-out and crew missions pull the camera smoothly to .72 above 24 layers, with one MAX channel
+ok 126 - harvest • the same cash-out and crew missions pull the camera smoothly to .72 above 24 layers, with one MAX channel
+  ---
+  duration_ms: 16.010812
+  type: 'test'
+  ...
+# Subtest: harvest • sale units and real defeated raiders naturally fund the same storm without a pre-cast gift
+ok 127 - harvest • sale units and real defeated raiders naturally fund the same storm without a pre-cast gift
+  ---
+  duration_ms: 9.509676
+  type: 'test'
+  ...
+# Subtest: harvest • five seconds of camp protection, then damage resumes even while the helpers are active
+ok 128 - harvest • five seconds of camp protection, then damage resumes even while the helpers are active
+  ---
+  duration_ms: 18.818948
+  type: 'test'
+  ...
+# Subtest: harvest • a storm can trigger the second phase but does not erase its fresh guard ring
+ok 129 - harvest • a storm can trigger the second phase but does not erase its fresh guard ring
+  ---
+  duration_ms: 11.477374
+  type: 'test'
+  ...
+# Subtest: harvest • beacon charge and cooldown, daily neutrality and old or malformed save fields
+ok 130 - harvest • beacon charge and cooldown, daily neutrality and old or malformed save fields
+  ---
+  duration_ms: 1.138845
+  type: 'test'
+  ...
+# Subtest: harvest • rain appears in the fallback, stays clear of text and awards damage just once
+ok 131 - harvest • rain appears in the fallback, stays clear of text and awards damage just once
+  ---
+  duration_ms: 121.008756
+  type: 'test'
+  ...
+# Subtest: loss / six cases show the live near miss, short reason, exact revive benefit and equal first-frame choices
+ok 132 - loss / six cases show the live near miss, short reason, exact revive benefit and equal first-frame choices
+  ---
+  duration_ms: 130.02882
+  type: 'test'
+  ...
+# Subtest: loss / alternate templates do not invent boss HP, 65% is inclusive and city requires an affordable unlocked upgrade
+ok 133 - loss / alternate templates do not invent boss HP, 65% is inclusive and city requires an affordable unlocked upgrade
+  ---
+  duration_ms: 30.382915
+  type: 'test'
+  ...
+# Subtest: loss / a real closed chamber reports its undrained target, and does not pretend waiting would save it
+ok 134 - loss / a real closed chamber reports its undrained target, and does not pretend waiting would save it
+  ---
+  duration_ms: 38.452211
+  type: 'test'
+  ...
+# Subtest: victory / free next on the left, exact total and incremental reward on the right, one claim
+ok 135 - victory / free next on the left, exact total and incremental reward on the right, one claim
+  ---
+  duration_ms: 50.30165
+  type: 'test'
+  ...
+# Subtest: result / no phantom ad, replay payment or preview label when the offer is unavailable
+ok 136 - result / no phantom ad, replay payment or preview label when the offer is unavailable
+  ---
+  duration_ms: 29.692963
+  type: 'test'
+  ...
+# Subtest: offline / the displayed base and video amounts remain quoted through clock drift and settlement
+ok 137 - offline / the displayed base and video amounts remain quoted through clock drift and settlement
+  ---
+  duration_ms: 75.952125
+  type: 'test'
+  ...
+# Subtest: verdict / the beveled stamp is solid, projection follows the title and the depth-tested lighting sits behind the cat
+ok 138 - verdict / the beveled stamp is solid, projection follows the title and the depth-tested lighting sits behind the cat
+  ---
+  duration_ms: 211.519048
+  type: 'test'
+  ...
+# Subtest: panel / native canvas observes all six zero-stock panels, real video art and exactly one recommended action
+ok 139 - panel / native canvas observes all six zero-stock panels, real video art and exactly one recommended action
+  ---
+  duration_ms: 770.252814
+  type: 'test'
+  ...
+# Subtest: panel / simultaneous floats never erase stock labels or the video action in the real host
+ok 140 - panel / simultaneous floats never erase stock labels or the video action in the real host
+  ---
+  duration_ms: 334.272214
+  type: 'test'
+  ...
+# Subtest: panel / 10 real Han counted once, screen overflow and unqueueable captions both throw
+ok 141 - panel / 10 real Han counted once, screen overflow and unqueueable captions both throw
+  ---
+  duration_ms: 2.918793
+  type: 'test'
+  ...
+# Subtest: panel / actual streak thresholds and successful criticals use dictionary copy without treating sound pitch as a combo
+ok 142 - panel / actual streak thresholds and successful criticals use dictionary copy without treating sound pitch as a combo
+  ---
+  duration_ms: 33.299512
+  type: 'test'
+  ...
+# Subtest: panel / bursts queue every message and eventually drain without displacing numeric feedback
+ok 143 - panel / bursts queue every message and eventually drain without displacing numeric feedback
+  ---
+  duration_ms: 14.468686
+  type: 'test'
+  ...
+# Subtest: panel / simultaneous full buses aggregate visibly and a different caption gets its own lane
+ok 144 - panel / simultaneous full buses aggregate visibly and a different caption gets its own lane
+  ---
+  duration_ms: 5.711944
+  type: 'test'
+  ...
+# Subtest: panel / rapid streaks advance one live counter, waiting for real capacity when its text grows
+ok 145 - panel / rapid streaks advance one live counter, waiting for real capacity when its text grows
+  ---
+  duration_ms: 9.750714
+  type: 'test'
+  ...
+# Subtest: panel / simultaneous numeric pops fan apart so numbers never overlap on identical coordinates
+ok 146 - panel / simultaneous numeric pops fan apart so numbers never overlap on identical coordinates
+  ---
+  duration_ms: 2.007181
+  type: 'test'
+  ...
+# (node:2940849) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node-22 --trace-warnings ...` to show where the warning was created)
+# Subtest: time bank • an isolated stall advances one safe step, then pays back at most four milliseconds
+ok 147 - time bank • an isolated stall advances one safe step, then pays back at most four milliseconds
+  ---
+  duration_ms: 1.591753
+  type: 'test'
+  ...
+# Subtest: time bank • bounded debt, no background catch-up and no permanent slow motion on 20 Hz hardware
+ok 148 - time bank • bounded debt, no background catch-up and no permanent slow motion on 20 Hz hardware
+  ---
+  duration_ms: 0.286344
+  type: 'test'
+  ...
+# Subtest: time bank • alternating mobile GC and normal callbacks conserve all admitted time even at capacity
+ok 149 - time bank • alternating mobile GC and normal callbacks conserve all admitted time even at capacity
+  ---
+  duration_ms: 0.339767
+  type: 'test'
+  ...
+# Subtest: frame pacing • timestamps starting at zero and quantized 60/90/120/144 Hz callbacks keep the target cadence
+ok 150 - frame pacing • timestamps starting at zero and quantized 60/90/120/144 Hz callbacks keep the target cadence
+  ---
+  duration_ms: 2.338396
+  type: 'test'
+  ...
+# Subtest: resolution • adapt to sustained missed deadlines, cool down and recover one step at a time in each tier
+ok 151 - resolution • adapt to sustained missed deadlines, cool down and recover one step at a time in each tier
+  ---
+  duration_ms: 1.592526
+  type: 'test'
+  ...
+# Subtest: resolution • pressure recovery waits for multiple healthy windows and ignores invalid measurements
+ok 152 - resolution • pressure recovery waits for multiple healthy windows and ignores invalid measurements
+  ---
+  duration_ms: 0.585787
+  type: 'test'
+  ...
+# Subtest: native host • low tier keeps audio, hides discard debt, delayed GC coalesces warnings and cannot run after disposal
+ok 153 - native host • low tier keeps audio, hides discard debt, delayed GC coalesces warnings and cannot run after disposal
+  ---
+  duration_ms: 128.005144
+  type: 'test'
+  ...
+# Subtest: native Canvas2D • wait for feature art after opening its subpackage and before resolving enter
+ok 154 - native Canvas2D • wait for feature art after opening its subpackage and before resolving enter
+  ---
+  duration_ms: 24.951821
+  type: 'test'
+  ...
+# (node:2940850) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node-22 --trace-warnings ...` to show where the warning was created)
+# Subtest: round trip / actual 2.1 saves keep compatible play, flag a new board and no stale inventory or revival state
+ok 155 - round trip / actual 2.1 saves keep compatible play, flag a new board and no stale inventory or revival state
+  ---
+  duration_ms: 386.091352
+  type: 'test'
+  ...
+# Subtest: round trip / every current gameplay mode explicitly accepts valid checkpoints and rejects stale metadata for invalid state
+ok 156 - round trip / every current gameplay mode explicitly accepts valid checkpoints and rejects stale metadata for invalid state
+  ---
+  duration_ms: 181.450777
+  type: 'test'
+  ...
+# Subtest: interstitial / pending show, missing close, errors, dismissal, disposal and late callbacks settle exactly once
+ok 157 - interstitial / pending show, missing close, errors, dismissal, disposal and late callbacks settle exactly once
+  ---
+  duration_ms: 3.258624
+  type: 'test'
+  ...
+# Subtest: interstitial / an error before show settles cannot leave the win page locked
+ok 158 - interstitial / an error before show settles cannot leave the win page locked
+  ---
+  duration_ms: 56.390786
+  type: 'test'
+  ...
+# Subtest: rescue • 200 distinct seeded boards have complete constructive routes and are playable under a mixed frame/quality sweep
+ok 159 - rescue • 200 distinct seeded boards have complete constructive routes and are playable under a mixed frame/quality sweep
+  ---
+  duration_ms: 8693.228003
+  type: 'test'
+  ...
+# Subtest: rescue • first 3 layouts win at both frame rates on every tier, including reduced motion
+ok 160 - rescue • first 3 layouts win at both frame rates on every tier, including reduced motion
+  ---
+  duration_ms: 659.571081
+  type: 'test'
+  ...
+# Subtest: rescue • crisis timers stay within the rescue budget, including long campaign slots and fragmented late seeds
+ok 161 - rescue • crisis timers stay within the rescue budget, including long campaign slots and fragmented late seeds
+  ---
+  duration_ms: 4.610168
+  type: 'test'
+  ...
+# Subtest: rescue • opening rocket breaks both iron collars but leaves the linked bomb and both gates meaningful
+ok 162 - rescue • opening rocket breaks both iron collars but leaves the linked bomb and both gates meaningful
+  ---
+  duration_ms: 49.340245
+  type: 'test'
+  ...
+# Subtest: rescue • pin, intact floor and single-column drain obey real contacts for all rock budgets
+ok 163 - rescue • pin, intact floor and single-column drain obey real contacts for all rock budgets
+  ---
+  duration_ms: 50.770623
+  type: 'test'
+  ...
+# Subtest: rescue • four and six create different specials, reached specials chain exactly once, crates take adjacent damage
+ok 164 - rescue • four and six create different specials, reached specials chain exactly once, crates take adjacent damage
+  ---
+  duration_ms: 0.239206
+  type: 'test'
+  ...
+# Subtest: rescue • mirrored tap coordinates, invalid inputs, blocked pins and consecutive taps during collapse
+ok 165 - rescue • mirrored tap coordinates, invalid inputs, blocked pins and consecutive taps during collapse
+  ---
+  duration_ms: 1.901968
+  type: 'test'
+  ...
+# Subtest: rescue • timer starts on a valid action, freeze lasts exactly 12 seconds, timeout allows one revive
+ok 166 - rescue • timer starts on a valid action, freeze lasts exactly 12 seconds, timeout allows one revive
+  ---
+  duration_ms: 27.043222
+  type: 'test'
+  ...
+# Subtest: rescue • targeted powers act immediately, bypass reinforced wood, and cannot consume a use on an empty board
+ok 167 - rescue • targeted powers act immediately, bypass reinforced wood, and cannot consume a use on an empty board
+  ---
+  duration_ms: 28.428438
+  type: 'test'
+  ...
+# Subtest: rescue • save is under 48 KiB, replay is exact at equal quality, corrupt saves reset, tier changes preserve completion
+ok 168 - rescue • save is under 48 KiB, replay is exact at equal quality, corrupt saves reset, tier changes preserve completion
+  ---
+  duration_ms: 37.389533
+  type: 'test'
+  ...
+# Subtest: rescue • fixed step produces identical emitted stones at 30 and 60 Hz
+ok 169 - rescue • fixed step produces identical emitted stones at 30 and 60 Hz
+  ---
+  duration_ms: 11.037912
+  type: 'test'
+  ...
+# Subtest: rescue • mounts use real asset ids, one instanced rock draw, stable geometry and no gameplay mutation across resize
+ok 170 - rescue • mounts use real asset ids, one instanced rock draw, stable geometry and no gameplay mutation across resize
+  ---
+  duration_ms: 150.869553
+  type: 'test'
+  ...
+# Subtest: rescue • jewel matcap keeps independent gem colors and the tide chamber stays clear of secondary actors
+ok 171 - rescue • jewel matcap keeps independent gem colors and the tide chamber stays clear of secondary actors
+  ---
+  duration_ms: 37.298538
+  type: 'test'
+  ...
+# Subtest: rescue • Canvas fallback and HUD cover all hazards, frozen, reduced, losing and escaping phases
+ok 172 - rescue • Canvas fallback and HUD cover all hazards, frozen, reduced, losing and escaping phases
+  ---
+  duration_ms: 520.410165
+  type: 'test'
+  ...
+# Subtest: rescue • the second chamber pours three full loads with no more than one live buffer
+ok 173 - rescue • the second chamber pours three full loads with no more than one live buffer
+  ---
+  duration_ms: 130.8685
+  type: 'test'
+  ...
+# Subtest: rescue • every season changes the miniature skyline without changing play or saves
+ok 174 - rescue • every season changes the miniature skyline without changing play or saves
+  ---
+  duration_ms: 12.348629
+  type: 'test'
+  ...
+# Subtest: rescue • physical release raises the island and lanterns, reduced motion holds the fin pose
+ok 175 - rescue • physical release raises the island and lanterns, reduced motion holds the fin pose
+  ---
+  duration_ms: 40.415758
+  type: 'test'
+  ...
+# Subtest: rescue • wide market balconies leave play coordinates unchanged and keep the paper carp round
+ok 176 - rescue • wide market balconies leave play coordinates unchanged and keep the paper carp round
+  ---
+  duration_ms: 4.738947
+  type: 'test'
+  ...
+# Subtest: rescue • full mascot, uncapped stone counts and authored scenery fit every quality tier
+ok 177 - rescue • full mascot, uncapped stone counts and authored scenery fit every quality tier
+  ---
+  duration_ms: 856.514136
+  type: 'test'
+  ...
+# Subtest: rescue • seven exterior distances grade in order, with distinct seasonal air and unfiltered enamel
+ok 178 - rescue • seven exterior distances grade in order, with distinct seasonal air and unfiltered enamel
+  ---
+  duration_ms: 9.770877
+  type: 'test'
+  ...
+# Subtest: rescue • animated koi stays inside the upper skylight, clear of clocks, pins, hero and jewel grid
+ok 179 - rescue • animated koi stays inside the upper skylight, clear of clocks, pins, hero and jewel grid
+  ---
+  duration_ms: 1371.222572
+  type: 'test'
+  ...
+# Subtest: rescue • red warning reaches the outer rails, clears on freeze and leaves the playfield center readable
+ok 180 - rescue • red warning reaches the outer rails, clears on freeze and leaves the playfield center readable
+  ---
+  duration_ms: 11.09917
+  type: 'test'
+  ...
+# Subtest: rescue • two staggered steel courses and the final release quota apply to practice, campaign and daily boards
+ok 181 - rescue • two staggered steel courses and the final release quota apply to practice, campaign and daily boards
+  ---
+  duration_ms: 104.605141
+  type: 'test'
+  ...
+# Subtest: rescue • first two boards require the far flank, actual cascades and at least 15 s on uninterrupted ordinary touch routes
+ok 182 - rescue • first two boards require the far flank, actual cascades and at least 15 s on uninterrupted ordinary touch routes
+  ---
+  duration_ms: 268.421949
+  type: 'test'
+  ...
+# Subtest: rescue • 60% pressure alarm, an earned heart absorbs contact, and revive restores time and life
+ok 183 - rescue • 60% pressure alarm, an earned heart absorbs contact, and revive restores time and life
+  ---
+  duration_ms: 39.866106
+  type: 'test'
+  ...
+# (node:2940854) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node-22 --trace-warnings ...` to show where the warning was created)
+# Subtest: reward stays off without an explicit native configuration, compatible host and real load
+ok 184 - reward stays off without an explicit native configuration, compatible host and real load
+  ---
+  duration_ms: 4.570039
+  type: 'test'
+  ...
+# Subtest: reward WX guards compatibility and disables share fallback at 3.7.7 and above
+ok 185 - reward WX guards compatibility and disables share fallback at 3.7.7 and above
+  ---
+  duration_ms: 3.310869
+  type: 'test'
+  ...
+# Subtest: reward WX accepts only explicit completed video, deduplicates and handles stale closures
+ok 186 - reward WX accepts only explicit completed video, deduplicates and handles stale closures
+  ---
+  duration_ms: 1.320229
+  type: 'test'
+  ...
+# Subtest: reward TT subscribes before loading, prioritizes count and never enables multi-reward mode
+ok 187 - reward TT subscribes before loading, prioritizes count and never enables multi-reward mode
+  ---
+  duration_ms: 3.049263
+  type: 'test'
+  ...
+# Subtest: reward rejects load errors, stale preloads, failed shows, and conflicting callback order
+ok 188 - reward rejects load errors, stale preloads, failed shows, and conflicting callback order
+  ---
+  duration_ms: 0.93411
+  type: 'test'
+  ...
+# Subtest: reward cancellation and disposal revoke active plays without retries or late grants
+ok 189 - reward cancellation and disposal revoke active plays without retries or late grants
+  ---
+  duration_ms: 0.389377
+  type: 'test'
+  ...
+# Subtest: reward never replays after explicit TT cancellation or a rejected show racing a close
+ok 190 - reward never replays after explicit TT cancellation or a rejected show racing a close
+  ---
+  duration_ms: 0.410313
+  type: 'test'
+  ...
+# Subtest: reward never settles on show alone, times out both stages, ignores later completion
+ok 191 - reward never settles on show alone, times out both stages, ignores later completion
+  ---
+  duration_ms: 1.87952
+  type: 'test'
+  ...
+# Subtest: reward tolerates failed listener setup and sync or async teardown failure
+ok 192 - reward tolerates failed listener setup and sync or async teardown failure
+  ---
+  duration_ms: 0.831099
+  type: 'test'
+  ...
+# Subtest: runner / analytic steering stays monotone at multiple rates and releases the edge on the first reverse pixel
+ok 193 - runner / analytic steering stays monotone at multiple rates and releases the edge on the first reverse pixel
+  ---
+  duration_ms: 6.439485
+  type: 'test'
+  ...
+# Subtest: runner / max formation leaves the lead notch and keeps 6, 8 and 9 distinct positions inside the bridge
+ok 194 - runner / max formation leaves the lead notch and keeps 6, 8 and 9 distinct positions inside the bridge
+  ---
+  duration_ms: 2.647859
+  type: 'test'
+  ...
+# Subtest: runner / six doors in endless, three in campaign, damage after travel, and holding steady adds independent relief
+ok 195 - runner / six doors in endless, three in campaign, damage after travel, and holding steady adds independent relief
+  ---
+  duration_ms: 3.648345
+  type: 'test'
+  ...
+# Subtest: runner / real enemies can be destroyed completely, right up to contact, and the red barrier only yields to rain
+ok 196 - runner / real enemies can be destroyed completely, right up to contact, and the red barrier only yields to rain
+  ---
+  duration_ms: 1.619797
+  type: 'test'
+  ...
+# Subtest: runner / elemental combinations require separate slots, and extra volleys never replace the primary
+ok 197 - runner / elemental combinations require separate slots, and extra volleys never replace the primary
+  ---
+  duration_ms: 1.169193
+  type: 'test'
+  ...
+# Subtest: runner / wounded supply and layered armor, ordinary loss and direct warning damage
+ok 198 - runner / wounded supply and layered armor, ordinary loss and direct warning damage
+  ---
+  duration_ms: 0.868126
+  type: 'test'
+  ...
+# Subtest: runner / 28 ms seals and chests, 55 ms core beats, exact half transition, one accounting per paid wall
+ok 199 - runner / 28 ms seals and chests, 55 ms core beats, exact half transition, one accounting per paid wall
+  ---
+  duration_ms: 53.901137
+  type: 'test'
+  ...
+# Subtest: runner / active cores absorb a quarter per rain, a late step gives 170 ms at .64 plus real counter damage
+ok 200 - runner / active cores absorb a quarter per rain, a late step gives 170 ms at .64 plus real counter damage
+  ---
+  duration_ms: 6.644943
+  type: 'test'
+  ...
+# Subtest: runner / bottom center steers, full charge precedes inventory, and no video is inferred from a stale offer
+ok 201 - runner / bottom center steers, full charge precedes inventory, and no video is inferred from a stale offer
+  ---
+  duration_ms: 76.71547
+  type: 'test'
+  ...
+# Subtest: runner / draft freeze, interrupted and earned ads, refresh, three awards, resume and another real wave
+ok 202 - runner / draft freeze, interrupted and earned ads, refresh, three awards, resume and another real wave
+  ---
+  duration_ms: 217.141155
+  type: 'test'
+  ...
+# Subtest: runner / a ten-point direct bolt deals 14.7 on axis, 3.6 oblique, or 2.56 against the shielded body
+ok 203 - runner / a ten-point direct bolt deals 14.7 on axis, 3.6 oblique, or 2.56 against the shielded body
+  ---
+  duration_ms: 1.837121
+  type: 'test'
+  ...
+# Subtest: runner / finger-only intro with five lane changes, ordinary reaction delay, no pilot or items
+ok 204 - runner / finger-only intro with five lane changes, ordinary reaction delay, no pilot or items
+  ---
+  duration_ms: 22.952973
+  type: 'test'
+  ...
+# Subtest: runner / every endless wave offers six dimensions; lower chests and repeated picks retain the full linked collection
+ok 205 - runner / every endless wave offers six dimensions; lower chests and repeated picks retain the full linked collection
+  ---
+  duration_ms: 27.474042
+  type: 'test'
+  ...
+# Subtest: runner / a shared seam awards exactly the one lane in the preview, never both gates
+ok 206 - runner / a shared seam awards exactly the one lane in the preview, never both gates
+  ---
+  duration_ms: 7.810262
+  type: 'test'
+  ...
+# Subtest: runner / a red penalty and the neighboring pickup are mutually exclusive
+ok 207 - runner / a red penalty and the neighboring pickup are mutually exclusive
+  ---
+  duration_ms: 0.560993
+  type: 'test'
+  ...
+# Subtest: runner / first and second core charge, fractional health and resonant volleys keep a valid replayable save
+ok 208 - runner / first and second core charge, fractional health and resonant volleys keep a valid replayable save
+  ---
+  duration_ms: 4.445321
+  type: 'test'
+  ...
+# Subtest: screw / 200 independent solutions and seeded variants across all blueprints
+ok 209 - screw / 200 independent solutions and seeded variants across all blueprints
+  ---
+  duration_ms: 559.480521
+  type: 'test'
+  ...
+# Subtest: screw / genuine pointer replay reaches every head on 200 stages, including the inner roof
+ok 210 - screw / genuine pointer replay reaches every head on 200 stages, including the inner roof
+  ---
+  duration_ms: 642.409545
+  type: 'test'
+  ...
+# Subtest: screw / four actual taps commit in 0.2 s without waiting for earlier flights
+ok 211 - screw / four actual taps commit in 0.2 s without waiting for earlier flights
+  ---
+  duration_ms: 0.471444
+  type: 'test'
+  ...
+# Subtest: screw / a press previews without mutating the board; 12 units is still a tap, larger excursions are drags
+ok 212 - screw / a press previews without mutating the board; 12 units is still a tap, larger excursions are drags
+  ---
+  duration_ms: 99.04573
+  type: 'test'
+  ...
+# Subtest: screw / two initially visible delayed pins wait for the next colour and fly out in order
+ok 213 - screw / two initially visible delayed pins wait for the next colour and fly out in order
+  ---
+  duration_ms: 1.46768
+  type: 'test'
+  ...
+# Subtest: screw / public double power burst and seeded campaign and daily replays finish with no extra magnet
+ok 214 - screw / public double power burst and seeded campaign and daily replays finish with no extra magnet
+  ---
+  duration_ms: 818.208796
+  type: 'test'
+  ...
+# Subtest: screw / recorded rotations start on visible screw heads without spending one
+ok 215 - screw / recorded rotations start on visible screw heads without spending one
+  ---
+  duration_ms: 1.35069
+  type: 'test'
+  ...
+# Subtest: screw / level 2 capacity cliff, 4/5 pressure and actual automatic pulls
+ok 216 - screw / level 2 capacity cliff, 4/5 pressure and actual automatic pulls
+  ---
+  duration_ms: 10.817729
+  type: 'test'
+  ...
+# Subtest: screw / drag inertia, pause cancellation, covered tap and detachment
+ok 217 - screw / drag inertia, pause cancellation, covered tap and detachment
+  ---
+  duration_ms: 0.655768
+  type: 'test'
+  ...
+# Subtest: screw / powers, pending receipts and checkpoint identity
+ok 218 - screw / powers, pending receipts and checkpoint identity
+  ---
+  duration_ms: 2.357126
+  type: 'test'
+  ...
+# Subtest: screw / fifth unmatched bolt loses, rescue preserves all screws and can finish
+ok 219 - screw / fifth unmatched bolt loses, rescue preserves all screws and can finish
+  ---
+  duration_ms: 0.640748
+  type: 'test'
+  ...
+# Subtest: screw / real fasteners and keeper survive tier changes without disposing shared assets
+ok 220 - screw / real fasteners and keeper survive tier changes without disposing shared assets
+  ---
+  duration_ms: 159.293243
+  type: 'test'
+  ...
+# Subtest: screw / every initial low scene, plus complete three-tier geometry including the market, mass release and victory
+ok 221 - screw / every initial low scene, plus complete three-tier geometry including the market, mass release and victory
+  ---
+  duration_ms: 487.548208
+  type: 'test'
+  ...
+# Subtest: screw / planar UVs on extruded meshes, vinyl turntable + PBR surfaces + contact shadows, and seasonal fallback
+ok 222 - screw / planar UVs on extruded meshes, vinyl turntable + PBR surfaces + contact shadows, and seasonal fallback
+  ---
+  duration_ms: 118.082364
+  type: 'test'
+  ...
+# Subtest: screw / helical unscrewing backs straight out along plate normal before spring-arc flight
+ok 223 - screw / helical unscrewing backs straight out along plate normal before spring-arc flight
+  ---
+  duration_ms: 0.227802
+  type: 'test'
+  ...
+# Subtest: screw / off-center last-released screw creates realistic multi-axis pivot tumble torque on plate drop
+ok 224 - screw / off-center last-released screw creates realistic multi-axis pivot tumble torque on plate drop
+  ---
+  duration_ms: 0.289703
+  type: 'test'
+  ...
+# Subtest: seasons / a five-stage chapter uses one palette and the fifth chapter returns to spring
+ok 225 - seasons / a five-stage chapter uses one palette and the fifth chapter returns to spring
+  ---
+  duration_ms: 3.84012
+  type: 'test'
+  ...
+# Subtest: seasons / practice follows the local round while a daily puzzle follows its shared seed
+ok 226 - seasons / practice follows the local round while a daily puzzle follows its shared seed
+  ---
+  duration_ms: 1.009418
+  type: 'test'
+  ...
+# Subtest: mascot / Blender provenance, packed byte lengths, 24-joint header and both SHA-256 digests agree
+ok 227 - mascot / Blender provenance, packed byte lengths, 24-joint header and both SHA-256 digests agree
+  ---
+  duration_ms: 3.197534
+  type: 'test'
+  ...
+# Subtest: mascot / every triangle in both detail streams belongs to the recorded joint and pigment
+ok 228 - mascot / every triangle in both detail streams belongs to the recorded joint and pigment
+  ---
+  duration_ms: 115.528038
+  type: 'test'
+  ...
+# Subtest: mascot / both rig detail levels animate independently of external stage placement and scale
+ok 229 - mascot / both rig detail levels animate independently of external stage placement and scale
+  ---
+  duration_ms: 185.97629
+  type: 'test'
+  ...
+# Subtest: kittens / three normalized indexed silhouettes recolor only tagged fur, retaining eyes and cream accents
+ok 230 - kittens / three normalized indexed silhouettes recolor only tagged fur, retaining eyes and cream accents
+  ---
+  duration_ms: 26.799698
+  type: 'test'
+  ...
+# Subtest: market / identical geometry on replay, distinct seasons, frozen ambient motion and live progress
+ok 231 - market / identical geometry on replay, distinct seasons, frozen ambient motion and live progress
+  ---
+  duration_ms: 11.429705
+  type: 'test'
+  ...
+# Subtest: art integration / rendering and remounting cannot change pilot play or serialized checkpoints in six modes
+ok 232 - art integration / rendering and remounting cannot change pilot play or serialized checkpoints in six modes
+  ---
+  duration_ms: 962.149372
+  type: 'test'
+  ...
+# Subtest: screw / the friendly keeper has its own soft mesh and low tier never promotes the animation pack
+ok 233 - screw / the friendly keeper has its own soft mesh and low tier never promotes the animation pack
+  ---
+  duration_ms: 85.997134
+  type: 'test'
+  ...
+# Subtest: audio • filename routing covers all 30 real SFX and three real loops
+ok 234 - audio • filename routing covers all 30 real SFX and three real loops
+  ---
+  duration_ms: 9.188749
+  type: 'test'
+  ...
+# Subtest: audio • pulse merging preserves the onset, accent and replay determinism
+ok 235 - audio • pulse merging preserves the onset, accent and replay determinism
+  ---
+  duration_ms: 0.60006
+  type: 'test'
+  ...
+# Subtest: audio • natural transient and discrete chime scale, then equal-power octave pairs
+ok 236 - audio • natural transient and discrete chime scale, then equal-power octave pairs
+  ---
+  duration_ms: 0.438345
+  type: 'test'
+  ...
+# Subtest: audio • heartbeat threshold, adaptive interval and exponential opening
+ok 237 - audio • heartbeat threshold, adaptive interval and exponential opening
+  ---
+  duration_ms: 0.384427
+  type: 'test'
+  ...
+# Subtest: audio • web embedded media, gesture unlock, loop offset and independent toggles
+ok 238 - audio • web embedded media, gesture unlock, loop offset and independent toggles
+  ---
+  duration_ms: 23.347305
+  type: 'test'
+  ...
+# Subtest: audio • native WX priorities, 8 ms fade and pulse ramps, P0 sidechain
+ok 239 - audio • native WX priorities, 8 ms fade and pulse ramps, P0 sidechain
+  ---
+  duration_ms: 22.994991
+  type: 'test'
+  ...
+# (node:2940871) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node-22 --trace-warnings ...` to show where the warning was created)
+# Subtest: audio • one remaining voice favors the original clip over its own chime
+ok 240 - audio • one remaining voice favors the original clip over its own chime
+  ---
+  duration_ms: 11.669757
+  type: 'test'
+  ...
+# Subtest: audio • partial WebAudio hosts still recover music without exponential gain automation
+ok 241 - audio • partial WebAudio hosts still recover music without exponential gain automation
+  ---
+  duration_ms: 9.802245
+  type: 'test'
+  ...
+# Subtest: audio • ten overlapping WX interruption, ad and visibility cycles never stack loops
+ok 242 - audio • ten overlapping WX interruption, ad and visibility cycles never stack loops
+  ---
+  duration_ms: 5.987638
+  type: 'test'
+  ...
+# Subtest: audio • canceled decodes stay silent after mute, mode change or disposal
+ok 243 - audio • canceled decodes stay silent after mute, mode change or disposal
+  ---
+  duration_ms: 5.003357
+  type: 'test'
+  ...
+# Subtest: audio • WX stalled clock rebuild reuses MP3s, then memory pressure releases PCM
+ok 244 - audio • WX stalled clock rebuild reuses MP3s, then memory pressure releases PCM
+  ---
+  duration_ms: 11.826036
+  type: 'test'
+  ...
+# Subtest: audio • a second stalled WX clock falls back to a single native song
+ok 245 - audio • a second stalled WX clock falls back to a single native song
+  ---
+  duration_ms: 4.942762
+  type: 'test'
+  ...
+# Subtest: audio • dropped decoder callbacks recover music and never release a burst of old hits
+ok 246 - audio • dropped decoder callbacks recover music and never release a burst of old hits
+  ---
+  duration_ms: 3.520529
+  type: 'test'
+  ...
+# Subtest: audio • a rejected promise from a previous inner play cannot stop a reused slot
+ok 247 - audio • a rejected promise from a previous inner play cannot stop a reused slot
+  ---
+  duration_ms: 3.648061
+  type: 'test'
+  ...
+# Subtest: audio • a single danger change sustains filtered beats until silence or pause
+ok 248 - audio • a single danger change sustains filtered beats until silence or pause
+  ---
+  duration_ms: 4.972328
+  type: 'test'
+  ...
+# Subtest: audio • wx fallback reuses at most eight SFX players and one loop
+ok 249 - audio • wx fallback reuses at most eight SFX players and one loop
+  ---
+  duration_ms: 1.29558
+  type: 'test'
+  ...
+# Subtest: audio • tt fallback reuses at most eight SFX players and one loop
+ok 250 - audio • tt fallback reuses at most eight SFX players and one loop
+  ---
+  duration_ms: 0.848924
+  type: 'test'
+  ...
+# Subtest: audio • failed decodes use streaming without losing future WebAudio playback
+ok 251 - audio • failed decodes use streaming without losing future WebAudio playback
+  ---
+  duration_ms: 5.10417
+  type: 'test'
+  ...
+# Subtest: audio • absent platform APIs or rejected calls never break play
+ok 252 - audio • absent platform APIs or rejected calls never break play
+  ---
+  duration_ms: 1.993863
+  type: 'test'
+  ...
+# Subtest: audio • quick successive seat chimes retain pitch lift but leave headroom
+ok 253 - audio • quick successive seat chimes retain pitch lift but leave headroom
+  ---
+  duration_ms: 0.229382
+  type: 'test'
+  ...
+# Subtest: audio • four mechanical actions pitch themselves and never use a chime or the P0 music envelope
+ok 254 - audio • four mechanical actions pitch themselves and never use a chime or the P0 music envelope
+  ---
+  duration_ms: 0.495951
+  type: 'test'
+  ...
+# Subtest: audio • cooldowns, 40% focus space, guard preheats, spatial clamps
+ok 255 - audio • cooldowns, 40% focus space, guard preheats, spatial clamps
+  ---
+  duration_ms: 0.36958
+  type: 'test'
+  ...
+# Subtest: audio • soft transfer is odd, monotonic and bounded, with compressor before it and nine static panners
+ok 256 - audio • soft transfer is odd, monotonic and bounded, with compressor before it and nine static panners
+  ---
+  duration_ms: 4.59538
+  type: 'test'
+  ...
+# Subtest: audio • TT supports WebAudio when present and resumes from the integrated song position
+ok 257 - audio • TT supports WebAudio when present and resumes from the integrated song position
+  ---
+  duration_ms: 6.566589
+  type: 'test'
+  ...
+# Subtest: studio / all eight RGB captures keep the same soft key, shadow depth, smoothness and useful colour range
+ok 258 - studio / all eight RGB captures keep the same soft key, shadow depth, smoothness and useful colour range
+  ---
+  duration_ms: 1941.728395
+  type: 'test'
+  ...
+# Subtest: screw / conformal brows leave both eyes and catchlights clear on each tier
+ok 259 - screw / conformal brows leave both eyes and catchlights clear on each tier
+  ---
+  duration_ms: 52.939796
+  type: 'test'
+  ...
+# Subtest: blueprint / identical retries share only immutable plans, changed seed, route, or board has independent state
+ok 260 - blueprint / identical retries share only immutable plans, changed seed, route, or board has independent state
+  ---
+  duration_ms: 156.006866
+  type: 'test'
+  ...
+# Subtest: geometry / boot mesh matches all authored attributes, index buffers, material channels and dynamic inlays
+ok 261 - geometry / boot mesh matches all authored attributes, index buffers, material channels and dynamic inlays
+  ---
+  duration_ms: 633.219391
+  type: 'test'
+  ...
+# Subtest: geometry / no template loads at boot, actual consumption in both low-tier first towers, version mismatch and damaged data fall back
+ok 262 - geometry / no template loads at boot, actual consumption in both low-tier first towers, version mismatch and damaged data fall back
+  ---
+  duration_ms: 229.30646
+  type: 'test'
+  ...
+# Subtest: geometry / seven falling koi use one instanced draw with visible fins and disappear after the volley
+ok 263 - geometry / seven falling koi use one instanced draw with visible fins and disappear after the volley
+  ---
+  duration_ms: 62.922644
+  type: 'test'
+  ...
+# Subtest: home / short tap, deliberate swipe, held turn, cancel and manual reduced motion
+ok 264 - home / short tap, deliberate swipe, held turn, cancel and manual reduced motion
+  ---
+  duration_ms: 2.163953
+  type: 'test'
+  ...
+# Subtest: home / dragging over Play or gifts and losing pointer capture cannot activate a control
+ok 265 - home / dragging over Play or gifts and losing pointer capture cannot activate a control
+  ---
+  duration_ms: 58.986359
+  type: 'test'
+  ...
+# Subtest: home / fish-lantern diorama never writes to the regular save and closes on Back
+ok 266 - home / fish-lantern diorama never writes to the regular save and closes on Back
+  ---
+  duration_ms: 83.376228
+  type: 'test'
+  ...
+# Subtest: home / a suspended campaign can still be resumed from its exact checkpoint after visiting other seasons
+ok 267 - home / a suspended campaign can still be resumed from its exact checkpoint after visiting other seasons
+  ---
+  duration_ms: 57.53876
+  type: 'test'
+  ...
+# Subtest: home / narrow and wide spatial layouts use matching touch regions and never clip primary controls
+ok 268 - home / narrow and wide spatial layouts use matching touch regions and never clip primary controls
+  ---
+  duration_ms: 45.936016
+  type: 'test'
+  ...
+# Subtest: tower • 200 distinct solvable stages run through genuine taps at 30/60 Hz, with no inventory or revives
+ok 269 - tower • 200 distinct solvable stages run through genuine taps at 30/60 Hz, with no inventory or revives
+  ---
+  duration_ms: 196.981264
+  type: 'test'
+  ...
+# Subtest: tower • 1,600 additional campaign and daily boards have connected bridges, legal witnesses and usable hit zones
+ok 270 - tower • 1,600 additional campaign and daily boards have connected bridges, legal witnesses and usable hit zones
+  ---
+  duration_ms: 136.833171
+  type: 'test'
+  ...
+# Subtest: tower • first boss, four instant presses, three timed transformations and the delayed payout
+ok 271 - tower • first boss, four instant presses, three timed transformations and the delayed payout
+  ---
+  duration_ms: 1.762477
+  type: 'test'
+  ...
+# Subtest: tower • every opening frame has a readable hero and guardian; the teaser never submits input
+ok 272 - tower • every opening frame has a readable hero and guardian; the teaser never submits input
+  ---
+  duration_ms: 1.396949
+  type: 'test'
+  ...
+# Subtest: tower • disconnected taps cannot skip the route; equality succeeds; reset, drag and canceled pointer preserve intent
+ok 273 - tower • disconnected taps cannot skip the route; equality succeeds; reset, drag and canceled pointer preserve intent
+  ---
+  duration_ms: 0.834502
+  type: 'test'
+  ...
+# Subtest: tower • the early L2 multiplier misses by 434, mist halves and floors, crossing the upper arch later wins
+ok 274 - tower • the early L2 multiplier misses by 434, mist halves and floors, crossing the upper arch later wins
+  ---
+  duration_ms: 1.689428
+  type: 'test'
+  ...
+# Subtest: tower • overpowered guard bounces, keeps the old ledge and power, then a double-power revive wins
+ok 275 - tower • overpowered guard bounces, keeps the old ledge and power, then a double-power revive wins
+  ---
+  duration_ms: 0.674591
+  type: 'test'
+  ...
+# Subtest: tower • revive remains single-use across reload, canceled attacks do not leak delayed impacts
+ok 276 - tower • revive remains single-use across reload, canceled attacks do not leak delayed impacts
+  ---
+  duration_ms: 0.936198
+  type: 'test'
+  ...
+# Subtest: tower • interruptions bounce to the last claimed floor and never respawn cleared enemies
+ok 277 - tower • interruptions bounce to the last claimed floor and never respawn cleared enemies
+  ---
+  duration_ms: 0.638511
+  type: 'test'
+  ...
+# Subtest: tower • a dangerous drag warns before release and cancels without penalizing the player
+ok 278 - tower • a dangerous drag warns before release and cancels without penalizing the player
+  ---
+  duration_ms: 0.845589
+  type: 'test'
+  ...
+# Subtest: tower • break targets the highest exposed guard, not the boss. Boost and rewind keep independent costs
+ok 279 - tower • break targets the highest exposed guard, not the boss. Boost and rewind keep independent costs
+  ---
+  duration_ms: 0.688708
+  type: 'test'
+  ...
+# Subtest: tower • four interrupting taps in 67 ms award each action once. Reduced motion keeps exact outcomes
+ok 280 - tower • four interrupting taps in 67 ms award each action once. Reduced motion keeps exact outcomes
+  ---
+  duration_ms: 0.661154
+  type: 'test'
+  ...
+# Subtest: tower • snapshots replay validated actions and reject stale routes, rogue rooms and truncated overrides
+ok 281 - tower • snapshots replay validated actions and reject stale routes, rogue rooms and truncated overrides
+  ---
+  duration_ms: 0.914161
+  type: 'test'
+  ...
+# Subtest: tower • buff capped at 10 percent, bounded power, disposed mode ignores further interaction
+ok 282 - tower • buff capped at 10 percent, bounded power, disposed mode ignores further interaction
+  ---
+  duration_ms: 0.388658
+  type: 'test'
+  ...
+# Subtest: tower • real geometry, native animation, fallback and HUD stay finite through resize, victory and loss
+ok 283 - tower • real geometry, native animation, fallback and HUD stay finite through resize, victory and loss
+  ---
+  duration_ms: 698.341478
+  type: 'test'
+  ...
+# Subtest: tower • chapter seasons change the floating district while the carp and lanterns respond to real progress
+ok 284 - tower • chapter seasons change the floating district while the carp and lanterns respond to real progress
+  ---
+  duration_ms: 76.868099
+  type: 'test'
+  ...
+# Subtest: tower • reduced motion holds the guardian still, wide low-tier landscape stays within budget
+ok 285 - tower • reduced motion holds the guardian still, wide low-tier landscape stays within budget
+  ---
+  duration_ms: 25.810583
+  type: 'test'
+  ...
+# Subtest: tower • all three tiers stay within geometry limits on portrait and wide, through powers and the last coin
+ok 286 - tower • all three tiers stay within geometry limits on portrait and wide, through powers and the last coin
+  ---
+  duration_ms: 670.66169
+  type: 'test'
+  ...
+# Subtest: tower • background treatment progresses over the complete depth interval; all stat plates stay tappable
+ok 287 - tower • background treatment progresses over the complete depth interval; all stat plates stay tappable
+  ---
+  duration_ms: 7.99383
+  type: 'test'
+  ...
+# Subtest: tower • projected lantern clears every room and plate, gilded horns span the guardian deck on every tier
+ok 288 - tower • projected lantern clears every room and plate, gilded horns span the guardian deck on every tier
+  ---
+  duration_ms: 454.137486
+  type: 'test'
+  ...
+# Subtest: tower • independently enumerate both L2 orientations, reachable choices and mandatory crossings
+ok 289 - tower • independently enumerate both L2 orientations, reachable choices and mandatory crossings
+  ---
+  duration_ms: 1.553587
+  type: 'test'
+  ...
+# Subtest: tower • real campaign stages and real daily calendars supply 200 and 366 playable tower entries
+ok 290 - tower • real campaign stages and real daily calendars supply 200 and 366 playable tower entries
+  ---
+  duration_ms: 85.632999
+  type: 'test'
+  ...
+# Subtest: tower • power suffixes express actual integer strength without rounding wins or changing saves
+ok 291 - tower • power suffixes express actual integer strength without rounding wins or changing saves
+  ---
+  duration_ms: 12.359634
+  type: 'test'
+  ...
+# Subtest: tower • the shared hitstop is the only time removed at 30, 60 and 120 Hz
+ok 292 - tower • the shared hitstop is the only time removed at 30, 60 and 120 Hz
+  ---
+  duration_ms: 5.789328
+  type: 'test'
+  ...
+# Subtest: tower • an interrupted 2.1 upper stair is restored up to the last legal landing
+ok 293 - tower • an interrupted 2.1 upper stair is restored up to the last legal landing
+  ---
+  duration_ms: 0.150141
+  type: 'test'
+  ...
+# Subtest: tower • real guard advances, contact compresses for 220 ms of motion, equipment transforms on all tiers
+ok 294 - tower • real guard advances, contact compresses for 220 ms of motion, equipment transforms on all tiers
+  ---
+  duration_ms: 39.312966
+  type: 'test'
+  ...
+# Subtest: sound / tapping a covered screw bounces on its own side; dragging and restoring stay silent
+ok 295 - sound / tapping a covered screw bounces on its own side; dragging and restoring stay silent
+  ---
+  duration_ms: 25.827682
+  type: 'test'
+  ...
+# Subtest: sound / real harvest and screw routes vary all four recorded transients without layering extra chimes
+ok 296 - sound / real harvest and screw routes vary all four recorded transients without layering extra chimes
+  ---
+  duration_ms: 124.631515
+  type: 'test'
+  ...
+# Subtest: sound / dense loading has a real 1.2 s horn cooldown while every kitten chimes at the correct bay
+ok 297 - sound / dense loading has a real 1.2 s horn cooldown while every kitten chimes at the correct bay
+  ---
+  duration_ms: 19.56026
+  type: 'test'
+  ...
+# Subtest: sound / mirrored taps, charged pin and real particle waterfall follow the displayed side
+ok 298 - sound / mirrored taps, charged pin and real particle waterfall follow the displayed side
+  ---
+  duration_ms: 32.709578
+  type: 'test'
+  ...
+# Subtest: sound / tower reaction waits for contact, not just a risky touch
+ok 299 - sound / tower reaction waits for contact, not just a risky touch
+  ---
+  duration_ms: 3.513057
+  type: 'test'
+  ...
+# Subtest: sound / normal play requests a contextual voice in all four modes and respects the shared 3.5 s cooldown
+ok 300 - sound / normal play requests a contextual voice in all four modes and respects the shared 3.5 s cooldown
+  ---
+  duration_ms: 93.782834
+  type: 'test'
+  ...
+# Subtest: rescue / normal L2 route reaches both ends of the heartbeat sweep before winning
+ok 301 - rescue / normal L2 route reaches both ends of the heartbeat sweep before winning
+  ---
+  duration_ms: 119.687042
+  type: 'test'
+  ...
+# Subtest: geometry / all live and offline-only variants retain recorded clips and finite normalized coordinates
+ok 302 - geometry / all live and offline-only variants retain recorded clips and finite normalized coordinates
+  ---
+  duration_ms: 240.917489
+  type: 'test'
+  ...
+# Subtest: actors / shared meshes have independent cloned bone state, crossfades and disposal
+ok 303 - actors / shared meshes have independent cloned bone state, crossfades and disposal
+  ---
+  duration_ms: 75.131828
+  type: 'test'
+  ...
+# Subtest: art / all six expressions, reduced and full hero, no duplicate assets, real crown
+ok 304 - art / all six expressions, reduced and full hero, no duplicate assets, real crown
+  ---
+  duration_ms: 94.665405
+  type: 'test'
+  ...
+# Subtest: art / five reusable material buckets and design-space projection under aspect changes
+ok 305 - art / five reusable material buckets and design-space projection under aspect changes
+  ---
+  duration_ms: 1.598858
+  type: 'test'
+  ...
+# Subtest: all six production low scenes, portrait and landscape, release all uploaded geometry
+ok 306 - all six production low scenes, portrait and landscape, release all uploaded geometry
+  ---
+  duration_ms: 425.558347
+  type: 'test'
+  ...
+# Subtest: low / deferred animation data is promoted without changing the gameplay object
+ok 307 - low / deferred animation data is promoted without changing the gameplay object
+  ---
+  duration_ms: 17.701018
+  type: 'test'
+  ...
+# Subtest: low / foreground monsters keep a distinct close mesh without loading skeletal clips
+ok 308 - low / foreground monsters keep a distinct close mesh without loading skeletal clips
+  ---
+  duration_ms: 16.093329
+  type: 'test'
+  ...
+# Subtest: studio / native PNGs, independent UV transforms, material leases and GPU recovery
+ok 309 - studio / native PNGs, independent UV transforms, material leases and GPU recovery
+  ---
+  duration_ms: 5.536096
+  type: 'test'
+  ...
+# Subtest: studio / browser data URLs and a bounded one-draw contact pass
+ok 310 - studio / browser data URLs and a bounded one-draw contact pass
+  ---
+  duration_ms: 2.357433
+  type: 'test'
+  ...
+# Subtest: studio / vinyl sweep is the default, seasonal markets keep their own lighting and meshes
+ok 311 - studio / vinyl sweep is the default, seasonal markets keep their own lighting and meshes
+  ---
+  duration_ms: 80.318017
+  type: 'test'
+  ...
+# Subtest: studio / the satin cape and gold piping form closed surfaces in both rig tiers
+ok 312 - studio / the satin cape and gold piping form closed surfaces in both rig tiers
+  ---
+  duration_ms: 70.546492
+  type: 'test'
+  ...
+# Subtest: studio / all kitten tiers retain the moving tail, inner ears, eye glints and toe pads
+ok 313 - studio / all kitten tiers retain the moving tail, inner ears, eye glints and toe pads
+  ---
+  duration_ms: 3.453872
+  type: 'test'
+  ...
+1..313
+# tests 313
+# suites 0
+# pass 313
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13756.812687

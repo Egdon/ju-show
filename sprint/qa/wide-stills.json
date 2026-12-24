@@ -1,0 +1,70 @@
+{
+  "wide-home": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 2,
+    "geometries": 9,
+    "page": "home",
+    "t": 0
+  },
+  "wide-gate-0": {
+    "calls": 15,
+    "triangles": 18244,
+    "textures": 7,
+    "geometries": 24,
+    "page": "play",
+    "t": 1.372000000000001,
+    "score": 15,
+    "progress": 0.04573333333333337
+  },
+  "wide-screw-0": {
+    "calls": 21,
+    "triangles": 17926,
+    "textures": 16,
+    "geometries": 32,
+    "page": "play",
+    "t": 0.8386666666666666,
+    "score": 80,
+    "progress": 0.2222222222222222
+  },
+  "wide-harvest-0": {
+    "calls": 10,
+    "triangles": 24419,
+    "textures": 16,
+    "geometries": 33,
+    "page": "play",
+    "t": 0.8666666666666666,
+    "score": 0,
+    "progress": 0
+  },
+  "wide-bus-0": {
+    "calls": 13,
+    "triangles": 59484,
+    "textures": 17,
+    "geometries": 41,
+    "page": "play",
+    "t": 0.8666666666666666,
+    "score": 5,
+    "progress": 0.020833333333333332
+  },
+  "wide-rescue-0": {
+    "calls": 14,
+    "triangles": 32951,
+    "textures": 18,
+    "geometries": 53,
+    "page": "play",
+    "t": 0.8053333333333332,
+    "score": 0,
+    "progress": 0.23684210526315788
+  },
+  "wide-tower-0": {
+    "calls": 25,
+    "triangles": 33861,
+    "textures": 27,
+    "geometries": 75,
+    "page": "play",
+    "t": 0.7806666666666665,
+    "score": 30,
+    "progress": 0.10673927842069436
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "budget": {
+    "calls": 20,
+    "triangles": 25000
+  },
+  "summary": [
+    {
+      "id": "gate",
+      "width": 720,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 1,
+        "frame": 30,
+        "value": 15
+      },
+      "triangles": {
+        "n": 7,
+        "frame": 36,
+        "value": 12842
+      }
+    },
+    {
+      "id": "gate",
+      "width": 2277,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 1,
+        "frame": 30,
+        "value": 15
+      },
+      "triangles": {
+        "n": 7,
+        "frame": 36,
+        "value": 12842
+      }
+    },
+    {
+      "id": "screw",
+      "width": 720,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 29461,
+      "calls": {
+        "n": 2,
+        "frame": 12,
+        "value": 17
+      },
+      "triangles": {
+        "n": 1,
+        "frame": 198,
+        "value": 12046
+      }
+    },
+    {
+      "id": "screw",
+      "width": 2277,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 29461,
+      "calls": {
+        "n": 2,
+        "frame": 12,
+        "value": 17
+      },
+      "triangles": {
+        "n": 1,
+        "frame": 198,
+        "value": 12046
+      }
+    },
+    {
+      "id": "harvest",
+      "width": 720,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 1,
+        "frame": 0,
+        "value": 9
+      },
+      "triangles": {
+        "n": 117,
+        "frame": 0,
+        "value": 13231
+      }
+    },
+    {
+      "id": "harvest",
+      "width": 2277,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 1,
+        "frame": 0,
+        "value": 9
+      },
+      "triangles": {
+        "n": 97,
+        "frame": 0,
+        "value": 14623
+      }
+    },
+    {
+      "id": "bus",
+      "width": 720,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 2,
+        "frame": 0,
+        "value": 13
+      },
+      "triangles": {
+        "n": 49,
+        "frame": 36,
+        "value": 24550
+      }
+    },
+    {
+      "id": "bus",
+      "width": 2277,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 2,
+        "frame": 0,
+        "value": 13
+      },
+      "triangles": {
+        "n": 9,
+        "frame": 30,
+        "value": 24550
+      }
+    },
+    {
+      "id": "rescue",
+      "width": 720,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 2,
+        "frame": 12,
+        "value": 17
+      },
+      "triangles": {
+        "n": 91,
+        "frame": 0,
+        "value": 22418
+      }
+    },
+    {
+      "id": "rescue",
+      "width": 2277,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 2,
+        "frame": 12,
+        "value": 17
+      },
+      "triangles": {
+        "n": 91,
+        "frame": 0,
+        "value": 23042
+      }
+    },
+    {
+      "id": "tower",
+      "width": 720,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 2,
+        "frame": 0,
+        "value": 17
+      },
+      "triangles": {
+        "n": 156,
+        "frame": 6,
+        "value": 21925
+      }
+    },
+    {
+      "id": "tower",
+      "width": 2277,
+      "runs": 200,
+      "seasons": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "samples": 1800,
+      "calls": {
+        "n": 2,
+        "frame": 0,
+        "value": 17
+      },
+      "triangles": {
+        "n": 156,
+        "frame": 6,
+        "value": 23337
+      }
+    }
+  ],
+  "failures": []
+}

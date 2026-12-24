@@ -1,0 +1,13 @@
+
+> ju-show@3.0.0 verify:release
+> node tools/release-smoke.mjs
+
+{
+  rejected: [ 'WX_REWARD_UNIT', 'TT_REWARD_UNIT' ],
+  native: {
+    wx: { showsDemo: false, unsupportedRewardCount: 0 },
+    tt: { showsDemo: false, unsupportedRewardCount: 0 }
+  },
+  interstitialRequired: false,
+  network: false
+}

@@ -1,0 +1,1648 @@
+{
+  "tag": "rescue",
+  "count": 714,
+  "fps": 30,
+  "cues": [
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 366.66666666666663,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9736455525271595,
+          "gain": 0.8005538919581273
+        }
+      ],
+      "duck": false,
+      "pan": 0.5
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 1166.666666666667,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.000424203230068,
+          "gain": 0.878342877648113
+        }
+      ],
+      "duck": false,
+      "pan": -0.5
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1166.666666666667,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.7948913021452287
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 1966.6666666666695,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9869518354302272,
+          "gain": 0.8954671281158387
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 1966.6666666666695,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0056188570568338,
+          "gain": 0.5249651078156983
+        }
+      ],
+      "duck": false,
+      "pan": 0.5138888888888888
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 2533.333333333334,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0139246039791032,
+          "gain": 0.7746976335793063
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 2833.333333333333,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9922377768205479,
+          "gain": 0.6152251404308299
+        }
+      ],
+      "duck": false,
+      "pan": 0.3108329166353978
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 3299.999999999998,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0336933659156784,
+          "gain": 0.7714134428198542
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "cat_smirk_heh",
+      "priority": 0,
+      "at": 3299.999999999998,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_smirk_heh",
+          "rate": 1,
+          "gain": 0.73
+        }
+      ],
+      "duck": true,
+      "pan": -0.18611111111111112
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 3299.999999999998,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 1.0278838082228676
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 3499.9999999999973,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0360887094400824,
+          "gain": 0.5719740303580854
+        }
+      ],
+      "duck": false,
+      "pan": 0.1925618883297766
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 4133.3333333333285,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.018260272173211,
+          "gain": 0.8372462016065767
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 4133.3333333333285,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.971594200655818,
+          "gain": 0.5378923375289656
+        }
+      ],
+      "duck": false,
+      "pan": 0.08469134978411752
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 4699.999999999993,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9570545100141317,
+          "gain": 0.7894848058232845
+        }
+      ],
+      "duck": false,
+      "pan": 0.5
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 4766.66666666666,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9629815095104277,
+          "gain": 0.6353613913343282
+        }
+      ],
+      "duck": false,
+      "pan": -0.04529810920000599
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 5399.999999999991,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0082887095864863,
+          "gain": 0.5803216089104376
+        }
+      ],
+      "duck": false,
+      "pan": -0.03365198238167211
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 5466.666666666657,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.97629479970783,
+          "gain": 0.8895833789078554
+        }
+      ],
+      "duck": false,
+      "pan": 0.5
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 6033.333333333322,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.043070091539994,
+          "gain": 0.5488126802113816
+        }
+      ],
+      "duck": false,
+      "pan": 0.04891741588862253
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 6233.333333333321,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.983415103238076,
+          "gain": 0.9485649631367161
+        }
+      ],
+      "duck": false,
+      "pan": 0.75
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 6933.3333333333185,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9888584918808192,
+          "gain": 0.6080186654794534
+        }
+      ],
+      "duck": false,
+      "pan": -0.08477450377291773
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 6999.9999999999845,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9966123223304748,
+          "gain": 0.9514781281390341
+        }
+      ],
+      "duck": false,
+      "pan": 0.25
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 7666.666666666649,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.037504692049697,
+          "gain": 0.6360924392640838
+        }
+      ],
+      "duck": false,
+      "pan": -0.1319462473799542
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 7766.666666666649,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0457730126567184,
+          "gain": 0.9464052882331211
+        }
+      ],
+      "duck": false,
+      "pan": 0.75
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 8533.333333333314,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9654957802500576,
+          "gain": 0.8012187824538692
+        }
+      ],
+      "duck": false,
+      "pan": 0.75
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 8533.333333333314,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0186164477840065,
+          "gain": 0.5467346710153123
+        }
+      ],
+      "duck": false,
+      "pan": 0.00659994309500056
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 9299.999999999978,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9992200440261513,
+          "gain": 0.7584822196540303
+        }
+      ],
+      "duck": false,
+      "pan": -0.75
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 9299.999999999978,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0092114648781716,
+          "gain": 0.6649224762712489
+        }
+      ],
+      "duck": false,
+      "pan": -0.11276668259411715
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 10066.666666666642,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.983063894091174,
+          "gain": 0.7267428753021836
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 10833.333333333305,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.045106591656804,
+          "gain": 0.7705118092149034
+        }
+      ],
+      "duck": false,
+      "pan": -0.5
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 11599.999999999969,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.033153319405392,
+          "gain": 0.7280918351522035
+        }
+      ],
+      "duck": false,
+      "pan": -0.75
+    },
+    {
+      "id": "cat_angry_hiss",
+      "priority": 0,
+      "at": 11733.333333333303,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_angry_hiss",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": -0.18611111111111112
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 11733.333333333303,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0002777777777672,
+          "gain": 0.3810317460317066,
+          "cutoff": 452.1550955042578
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 12366.666666666633,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.988385954592377,
+          "gain": 0.732297751422035
+        }
+      ],
+      "duck": false,
+      "pan": -0.75
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 12466.666666666633,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9845523735042662,
+          "gain": 0.5418611737991981
+        }
+      ],
+      "duck": false,
+      "pan": 0.1702609938804549
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 12466.666666666633,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0124999999999886,
+          "gain": 0.4264285714285295,
+          "cutoff": 557.935144088339
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 13133.333333333298,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0309634683653712,
+          "gain": 0.8091392946792093
+        }
+      ],
+      "duck": false,
+      "pan": -0.75
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 13166.66666666663,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0186111111111,
+          "gain": 0.44912698412694296,
+          "cutoff": 619.771872828623
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 13833.333333333296,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0308333333333228,
+          "gain": 0.4945238095237705,
+          "cutoff": 764.7652599887348
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 13899.999999999962,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9647311920765788,
+          "gain": 0.8558462848648009
+        }
+      ],
+      "duck": false,
+      "pan": -0.75
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 13899.999999999962,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0294278065674007,
+          "gain": 0.6763185981466008
+        }
+      ],
+      "duck": false,
+      "pan": -0.002145620538282822
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 14466.666666666626,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0430555555555456,
+          "gain": 0.5399206349205983,
+          "cutoff": 943.6793254529675
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 14666.666666666626,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9511160417925566,
+          "gain": 0.7290611487255136
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 14799.999999999958,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0497506536543368,
+          "gain": 0.6525415787494037
+        }
+      ],
+      "duck": false,
+      "pan": -0.06797870028236208
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 15033.33333333329,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0552777777777684,
+          "gain": 0.5853174603174259,
+          "cutoff": 1164.4496891771546
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 15433.333333333288,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9955339003819972,
+          "gain": 0.8054642361481549
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 15599.999999999955,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0613888888888798,
+          "gain": 0.6080158730158396,
+          "cutoff": 1293.507269299685
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 16133.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0736111111111026,
+          "gain": 0.6534126984126672,
+          "cutoff": 1596.1186147226633
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 16199.999999999964,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0171707381494344,
+          "gain": 0.9438610698939942
+        }
+      ],
+      "duck": false,
+      "pan": 0.75
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 16233.3333333333,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0233640679623932,
+          "gain": 0.5980665736901499
+        }
+      ],
+      "duck": false,
+      "pan": -0.0459957893627867
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 16633.333333333318,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0794444444444364,
+          "gain": 0.675079365079335,
+          "cutoff": 1764.5679683698006
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 17000.000000000004,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9915661470964551,
+          "gain": 0.7526639605603154
+        }
+      ],
+      "duck": false,
+      "pan": 0.25
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 17000.000000000004,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 1.0057584290279336
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 17133.333333333343,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0855555555555478,
+          "gain": 0.697777777777749,
+          "cutoff": 1960.137492820843
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 17600.000000000033,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.0916666666666592,
+          "gain": 0.7204761904761627,
+          "cutoff": 2177.382259925949
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 17800.000000000044,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0246971298241987,
+          "gain": 0.8618486357257854
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 17800.000000000044,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": true,
+      "pan": -0.18611111111111112
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 17800.000000000044,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0078165123937652,
+          "gain": 0.6064989948556374
+        }
+      ],
+      "duck": false,
+      "pan": 0.043435066376010356
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 18033.333333333387,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.103888888888882,
+          "gain": 0.7658730158729903,
+          "cutoff": 2686.7729613273004
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 18366.666666666737,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9552246247651055,
+          "gain": 0.8121772381073191
+        }
+      ],
+      "duck": false,
+      "pan": -0.25
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 18466.666666666744,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.006334552518092,
+          "gain": 0.6787590291643572
+        }
+      ],
+      "duck": false,
+      "pan": -0.11205702500558634
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 18466.666666666744,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.1097222222222156,
+          "gain": 0.787539682539658,
+          "cutoff": 2970.3265547491956
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 18866.666666666762,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.115833333333327,
+          "gain": 0.8102380952380719,
+          "cutoff": 3299.5319819072515
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 19100.00000000011,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9836368357995525,
+          "gain": 0.6477546022135686
+        }
+      ],
+      "duck": false,
+      "pan": 0.4282179861643445
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 19166.666666666777,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9774217975093051,
+          "gain": 0.9298336534900395
+        }
+      ],
+      "duck": false,
+      "pan": -0.75
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 19266.666666666784,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.1219444444444384,
+          "gain": 0.8329365079364857,
+          "cutoff": 3665.223704855589
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 19633.333333333467,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.1280555555555498,
+          "gain": 0.8556349206348997,
+          "cutoff": 4071.4455505504975
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 19733.333333333474,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0441264442401006,
+          "gain": 0.5888408235481164
+        }
+      ],
+      "duck": false,
+      "pan": 0.4953140299895715
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 20000.000000000153,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.1341666666666614,
+          "gain": 0.8783333333333134,
+          "cutoff": 4522.689528919369
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 20333.333333333503,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.1400000000000001,
+          "gain": 0.9,
+          "cutoff": 5000
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 20366.66666666684,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9931716626277194,
+          "gain": 0.5761849265012589
+        }
+      ],
+      "duck": false,
+      "pan": 0.5167891409338974
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 20666.666666666853,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.1400000000000001,
+          "gain": 0.9,
+          "cutoff": 5000
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 21000.000000000204,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9520968400174752,
+          "gain": 0.6275314736246626
+        }
+      ],
+      "duck": false,
+      "pan": 0.5299891988262859
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 21000.000000000204,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.1400000000000001,
+          "gain": 0.9,
+          "cutoff": 5000
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_shower_burst",
+      "priority": 0,
+      "at": 21266.666666666883,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_shower_burst",
+          "rate": 1.0248966946033762,
+          "gain": 0.8856707208386775
+        }
+      ],
+      "duck": true,
+      "pan": -0.21944444444444444
+    },
+    {
+      "id": "win_emperor_3hit",
+      "priority": 0,
+      "at": 22833.333333333627,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "win_emperor_3hit",
+          "rate": 1,
+          "gain": 0.9
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 23100.000000000306,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 23266.66666666698,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.8284271247461903,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 23433.333333333656,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.563594872561357,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_shower_burst",
+      "priority": 0,
+      "at": 23433.333333333656,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_shower_burst",
+          "rate": 0.9999690064461901,
+          "gain": 0.9888182648184617
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    }
+  ],
+  "notes": [
+    {
+      "id": "bgm_crisis_tension",
+      "speed": 1,
+      "t": 0,
+      "paused": false
+    }
+  ],
+  "stats": {
+    "rescue-0000": {
+      "calls": 22,
+      "triangles": 40835,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 0,
+      "score": 0,
+      "progress": 0,
+      "danger": 0
+    },
+    "rescue-0030": {
+      "calls": 23,
+      "triangles": 39602,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 0.7053333333333333,
+      "score": 0,
+      "progress": 0.061538461538461535,
+      "danger": 0
+    },
+    "rescue-0060": {
+      "calls": 22,
+      "triangles": 38657,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 1.6493333333333353,
+      "score": 0,
+      "progress": 0.12307692307692307,
+      "danger": 0
+    },
+    "rescue-0090": {
+      "calls": 21,
+      "triangles": 37929,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 2.649333333333334,
+      "score": 0,
+      "progress": 0.23076923076923078,
+      "danger": 0
+    },
+    "rescue-0120": {
+      "calls": 20,
+      "triangles": 34857,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 3.591333333333331,
+      "score": 0,
+      "progress": 0.32307692307692304,
+      "danger": 0
+    },
+    "rescue-0150": {
+      "calls": 20,
+      "triangles": 34225,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 4.563333333333327,
+      "score": 0,
+      "progress": 0.3384615384615384,
+      "danger": 0
+    },
+    "rescue-0180": {
+      "calls": 20,
+      "triangles": 33963,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 5.563333333333324,
+      "score": 0,
+      "progress": 0.35384615384615387,
+      "danger": 0
+    },
+    "rescue-0210": {
+      "calls": 20,
+      "triangles": 33439,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 6.56333333333332,
+      "score": 0,
+      "progress": 0.38461538461538464,
+      "danger": 0
+    },
+    "rescue-0240": {
+      "calls": 20,
+      "triangles": 33349,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 7.563333333333317,
+      "score": 0,
+      "progress": 0.38461538461538464,
+      "danger": 0
+    },
+    "rescue-0270": {
+      "calls": 20,
+      "triangles": 33087,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 8.563333333333313,
+      "score": 0,
+      "progress": 0.39999999999999997,
+      "danger": 0
+    },
+    "rescue-0300": {
+      "calls": 20,
+      "triangles": 32695,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 9.56333333333331,
+      "score": 0,
+      "progress": 0.43076923076923074,
+      "danger": 0
+    },
+    "rescue-0330": {
+      "calls": 19,
+      "triangles": 32171,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 10.563333333333306,
+      "score": 0,
+      "progress": 0.46153846153846156,
+      "danger": 0
+    },
+    "rescue-0360": {
+      "calls": 20,
+      "triangles": 32081,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 11.563333333333302,
+      "score": 0,
+      "progress": 0.46153846153846156,
+      "danger": 0.6506944444444179
+    },
+    "rescue-0390": {
+      "calls": 19,
+      "triangles": 31819,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 12.563333333333299,
+      "score": 0,
+      "progress": 0.4769230769230769,
+      "danger": 0.6965277777777501
+    },
+    "rescue-0420": {
+      "calls": 19,
+      "triangles": 31467,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 13.563333333333295,
+      "score": 0,
+      "progress": 0.4923076923076923,
+      "danger": 0.7423611111110857
+    },
+    "rescue-0450": {
+      "calls": 19,
+      "triangles": 31377,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 14.563333333333292,
+      "score": 0,
+      "progress": 0.4923076923076923,
+      "danger": 0.7729166666666427
+    },
+    "rescue-0480": {
+      "calls": 19,
+      "triangles": 31234,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 15.563333333333288,
+      "score": 0,
+      "progress": 0.5076923076923077,
+      "danger": 0.8187499999999783
+    },
+    "rescue-0510": {
+      "calls": 17,
+      "triangles": 30172,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 16.535333333333313,
+      "score": 0,
+      "progress": 0.6,
+      "danger": 0.8638888888888695
+    },
+    "rescue-0540": {
+      "calls": 17,
+      "triangles": 30172,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 17.479333333333358,
+      "score": 0,
+      "progress": 0.6,
+      "danger": 0.8944444444444266
+    },
+    "rescue-0570": {
+      "calls": 16,
+      "triangles": 29660,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 18.451333333333405,
+      "score": 352,
+      "progress": 0.7453044375644995,
+      "danger": 0.9395833333333177
+    },
+    "rescue-0600": {
+      "calls": 13,
+      "triangles": 29203,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 19.423333333333453,
+      "score": 628,
+      "progress": 0.8592363261093912,
+      "danger": 0.9854166666666533
+    },
+    "rescue-0630": {
+      "calls": 13,
+      "triangles": 26211,
+      "textures": 24,
+      "geometries": 102,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 20.423333333333503,
+      "score": 848,
+      "progress": 0.9500515995872033,
+      "danger": 1
+    },
+    "rescue-0660": {
+      "calls": 6,
+      "triangles": 26403,
+      "textures": 24,
+      "geometries": 103,
+      "page": "play",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 21.36533333333355,
+      "score": 1106,
+      "progress": 1,
+      "danger": 0
+    },
+    "rescue-0690": {
+      "calls": 8,
+      "triangles": 27854,
+      "textures": 17,
+      "geometries": 106,
+      "page": "won",
+      "stage": 2,
+      "mode": "rescue",
+      "t": 22.198666666666924,
+      "score": 1140,
+      "progress": 1,
+      "danger": 0
+    },
+    "events": {
+      "pressure": 352,
+      "won": 685
+    }
+  },
+  "musicGain": 0.65,
+  "duckGain": 0.28,
+  "mix": {
+    "source": "OfflineAudioContext",
+    "sampleRate": 44100,
+    "channels": 2,
+    "samples": 1049580,
+    "peak": 0.8699232339859009,
+    "clipped": 0,
+    "stereoDifference": 0.01821578951732567,
+    "panners": 9,
+    "limiter": 0.8912509381337456,
+    "attack": 0.0010000000474974513,
+    "peakVoices": 5,
+    "accepted": 79,
+    "dropped": 0,
+    "ducks": [
+      3.299999999999998,
+      11.733333333333302,
+      17.800000000000043,
+      21.266666666666882,
+      22.833333333333627,
+      23.433333333333657
+    ],
+    "duckTime": 0.171,
+    "active": 1049580,
+    "attenuated": 45246,
+    "duckFraction": 0.04310867204024467,
+    "gaps": [],
+    "sfxGain": 0.85
+  }
+}

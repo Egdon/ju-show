@@ -1,0 +1,3078 @@
+{
+  "tag": "tour",
+  "count": 720,
+  "fps": 30,
+  "cues": [
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 1500.0000000000014,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9736455525271595,
+          "gain": 0.6558754777488273
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 1500.0000000000014,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "cat_jackpot_purr",
+      "priority": 0,
+      "at": 1666.6666666666686,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_jackpot_purr",
+          "rate": 1,
+          "gain": 0.95
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 2899.9999999999995,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 3499.9999999999973,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.000424203230068,
+          "gain": 0.7196062130129119
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 3499.9999999999973,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 4999.999999999992,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9550543628633023,
+          "gain": 0.6559203652210016
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 4999.999999999992,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.2599210498948732,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 6499.999999999986,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0274762962479145,
+          "gain": 0.6906397030534296
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 6499.999999999986,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4983070768766815,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 6633.333333333319,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9516493235714734,
+          "gain": 0.7066729007873356
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 6633.333333333319,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 8999.999999999978,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9750451141502708,
+          "gain": 0.6655707764121628
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 8999.999999999978,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8999.999999999978,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.034729110505432,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9099.999999999978,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0373854134744034,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9233.33333333331,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0400848406460137,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9333.33333333331,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0440976652735845,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9433.33333333331,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0310108725726606,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9566.666666666644,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0373903670860454,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 9633.33333333331,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9666.666666666642,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.045495259249583,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9766.666666666642,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0411237714113668,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9899.999999999976,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0303298647142947,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9999.999999999975,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0427849207958206,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10099.999999999975,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0350090228300541,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 10133.333333333308,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10233.333333333308,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0384475553641097,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10333.333333333307,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0418138039484621,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10433.333333333307,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0467386731831356,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 10466.66666666664,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.2599210498948732,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10566.66666666664,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0347015183884651,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10666.666666666639,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0496169192390516,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10766.666666666639,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0472177418880164,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 10833.333333333305,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4983070768766815,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10899.999999999973,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0365375100588425,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10999.99999999997,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0436520544346422,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11099.99999999997,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0406291822576896,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 11199.99999999997,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11233.333333333305,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0343188401311636,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11333.333333333303,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0320906845433637,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11433.333333333303,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0314109020028264,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "screw_box_complete",
+      "priority": 0,
+      "at": 11566.666666666637,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_box_complete",
+          "rate": 1,
+          "gain": 0.93
+        }
+      ],
+      "duck": true,
+      "pan": -0.5888888888888889
+    },
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 11566.666666666637,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": -0.5888888888888889
+    },
+    {
+      "id": "screw_ratchet_out",
+      "priority": 1,
+      "at": 11833.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_ratchet_out",
+          "rate": 1.2599210498948732,
+          "gain": 0.771707561049475
+        }
+      ],
+      "duck": false,
+      "pan": 0.35414992750617547
+    },
+    {
+      "id": "screw_plank_fall",
+      "priority": 2,
+      "at": 11833.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_plank_fall",
+          "rate": 0.9869270673720166,
+          "gain": 0.8309734273516691
+        }
+      ],
+      "duck": false,
+      "pan": 0.23049165548216197
+    },
+    {
+      "id": "screw_ratchet_out",
+      "priority": 1,
+      "at": 12199.999999999967,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_ratchet_out",
+          "rate": 1.3093845751749735,
+          "gain": 0.878342877648113
+        }
+      ],
+      "duck": false,
+      "pan": 0.32802868942252794
+    },
+    {
+      "id": "screw_ratchet_out",
+      "priority": 1,
+      "at": 12533.3333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_ratchet_out",
+          "rate": 1.360790000174377,
+          "gain": 0.7330664230894887
+        }
+      ],
+      "duck": false,
+      "pan": 0.48281625959828794
+    },
+    {
+      "id": "screw_box_complete",
+      "priority": 0,
+      "at": 12733.3333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_box_complete",
+          "rate": 1,
+          "gain": 0.93
+        }
+      ],
+      "duck": true,
+      "pan": 0.5888888888888889
+    },
+    {
+      "id": "screw_ratchet_out",
+      "priority": 1,
+      "at": 12933.333333333298,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_ratchet_out",
+          "rate": 1.4142135623730951,
+          "gain": 0.8006086810785754
+        }
+      ],
+      "duck": false,
+      "pan": 0.6721946548696337
+    },
+    {
+      "id": "screw_plank_fall",
+      "priority": 2,
+      "at": 12933.333333333298,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_plank_fall",
+          "rate": 1.0274762962479145,
+          "gain": 0.8429866963740389
+        }
+      ],
+      "duck": false,
+      "pan": 0.406719109592323
+    },
+    {
+      "id": "screw_ratchet_out",
+      "priority": 1,
+      "at": 13699.999999999962,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "screw_ratchet_out",
+          "rate": 1.0392592260318434,
+          "gain": 0.7262017324783826
+        }
+      ],
+      "duck": false,
+      "pan": 0.36147019461826696
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14033.333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.122462048309373,
+          "gain": 0.6043492947977817
+        }
+      ],
+      "duck": false,
+      "pan": -0.4635227119185525
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14266.666666666626,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.1665290395761165,
+          "gain": 0.6269397949069673
+        }
+      ],
+      "duck": false,
+      "pan": -0.41924677948209044
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14266.666666666626,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.360790000174377,
+          "gain": 0.7508796030286167
+        }
+      ],
+      "duck": false,
+      "pan": -0.32443411630218255
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14299.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4142135623730951,
+          "gain": 0.7936833231760058
+        }
+      ],
+      "duck": false,
+      "pan": -0.3581671480687851
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14333.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4697344922755988,
+          "gain": 0.6624094184543572
+        }
+      ],
+      "duck": false,
+      "pan": -0.2886108996105828
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14399.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5274351309146432,
+          "gain": 0.7234415792878693
+        }
+      ],
+      "duck": false,
+      "pan": -0.4092531116866502
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14499.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.8091570434781675
+        }
+      ],
+      "duck": false,
+      "pan": -0.2955458095260367
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14533.333333333292,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7617349666030473
+        }
+      ],
+      "duck": false,
+      "pan": -0.3928882915376222
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14566.666666666626,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.6562063847696229
+        }
+      ],
+      "duck": false,
+      "pan": -0.22497182306635466
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14733.333333333292,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2123260668135445,
+          "gain": 0.6754961551643648
+        }
+      ],
+      "duck": false,
+      "pan": -0.2550195986628318
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14966.666666666624,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2599210498948732,
+          "gain": 0.6066909178633122
+        }
+      ],
+      "duck": false,
+      "pan": 0.036624376877699344
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14966.666666666624,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.0392592260318434,
+          "gain": 0.7340854151604735
+        }
+      ],
+      "duck": false,
+      "pan": -0.23147833663736575
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14999.999999999958,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.080059738892306,
+          "gain": 0.7690314255385373
+        }
+      ],
+      "duck": false,
+      "pan": -0.14233885376501673
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15033.33333333329,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.122462048309373,
+          "gain": 0.8231771421268288
+        }
+      ],
+      "duck": false,
+      "pan": -0.16615663119336466
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15099.999999999956,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.1665290395761165,
+          "gain": 0.6970603398974586
+        }
+      ],
+      "duck": false,
+      "pan": -0.3054950139783088
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 15199.999999999956,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.3093845751749735,
+          "gain": 0.7423605281609599
+        }
+      ],
+      "duck": false,
+      "pan": -0.2885192527366483
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15199.999999999956,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2123260668135445,
+          "gain": 0.8286434745887121
+        }
+      ],
+      "duck": false,
+      "pan": 0.0025495123969215506
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15233.33333333329,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2599210498948732,
+          "gain": 0.7149675379476068
+        }
+      ],
+      "duck": false,
+      "pan": -0.01181413584288246
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15266.666666666622,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.3093845751749735,
+          "gain": 0.7888121474888962
+        }
+      ],
+      "duck": false,
+      "pan": 0.15590417831942918
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15433.333333333288,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.360790000174377,
+          "gain": 0.7565477725360633
+        }
+      ],
+      "duck": false,
+      "pan": -0.3565107130324421
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15466.666666666622,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4142135623730951,
+          "gain": 0.6933847794338233
+        }
+      ],
+      "duck": false,
+      "pan": -0.20803837028742753
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15499.999999999956,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4697344922755988,
+          "gain": 0.6723654219112071
+        }
+      ],
+      "duck": false,
+      "pan": -0.36839647650252483
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 15499.999999999956,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.174802103936399,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": -0.20589807693939596
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 16333.333333333303,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0392592260318434,
+          "gain": 0.7992965187595366
+        }
+      ],
+      "duck": false,
+      "pan": 0.06590469201508536
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16499.999999999978,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 0.92
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16533.333333333314,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.1189261887185906,
+          "gain": 0.5199136853044262
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.0594630943592953,
+          "gain": 0.06844793520019504
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16566.66666666665,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.244924096618746,
+          "gain": 0.5065315033059874
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.13572470725176186
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 16633.333333333318,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9736455525271595,
+          "gain": 0.6558754777488273
+        }
+      ],
+      "duck": false,
+      "pan": 0.507936507936508
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16633.333333333318,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.378414230005442,
+          "gain": 0.48448242684891873
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.189207115002721,
+          "gain": 0.20067919193225306
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16666.666666666653,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.5198420997897464,
+          "gain": 0.45414372174455964
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.2599210498948732,
+          "gain": 0.26219999999999993
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16699.99999999999,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.6696797083400687,
+          "gain": 0.4160344916487237
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.3348398541700344,
+          "gain": 0.3192344933721731
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16799.999999999993,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.8284271247461903,
+          "gain": 0.6505382386916237
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4142135623730951,
+          "gain": 0.6505382386916236
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16833.33333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.9966141537533635,
+          "gain": 0.3192344933721731
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4983070768766815,
+          "gain": 0.4160344916487237
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "bus_tire_park",
+      "priority": 2,
+      "at": 16866.666666666664,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "bus_tire_park",
+          "rate": 1.000424203230068,
+          "gain": 0.7936833231760058
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16866.666666666664,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.1748021039363987,
+          "gain": 0.26220000000000004
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.5874010519681994,
+          "gain": 0.4541437217445596
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 16933.333333333332,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.363585661014858,
+          "gain": 0.2006791919322531
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 0.48448242684891873
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17066.666666666675,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.5635948725613575,
+          "gain": 0.23811352149431908
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.7817974362806785,
+          "gain": 0.8886517601859429
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17100.000000000007,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.7754972507267737,
+          "gain": 0.06844793520019511
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.8877486253633868,
+          "gain": 0.5199136853044262
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 17166.66666666668,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9550543628633023,
+          "gain": 0.6559203652210016
+        }
+      ],
+      "duck": false,
+      "pan": 0.507936507936508
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17166.66666666668,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 0.5244
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17200.000000000015,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.1189261887185906,
+          "gain": 0.5199136853044262
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.0594630943592953,
+          "gain": 0.06844793520019504
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 17400.000000000022,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0274762962479145,
+          "gain": 0.6906397030534296
+        }
+      ],
+      "duck": false,
+      "pan": 0.126984126984127
+    },
+    {
+      "id": "bus_tire_park",
+      "priority": 2,
+      "at": 17400.000000000022,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "bus_tire_park",
+          "rate": 0.9516493235714734,
+          "gain": 0.7794186405742671
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17566.666666666697,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "bus_tire_park",
+      "priority": 2,
+      "at": 17600.000000000033,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "bus_tire_park",
+          "rate": 0.9750451141502708,
+          "gain": 0.7340854151604735
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17600.000000000033,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17666.666666666704,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.2599210498948732,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17700.00000000004,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4983070768766815,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17733.333333333372,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 17766.666666666708,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.00906901974231,
+          "gain": 0.7463472755283249
+        }
+      ],
+      "duck": false,
+      "pan": 0.6349206349206349
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17800.000000000044,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17833.33333333338,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.244924096618746,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17866.66666666671,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.5198420997897464,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "bus_full_drift",
+      "priority": 0,
+      "at": 17866.66666666671,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "bus_full_drift",
+          "rate": 1,
+          "gain": 0.62
+        }
+      ],
+      "duck": true,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 17966.66666666672,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.6696797083400687,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "bus_tire_park",
+      "priority": 2,
+      "at": 18000.000000000055,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "bus_tire_park",
+          "rate": 0.9735075919423253,
+          "gain": 0.8565698401857229
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18000.000000000055,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.8284271247461903,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18033.333333333387,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.996614153753363,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18100.00000000006,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.174802103936399,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18166.66666666673,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.363585661014858,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18200.000000000062,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.563594872561357,
+          "gain": 0.57
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18266.666666666733,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 0.5244
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18300.00000000007,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.1189261887185906,
+          "gain": 0.5199136853044262
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.0594630943592953,
+          "gain": 0.06844793520019504
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 18333.333333333405,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0360887094400824,
+          "gain": 0.6482372344058301
+        }
+      ],
+      "duck": false,
+      "pan": 0.7619047619047621
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18333.333333333405,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.244924096618746,
+          "gain": 0.5065315033059874
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.13572470725176186
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18400.000000000073,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.378414230005442,
+          "gain": 0.48448242684891873
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.189207115002721,
+          "gain": 0.20067919193225306
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18433.33333333341,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.5198420997897464,
+          "gain": 0.45414372174455964
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.2599210498948732,
+          "gain": 0.26219999999999993
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18466.666666666744,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.6696797083400687,
+          "gain": 0.4160344916487237
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.3348398541700344,
+          "gain": 0.3192344933721731
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "bus_tire_park",
+      "priority": 2,
+      "at": 18533.333333333412,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "bus_tire_park",
+          "rate": 1.018260272173211,
+          "gain": 0.7565477725360633
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18533.333333333412,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.8284271247461903,
+          "gain": 0.3708067960542255
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4142135623730951,
+          "gain": 0.37080679605422545
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18566.666666666748,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.9966141537533635,
+          "gain": 0.3192344933721731
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4983070768766815,
+          "gain": 0.4160344916487237
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18600.000000000084,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.1748021039363987,
+          "gain": 0.26220000000000004
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.5874010519681994,
+          "gain": 0.4541437217445596
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 18666.66666666675,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.971594200655818,
+          "gain": 0.6096113158661611
+        }
+      ],
+      "duck": false,
+      "pan": 0.507936507936508
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18666.66666666675,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.363585661014858,
+          "gain": 0.2006791919322531
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 0.48448242684891873
+        }
+      ],
+      "duck": false,
+      "pan": -0.5666666666666667
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18733.333333333423,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.5635948725613575,
+          "gain": 0.13572470725176186
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.7817974362806785,
+          "gain": 0.5065315033059874
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18800.000000000095,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.7754972507267737,
+          "gain": 0.06844793520019511
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.8877486253633868,
+          "gain": 0.5199136853044262
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18833.333333333427,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 0.5244
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18866.666666666762,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.1189261887185906,
+          "gain": 0.5199136853044262
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.0594630943592953,
+          "gain": 0.06844793520019504
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "bus_tire_park",
+      "priority": 2,
+      "at": 18900.0000000001,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "bus_tire_park",
+          "rate": 0.9570545100141317,
+          "gain": 0.7133898847800764
+        }
+      ],
+      "duck": false,
+      "pan": 0.2833333333333333
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 18933.333333333434,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.244924096618746,
+          "gain": 0.5065315033059874
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.13572470725176186
+        }
+      ],
+      "duck": false,
+      "pan": -0.2833333333333333
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 19133.33333333344,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9736455525271595,
+          "gain": 0.8005538919581273
+        }
+      ],
+      "duck": false,
+      "pan": 0.75
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 19133.33333333344,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1665290395761165,
+          "gain": 0.90105552363434
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 19433.33333333346,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.020488326367922,
+          "gain": 0.5299275347634858
+        }
+      ],
+      "duck": false,
+      "pan": 0.6292417187160917
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 19900.00000000015,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 0.9869518354302272,
+          "gain": 0.8954671281158387
+        }
+      ],
+      "duck": false,
+      "pan": 0.8388888888888888
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 20066.666666666824,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0056188570568338,
+          "gain": 0.5249651078156983
+        }
+      ],
+      "duck": false,
+      "pan": 0.6167942469633076
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 20466.666666666843,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0139246039791032,
+          "gain": 0.7746976335793063
+        }
+      ],
+      "duck": false,
+      "pan": 0.25
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 20700.00000000019,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 0.9922377768205479,
+          "gain": 0.6152251404308299
+        }
+      ],
+      "duck": false,
+      "pan": 0.584811086893936
+    },
+    {
+      "id": "rescue_gem_break",
+      "priority": 1,
+      "at": 21233.333333333547,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_gem_break",
+          "rate": 1.0336933659156784,
+          "gain": 0.7714134428198542
+        }
+      ],
+      "duck": false,
+      "pan": 0.5
+    },
+    {
+      "id": "rescue_rock_stream",
+      "priority": 3,
+      "at": 21333.333333333554,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_rock_stream",
+          "rate": 1.0480845961952583,
+          "gain": 0.6629147796709697
+        }
+      ],
+      "duck": false,
+      "pan": 0.45601835524309475
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 21533.33333333356,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9736455525271595,
+          "gain": 0.6558754777488273
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 21566.666666666897,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 1.000424203230068,
+          "gain": 0.8465955447210729
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 22266.666666666933,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9550543628633023,
+          "gain": 0.6559203652210016
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 22366.666666666937,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.970988452173801
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 23000.000000000302,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0056188570568338,
+          "gain": 0.5949604555244581
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 23033.333333333638,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 23033.333333333638,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 1.0139246039791032,
+          "gain": 0.7466965142933074
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 23766.666666667006,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9922377768205479,
+          "gain": 0.6972551591549405
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 23800.000000000342,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": -0.5083333333333333
+    }
+  ],
+  "notes": [
+    {
+      "id": "bgm_chill_groove",
+      "speed": 1,
+      "t": 0,
+      "paused": false
+    },
+    {
+      "id": "bgm_action_rush",
+      "speed": 1,
+      "t": 8.999999999999979,
+      "paused": false
+    },
+    {
+      "id": "bgm_chill_groove",
+      "speed": 1,
+      "t": 11.49999999999997,
+      "paused": false
+    },
+    {
+      "id": "bgm_chill_groove",
+      "speed": 1,
+      "t": 13.999999999999961,
+      "paused": false
+    },
+    {
+      "id": "bgm_chill_groove",
+      "speed": 1,
+      "t": 16.49999999999998,
+      "paused": false
+    },
+    {
+      "id": "bgm_crisis_tension",
+      "speed": 1,
+      "t": 19.000000000000103,
+      "paused": false
+    },
+    {
+      "id": "bgm_action_rush",
+      "speed": 1,
+      "t": 21.500000000000227,
+      "paused": false
+    }
+  ],
+  "stats": {
+    "tour-0000": {
+      "calls": 9,
+      "triangles": 28242,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0030": {
+      "calls": 9,
+      "triangles": 28242,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0060": {
+      "calls": 11,
+      "triangles": 44054,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0090": {
+      "calls": 11,
+      "triangles": 44054,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0120": {
+      "calls": 11,
+      "triangles": 44960,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0150": {
+      "calls": 11,
+      "triangles": 43656,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0180": {
+      "calls": 11,
+      "triangles": 43680,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0210": {
+      "calls": 11,
+      "triangles": 45132,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0240": {
+      "calls": 11,
+      "triangles": 45272,
+      "textures": 18,
+      "geometries": 102,
+      "page": "home",
+      "level": {
+        "mode": "gate",
+        "stage": 1,
+        "index": 1,
+        "seed": 1947570044,
+        "beat": "tutorial",
+        "seconds": 30,
+        "difficulty": 0.15,
+        "channel": "campaign"
+      }
+    },
+    "tour-0270": {
+      "calls": 12,
+      "triangles": 17122,
+      "textures": 18,
+      "geometries": 103,
+      "page": "play",
+      "level": {
+        "mode": "gate",
+        "index": 1,
+        "stage": 1,
+        "seed": 3970099980,
+        "channel": "endless",
+        "difficulty": 0.12,
+        "seconds": 0,
+        "beat": "tutorial"
+      },
+      "progress": 0.0970222222222222
+    },
+    "tour-0300": {
+      "calls": 15,
+      "triangles": 35118,
+      "textures": 18,
+      "geometries": 106,
+      "page": "play",
+      "level": {
+        "mode": "gate",
+        "index": 1,
+        "stage": 1,
+        "seed": 3970099980,
+        "channel": "endless",
+        "difficulty": 0.12,
+        "seconds": 0,
+        "beat": "tutorial"
+      },
+      "progress": 0.13035555555555542
+    },
+    "tour-0330": {
+      "calls": 17,
+      "triangles": 37080,
+      "textures": 18,
+      "geometries": 107,
+      "page": "play",
+      "level": {
+        "mode": "gate",
+        "index": 1,
+        "stage": 1,
+        "seed": 3970099980,
+        "channel": "endless",
+        "difficulty": 0.12,
+        "seconds": 0,
+        "beat": "tutorial"
+      },
+      "progress": 0.16368888888888866
+    },
+    "tour-0360": {
+      "calls": 23,
+      "triangles": 20168,
+      "textures": 18,
+      "geometries": 104,
+      "page": "play",
+      "level": {
+        "mode": "screw",
+        "index": 2,
+        "stage": 2,
+        "seed": 699670602,
+        "channel": "endless",
+        "difficulty": 0.53,
+        "seconds": 0,
+        "beat": "spike"
+      },
+      "progress": 0.1111111111111111
+    },
+    "tour-0390": {
+      "calls": 25,
+      "triangles": 19266,
+      "textures": 18,
+      "geometries": 104,
+      "page": "play",
+      "level": {
+        "mode": "screw",
+        "index": 2,
+        "stage": 2,
+        "seed": 699670602,
+        "channel": "endless",
+        "difficulty": 0.53,
+        "seconds": 0,
+        "beat": "spike"
+      },
+      "progress": 0.16666666666666666
+    },
+    "tour-0420": {
+      "calls": 14,
+      "triangles": 25478,
+      "textures": 18,
+      "geometries": 100,
+      "page": "play",
+      "level": {
+        "mode": "harvest",
+        "index": 3,
+        "stage": 3,
+        "seed": 1565534572,
+        "channel": "endless",
+        "difficulty": 0.42436816742347044,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.017687074829931936
+    },
+    "tour-0450": {
+      "calls": 14,
+      "triangles": 25101,
+      "textures": 18,
+      "geometries": 101,
+      "page": "play",
+      "level": {
+        "mode": "harvest",
+        "index": 3,
+        "stage": 3,
+        "seed": 1565534572,
+        "channel": "endless",
+        "difficulty": 0.42436816742347044,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.017687074829931936
+    },
+    "tour-0480": {
+      "calls": 15,
+      "triangles": 26246,
+      "textures": 18,
+      "geometries": 101,
+      "page": "play",
+      "level": {
+        "mode": "harvest",
+        "index": 3,
+        "stage": 3,
+        "seed": 1565534572,
+        "channel": "endless",
+        "difficulty": 0.42436816742347044,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.017687074829931936
+    },
+    "tour-0510": {
+      "calls": 12,
+      "triangles": 59520,
+      "textures": 18,
+      "geometries": 96,
+      "page": "play",
+      "level": {
+        "mode": "bus",
+        "index": 4,
+        "stage": 4,
+        "seed": 1827901178,
+        "channel": "endless",
+        "difficulty": 0.2716979643063896,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.28205128205128205
+    },
+    "tour-0540": {
+      "calls": 12,
+      "triangles": 59202,
+      "textures": 18,
+      "geometries": 96,
+      "page": "play",
+      "level": {
+        "mode": "bus",
+        "index": 4,
+        "stage": 4,
+        "seed": 1827901178,
+        "channel": "endless",
+        "difficulty": 0.2716979643063896,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.3717948717948718
+    },
+    "tour-0570": {
+      "calls": 13,
+      "triangles": 33352,
+      "textures": 18,
+      "geometries": 96,
+      "page": "play",
+      "level": {
+        "mode": "rescue",
+        "index": 3,
+        "stage": 3,
+        "seed": 1565534572,
+        "channel": "endless",
+        "difficulty": 0.42436816742347044,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.21538461538461537
+    },
+    "tour-0600": {
+      "calls": 13,
+      "triangles": 32698,
+      "textures": 18,
+      "geometries": 96,
+      "page": "play",
+      "level": {
+        "mode": "rescue",
+        "index": 3,
+        "stage": 3,
+        "seed": 1565534572,
+        "channel": "endless",
+        "difficulty": 0.42436816742347044,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.26153846153846155
+    },
+    "tour-0630": {
+      "calls": 13,
+      "triangles": 31734,
+      "textures": 18,
+      "geometries": 96,
+      "page": "play",
+      "level": {
+        "mode": "rescue",
+        "index": 3,
+        "stage": 3,
+        "seed": 1565534572,
+        "channel": "endless",
+        "difficulty": 0.42436816742347044,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.30769230769230765
+    },
+    "tour-0660": {
+      "calls": 24,
+      "triangles": 28185,
+      "textures": 27,
+      "geometries": 99,
+      "page": "play",
+      "level": {
+        "mode": "tower",
+        "index": 4,
+        "stage": 4,
+        "seed": 1827901178,
+        "channel": "endless",
+        "difficulty": 0.2716979643063896,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.17149892274546014
+    },
+    "tour-0690": {
+      "calls": 24,
+      "triangles": 27455,
+      "textures": 27,
+      "geometries": 99,
+      "page": "play",
+      "level": {
+        "mode": "tower",
+        "index": 4,
+        "stage": 4,
+        "seed": 1827901178,
+        "channel": "endless",
+        "difficulty": 0.2716979643063896,
+        "seconds": 0,
+        "beat": "standard"
+      },
+      "progress": 0.3651585103108649
+    }
+  },
+  "musicGain": 0.65,
+  "duckGain": 0.28,
+  "mix": {
+    "source": "OfflineAudioContext",
+    "sampleRate": 44100,
+    "channels": 2,
+    "samples": 1058400,
+    "peak": 0.8589057922363281,
+    "clipped": 0,
+    "stereoDifference": 0.025221932200786747,
+    "panners": 9,
+    "limiter": 0.8912509381337456,
+    "attack": 0.0010000000474974513,
+    "peakVoices": 8,
+    "accepted": 180,
+    "dropped": 0,
+    "ducks": [
+      1.6666666666666685,
+      8.999999999999979,
+      11.566666666666636,
+      12.733333333333299,
+      17.86666666666671,
+      23.033333333333637,
+      23.80000000000034
+    ],
+    "duckTime": 0.171,
+    "active": 1058400,
+    "attenuated": 52787,
+    "duckFraction": 0.04987433862433863,
+    "gaps": [],
+    "sfxGain": 0.85
+  }
+}

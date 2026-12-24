@@ -1,0 +1,16 @@
+
+> ju-show@3.0.0 verify:scenery
+> tsx tools/scenery.ts
+
+gate 720 draws 15 triangles 12842 peak 7 failures 0
+gate 2277 draws 15 triangles 12842 peak 7 failures 0
+screw 720 draws 17 triangles 12046 peak 1 failures 0
+screw 2277 draws 17 triangles 12046 peak 1 failures 0
+harvest 720 draws 9 triangles 13231 peak 117 failures 0
+harvest 2277 draws 9 triangles 14623 peak 97 failures 0
+bus 720 draws 13 triangles 24550 peak 49 failures 0
+bus 2277 draws 13 triangles 24550 peak 9 failures 0
+rescue 720 draws 17 triangles 22418 peak 91 failures 0
+rescue 2277 draws 17 triangles 23042 peak 91 failures 0
+tower 720 draws 17 triangles 21925 peak 156 failures 0
+tower 2277 draws 17 triangles 23337 peak 156 failures 0

@@ -1,0 +1,15 @@
+
+> ju-show@2.2.0 verify:delivery
+> python tools/audit_delivery.py
+
+{"name": "闪开朕来通关-2.2四季百猫体验包.zip", "version": "2.2.0", "bytes": 64897870, "sha256": "975d06f57ff4f6189c581e9984b0e263399fed44bb2892a903278c8d4b27d07a", "files": 275, "standalone": "da4c10e68ee19eabb64c72d10c367594138426be15f8e4dd724c0ef18594bf22", "web_bytes": 4711372, "mainTests": 300, "packageTests": 31, "wx": 3967136, "tt": 3967110, "wxMain": 2297616, "ttMain": 2297590, "clips": 3, "stills": 8}
+Frames 30118 density transitions 24
+gate (22192, 15) (34046, 23) (40874, 24)
+screw (14082, 17) (20986, 24) (30870, 24)
+harvest (20658, 17) (29140, 17) (41772, 18)
+bus (24550, 13) (39550, 13) (59550, 13)
+rescue (23031, 17) (30359, 23) (42025, 23)
+tower (21221, 17) (33065, 25) (36047, 25)
+home (16026, 10) (30326, 11) (50088, 11)
+won (14648, 9) (27918, 10) (47296, 10)
+PASS 194 links, 60 full and 29 preview chapters, 10 movies, 8 stills

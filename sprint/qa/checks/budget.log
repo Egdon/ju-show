@@ -1,0 +1,268 @@
+
+> ju-show@3.0.0 verify:budget
+> node --expose-gc --import tsx tools/bench.ts
+
+gate low frames 18904 max draws 19 max triangles 20380 at {
+  value: 20380,
+  level: 104,
+  width: 720,
+  frame: 220,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 104, seed: 516751085 }
+}
+screw low frames 12088 max draws 17 max triangles 12046 at {
+  value: 12046,
+  level: 1,
+  width: 720,
+  frame: 196,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 1, seed: 3970099980 }
+}
+harvest low frames 41806 max draws 18 max triangles 22052 at {
+  value: 22052,
+  level: 17,
+  width: 2277,
+  frame: 2515,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 17, seed: 396106461 }
+}
+bus low frames 7616 max draws 13 max triangles 24550 at {
+  value: 24550,
+  level: 2,
+  width: 720,
+  frame: 232,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+rescue low frames 9636 max draws 17 max triangles 22878 at {
+  value: 22878,
+  level: 8,
+  width: 2277,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 8, seed: 3828768076 }
+}
+tower low frames 5388 max draws 17 max triangles 22154 at {
+  value: 22154,
+  level: 104,
+  width: 2277,
+  frame: 2,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 104, seed: 516751085 }
+}
+home low frames 5418 max draws 9 max triangles 11882 at {
+  value: 11882,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+city low frames 5418 max draws 9 max triangles 6583 at {
+  value: 6583,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+tour low frames 5418 max draws 10 max triangles 17650 at {
+  value: 17650,
+  level: 17,
+  width: 2277,
+  frame: 100,
+  run: 'lobby',
+  address: undefined
+}
+won low frames 5418 max draws 8 max triangles 11378 at {
+  value: 11378,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+lost low frames 5418 max draws 10 max triangles 10876 at {
+  value: 10876,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+gate med frames 18904 max draws 19 max triangles 32316 at {
+  value: 32316,
+  level: 104,
+  width: 720,
+  frame: 222,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 104, seed: 516751085 }
+}
+screw med frames 12088 max draws 27 max triangles 20924 at {
+  value: 20924,
+  level: 104,
+  width: 720,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 104, seed: 516751085 }
+}
+harvest med frames 41806 max draws 18 max triangles 32550 at {
+  value: 32550,
+  level: 2,
+  width: 2277,
+  frame: 2485,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+bus med frames 7616 max draws 13 max triangles 39550 at {
+  value: 39550,
+  level: 2,
+  width: 720,
+  frame: 247,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+rescue med frames 9696 max draws 23 max triangles 30492 at {
+  value: 30492,
+  level: 17,
+  width: 2277,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 17, seed: 396106461 }
+}
+tower med frames 5388 max draws 25 max triangles 34513 at {
+  value: 34513,
+  level: 200,
+  width: 2277,
+  frame: 382,
+  run: 'powers',
+  address: { channel: 'endless', stage: 200, seed: 2260219457 }
+}
+home med frames 5418 max draws 9 max triangles 14796 at {
+  value: 14796,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+city med frames 5418 max draws 9 max triangles 16564 at {
+  value: 16564,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+tour med frames 5418 max draws 11 max triangles 32422 at {
+  value: 32422,
+  level: 17,
+  width: 2277,
+  frame: 100,
+  run: 'lobby',
+  address: undefined
+}
+won med frames 5418 max draws 8 max triangles 14408 at {
+  value: 14408,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+lost med frames 5418 max draws 10 max triangles 12002 at {
+  value: 12002,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+gate high frames 18904 max draws 20 max triangles 41298 at {
+  value: 41298,
+  level: 104,
+  width: 720,
+  frame: 222,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 104, seed: 516751085 }
+}
+screw high frames 12088 max draws 27 max triangles 29072 at {
+  value: 29072,
+  level: 104,
+  width: 720,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 104, seed: 516751085 }
+}
+harvest high frames 41806 max draws 25 max triangles 49760 at {
+  value: 49760,
+  level: 17,
+  width: 2277,
+  frame: 2515,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 17, seed: 396106461 }
+}
+bus high frames 7616 max draws 13 max triangles 59550 at {
+  value: 59550,
+  level: 2,
+  width: 720,
+  frame: 255,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+rescue high frames 9788 max draws 23 max triangles 41797 at {
+  value: 41797,
+  level: 2,
+  width: 2277,
+  frame: 0,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+tower high frames 5388 max draws 25 max triangles 35819 at {
+  value: 35819,
+  level: 2,
+  width: 2277,
+  frame: 2,
+  run: 'pilot',
+  address: { channel: 'endless', stage: 2, seed: 699670602 }
+}
+home high frames 5418 max draws 9 max triangles 28242 at {
+  value: 28242,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+city high frames 5418 max draws 9 max triangles 16564 at {
+  value: 16564,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+tour high frames 5418 max draws 11 max triangles 51824 at {
+  value: 51824,
+  level: 17,
+  width: 2277,
+  frame: 100,
+  run: 'lobby',
+  address: undefined
+}
+won high frames 5418 max draws 8 max triangles 27854 at {
+  value: 27854,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}
+lost high frames 5418 max draws 10 max triangles 25448 at {
+  value: 25448,
+  level: 1,
+  width: 720,
+  frame: 0,
+  run: 'lobby',
+  address: undefined
+}

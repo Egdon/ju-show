@@ -1,0 +1,586 @@
+{
+  "simple-home-1": {
+    "calls": 10,
+    "triangles": 15354,
+    "textures": 1,
+    "geometries": 10,
+    "page": "home",
+    "t": 0
+  },
+  "simple-home-3": {
+    "calls": 10,
+    "triangles": 15354,
+    "textures": 1,
+    "geometries": 10,
+    "page": "home",
+    "t": 0
+  },
+  "simple-home-5": {
+    "calls": 10,
+    "triangles": 15354,
+    "textures": 1,
+    "geometries": 10,
+    "page": "home",
+    "t": 0
+  },
+  "simple-home-6": {
+    "calls": 10,
+    "triangles": 16352,
+    "textures": 1,
+    "geometries": 10,
+    "page": "home",
+    "t": 0
+  },
+  "simple-home-11": {
+    "calls": 10,
+    "triangles": 15552,
+    "textures": 1,
+    "geometries": 10,
+    "page": "home",
+    "t": 0
+  },
+  "simple-home-16": {
+    "calls": 10,
+    "triangles": 16450,
+    "textures": 1,
+    "geometries": 10,
+    "page": "home",
+    "t": 0
+  },
+  "simple-home-26": {
+    "calls": 10,
+    "triangles": 16352,
+    "textures": 1,
+    "geometries": 10,
+    "page": "home",
+    "t": 0
+  },
+  "simple-tour-0": {
+    "calls": 10,
+    "triangles": 14774,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "simple-tour-1": {
+    "calls": 10,
+    "triangles": 15772,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "simple-tour-2": {
+    "calls": 10,
+    "triangles": 14972,
+    "textures": 1,
+    "geometries": 11,
+    "page": "home",
+    "t": 0
+  },
+  "simple-tour-3": {
+    "calls": 10,
+    "triangles": 16010,
+    "textures": 1,
+    "geometries": 12,
+    "page": "home",
+    "t": 0
+  },
+  "simple-tour-lit": {
+    "calls": 10,
+    "triangles": 15870,
+    "textures": 1,
+    "geometries": 12,
+    "page": "home",
+    "t": 0
+  },
+  "simple-city": {
+    "calls": 9,
+    "triangles": 6583,
+    "textures": 1,
+    "geometries": 15,
+    "page": "city",
+    "t": 0
+  },
+  "simple-gate-1-0": {
+    "calls": 13,
+    "triangles": 12034,
+    "textures": 6,
+    "geometries": 18,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.017777777777777778
+  },
+  "simple-gate-1-1": {
+    "calls": 12,
+    "triangles": 13126,
+    "textures": 6,
+    "geometries": 19,
+    "page": "play",
+    "t": 15.921333333333287,
+    "score": 1080,
+    "progress": 0.5307111111111096
+  },
+  "simple-gate-2-0": {
+    "calls": 13,
+    "triangles": 12034,
+    "textures": 6,
+    "geometries": 18,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.013333333333333332
+  },
+  "simple-gate-2-1": {
+    "calls": 16,
+    "triangles": 18156,
+    "textures": 6,
+    "geometries": 21,
+    "page": "play",
+    "t": 21.22666666666688,
+    "score": 2072,
+    "progress": 0.530666666666672
+  },
+  "simple-gate-3-0": {
+    "calls": 13,
+    "triangles": 11622,
+    "textures": 6,
+    "geometries": 19,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 3,
+    "progress": 0.013008130081300813
+  },
+  "simple-gate-3-1": {
+    "calls": 15,
+    "triangles": 17754,
+    "textures": 6,
+    "geometries": 21,
+    "page": "play",
+    "t": 21.76000000000024,
+    "score": 2299,
+    "progress": 0.530731707317079
+  },
+  "simple-gate-4-0": {
+    "calls": 13,
+    "triangles": 11622,
+    "textures": 6,
+    "geometries": 19,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 3,
+    "progress": 0.012698412698412698
+  },
+  "simple-gate-4-1": {
+    "calls": 14,
+    "triangles": 17802,
+    "textures": 6,
+    "geometries": 20,
+    "page": "play",
+    "t": 22.260000000000264,
+    "score": 1384,
+    "progress": 0.5300000000000062
+  },
+  "simple-screw-1-0": {
+    "calls": 13,
+    "triangles": 6108,
+    "textures": 11,
+    "geometries": 25,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-screw-1-1": {
+    "calls": 14,
+    "triangles": 4474,
+    "textures": 11,
+    "geometries": 26,
+    "page": "play",
+    "t": 2.966666666666666,
+    "score": 455,
+    "progress": 0.5555555555555556
+  },
+  "simple-screw-2-0": {
+    "calls": 16,
+    "triangles": 7220,
+    "textures": 11,
+    "geometries": 28,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-screw-2-1": {
+    "calls": 11,
+    "triangles": 3996,
+    "textures": 11,
+    "geometries": 28,
+    "page": "play",
+    "t": 10.925999999999972,
+    "score": 1345,
+    "progress": 0.5370370370370371
+  },
+  "simple-screw-3-0": {
+    "calls": 15,
+    "triangles": 6892,
+    "textures": 11,
+    "geometries": 28,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-screw-3-1": {
+    "calls": 16,
+    "triangles": 4292,
+    "textures": 11,
+    "geometries": 28,
+    "page": "play",
+    "t": 8.189333333333316,
+    "score": 1055,
+    "progress": 0.5476190476190477
+  },
+  "simple-screw-4-0": {
+    "calls": 16,
+    "triangles": 7268,
+    "textures": 11,
+    "geometries": 28,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-screw-4-1": {
+    "calls": 11,
+    "triangles": 3938,
+    "textures": 11,
+    "geometries": 28,
+    "page": "play",
+    "t": 8.95599999999998,
+    "score": 1075,
+    "progress": 0.5333333333333333
+  },
+  "simple-harvest-1-0": {
+    "calls": 9,
+    "triangles": 13099,
+    "textures": 11,
+    "geometries": 32,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-harvest-1-1": {
+    "calls": 15,
+    "triangles": 15541,
+    "textures": 11,
+    "geometries": 38,
+    "page": "play",
+    "t": 21.982666666666912,
+    "score": 485,
+    "progress": 0.5434426229508197
+  },
+  "simple-harvest-2-0": {
+    "calls": 9,
+    "triangles": 13069,
+    "textures": 11,
+    "geometries": 35,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-harvest-2-1": {
+    "calls": 15,
+    "triangles": 16772,
+    "textures": 11,
+    "geometries": 39,
+    "page": "play",
+    "t": 41.49666666666687,
+    "score": 2292,
+    "progress": 0.5353846153846153
+  },
+  "simple-harvest-3-0": {
+    "calls": 9,
+    "triangles": 12825,
+    "textures": 11,
+    "geometries": 35,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-harvest-3-1": {
+    "calls": 15,
+    "triangles": 16432,
+    "textures": 11,
+    "geometries": 39,
+    "page": "play",
+    "t": 48.773999999999795,
+    "score": 2513,
+    "progress": 0.5341496598639456
+  },
+  "simple-harvest-4-0": {
+    "calls": 9,
+    "triangles": 12585,
+    "textures": 11,
+    "geometries": 35,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-harvest-4-1": {
+    "calls": 15,
+    "triangles": 15882,
+    "textures": 11,
+    "geometries": 39,
+    "page": "play",
+    "t": 49.25266666666643,
+    "score": 2584,
+    "progress": 0.5328879310344828
+  },
+  "simple-bus-1-0": {
+    "calls": 10,
+    "triangles": 22952,
+    "textures": 16,
+    "geometries": 43,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-bus-1-1": {
+    "calls": 8,
+    "triangles": 13420,
+    "textures": 16,
+    "geometries": 43,
+    "page": "play",
+    "t": 4.987999999999992,
+    "score": 26,
+    "progress": 0.5416666666666666
+  },
+  "simple-bus-2-0": {
+    "calls": 13,
+    "triangles": 24508,
+    "textures": 16,
+    "geometries": 46,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-bus-2-1": {
+    "calls": 11,
+    "triangles": 24370,
+    "textures": 16,
+    "geometries": 46,
+    "page": "play",
+    "t": 7.923999999999984,
+    "score": 128,
+    "progress": 0.5333333333333333
+  },
+  "simple-bus-3-0": {
+    "calls": 13,
+    "triangles": 24544,
+    "textures": 16,
+    "geometries": 46,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-bus-3-1": {
+    "calls": 11,
+    "triangles": 24328,
+    "textures": 16,
+    "geometries": 46,
+    "page": "play",
+    "t": 6.302666666666656,
+    "score": 96,
+    "progress": 0.5333333333333333
+  },
+  "simple-bus-4-0": {
+    "calls": 12,
+    "triangles": 24490,
+    "textures": 16,
+    "geometries": 45,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-bus-4-1": {
+    "calls": 12,
+    "triangles": 24396,
+    "textures": 16,
+    "geometries": 45,
+    "page": "play",
+    "t": 5.591999999999991,
+    "score": 83,
+    "progress": 0.532051282051282
+  },
+  "simple-rescue-1-0": {
+    "calls": 15,
+    "triangles": 21625,
+    "textures": 17,
+    "geometries": 58,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-rescue-1-1": {
+    "calls": 13,
+    "triangles": 19137,
+    "textures": 17,
+    "geometries": 59,
+    "page": "play",
+    "t": 10.557999999999973,
+    "score": 0,
+    "progress": 0.5368421052631579
+  },
+  "simple-rescue-2-0": {
+    "calls": 16,
+    "triangles": 22179,
+    "textures": 17,
+    "geometries": 61,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-rescue-2-1": {
+    "calls": 11,
+    "triangles": 19602,
+    "textures": 17,
+    "geometries": 61,
+    "page": "play",
+    "t": 15.696666666666621,
+    "score": 0,
+    "progress": 0.5692307692307692
+  },
+  "simple-rescue-3-0": {
+    "calls": 16,
+    "triangles": 21835,
+    "textures": 17,
+    "geometries": 61,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-rescue-3-1": {
+    "calls": 12,
+    "triangles": 19255,
+    "textures": 17,
+    "geometries": 61,
+    "page": "play",
+    "t": 11.854666666666635,
+    "score": 0,
+    "progress": 0.5384615384615384
+  },
+  "simple-rescue-4-0": {
+    "calls": 17,
+    "triangles": 22010,
+    "textures": 17,
+    "geometries": 61,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "simple-rescue-4-1": {
+    "calls": 13,
+    "triangles": 19860,
+    "textures": 17,
+    "geometries": 61,
+    "page": "play",
+    "t": 11.093333333333305,
+    "score": 0,
+    "progress": 0.5499999999999999
+  },
+  "simple-tower-1-0": {
+    "calls": 16,
+    "triangles": 16877,
+    "textures": 17,
+    "geometries": 74,
+    "page": "play",
+    "t": 0,
+    "score": 5,
+    "progress": 0
+  },
+  "simple-tower-1-1": {
+    "calls": 15,
+    "triangles": 17009,
+    "textures": 17,
+    "geometries": 75,
+    "page": "play",
+    "t": 1.7753333333333357,
+    "score": 16,
+    "progress": 0.5448000000000001
+  },
+  "simple-tower-2-0": {
+    "calls": 17,
+    "triangles": 19541,
+    "textures": 17,
+    "geometries": 75,
+    "page": "play",
+    "t": 0,
+    "score": 8,
+    "progress": 0
+  },
+  "simple-tower-2-1": {
+    "calls": 14,
+    "triangles": 18567,
+    "textures": 17,
+    "geometries": 75,
+    "page": "play",
+    "t": 5.682666666666657,
+    "score": 1952,
+    "progress": 0.6089639210347175
+  },
+  "simple-tower-3-0": {
+    "calls": 17,
+    "triangles": 17987,
+    "textures": 17,
+    "geometries": 75,
+    "page": "play",
+    "t": 0,
+    "score": 9,
+    "progress": 0
+  },
+  "simple-tower-3-1": {
+    "calls": 15,
+    "triangles": 17542,
+    "textures": 17,
+    "geometries": 75,
+    "page": "play",
+    "t": 3.5666666666666638,
+    "score": 173,
+    "progress": 0.5609281767955802
+  },
+  "simple-tower-4-0": {
+    "calls": 17,
+    "triangles": 17811,
+    "textures": 17,
+    "geometries": 75,
+    "page": "play",
+    "t": 0,
+    "score": 9,
+    "progress": 0
+  },
+  "simple-tower-4-1": {
+    "calls": 15,
+    "triangles": 17410,
+    "textures": 17,
+    "geometries": 75,
+    "page": "play",
+    "t": 2.861333333333333,
+    "score": 213,
+    "progress": 0.5665866420437058
+  }
+}

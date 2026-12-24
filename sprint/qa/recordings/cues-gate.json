@@ -1,0 +1,6067 @@
+{
+  "tag": "gate",
+  "count": 899,
+  "fps": 30,
+  "cues": [
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 0,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 0,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 0.9947291105054319,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 133.33333333333334,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 0.9973854134744033,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 266.6666666666667,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0000848406460137,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 399.99999999999994,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0040976652735845,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 533.3333333333334,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 0.9910108725726604,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 666.6666666666666,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 0.9973903670860454,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 799.9999999999999,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.005495259249583,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 899.9999999999999,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 933.3333333333333,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0011237714113668,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.3573588425518813
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1066.6666666666667,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 0.9903298647142946,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7176257029307351
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 1200.0000000000005,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.0139246039791032,
+          "gain": 0.9333706428666342
+        }
+      ],
+      "duck": true,
+      "pan": -0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1200.0000000000005,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0384475553641097,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -0.7199860097186341
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1366.6666666666677,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0418138039484621,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": 0.7065571820697828
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1466.6666666666679,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0467386731831356,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7197278916698744
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1566.666666666668,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0347015183884651,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7199944920072779
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 1600.0000000000016,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0442737824274138,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": 0.8
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 1700.000000000002,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0905077326652577,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": 0.8,
+      "delay": 0
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 1700.000000000002,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1387886347566916,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": 0.8,
+      "delay": 24
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1700.000000000002,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0496169192390516,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 1766.6666666666688,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.189207115002721,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": 0.8,
+      "delay": 0
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 1766.6666666666688,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.8
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1833.3333333333358,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0472177418880164,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 1933.333333333336,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0365375100588425,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2033.333333333336,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0436520544346422,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2166.666666666669,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0406291822576896,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2266.6666666666683,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0343188401311636,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2366.666666666668,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0320906845433637,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2500.000000000001,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0314109020028264,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2600.0000000000005,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0363776139589027,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2700,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0325963019020856,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2833.333333333333,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0441449283948168,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 2933.3333333333326,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0416577419172972,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3033.333333333332,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0375862486520782,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3166.666666666665,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.035258959941566,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3266.6666666666647,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.04501809458714,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3366.6666666666647,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0486140183079988,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3499.9999999999973,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0335454811202363,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 3566.666666666664,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3599.999999999997,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0366830206476152,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3699.999999999997,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.049664831138216,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3833.3333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0377716983761638,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 3933.333333333329,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0409609435731546,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4033.333333333329,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.039322464466095,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 4066.666666666662,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4166.6666666666615,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.049886786187999,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4266.6666666666615,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0475009384099394,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4366.666666666661,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0442281638504938,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 4399.9999999999945,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.2599210498948732,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4499.999999999994,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0491546025313436,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4599.999999999994,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0494998443266377,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4699.999999999993,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0330991560500116,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 4766.66666666666,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4983070768766815,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4833.333333333326,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0374455048749223,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 4933.333333333326,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0437232895568014,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5033.333333333325,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0332708941726014,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 5133.333333333325,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5166.666666666658,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0398440088052303,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5266.666666666658,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0334778853552415,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5366.666666666657,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0418422929756344,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 5466.666666666657,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5499.99999999999,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0474366272008047,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5599.99999999999,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0366127788182349,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5699.999999999989,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0303837817395107,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5833.333333333322,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0490213183313608,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 5833.333333333322,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.244924096618746,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 5933.333333333322,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0346168678207324,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.030878016452233693
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6033.333333333322,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0466306638810785,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.0006580921188989781
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6166.666666666654,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0305180114181713,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 3.873592764547935e-06
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6266.666666666654,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0376771909184754,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6366.666666666654,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0309349347045647,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 6499.999999999986,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 0.9845523735042662,
+          "gain": 0.9031019563319967
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6499.999999999986,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0461926936730743,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6599.999999999986,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.038157533365302,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -0.6891219835477662
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6699.999999999986,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0329462384153159,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7193419078811009
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6833.3333333333185,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.042219612901099,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7199961264072353
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 6933.3333333333185,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.0294278065674007,
+          "gain": 1.127197663577668
+        }
+      ],
+      "duck": true,
+      "pan": -0.82
+    },
+    {
+      "id": "cat_smirk_heh",
+      "priority": 0,
+      "at": 6933.3333333333185,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_smirk_heh",
+          "rate": 1,
+          "gain": 0.73
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 6933.3333333333185,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0702232083585115,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7033.3333333333185,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.070614310526289,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": 0.539007662509134
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7099.9999999999845,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0899501307308674,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": 0.706557051465177
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7199.9999999999845,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0860761564923451,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7197278890261876
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7266.666666666651,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0791067800763996,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7199797893443035
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7333.333333333317,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0778280282439665,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7199984988822834
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7399.999999999984,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.083434147629887,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7466.66666666665,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0893049968918787,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7566.66666666665,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0846728135924788,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7633.333333333316,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.079766379953362,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7699.999999999983,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0783132294192912,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7766.666666666649,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0729205048410222,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7833.333333333315,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0880418619234116,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7933.333333333315,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0849394259648397,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 7999.999999999981,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0827254843525589,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8066.666666666649,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0815633024787532,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8133.333333333315,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0807798058446498,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8233.333333333314,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0710449249530212,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8299.999999999982,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.078428786918521,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8366.666666666648,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0812669105036186,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8433.333333333314,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.088927394906059,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8499.99999999998,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0767273671599105,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8599.99999999998,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0855432094819844,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8666.666666666646,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.075484359501861,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8733.333333333312,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.088221194697544,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8799.99999999998,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.08882528884802,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8899.999999999978,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.078641110174358,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 8966.666666666646,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0786343325255439,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9033.333333333312,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0770684403646738,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9099.999999999978,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.070419368003495,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9166.666666666644,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0832473770342768,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9266.666666666644,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0849793389206752,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9333.33333333331,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0788382963743062,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9399.999999999978,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.079993801289238,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9466.666666666644,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0868123283982278,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9566.666666666644,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0756484194053337,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9633.33333333331,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0700320225302131,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9699.999999999976,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0770234622480348,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9766.666666666642,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0832197695411743,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9833.333333333308,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0716168823977934,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 9899.999999999976,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9933.333333333308,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0758945462387055,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.5198790481709465
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 9999.999999999975,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0742993407556787,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.33967650147815953
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10066.666666666642,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.074892705567181,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.31907794059187505
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10133.333333333308,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0854555715946481,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.3170121819033106
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 10233.333333333308,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.0001497051212938,
+          "gain": 1.0323538514109298
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10233.333333333308,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.08155921055004,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": 0.3168056003004954
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10299.999999999975,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0896621647989377,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -0.5545083595320671
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10366.66666666664,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.079583311295137,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -0.7131719694062034
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10433.333333333307,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0759548970544712,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7393157183514611
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10499.999999999973,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.089740952923894,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7371946212889108
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 10533.333333333307,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0442737824274138,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": -0.8608302917290964,
+      "delay": 0
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 10599.999999999973,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0905077326652577,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": -0.8722510990756058,
+      "delay": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10599.999999999973,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0843870039982721,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7209382271344089
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 10666.666666666639,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1387886347566916,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": -0.8807914831034988,
+      "delay": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10666.666666666639,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.082551583359018,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7200989084323811
+    },
+    {
+      "id": "seal_tick",
+      "priority": 1,
+      "at": 10733.333333333307,
+      "mergeMs": 0,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.189207115002721,
+          "gain": 0.38
+        }
+      ],
+      "duck": false,
+      "pan": -0.8861109656523232,
+      "delay": 0
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 10733.333333333307,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": -0.8861109656523232
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10733.333333333307,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0790120288403706,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7200095167759487
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10833.333333333305,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0820268771238626,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7643703377437132
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10899.999999999973,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0723659566929564,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7759464829877573
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 10999.99999999997,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0887857026886196,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7775461591267792
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11066.666666666639,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.086489133820869,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.777594992384341
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11133.333333333305,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.070194541476667,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7765162912517874
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11199.99999999997,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.073872808474116,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7681792151556046
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11266.666666666637,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.081246737437323,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7553472861165549
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11366.666666666637,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0703542190836743,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.733041095963497
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11433.333333333303,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.081241612341255,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7173609158333951
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11499.999999999969,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.079503686851822,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7017846441801663
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11566.666666666637,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.079078388204798,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6869344429059702
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11666.666666666635,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0788479510182516,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6673020323931093
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11733.333333333303,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.070390014499426,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.656736510126557
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11799.999999999969,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.083606016333215,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6486931035401267
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11866.666666666635,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.08905840405263,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.643492477891841
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 11933.333333333301,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.084727063518949,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6413419657164142
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12033.333333333301,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0801252377964556,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6440125545538881
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12099.999999999967,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0861645047506319,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6495681645191926
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12166.666666666633,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0769914047699423,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6579501887479292
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12233.333333333301,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0827460474381223,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6688083424203736
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12333.3333333333,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0893333000317216,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.6887644917935553
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12399.999999999967,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.075956660839729,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7037409342106881
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12466.666666666633,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.085605609389022,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7193655749404365
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 12499.999999999965,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": -0.846314194031529
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12533.3333333333,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0816896212892608,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.724529828018032
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12599.999999999965,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.081597866099328,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7207167774019193
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12699.999999999965,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.072790343067609,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7200260568802704
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12766.666666666631,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0705159709509462,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.7200025071420655
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12833.333333333298,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0812684832001105,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.720000228684366
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12899.999999999965,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.08672002337873,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 12999.999999999964,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0716358397109436,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13066.666666666631,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0708162175212057,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 13066.666666666631,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.122462048309373,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": -0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13133.333333333298,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0891908441158011,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13199.999999999964,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.07452321337536,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13266.66666666663,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0764649801841006,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13366.66666666663,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0758622994553297,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13433.333333333296,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.07872224225197,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 13433.333333333296,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.2599210498948732,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": -0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13499.999999999962,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0850058196112515,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13566.66666666663,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0766097776172683,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13633.333333333296,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.074809742914513,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13733.333333333296,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0720461387978868,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13799.999999999962,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0839039117656648,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 13799.999999999962,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.4983070768766815,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": -0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13866.666666666628,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.08345310268458,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 13899.999999999962,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.0023370481561868,
+          "gain": 0.9963840555817588
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 13933.333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.077726646065712,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14033.333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0702638886822389,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14099.99999999996,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0840301629249007,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 14133.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1.681792830507429,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": -0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14166.666666666628,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0716639297129587,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.005282314896237317
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14233.333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0873268219269814,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.6582439670955325
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14299.99999999996,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0829893678566442,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7152514058614703
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14399.99999999996,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0822529399674385,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7198989681052966
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14466.666666666626,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.079620660156943,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7199922528144707
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14533.333333333292,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0840690948441625,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.7199994065265749
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14599.999999999958,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.074816838982515,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14699.999999999958,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0836287302989513,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14766.666666666624,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0770222213165834,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14833.333333333292,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0776583455316724,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14899.999999999958,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0823174661910162,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 14966.666666666624,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.085132960593328,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15066.666666666624,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0859529685461895,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15133.33333333329,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0896907053142786,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15199.999999999956,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0859846090478824,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15266.666666666622,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0760967856738717,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15366.666666666622,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0868951606424526,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15433.333333333288,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0719897377677263,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15499.999999999956,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0829791838815437,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15566.666666666622,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.070771785778925,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15633.333333333288,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0714450242975728,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15733.333333333288,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0737902766093612,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15799.999999999955,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0848945563612507,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15866.66666666662,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0761485700774938,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 15933.333333333287,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0833295998023824,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16033.333333333288,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.0868324198387564,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.72
+    },
+    {
+      "id": "gate_pass_chord",
+      "priority": 1,
+      "at": 16066.666666666624,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_pass_chord",
+          "rate": 1,
+          "gain": 0.7
+        },
+        {
+          "id": "combo_chime_c5",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0.82
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16099.999999999958,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1183534653251992,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.3626411574481188
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16199.999999999964,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.126591786434874,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.008563620756626197
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16299.999999999969,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1180368679994719,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.00018235451121201033
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16366.666666666639,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.122428180128336,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 1.3990281365738405e-05
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16466.666666666642,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1112494778586552,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 2.967367123726145e-07
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16566.66666666665,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1218540374282748,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16666.666666666653,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1163716584863141,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 16699.99999999999,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 0.9978164573200047,
+          "gain": 0.9008922559159779
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16766.666666666657,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1100312026124448,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16866.666666666664,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1122498390683906,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 16966.666666666668,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.128096672035754,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17066.666666666675,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1177416724292562,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17133.333333333343,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1220216670352967,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17233.33333333335,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1200432864623144,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17333.333333333354,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1161200433783234,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17433.333333333358,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.11992566307541,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17533.333333333365,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.129051956003532,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17633.33333333337,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1117881382489578,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17733.333333333372,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1155402057617905,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17833.33333333338,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1257170034153388,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 17900.000000000047,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1198312760982663,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18000.000000000055,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1195688260765748,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18100.00000000006,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1249464698322118,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18200.000000000062,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1274188216915355,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18300.00000000007,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1188974624406547,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18400.000000000073,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1233903901139275,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "cat_panic_yowl",
+      "priority": 0,
+      "at": 18500.000000000076,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_panic_yowl",
+          "rate": 1,
+          "gain": 0.75
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18500.000000000076,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1138257445022466,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18600.000000000084,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.122088961112313,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18700.000000000087,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.112716832207516,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18766.66666666676,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1298515747534112,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 18833.333333333427,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.052,
+          "gain": 0.5731428571428572,
+          "cutoff": 1100.6182873230812
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18866.666666666762,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1171877810917796,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 18966.66666666677,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1160431536799298,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19066.666666666773,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1151004443969579,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19166.666666666777,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1119312055641786,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19266.666666666784,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.114663073718548,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19366.666666666788,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1175027252687142,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 19433.33333333346,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.052,
+          "gain": 0.5731428571428572,
+          "cutoff": 1100.6182873230812
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19466.66666666679,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1284992658440025,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19533.333333333463,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1252003474952654,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19633.333333333467,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1131359159387648,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19733.333333333474,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1251993319531903,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19833.333333333478,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.122740743486211,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.49913165542038945
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 19966.666666666817,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.120772744328715,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -0.5869762777159164
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 20100.000000000156,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 0.9848755681887269,
+          "gain": 1.0826681615986702
+        }
+      ],
+      "duck": true,
+      "pan": -0.67
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 20566.666666666846,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.117769282879308,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -3.248536076855955e-07
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 20666.666666666853,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1203060393827038,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 20733.33333333352,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1149248541705312,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 20833.33333333353,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.11760956262704,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 20933.333333333532,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.121953132962808,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 21000.000000000204,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.052,
+          "gain": 0.5731428571428572,
+          "cutoff": 1100.6182873230812
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21033.333333333536,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1233662774646656,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21133.333333333543,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.117718231752515,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21233.333333333547,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1244292142195629,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21333.333333333554,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1225201770756394,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21433.333333333558,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1224681880744176,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21500.000000000226,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1254759291000664,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21600.000000000233,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1256066475203261,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 21600.000000000233,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.052,
+          "gain": 0.5731428571428572,
+          "cutoff": 1100.6182873230812
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21700.000000000236,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1296851302217694,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21800.000000000244,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1261037498572843,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 21900.000000000247,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.128952555321157,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 22466.66666666694,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1168673082767056,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 22566.666666666948,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.121030642585829,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "cat_angry_hiss",
+      "priority": 0,
+      "at": 22600.000000000284,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_angry_hiss",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 22600.000000000284,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.052,
+          "gain": 0.5731428571428572,
+          "cutoff": 1100.6182873230812
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 22666.66666666695,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1150715363072232,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 22733.333333333623,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1136931400559844,
+          "gain": 0.49799999999999994
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 22833.333333333627,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1186730466550217,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 22933.33333333363,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.117704809298739,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 23033.333333333638,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1224193427199498,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 23133.33333333364,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1211622838675976,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 23200.000000000313,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.052,
+          "gain": 0.5731428571428572,
+          "cutoff": 1100.6182873230812
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 23233.33333333365,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1152760723186659,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 23333.333333333652,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1289975864533337,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 23433.333333333656,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1123125943960623,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.2930342508925425
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 23533.333333333663,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1259084648825228,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.5727185082109167
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 23666.666666667003,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1122299407562242,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 0.5899627799443832
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 23733.33333333367,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.6696797083400687,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 23766.666666667006,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.0342930668499322,
+          "gain": 0.9746444555458196
+        }
+      ],
+      "duck": true,
+      "pan": 0.67
+    },
+    {
+      "id": "powerup_epic_drop",
+      "priority": 0,
+      "at": 23866.666666667013,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "powerup_epic_drop",
+          "rate": 1,
+          "gain": 0.75
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 24233.333333333696,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1128260016813876,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": 3.248669593896084e-07
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 24300.000000000367,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1251700708596037,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 24400.00000000037,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1169189411122353,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 24466.666666667043,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.125176202734001,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "rescue_heartbeat",
+      "priority": 1,
+      "at": 24500.00000000038,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "rescue_heartbeat",
+          "rate": 1.052,
+          "gain": 0.5731428571428572,
+          "cutoff": 1100.6182873230812
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 24533.33333333371,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1235771724395456,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "gate_shoot_pop",
+      "priority": 3,
+      "at": 24600.000000000382,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_shoot_pop",
+          "rate": 1.1176762937521563,
+          "gain": 0.83
+        }
+      ],
+      "duck": false,
+      "pan": -1.436334197647187e-16
+    },
+    {
+      "id": "coin_shower_burst",
+      "priority": 0,
+      "at": 24633.333333333718,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_shower_burst",
+          "rate": 0.9878958362620324,
+          "gain": 1.006457724829301
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 25233.333333333747,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.0311849515885114,
+          "gain": 0.8834451628905233
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 25900.000000000447,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.018632384436205,
+          "gain": 0.9816859282681709
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 26600.00000000048,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 1.0361156755127012,
+          "gain": 0.9163628866658103
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "gate_crate_smash",
+      "priority": 0,
+      "at": 27266.66666666718,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "gate_crate_smash",
+          "rate": 0.9832154495175928,
+          "gain": 1.055985809457469
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "coin_shower_burst",
+      "priority": 0,
+      "at": 27266.66666666718,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_shower_burst",
+          "rate": 1.047867705486715,
+          "gain": 0.9408946411087489
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "win_emperor_3hit",
+      "priority": 0,
+      "at": 27966.666666667217,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "win_emperor_3hit",
+          "rate": 1,
+          "gain": 0.9
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 28233.333333333896,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 28400.00000000057,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.8284271247461903,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 28566.666666667246,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.563594872561357,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_shower_burst",
+      "priority": 0,
+      "at": 28566.666666667246,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_shower_burst",
+          "rate": 1.033343072468415,
+          "gain": 0.9032568257951022
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 28700.000000000586,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0392592260318434,
+          "gain": 0.9863870389183116
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 28733.33333333392,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.8840598114318242
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 28800.00000000059,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.9022260263746121
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 28900.000000000597,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1665290395761165,
+          "gain": 0.8205714398278366
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 28966.666666667265,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.9672931562427401
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 29033.333333333936,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.9796011176006377
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 29100.000000000604,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.3093845751749735,
+          "gain": 0.9974748048101464
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 29166.666666667275,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 0.8960732041018864
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 29233.333333333947,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.867133084171045
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 29300.000000000615,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4697344922755988,
+          "gain": 0.9620892123872709
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 29366.666666667286,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5274351309146432,
+          "gain": 0.8161851479859638
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    }
+  ],
+  "notes": [
+    {
+      "id": "bgm_action_rush",
+      "speed": 1,
+      "t": 0,
+      "paused": false
+    },
+    {
+      "id": "bgm_action_rush",
+      "speed": 1.07,
+      "t": 21.933333333333582,
+      "paused": false
+    },
+    {
+      "id": "bgm_action_rush",
+      "speed": 1,
+      "t": 27.966666666667216,
+      "paused": false
+    }
+  ],
+  "stats": {
+    "gate-0000": {
+      "calls": 12,
+      "triangles": 12282,
+      "textures": 17,
+      "geometries": 102,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 0.03333333333333333,
+      "score": 2,
+      "progress": 0.0011111111111111111,
+      "warning": false,
+      "cats": 2,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0030": {
+      "calls": 15,
+      "triangles": 16912,
+      "textures": 17,
+      "geometries": 105,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 1.0333333333333332,
+      "score": 15,
+      "progress": 0.03444444444444444,
+      "warning": false,
+      "cats": 7,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.052000000000000005,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0060": {
+      "calls": 14,
+      "triangles": 17702,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 1.9773333333333363,
+      "score": 15,
+      "progress": 0.06591111111111121,
+      "warning": false,
+      "cats": 7,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.098,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0090": {
+      "calls": 11,
+      "triangles": 17124,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 2.9773333333333327,
+      "score": 15,
+      "progress": 0.09924444444444443,
+      "warning": false,
+      "cats": 7,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.098,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0120": {
+      "calls": 15,
+      "triangles": 35120,
+      "textures": 17,
+      "geometries": 107,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 3.977333333333329,
+      "score": 37,
+      "progress": 0.13257777777777763,
+      "warning": false,
+      "cats": 18,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.15000000000000002,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0150": {
+      "calls": 17,
+      "triangles": 37006,
+      "textures": 17,
+      "geometries": 108,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 4.977333333333326,
+      "score": 82,
+      "progress": 0.16591111111111087,
+      "warning": false,
+      "cats": 44,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.306,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0180": {
+      "calls": 18,
+      "triangles": 35282,
+      "textures": 17,
+      "geometries": 108,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 5.9773333333333225,
+      "score": 236,
+      "progress": 0.19924444444444409,
+      "warning": false,
+      "cats": 182,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.494,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0210": {
+      "calls": 17,
+      "triangles": 25182,
+      "textures": 17,
+      "geometries": 108,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 6.949333333333319,
+      "score": 303,
+      "progress": 0.231644444444444,
+      "warning": false,
+      "cats": 182,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.652,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0240": {
+      "calls": 15,
+      "triangles": 35828,
+      "textures": 17,
+      "geometries": 109,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 7.949333333333316,
+      "score": 303,
+      "progress": 0.2649777777777772,
+      "warning": false,
+      "cats": 182,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.652,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0270": {
+      "calls": 15,
+      "triangles": 36306,
+      "textures": 17,
+      "geometries": 109,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 8.949333333333312,
+      "score": 303,
+      "progress": 0.2983111111111104,
+      "warning": false,
+      "cats": 182,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.652,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0300": {
+      "calls": 17,
+      "triangles": 33268,
+      "textures": 17,
+      "geometries": 109,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 9.949333333333309,
+      "score": 321,
+      "progress": 0.33164444444444363,
+      "warning": false,
+      "cats": 182,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.9000000000000001,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0330": {
+      "calls": 15,
+      "triangles": 24424,
+      "textures": 17,
+      "geometries": 109,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 10.921333333333305,
+      "score": 369,
+      "progress": 0.3640444444444435,
+      "warning": false,
+      "cats": 182,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.9960000000000001,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0360": {
+      "calls": 14,
+      "triangles": 33814,
+      "textures": 17,
+      "geometries": 110,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 11.921333333333301,
+      "score": 369,
+      "progress": 0.3973777777777767,
+      "warning": false,
+      "cats": 182,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 0.9960000000000001,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0390": {
+      "calls": 16,
+      "triangles": 34022,
+      "textures": 17,
+      "geometries": 110,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 12.921333333333298,
+      "score": 407,
+      "progress": 0.43071111111110993,
+      "warning": false,
+      "cats": 201,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0420": {
+      "calls": 17,
+      "triangles": 25328,
+      "textures": 17,
+      "geometries": 110,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 13.921333333333294,
+      "score": 668,
+      "progress": 0.46404444444444315,
+      "warning": false,
+      "cats": 410,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0450": {
+      "calls": 14,
+      "triangles": 24134,
+      "textures": 17,
+      "geometries": 110,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 14.92133333333329,
+      "score": 1080,
+      "progress": 0.49737777777777636,
+      "warning": false,
+      "cats": 820,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0480": {
+      "calls": 13,
+      "triangles": 24114,
+      "textures": 17,
+      "geometries": 110,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 15.921333333333287,
+      "score": 1080,
+      "progress": 0.5307111111111096,
+      "warning": false,
+      "cats": 820,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0510": {
+      "calls": 15,
+      "triangles": 24816,
+      "textures": 17,
+      "geometries": 111,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 16.921333333333333,
+      "score": 1113,
+      "progress": 0.5640444444444445,
+      "warning": false,
+      "cats": 820,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0540": {
+      "calls": 14,
+      "triangles": 26548,
+      "textures": 17,
+      "geometries": 111,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 17.921333333333383,
+      "score": 1113,
+      "progress": 0.5973777777777795,
+      "warning": false,
+      "cats": 820,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "road",
+      "danger": 0
+    },
+    "gate-0570": {
+      "calls": 14,
+      "triangles": 26614,
+      "textures": 17,
+      "geometries": 111,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 18.921333333333433,
+      "score": 1113,
+      "progress": 0.6307111111111144,
+      "warning": true,
+      "cats": 820,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "boss",
+      "danger": 0.78
+    },
+    "gate-0600": {
+      "calls": 14,
+      "triangles": 26600,
+      "textures": 17,
+      "geometries": 111,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 19.921333333333482,
+      "score": 1113,
+      "progress": 0.6620444444444493,
+      "warning": true,
+      "cats": 820,
+      "cores": [
+        106,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "boss",
+      "danger": 0
+    },
+    "gate-0630": {
+      "calls": 15,
+      "triangles": 26624,
+      "textures": 17,
+      "geometries": 111,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 20.86633333333353,
+      "score": 1113,
+      "progress": 0.6815044444444502,
+      "warning": true,
+      "cats": 820,
+      "cores": [
+        0,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "boss",
+      "danger": 0.78
+    },
+    "gate-0660": {
+      "calls": 15,
+      "triangles": 26588,
+      "textures": 17,
+      "geometries": 111,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 21.86633333333358,
+      "score": 1113,
+      "progress": 0.712615555555563,
+      "warning": false,
+      "cats": 820,
+      "cores": [
+        0,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "boss",
+      "danger": 0
+    },
+    "gate-0690": {
+      "calls": 15,
+      "triangles": 26626,
+      "textures": 17,
+      "geometries": 111,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 22.86633333333363,
+      "score": 1113,
+      "progress": 0.7341711111111195,
+      "warning": true,
+      "cats": 820,
+      "cores": [
+        0,
+        106
+      ],
+      "wave": 1,
+      "charge": 1,
+      "phase": "boss",
+      "danger": 0.78
+    },
+    "gate-0720": {
+      "calls": 16,
+      "triangles": 27718,
+      "textures": 17,
+      "geometries": 112,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 23.811333333333675,
+      "score": 1128,
+      "progress": 0.7576866666666763,
+      "warning": false,
+      "cats": 820,
+      "cores": [
+        0,
+        0
+      ],
+      "wave": 1,
+      "charge": 0,
+      "phase": "boss",
+      "danger": 0.18612000000005724
+    },
+    "gate-0750": {
+      "calls": 14,
+      "triangles": 30542,
+      "textures": 17,
+      "geometries": 112,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 24.811333333333724,
+      "score": 1291,
+      "progress": 0.9055555555555562,
+      "warning": false,
+      "cats": 820,
+      "cores": [
+        0,
+        0
+      ],
+      "wave": 1,
+      "charge": 0,
+      "phase": "bonus",
+      "danger": 0
+    },
+    "gate-0780": {
+      "calls": 14,
+      "triangles": 28356,
+      "textures": 17,
+      "geometries": 112,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 25.75533333333377,
+      "score": 3765,
+      "progress": 0.9370222222222243,
+      "warning": false,
+      "cats": 784,
+      "cores": [
+        0,
+        0
+      ],
+      "wave": 1,
+      "charge": 0,
+      "phase": "bonus",
+      "danger": 0
+    },
+    "gate-0810": {
+      "calls": 14,
+      "triangles": 26840,
+      "textures": 17,
+      "geometries": 112,
+      "page": "play",
+      "stage": 1,
+      "mode": "gate",
+      "t": 26.727333333333817,
+      "score": 6095,
+      "progress": 0.969422222222226,
+      "warning": false,
+      "cats": 748,
+      "cores": [
+        0,
+        0
+      ],
+      "wave": 1,
+      "charge": 0,
+      "phase": "bonus",
+      "danger": 0
+    },
+    "gate-0840": {
+      "calls": 8,
+      "triangles": 27854,
+      "textures": 17,
+      "geometries": 106,
+      "page": "won",
+      "stage": 1,
+      "mode": "gate",
+      "t": 27.66600000000053,
+      "score": 11440,
+      "progress": 1,
+      "warning": false,
+      "cats": 673,
+      "cores": [
+        0,
+        0
+      ],
+      "wave": 1,
+      "charge": 0,
+      "phase": "bonus",
+      "danger": 0
+    },
+    "gate-0870": {
+      "calls": 8,
+      "triangles": 27854,
+      "textures": 17,
+      "geometries": 106,
+      "page": "won",
+      "stage": 1,
+      "mode": "gate",
+      "t": 27.66600000000053,
+      "score": 11440,
+      "progress": 1,
+      "warning": false,
+      "cats": 673,
+      "cores": [
+        0,
+        0
+      ],
+      "wave": 1,
+      "charge": 0,
+      "phase": "bonus",
+      "danger": 0
+    },
+    "events": {
+      "1-glass": 27,
+      "1-linked": 36,
+      "1-red": 53,
+      "1-preview": 107,
+      "1-formation": 122,
+      "1-guard": 122,
+      "1-impact": 159,
+      "1-warning": 565,
+      "pressure": 565,
+      "1-dodge": 595,
+      "1-core": 603,
+      "1-enraged": 658,
+      "1-counter": 712,
+      "1-both-cores": 713,
+      "1-ult": 716,
+      "1-walls": 739,
+      "1-x10": 818,
+      "won": 839
+    }
+  },
+  "musicGain": 0.65,
+  "duckGain": 0.28,
+  "mix": {
+    "source": "OfflineAudioContext",
+    "sampleRate": 44100,
+    "channels": 2,
+    "samples": 1321530,
+    "peak": 0.8699232339859009,
+    "clipped": 0,
+    "stereoDifference": 0.02867124606560601,
+    "panners": 9,
+    "limiter": 0.8912509381337456,
+    "attack": 0.0010000000474974513,
+    "peakVoices": 6,
+    "accepted": 343,
+    "dropped": 0,
+    "ducks": [
+      0,
+      1.2000000000000004,
+      6.499999999999987,
+      6.9333333333333185,
+      10.233333333333308,
+      13.899999999999961,
+      16.69999999999999,
+      18.500000000000078,
+      20.100000000000158,
+      22.600000000000282,
+      23.766666666667007,
+      24.633333333333717,
+      25.233333333333746,
+      25.900000000000446,
+      26.60000000000048,
+      27.26666666666718,
+      27.966666666667216,
+      28.566666666667246
+    ],
+    "duckTime": 0.171,
+    "active": 1321530,
+    "attenuated": 135738,
+    "duckFraction": 0.10271276474994892,
+    "gaps": [],
+    "sfxGain": 0.85
+  }
+}

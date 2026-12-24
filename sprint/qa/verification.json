@@ -1,0 +1,162 @@
+{
+  "version": "3.0.0",
+  "node": "v22.23.4",
+  "sourceTests": 313,
+  "packageTests": 31,
+  "failures": 0,
+  "freeLevels": 1200,
+  "campaign": 200,
+  "daily": 366,
+  "scenes": 2400,
+  "sceneSamples": 76922,
+  "sample": {
+    "runs": 594,
+    "frames": 367796,
+    "sha256": "37e68441d2c522e49e004bd322a8e008fc8a4b77bc6e8f8422992bc2dc3eb46b"
+  },
+  "expanded": {
+    "runs": 16632,
+    "frames": 12604560,
+    "sha256": "463bfc72cf8b6974d9ee3ed452e9d8619fe01a3151fda146ca781622fc74ec2f"
+  },
+  "webglSwitches": 36,
+  "webglFrames": 1116,
+  "webglPeak": 30672935,
+  "movies": 10,
+  "stills": {
+    "四季大厅.jpg": "68246e527476aa2338e75c475e3228dcbe877abfe142080f8bcdc327ea7c7d94",
+    "大厅与结算.jpg": "360ce6c11949326d0120004c9d4934b6f94a2f868b1777f4dad00b2eda401064",
+    "六玩法竖屏.jpg": "222df02f9d9aafdd66c5876cdfd945cad1368a18edf0a07ca95ccaccfa10d94b",
+    "橘猫试镜.jpg": "0521964c7629892482c62d7a5c6c64b3ab0654c27cd391bb0748f505716ec4c0",
+    "流畅档.jpg": "749501541e444444fbb43832c24918f3dcfda01fa0ab62c80747507e4f951c49",
+    "首关关键帧.jpg": "a40e6314c84f81be23279e6b4f68c1be76acad2f2a4b8d676f792d2c3164da7d",
+    "奖励与续波.jpg": "5d7821ab1f79b6bc12d30b2070e157892b095050d89c58c21b4bf15dbd460f02",
+    "百猫实战九连拍.jpg": "962e55f7f6b5339ea1327436cc691d0a7d5d5268e29d5bc60393c6e19de2d8fc"
+  },
+  "h5": "44e0de136250d391d8363962006c893099a48f0909f867e45961df18827bd497",
+  "model": "75d1c34d31906a4508370e752832a649076406e17d0fde846f3229ba6f95c5c4",
+  "budget": "43fcf9a649d92747ed5d1dc77c36b3922bdd4c7506444341f079d1f6d1357f4e",
+  "packages": {
+    "wxgame": "fe6bdfd4f1dc669fd6dea5b556097933664dcf15cc8c8afb7bbb63c52ba4fccb",
+    "bytedancegame": "1cebd2997926d1ef8ca87c0ccb4d10d1cbbcf3fb22ffe3c86cd7739b0578f2ca"
+  },
+  "source": "ebb8be59cd7a331fa525ece1efebec47b8dd3e31c664a5510338323d8ae5e91a",
+  "evidence": {
+    "play-2.2": "f3a8b973231f84f42323cd18af790047d0db62b0fd4238748e151d5dfc6c35bf",
+    "release-smoke": "ffd3bf313964bfa547b477efc62938c18a4d54345ee9f99fcf00bc74cc965a1c",
+    "assets-2.2": "0a424cde5684ab437a97b51288173e66043097691cadcf0d134b851f037f3f0d",
+    "projection": "aaf215fb8b9bc901a37707438a1faf8d7466cd6807ec25354bf96f6f68d9ef60",
+    "retained": "c9d7bde7855e49df7b588ab1342dd0a7d8ecf5d2f843ef46e4364d466da0f987",
+    "webgl-stress": "7d1c28b30ab1cfcdf91cf0f50c8121dd7c558201ef7994213bd4f53c25de643f",
+    "levels": "8918e99e158e49e25c73e8a7129e4c43766d9b3d8c3395ad8153cd737751f17b",
+    "scenery": "149df63c4dd6bda937a23087a0bfd3cd5d0f9f05c8f4952af556c879b880ea09",
+    "media-audit": "1b9d917a499b9944ed354b9a057dd5f084a9b9d82cc14bf0a35e163b628a60b0",
+    "visual-audit": "2e3cac3826dde45caa8eab523c15ef275a66b847d95e555812e2a24dfe7922ba",
+    "masters-2.2": "f1183e9473ed3bc3cacfd60fb0426df6fdef5154beef5eb8eba68539b429b823",
+    "mix-2.2": "ca77caf6b613f3c0e96d3db421b5ac220b180bcef996328f4cce79a822fa6f2b"
+  },
+  "checks": [
+    {
+      "cmd": "npx tsc --noEmit",
+      "log": "qa/checks/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "log": "qa/checks/test.log",
+      "sha256": "11e7385411d24874004c1c701bc964b39196b0f516c4c7dcdacecf8dd8a831ec",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run verify:levels",
+      "log": "qa/checks/levels.log",
+      "sha256": "478dde909aec6d339258c5d23164aa7c4d26bfefba523055c02c88ffa83963a1",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run build",
+      "log": "qa/checks/build.log",
+      "sha256": "cb9f44f3d6a0ca49720455d665c81ff567530175024b5408f5a7a8cd5221e900",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run test:packages",
+      "log": "qa/checks/packages.log",
+      "sha256": "0fb15354fbe8683925df45c23102e1ff2e5e7cd6a720520492029c75ed493203",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run test:retained",
+      "log": "qa/checks/retained.log",
+      "sha256": "62e9cb0e9eba6d75bdfd59826605e8821aca8de3cc10afc214858aedc939255b",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run verify:budget",
+      "log": "qa/checks/budget.log",
+      "sha256": "c99026496251a8ba65184d7a47198813909142af498c72ae9b7aedf963b85b42",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run verify:scenery",
+      "log": "qa/checks/scenery.log",
+      "sha256": "b22a8081227bd6a88a90101f5009b3b71f668fe118628bf5826662afdfef8a33",
+      "exit": 0
+    },
+    {
+      "cmd": "node --import tsx tools/asset_audit.mjs --packages",
+      "log": "qa/assets-2.2.json",
+      "sha256": "0a424cde5684ab437a97b51288173e66043097691cadcf0d134b851f037f3f0d",
+      "exit": 0
+    },
+    {
+      "cmd": "node --import tsx tools/scene-bake.ts --check",
+      "log": "qa/checks/bake.log",
+      "sha256": "e2c05c751c4da8230f4b2d4e4a43d2435a01688bfd6acef495047f2cb0e57ce6",
+      "exit": 0
+    },
+    {
+      "cmd": "node --import tsx tools/projection.ts",
+      "log": "qa/checks/projection.log",
+      "sha256": "f7063b1a302d9d1be63bbf67a8c16b03190a59d6fc02306951371daab00fc848",
+      "exit": 0
+    },
+    {
+      "cmd": "python tools/font_check.py",
+      "log": "qa/checks/font.log",
+      "sha256": "18762b5d86e7f607d3b130d50a3a89af6728919ca319ddb5f77402893dc5008d",
+      "exit": 0
+    },
+    {
+      "cmd": "python tools/mastering.py --check",
+      "log": "qa/checks/masters.log",
+      "sha256": "1509534680c7e0321c1fd3e58388cf98b012c7c7e45b9dc0105f1f8140cd8944",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run verify:play",
+      "log": "qa/checks/play.log",
+      "sha256": "dfb54e7839a656f726cb4a2aac96d2a09c0d3a11e4762663745734a4b8b4781d",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run verify:release",
+      "log": "qa/checks/release.log",
+      "sha256": "504659b1bf0591436201296689a656604e73569c33747df50264afc4b87c48e0",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run verify:media",
+      "log": "qa/checks/media.log",
+      "sha256": "6eb78154e714a65bbf5ba44543adb31e56d954be738270d6de722b2e1a8924b4",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run verify:full",
+      "log": "qa/checks/full.log",
+      "sha256": "1ccffd31479d6508f4e0e7216e4fddeb072ee74ed1d19cd05b05ee6bd0a6ad29",
+      "exit": 0
+    }
+  ]
+}

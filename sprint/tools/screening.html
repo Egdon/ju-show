@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>闪开！朕来通关 · 3.0 M1 实机回放</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda6d;--mint:#38bdf8;--peach:#fb923c;--dim:#94a3b8;--line:#334155;--deep:#1e293b}
+body{margin:0;background:radial-gradient(ellipse 86% 720px at 24% -12%,#1e3a5f 0,transparent 78%),#0f172a;color:#f8fafc;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:1110px;margin:auto;padding:24px max(22px,env(safe-area-inset-left)) 40px}
+header,.row,.tools,nav,footer{display:flex;align-items:center;gap:10px}
+header,.row,footer{justify-content:space-between}header{margin-bottom:20px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(22px,3vw,34px);font-style:italic;letter-spacing:-1px;text-shadow:0 3px #0c4a6e}
+h1 span{color:var(--gold)}h2{font-size:20px}small,.detail,p,footer{color:var(--dim);font-size:13px}
+a,button,select{border:1px solid var(--line);color:inherit;background:#1e293b;border-radius:12px;padding:9px 13px;cursor:pointer;text-decoration:none;font:inherit}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:hover,a:hover{border-color:var(--gold);color:var(--gold)}
+.gold,.gold:hover,button[aria-pressed=true]{background:linear-gradient(#fff3ab,#ffc453);border-color:#ffe7a4;color:#0f172a;font-weight:800}
+.gold{box-shadow:0 3px #b45309;padding:9px 24px}.layout{display:grid;grid-template-columns:minmax(300px,404px) 1fr;gap:32px}
+.screen{position:relative;width:min(100%,calc(64vh * .5625));min-width:232px;aspect-ratio:9/16;border-radius:19px;background:#020617;margin:auto;overflow:hidden;box-shadow:0 0 0 2px #475569,0 14px 48px #020617cc}
+video{display:block;width:100%;height:100%;object-fit:contain}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px;justify-content:center;padding:17px 8px;background:radial-gradient(ellipse,#1e3a5f,transparent 76%);border:1px solid #334155;border-radius:25px}
+.tools{justify-content:center;flex-wrap:wrap;font-size:14px;gap:6px;font-variant-numeric:tabular-nums}.tools button,.tools select{padding:8px 11px}#frame{color:#ffdf89;font-size:13px;min-width:80px;text-align:center}
+.detail{font-variant-numeric:tabular-nums}#title{font-size:26px}.overline{font-size:12px;color:var(--mint);font-weight:700;letter-spacing:2px}
+#library{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}
+#library button{display:flex;gap:10px;align-items:center;text-align:left;font-size:15px;padding:5px 10px 5px 5px;font-weight:650}
+#library img{width:38px;height:44px;border-radius:8px;object-fit:cover;object-position:center 40%}
+#library span{margin-left:auto;opacity:.82;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.panel{display:flex;flex-direction:column;justify-content:center;gap:19px;min-width:0}
+.chapters{border-block:1px solid var(--line);padding-block:15px}
+nav{flex-wrap:wrap;margin:12px 0 3px;gap:8px}
+nav button{font-size:14px;line-height:1.35;text-align:left;padding:7px 10px}
+nav span{color:#7dd3fc;font-size:12px;font-variant-numeric:tabular-nums;margin-right:6px}
+nav button[aria-current=true]{border-color:var(--mint);color:var(--mint);background:#0c2d48}
+nav button[aria-current=true] span{color:var(--mint)}
+.subtle{padding:5px 10px;color:var(--gold);font-size:13px}
+.photos{margin-top:32px}#gallery{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;gap:12px}#gallery a{padding:0 0 9px;overflow:hidden;text-align:center;font-weight:650;font-size:14px}
+#gallery img{display:block;width:100%;height:114px;object-fit:cover;object-position:50% 28%;margin-bottom:8px}
+#notice{color:var(--peach);padding-top:7px}footer{border-top:1px solid var(--line);margin-top:20px;padding-top:15px;flex-wrap:wrap}
+@media(max-width:800px){
+main{max-width:620px;padding:14px 14px 24px}.layout{display:flex;flex-direction:column;gap:17px}
+header{margin-bottom:14px}.gold{font-size:14px;padding:8px 16px}
+.panel{gap:13px}#title{font-size:22px}figure{padding:9px 0;border:0;gap:12px}
+.screen{width:min(100%,calc(53vh * .5625));min-width:202px}.photos{margin-top:24px}
+#library{gap:7px}#library button{font-size:13px;gap:6px;padding-right:7px}#library span{font-size:11px}
+#library img{width:28px;height:38px}.chapters{padding:11px 0}
+#gallery{grid-template-columns:1fr 1fr}#gallery img{height:98px}
+nav{gap:6px}nav button{padding:7px;font-size:13px}nav span{font-size:11px;margin-right:4px}
+}
+@media(max-width:380px){#library span{display:none}#library button{font-size:12px}.tools button,.tools select{font-size:13px;padding:7px}.detail{font-size:12px}.overline{letter-spacing:1px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="overline">潮玩猫城　/　3.0 M1 实机回放</div><h1>闪开！<span>朕来通关</span></h1></div><a class="gold" href="__GAME__">去试玩 ↗</a></header>
+<div class="layout">
+<figure>
+<div class="screen"><video id="player" controls playsinline preload="metadata" aria-label="实机回放"></video></div>
+<div class="tools">
+<button id="prev" aria-label="上一帧">− 1 帧</button><span id="frame"></span><button id="next" aria-label="下一帧">+ 1 帧</button>
+<select id="speed" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
+</div>
+</figure>
+<div class="panel">
+<div>
+<div class="row"><h2 id="title" aria-live="polite"></h2><a id="original" class="subtle" href="#">单独打开 ↗</a></div>
+<p id="measure" class="detail"></p><p id="notice" role="status" hidden></p>
+</div>
+<div class="chapters"><div class="row"><h2>关键动作</h2><small>点选定格，再按播放</small></div><nav id="marks" aria-label="动作定位"></nav></div>
+<div><div class="row"><h2>选片</h2><small id="number"></small></div><div id="library"></div></div>
+</div></div>
+<section class="photos"><div class="row"><h2>实机图册</h2><small>点开看原图</small></div><div id="gallery"></div></section>
+<footer><div>浏览器 WebGL 固定步长录制 · 540 × 960 · 30 帧/秒 · 双声道</div><div>逐帧定位按视频时间计算，精度取决于本机解码器。</div></footer>
+</main>
+<script>
+const data=__LIBRARY__;
+const el=id=>document.getElementById(id), v=el('player'), lib=el('library'), marks=el('marks'), speed=el('speed');
+const make=(tag,caption)=>{const node=document.createElement(tag);if(caption)node.textContent=caption;return node};
+const pad=n=>String(n).padStart(2,'0');
+const stamp=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+let current,goal=null;
+const frame=()=>Math.max(0,Math.min(current.frames-1,Math.floor(v.currentTime*current.fps+.001)));
+function sync(){
+  const n=goal??frame();el('frame').textContent=(n+1)+' / '+current.frames;
+  current.marks.forEach(([start],i)=>marks.children[i].setAttribute('aria-current',String(start<=n&&n<(current.marks[i+1]?.[0]??current.frames))));
+}
+function seek(n){
+  v.pause();
+  goal=Math.min(current.frames-1,Math.max(0,n));
+  if(v.readyState>=1){v.currentTime=(goal+.35)/current.fps;goal=null}
+  sync();
+}
+function openFilm(i){
+  goal=null;v.pause();current=data.films[i];
+  el('title').textContent=current.title;el('original').href=current.url;
+  el('notice').hidden=true;
+  el('measure').textContent=(current.frames/current.fps).toFixed(2)+' 秒　压低时长 ≤ '+current.duck+'%　真峰值 '+current.peak+' dBTP';
+  marks.replaceChildren();
+  for(const [n,title] of current.marks){
+    const b=make('button');b.append(make('span',(n/current.fps).toFixed(2)+'s'),title);
+    b.onclick=()=>seek(n);marks.append(b)
+  }
+  Array.from(lib.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  v.poster=current.poster;v.src=current.url;v.load();sync();
+}
+data.films.forEach((f,i)=>{
+  const b=make('button'),thumb=make('img');thumb.src=f.poster;thumb.alt='';
+  b.append(thumb,f.title,make('span',stamp(Math.round(f.frames/f.fps))));
+  b.onclick=()=>{openFilm(i);if(matchMedia('(max-width:800px)').matches)v.scrollIntoView({block:'start'})};
+  lib.append(b)
+});
+el('number').textContent=data.films.length+' 条视频';
+for(const name of data.photos){
+  const link=make('a'),img=make('img');link.href=img.src=name+'.jpg';img.alt='';img.loading='lazy';link.target='_blank';link.rel='noopener';link.append(img,name);el('gallery').append(link)
+}
+el('prev').onclick=()=>seek((goal??frame())-1);el('next').onclick=()=>seek((goal??frame())+1);
+speed.onchange=()=>{v.playbackRate=Number(speed.value)};
+v.onloadedmetadata=()=>{speed.onchange();if(goal!==null)seek(goal);sync()};
+v.ontimeupdate=v.onseeked=sync;
+v.onerror=()=>{el('notice').textContent='浏览器无法读取这条影片。请解压全部文件，或点「单独打开」使用本地播放器。';el('notice').hidden=false};
+openFilm(0);
+</script>
+</body>
+</html>

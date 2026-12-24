@@ -1,0 +1,252 @@
+{
+  "百猫狂飙-完整首关.mp4": {
+    "segments": [
+      [
+        "gate",
+        0,
+        899
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "3cd76b6404667866e6bc8a070a5387f0c15cb3ce7a3423ae5bda700d83e1cc0c",
+    "pcm_dbtp8": -1.15255,
+    "decoded_dbtp8": -1.05907,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01471,
+    "pcm_correlation": 0.9996882,
+    "duck_max_fraction": 0.1027141,
+    "sha256": "860437739174154c738470405fb5d3cf773227aa7df46c967a4f017072aa31e8"
+  },
+  "百猫狂飙-15秒.mp4": {
+    "segments": [
+      [
+        "gate",
+        26,
+        79
+      ],
+      [
+        "gate",
+        105,
+        103
+      ],
+      [
+        "gate",
+        552,
+        101
+      ],
+      [
+        "gate",
+        656,
+        85
+      ],
+      [
+        "gate",
+        750,
+        82
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "62397684837d0852b4a3343b76c482ca4f7fc7fd09259ae1851d4cb09b77f727",
+    "pcm_dbtp8": -1.16149,
+    "decoded_dbtp8": -1.13912,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01369,
+    "pcm_correlation": 0.9998051,
+    "duck_max_fraction": 0.1184444,
+    "sha256": "c1966bbc00797133493d6f88da67546a4b33cfd8d49acbab8e43198158d92fd6"
+  },
+  "3D拆猫屋-15秒.mp4": {
+    "segments": [
+      [
+        "screw",
+        12,
+        96
+      ],
+      [
+        "screw",
+        180,
+        104
+      ],
+      [
+        "screw",
+        397,
+        95
+      ],
+      [
+        "screw",
+        566,
+        155
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "9f43fd9339be9d44e2ed53198ba068b5f580f74177080a173e96129ed30cec00",
+    "pcm_dbtp8": -1.23479,
+    "decoded_dbtp8": -1.22246,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01486,
+    "pcm_correlation": 0.9997644,
+    "duck_max_fraction": 0.1690667,
+    "sha256": "fa566f91af8629fc383fe56f5face972d4c8ca93ad5145664f2f49c5fbe39992"
+  },
+  "猫王大丰收-15秒.mp4": {
+    "segments": [
+      [
+        "harvest",
+        10,
+        450
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "4a6d54a578794816660dfd418786c0f2573b9d5d11119f311f6919f8afafe893",
+    "pcm_dbtp8": -0.5851,
+    "decoded_dbtp8": -0.7818,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01812,
+    "pcm_correlation": 0.9994364,
+    "duck_max_fraction": 0.0684,
+    "sha256": "1e048ab409b620649b99e9fe90e815c0c3ee0206239ced1aa55153a94287bb21"
+  },
+  "疯狂大堵车-15秒.mp4": {
+    "segments": [
+      [
+        "bus",
+        10,
+        450
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "db638fde9a48fc430e5777c1ef993f043bdd2c4e86f45a3e2b4235fd7231d51e",
+    "pcm_dbtp8": -1.19986,
+    "decoded_dbtp8": -1.09076,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.02554,
+    "pcm_correlation": 0.9994903,
+    "duck_max_fraction": 0.1368,
+    "sha256": "39d1eec59641c0e609bdaee9d72181427ebdaff3fd08870a206cd2f99f791d4c"
+  },
+  "密室救猫-15秒.mp4": {
+    "segments": [
+      [
+        "rescue",
+        264,
+        450
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "18fd72397d77966b5521b3a84e6ea1bd90db2635fbdcbf948aa26786015647c2",
+    "pcm_dbtp8": -0.98193,
+    "decoded_dbtp8": -1.08573,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01323,
+    "pcm_correlation": 0.9999111,
+    "duck_max_fraction": 0.057,
+    "sha256": "eac87ef7e6c569786be37ca89544cac2e9a998d54884a3f2f1d9aab8d743c04a"
+  },
+  "战力吞噬塔-15秒.mp4": {
+    "segments": [
+      [
+        "tower",
+        10,
+        450
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "b648388af34821a93f8468f166c22a920e35feaa9a9d31dbaacd1ae077afb9ca",
+    "pcm_dbtp8": -1.06863,
+    "decoded_dbtp8": -0.95593,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.02025,
+    "pcm_correlation": 0.9997801,
+    "duck_max_fraction": 0.0912,
+    "sha256": "a3359d5e799de8b842cdbf2cd35a2d9d2da5044bdd279d8d924f8a251584f354"
+  },
+  "百猫狂飙-无尽演示.mp4": {
+    "segments": [
+      [
+        "endless",
+        0,
+        2107
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "473dcfb363d3bd1a6c29f9c8aee6f2a30ed00a0719e079d7c3a35fb5074b494e",
+    "pcm_dbtp8": -1.13685,
+    "decoded_dbtp8": -1.09085,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01452,
+    "pcm_correlation": 0.9998293,
+    "duck_max_fraction": 0.0863893,
+    "sha256": "592d8320bf3d6eaa2bfd04e3ef3790d379b965cac96a453454b05cd712f6dfc8"
+  },
+  "鱼灯猫城-四季巡游.mp4": {
+    "segments": [
+      [
+        "tour",
+        0,
+        720
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "16e9cd9fadde03448d489200181b692b8f57a278a5aecba83271b11139fa521b",
+    "pcm_dbtp8": -1.25971,
+    "decoded_dbtp8": -0.61534,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01522,
+    "pcm_correlation": 0.9997748,
+    "duck_max_fraction": 0.049875,
+    "sha256": "39289da9596c5d6005e3b349b41d990aa6aa7da0031280fd4b32071f2efb73e6"
+  },
+  "六玩法-15秒.mp4": {
+    "segments": [
+      [
+        "gate",
+        97,
+        97
+      ],
+      [
+        "screw",
+        555,
+        66
+      ],
+      [
+        "harvest",
+        236,
+        70
+      ],
+      [
+        "bus",
+        93,
+        63
+      ],
+      [
+        "rescue",
+        578,
+        62
+      ],
+      [
+        "tower",
+        216,
+        92
+      ]
+    ],
+    "encoding": "AAC 320 kb/s stereo",
+    "sample_rate": 44100,
+    "pcm_sha256": "f6d978981aa6bc25f59e1e4cbfa80c60fa0b740e01c7a0c3c721afe0cab8434a",
+    "pcm_dbtp8": -1.13475,
+    "decoded_dbtp8": -1.176,
+    "clipped_interleaved": 0,
+    "rms_change_db": -0.01353,
+    "pcm_correlation": 0.9997911,
+    "duck_max_fraction": 0.0614444,
+    "sha256": "c34ff2e18db17bfeaa3c8669e2d5119a18a584d897c5a9cf9735c1bbc00775c4"
+  }
+}

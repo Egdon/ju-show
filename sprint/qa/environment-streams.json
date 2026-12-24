@@ -1,0 +1,434 @@
+[
+  {
+    "mode": "gate",
+    "round": 1,
+    "quality": "high",
+    "width": 720,
+    "points": 44630,
+    "indices": 116004,
+    "sha256": "e1e488854d8452446e07297f63870f79ff4b96ba531a6b8941ffd7ab159f4b15"
+  },
+  {
+    "mode": "gate",
+    "round": 2,
+    "quality": "high",
+    "width": 720,
+    "points": 43658,
+    "indices": 111792,
+    "sha256": "047c49e23fcc4610f3e4b48ebea9c7b843a85008e417b8502f0c9a71b3017c73"
+  },
+  {
+    "mode": "gate",
+    "round": 3,
+    "quality": "high",
+    "width": 720,
+    "points": 42094,
+    "indices": 108528,
+    "sha256": "c40102acf5eb9e2f3cd94a372654d3c81bac8d01a43377fc63ffcb8d3b164036"
+  },
+  {
+    "mode": "gate",
+    "round": 4,
+    "quality": "high",
+    "width": 720,
+    "points": 39170,
+    "indices": 97824,
+    "sha256": "ecaadf12b9f7bb1b32a9191d3d9ebe9de28a07a76c45e42f1a4301eb192d032e"
+  },
+  {
+    "mode": "gate",
+    "round": 1,
+    "quality": "high",
+    "width": 2277,
+    "points": 44630,
+    "indices": 116004,
+    "sha256": "e1e488854d8452446e07297f63870f79ff4b96ba531a6b8941ffd7ab159f4b15"
+  },
+  {
+    "mode": "gate",
+    "round": 2,
+    "quality": "high",
+    "width": 2277,
+    "points": 43658,
+    "indices": 111792,
+    "sha256": "047c49e23fcc4610f3e4b48ebea9c7b843a85008e417b8502f0c9a71b3017c73"
+  },
+  {
+    "mode": "gate",
+    "round": 3,
+    "quality": "high",
+    "width": 2277,
+    "points": 42094,
+    "indices": 108528,
+    "sha256": "c40102acf5eb9e2f3cd94a372654d3c81bac8d01a43377fc63ffcb8d3b164036"
+  },
+  {
+    "mode": "gate",
+    "round": 4,
+    "quality": "high",
+    "width": 2277,
+    "points": 39170,
+    "indices": 97824,
+    "sha256": "ecaadf12b9f7bb1b32a9191d3d9ebe9de28a07a76c45e42f1a4301eb192d032e"
+  },
+  {
+    "mode": "gate",
+    "round": 1,
+    "quality": "low",
+    "width": 720,
+    "points": 4833,
+    "indices": 11064,
+    "sha256": "78b454df498498c64d064352a2265e8708ded07b1c274d0a4e90899edb66911b"
+  },
+  {
+    "mode": "gate",
+    "round": 2,
+    "quality": "low",
+    "width": 720,
+    "points": 5049,
+    "indices": 11910,
+    "sha256": "2144cfff83d8da5accfac6d7038d4990fe5a913de156830f76848c809d83816f"
+  },
+  {
+    "mode": "gate",
+    "round": 3,
+    "quality": "low",
+    "width": 720,
+    "points": 4788,
+    "indices": 11406,
+    "sha256": "7fb8f1ddbe45bcfe88dd316a07c27364253cc1ac0f44b9b15c02d275d4bff74a"
+  },
+  {
+    "mode": "gate",
+    "round": 4,
+    "quality": "low",
+    "width": 720,
+    "points": 4929,
+    "indices": 13224,
+    "sha256": "dc071d41a726caaef1f3f945a1141e3a2b6c98edb89c42aab8226d4a35902342"
+  },
+  {
+    "mode": "gate",
+    "round": 1,
+    "quality": "low",
+    "width": 2277,
+    "points": 5121,
+    "indices": 11640,
+    "sha256": "f6abcfe92c663333460670a7f9c429e06cbfc9d0c8e058a18c1d2547e5a8ee2b"
+  },
+  {
+    "mode": "gate",
+    "round": 2,
+    "quality": "low",
+    "width": 2277,
+    "points": 5337,
+    "indices": 12486,
+    "sha256": "0def50d037b8e7c5aa1c5c15c4040a36199bde024ec8cf47db99ce80f9ce5027"
+  },
+  {
+    "mode": "gate",
+    "round": 3,
+    "quality": "low",
+    "width": 2277,
+    "points": 5076,
+    "indices": 11982,
+    "sha256": "1c28ec747c5e6e23344b9de9050aba8fe1563dded3b94a9bc85c25a5c813d53f"
+  },
+  {
+    "mode": "gate",
+    "round": 4,
+    "quality": "low",
+    "width": 2277,
+    "points": 5217,
+    "indices": 13800,
+    "sha256": "1dade5cdb18f0dd5bda6fe0604187b9e3dbccc00198acbfacc30c6b0470b7e83"
+  },
+  {
+    "mode": "screw",
+    "round": 1,
+    "quality": "high",
+    "width": 720,
+    "points": 20342,
+    "indices": 60534,
+    "sha256": "dea3be88f60dd30de97d47d95937df26d55ddceaeb55eccc300515c8a3a40ee3"
+  },
+  {
+    "mode": "screw",
+    "round": 2,
+    "quality": "high",
+    "width": 720,
+    "points": 19854,
+    "indices": 58548,
+    "sha256": "84a51b90caa2c7408ea99d90589d86ad153214a39ef070eca44f052966ebaa5d"
+  },
+  {
+    "mode": "screw",
+    "round": 3,
+    "quality": "high",
+    "width": 720,
+    "points": 18962,
+    "indices": 56496,
+    "sha256": "9a1a77cf5ca2b122afd8e5a31fa6271575eb3a5f5d4b942b1335f13beff546fc"
+  },
+  {
+    "mode": "screw",
+    "round": 4,
+    "quality": "high",
+    "width": 720,
+    "points": 16838,
+    "indices": 48864,
+    "sha256": "82782a95e777a5596c34c437f47b22f396efbb27cdb654fad32ed9151be8b46b"
+  },
+  {
+    "mode": "screw",
+    "round": 1,
+    "quality": "high",
+    "width": 2277,
+    "points": 52894,
+    "indices": 147288,
+    "sha256": "f151dc88068dbba99a374e23c043f325ab2125b389687a7bc51bc20cd04e855e"
+  },
+  {
+    "mode": "screw",
+    "round": 2,
+    "quality": "high",
+    "width": 2277,
+    "points": 51924,
+    "indices": 142956,
+    "sha256": "c0ae6512471b3b40b9ea6077fd233edbcb7f0e4fd4790915d756acf0542bf045"
+  },
+  {
+    "mode": "screw",
+    "round": 3,
+    "quality": "high",
+    "width": 2277,
+    "points": 50470,
+    "indices": 140112,
+    "sha256": "0860c70aa8dfa4e1946796b8a892b96bbfc25ea51fae90de97c6b280f921db48"
+  },
+  {
+    "mode": "screw",
+    "round": 4,
+    "quality": "high",
+    "width": 2277,
+    "points": 44464,
+    "indices": 120456,
+    "sha256": "7b66f61e7a5f000ebab6a1fe3be7b7b104e96c67a7a3723680b51416c756da00"
+  },
+  {
+    "mode": "screw",
+    "round": 1,
+    "quality": "low",
+    "width": 720,
+    "points": 2269,
+    "indices": 5634,
+    "sha256": "f91f2d178e0f59e9e49cddb09659ba6a8420a0cad1e129ef1ec97560a2a930ff"
+  },
+  {
+    "mode": "screw",
+    "round": 2,
+    "quality": "low",
+    "width": 720,
+    "points": 2341,
+    "indices": 5916,
+    "sha256": "699a1ce97187f294221114f205a180080dc890aed5f664e9fb19c0d3e77fa1ee"
+  },
+  {
+    "mode": "screw",
+    "round": 3,
+    "quality": "low",
+    "width": 720,
+    "points": 2254,
+    "indices": 5748,
+    "sha256": "095542792d7e1f8113c9842b2d3d4909e9a0a7f682068a2c75a0efe4b2633e94"
+  },
+  {
+    "mode": "screw",
+    "round": 4,
+    "quality": "low",
+    "width": 720,
+    "points": 2301,
+    "indices": 6354,
+    "sha256": "1530320e904f6af082da9dccd37c2fda468a51231b3c5d99a59fca39a7798f3f"
+  },
+  {
+    "mode": "screw",
+    "round": 1,
+    "quality": "low",
+    "width": 2277,
+    "points": 2909,
+    "indices": 6714,
+    "sha256": "14f72e980a0427196c8cc0b689dac01ae0c515853481c31a39f6b2a1bb839564"
+  },
+  {
+    "mode": "screw",
+    "round": 2,
+    "quality": "low",
+    "width": 2277,
+    "points": 2981,
+    "indices": 6996,
+    "sha256": "1f16335709a47a3ef624ba7be0c7d7be697aabb624adabb1a6f5fd45c83e51a4"
+  },
+  {
+    "mode": "screw",
+    "round": 3,
+    "quality": "low",
+    "width": 2277,
+    "points": 2894,
+    "indices": 6828,
+    "sha256": "1e066aaf0a34835113eee8440dafac188f25dad21130bdc6487c1f101947943c"
+  },
+  {
+    "mode": "screw",
+    "round": 4,
+    "quality": "low",
+    "width": 2277,
+    "points": 2941,
+    "indices": 7434,
+    "sha256": "1dfcb27f2b51edb231e886beeee464627284e8633d54b1e9b9af0da20409cfdd"
+  },
+  {
+    "mode": "home",
+    "round": 1,
+    "quality": "high",
+    "width": 720,
+    "points": 22922,
+    "indices": 64560,
+    "sha256": "ccc64c28ab9141c2b5adb7c33e630b075af79ea74683e1936e82a90a87400292"
+  },
+  {
+    "mode": "home",
+    "round": 2,
+    "quality": "high",
+    "width": 720,
+    "points": 22434,
+    "indices": 62574,
+    "sha256": "4999e16ecdcbbb9f21508bed0d6f2bd9238d59bb162916d1e49b265cdcec0915"
+  },
+  {
+    "mode": "home",
+    "round": 3,
+    "quality": "high",
+    "width": 720,
+    "points": 21542,
+    "indices": 60522,
+    "sha256": "05105434f98c3d7c1db3592a52114acf6c2b2f15a014a008ab26a34fe262d2f8"
+  },
+  {
+    "mode": "home",
+    "round": 4,
+    "quality": "high",
+    "width": 720,
+    "points": 19418,
+    "indices": 52890,
+    "sha256": "38251c80f1d953a3e97111530b635892c3280c5e23f5edea1cfb72100442842e"
+  },
+  {
+    "mode": "home",
+    "round": 1,
+    "quality": "high",
+    "width": 2277,
+    "points": 55474,
+    "indices": 151314,
+    "sha256": "1c414243ab795d2e88a9c05e16adcdcb9e11e8da6f82ce4f1d12cfdf1eee3110"
+  },
+  {
+    "mode": "home",
+    "round": 2,
+    "quality": "high",
+    "width": 2277,
+    "points": 54504,
+    "indices": 146982,
+    "sha256": "f5a3a1a4fe991b1ce2a22e8dcfd1da32820875ca398382b15a6b08998cd73e6b"
+  },
+  {
+    "mode": "home",
+    "round": 3,
+    "quality": "high",
+    "width": 2277,
+    "points": 53050,
+    "indices": 144138,
+    "sha256": "f4c2cd5a3473a7cd2f5ed0ae26fd3f7c55a9d664aa909dccafd08e67508f10d4"
+  },
+  {
+    "mode": "home",
+    "round": 4,
+    "quality": "high",
+    "width": 2277,
+    "points": 47044,
+    "indices": 124482,
+    "sha256": "6210a7455cb8f1e5a182d15364ddea7af566c8bf5f85da03de22c436663646ef"
+  },
+  {
+    "mode": "home",
+    "round": 1,
+    "quality": "low",
+    "width": 720,
+    "points": 2585,
+    "indices": 5976,
+    "sha256": "dc5ce5c0f1a963cc7dc2bf75e1523336ca8dadb7fc115e17ff87984fb06ad807"
+  },
+  {
+    "mode": "home",
+    "round": 2,
+    "quality": "low",
+    "width": 720,
+    "points": 2657,
+    "indices": 6258,
+    "sha256": "27776e2666770cdc8e446a35312fa5f0cceaf77bdc038f5bf90aae819e8429bb"
+  },
+  {
+    "mode": "home",
+    "round": 3,
+    "quality": "low",
+    "width": 720,
+    "points": 2570,
+    "indices": 6090,
+    "sha256": "94f2c5fa436c15c8921748718a3a20d5d2ba81af3d5cd8f393685afed0618b17"
+  },
+  {
+    "mode": "home",
+    "round": 4,
+    "quality": "low",
+    "width": 720,
+    "points": 2617,
+    "indices": 6696,
+    "sha256": "c37edaa7963321dab7403f9af066a6a653533e68665958438a79b8037f126895"
+  },
+  {
+    "mode": "home",
+    "round": 1,
+    "quality": "low",
+    "width": 2277,
+    "points": 3497,
+    "indices": 8496,
+    "sha256": "47e501d6abe6da09235c6ed0114dca4f94cde95c8f12653366ab97ee07d07f81"
+  },
+  {
+    "mode": "home",
+    "round": 2,
+    "quality": "low",
+    "width": 2277,
+    "points": 3713,
+    "indices": 9342,
+    "sha256": "77b9e1e97cf7cea40156514bd7471214b02d5c3aa64b6d62a5f69d668236ffdd"
+  },
+  {
+    "mode": "home",
+    "round": 3,
+    "quality": "low",
+    "width": 2277,
+    "points": 3452,
+    "indices": 8838,
+    "sha256": "f63fcba16111496504c07f62ee1ac6ade0de2338a4dae56d7f7e2b78f103a716"
+  },
+  {
+    "mode": "home",
+    "round": 4,
+    "quality": "low",
+    "width": 2277,
+    "points": 3593,
+    "indices": 10296,
+    "sha256": "80f5f26b793179f1e8316a90d38c26d23e1b8a8b6883d38494a78aae07fb00b2"
+  }
+]

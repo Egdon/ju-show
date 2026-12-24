@@ -1,0 +1,981 @@
+{
+  "tag": "tower",
+  "count": 465,
+  "fps": 30,
+  "cues": [
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 499.99999999999994,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9736455525271595,
+          "gain": 0.6558754777488273
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 533.3333333333334,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": true,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 533.3333333333334,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 533.3333333333334,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 1.000424203230068,
+          "gain": 0.8465955447210729
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 1266.6666666666672,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9550543628633023,
+          "gain": 0.6559203652210016
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 1300.0000000000007,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 1.0274762962479145,
+          "gain": 0.8125172977099171
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 2000.0000000000027,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9516493235714734,
+          "gain": 0.7066729007873356
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 2033.333333333336,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.8400335785799707
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 2733.3333333333335,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9922377768205479,
+          "gain": 0.6972551591549405
+        }
+      ],
+      "duck": false,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 2833.333333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 2833.333333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 1.0336933659156784,
+          "gain": 0.743531029223956
+        }
+      ],
+      "duck": false,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 3499.9999999999973,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0480845961952583,
+          "gain": 0.7513034169604325
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 3533.3333333333308,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.8579610455371282
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 4233.3333333333285,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.018260272173211,
+          "gain": 0.6859366470993641
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4299.9999999999945,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.8320617353205879
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 4966.666666666659,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9604534227168188,
+          "gain": 0.6039129252849832
+        }
+      ],
+      "duck": false,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 4999.999999999992,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 0.9818880697945133,
+          "gain": 0.7222171521538581
+        }
+      ],
+      "duck": false,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 5699.999999999989,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.020724641974084,
+          "gain": 0.695753443083905
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 5733.333333333323,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 0.9879312432603911,
+          "gain": 0.74927932059042
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 6433.33333333332,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0250904729356989,
+          "gain": 0.7659369526063982
+        }
+      ],
+      "duck": false,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 6466.666666666653,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 6466.666666666653,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 0.9677274056011811,
+          "gain": 0.764166704066509
+        }
+      ],
+      "duck": false,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 7199.9999999999845,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0483241556910798,
+          "gain": 0.6593850600920704
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 7266.666666666651,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4697344922755988,
+          "gain": 0.9120279982191802
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 7933.333333333315,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9966123223304748,
+          "gain": 0.7795242495596907
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 7966.666666666648,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 1.037504692049697,
+          "gain": 0.8481232523521117
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 8666.666666666646,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 1.0457730126567184,
+          "gain": 0.775368187950027
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 8799.99999999998,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "coin_shower_burst",
+      "priority": 0,
+      "at": 8799.99999999998,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_shower_burst",
+          "rate": 0.9654957802500576,
+          "gain": 0.8687914508535932
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "cat_jackpot_purr",
+      "priority": 0,
+      "at": 8799.99999999998,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_jackpot_purr",
+          "rate": 1,
+          "gain": 0.95
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "win_emperor_3hit",
+      "priority": 0,
+      "at": 10299.999999999975,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "win_emperor_3hit",
+          "rate": 1,
+          "gain": 0.9
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 10566.66666666664,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 10733.333333333307,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 2.8284271247461903,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 10899.999999999973,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.563594872561357,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "coin_shower_burst",
+      "priority": 0,
+      "at": 10899.999999999973,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_shower_burst",
+          "rate": 1.0186164477840065,
+          "gain": 0.8201020065229684
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 12566.666666666633,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9992200440261513,
+          "gain": 0.6214071197165549
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 12633.3333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": true,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 12633.3333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 12633.3333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 1.0092114648781716,
+          "gain": 0.8865633016949985
+        }
+      ],
+      "duck": false,
+      "pan": 0.35277777777777786
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 13333.333333333296,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.983063894091174,
+          "gain": 0.5954038014523915
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 13399.999999999964,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 1.0194605379205155
+        }
+      ],
+      "duck": false,
+      "pan": -0.35277777777777775
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 14066.666666666628,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9730843391036614,
+          "gain": 0.7452344039194662
+        }
+      ],
+      "duck": false,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "tower_evolve_god",
+      "priority": 0,
+      "at": 14133.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_evolve_god",
+          "rate": 1,
+          "gain": 0.82
+        }
+      ],
+      "duck": true,
+      "pan": 0.5083333333333333
+    },
+    {
+      "id": "ui_tap_crisp",
+      "priority": 2,
+      "at": 14833.333333333292,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "ui_tap_crisp",
+          "rate": 0.9525900570908561,
+          "gain": 0.6585246834111529
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    },
+    {
+      "id": "tower_slash_kill",
+      "priority": 1,
+      "at": 14899.999999999958,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "tower_slash_kill",
+          "rate": 0.9546746735228225,
+          "gain": 0.7665717937264444
+        }
+      ],
+      "duck": false,
+      "pan": -0.5083333333333333
+    }
+  ],
+  "notes": [
+    {
+      "id": "bgm_action_rush",
+      "speed": 1,
+      "t": 0,
+      "paused": false
+    }
+  ],
+  "stats": {
+    "tower-0000": {
+      "calls": 25,
+      "triangles": 33081,
+      "textures": 26,
+      "geometries": 106,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 0,
+      "score": 8,
+      "progress": 0,
+      "danger": 0
+    },
+    "tower-0030": {
+      "calls": 25,
+      "triangles": 31169,
+      "textures": 26,
+      "geometries": 106,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 0.6753333333333332,
+      "score": 16,
+      "progress": 0.05344043567052417,
+      "danger": 0
+    },
+    "tower-0060": {
+      "calls": 25,
+      "triangles": 31223,
+      "textures": 26,
+      "geometries": 106,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 1.647333333333335,
+      "score": 38,
+      "progress": 0.15961334240980257,
+      "danger": 0
+    },
+    "tower-0090": {
+      "calls": 23,
+      "triangles": 32873,
+      "textures": 26,
+      "geometries": 106,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 2.561333333333334,
+      "score": 76,
+      "progress": 0.21461130020422056,
+      "danger": 0
+    },
+    "tower-0120": {
+      "calls": 23,
+      "triangles": 30886,
+      "textures": 26,
+      "geometries": 106,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 3.5333333333333306,
+      "score": 152,
+      "progress": 0.2722995234853642,
+      "danger": 0
+    },
+    "tower-0150": {
+      "calls": 23,
+      "triangles": 31030,
+      "textures": 26,
+      "geometries": 106,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 4.505333333333327,
+      "score": 681,
+      "progress": 0.4143662355343772,
+      "danger": 0
+    },
+    "tower-0180": {
+      "calls": 22,
+      "triangles": 30847,
+      "textures": 26,
+      "geometries": 106,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 5.449333333333325,
+      "score": 1062,
+      "progress": 0.4936473791695031,
+      "danger": 0
+    },
+    "tower-0210": {
+      "calls": 23,
+      "triangles": 29728,
+      "textures": 26,
+      "geometries": 107,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 6.391333333333321,
+      "score": 1952,
+      "progress": 0.6089639210347175,
+      "danger": 0
+    },
+    "tower-0240": {
+      "calls": 23,
+      "triangles": 29578,
+      "textures": 26,
+      "geometries": 107,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 7.335333333333319,
+      "score": 5384,
+      "progress": 0.8953846153846154,
+      "danger": 0
+    },
+    "tower-0270": {
+      "calls": 24,
+      "triangles": 31449,
+      "textures": 26,
+      "geometries": 108,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 8.277333333333315,
+      "score": 9904,
+      "progress": 0.9476923076923076,
+      "danger": 0
+    },
+    "tower-0300": {
+      "calls": 12,
+      "triangles": 25877,
+      "textures": 26,
+      "geometries": 108,
+      "page": "play",
+      "stage": 2,
+      "mode": "tower",
+      "t": 9.277333333333312,
+      "score": 9904,
+      "progress": 0.9476923076923076,
+      "danger": 0
+    },
+    "tower-0330": {
+      "calls": 8,
+      "triangles": 27854,
+      "textures": 17,
+      "geometries": 107,
+      "page": "won",
+      "stage": 2,
+      "mode": "tower",
+      "t": 9.57733333333331,
+      "score": 9904,
+      "progress": 1,
+      "danger": 0
+    },
+    "tower-0360": {
+      "calls": 8,
+      "triangles": 27854,
+      "textures": 17,
+      "geometries": 107,
+      "page": "won",
+      "stage": 2,
+      "mode": "tower",
+      "t": 9.57733333333331,
+      "score": 9904,
+      "progress": 1,
+      "danger": 0
+    },
+    "tower-0390": {
+      "calls": 25,
+      "triangles": 28319,
+      "textures": 26,
+      "geometries": 107,
+      "page": "play",
+      "stage": 3,
+      "mode": "tower",
+      "t": 0.6086666666666666,
+      "score": 15,
+      "progress": 0.0812596685082873,
+      "danger": 0
+    },
+    "tower-0420": {
+      "calls": 24,
+      "triangles": 28453,
+      "textures": 26,
+      "geometries": 107,
+      "page": "play",
+      "stage": 3,
+      "mode": "tower",
+      "t": 1.5806666666666684,
+      "score": 40,
+      "progress": 0.17135911602209947,
+      "danger": 0
+    },
+    "tower-0450": {
+      "calls": 23,
+      "triangles": 29525,
+      "textures": 26,
+      "geometries": 107,
+      "page": "play",
+      "stage": 3,
+      "mode": "tower",
+      "t": 2.4946666666666677,
+      "score": 122,
+      "progress": 0.37984530386740334,
+      "danger": 0
+    },
+    "events": {
+      "won": 309
+    }
+  },
+  "musicGain": 0.65,
+  "duckGain": 0.28,
+  "mix": {
+    "source": "OfflineAudioContext",
+    "sampleRate": 44100,
+    "channels": 2,
+    "samples": 683550,
+    "peak": 0.8699232339859009,
+    "clipped": 0,
+    "stereoDifference": 0.02556409168649754,
+    "panners": 9,
+    "limiter": 0.8912509381337456,
+    "attack": 0.0010000000474974513,
+    "peakVoices": 4,
+    "accepted": 45,
+    "dropped": 0,
+    "ducks": [
+      0.5333333333333333,
+      2.833333333333333,
+      6.4666666666666535,
+      8.79999999999998,
+      10.299999999999974,
+      10.899999999999972,
+      12.633333333333299,
+      14.133333333333294
+    ],
+    "duckTime": 0.171,
+    "active": 683550,
+    "attenuated": 60328,
+    "duckFraction": 0.08825689415551166,
+    "gaps": [],
+    "sfxGain": 0.85
+  }
+}

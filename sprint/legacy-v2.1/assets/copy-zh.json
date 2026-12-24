@@ -1,0 +1,908 @@
+{
+  "$schema": "cat-emperor-copy-zh-v2",
+  "meta": {
+    "version": "2.1.0",
+    "persona": "短剧爽文逆袭主角 × 评论区活人嘴替（仅在游戏名保留《闪开！朕来通关》反差外号；顺风轻描淡写装逼打脸，逆风接地气大白话破防吐槽，严禁满嘴古装戏词与 AI 刻板热词）",
+    "rules": {
+      "maxHudCharsSingleBadge": 6,
+      "maxSimultaneousInGameHanzi": 10,
+      "zeroInlineHardcodedCopy": true,
+      "wechatComplianceEqualFailButtons": true,
+      "banAiCosplayAndStaleBuzzwords": true
+    }
+  },
+  "lobby": {
+    "gameTitle": "闪开！朕来通关",
+    "slogan": "刷到的爆款爽关，这儿全能真玩！",
+    "primaryCta": "开干！第{stage}关",
+    "primaryCtaFirstRun": "闪开！我来过关",
+    "tabs": {
+      "campaign": "主线闯关",
+      "endless": "自由单挑",
+      "daily": "每日残局",
+      "city": "我的猫城",
+      "rank": "省榜争霸"
+    },
+    "dailyCard": {
+      "title": "今日残局",
+      "subtitle": "别笑，你试你也卡这",
+      "cta": "我来试试",
+      "clearedBadge": "今天过了！"
+    },
+    "offlineTribute": {
+      "title": "躺赚到账！",
+      "amount": "睡一觉进账 +{coins} 鱼干",
+      "capNote": "存满 {hours} 小时啦，快提",
+      "claimNormal": "直接收了",
+      "claimTriple": "翻3倍提走"
+    },
+    "signIn7Days": {
+      "title": "七天领豪礼",
+      "claimBtn": "直接收下",
+      "claimedTag": "已领",
+      "days": [
+        {
+          "day": 1,
+          "label": "500鱼干+大锤×2",
+          "quip": "见面礼，先拿着"
+        },
+        {
+          "day": 2,
+          "label": "黑墨镜·歪金冠",
+          "quip": "戴上谁还敢拦你"
+        },
+        {
+          "day": 3,
+          "label": "金色弹道+磁铁",
+          "quip": "连尾巴都闪金光"
+        },
+        {
+          "day": 4,
+          "label": "1200鱼干+闪电×2",
+          "quip": "今天随便造"
+        },
+        {
+          "day": 5,
+          "label": "红金大披风",
+          "quip": "走路带风，稳"
+        },
+        {
+          "day": 6,
+          "label": "三件道具各×2",
+          "quip": "全套抄家伙上"
+        },
+        {
+          "day": 7,
+          "label": "全城大哥金冠",
+          "quip": "这条街归你说了算"
+        }
+      ]
+    }
+  },
+  "modes": {
+    "gate": {
+      "name": "百猫狂飙",
+      "hookTag": "射爆爽关",
+      "enterTaunts": [
+        "不装了，开火",
+        "红门射成蓝！",
+        "手别抖啊！",
+        "这片归我了"
+      ],
+      "crisisShouts": [
+        "别贪箱子！",
+        "Boss贴脸了！",
+        "顶不住了哥！"
+      ],
+      "milestonePops": {
+        "gateTurnBlue": "射成蓝了！",
+        "weaponTier1": "换冰蓝枪！",
+        "weaponTier2": "抄加特林！",
+        "weaponTier3": "重炮开机！",
+        "bossIncoming": "大哥来送头",
+        "bonusWalls": "全款撞穿！"
+      },
+      "powerUps": {
+        "break": {
+          "shortName": "换大枪",
+          "fullName": "超级加特林",
+          "castShout": "抄家伙！"
+        },
+        "magnet": {
+          "shortName": "摇人！",
+          "fullName": "摇30个兄弟",
+          "castShout": "兄弟们上！"
+        },
+        "smash": {
+          "shortName": "直接炸",
+          "fullName": "全屏金雷清场",
+          "castShout": "全清了！"
+        }
+      }
+    },
+    "harvest": {
+      "name": "猫王大丰收",
+      "hookTag": "割草建城",
+      "enterTaunts": [
+        "割秃这片地！",
+        "买下整条街！",
+        "堆穿天际！",
+        "先把雪融了！"
+      ],
+      "crisisShouts": [
+        "怪拆家了！",
+        "快回营地！",
+        "背满啦快卖！"
+      ],
+      "milestonePops": {
+        "furnaceLit": "营地起来了！",
+        "axes4": "4把刀起飞",
+        "axes8": "8把刀乱切",
+        "axes12": "12刀绞肉机",
+        "turretBuilt": "弩塔开机！",
+        "bagFull": "背满啦快卖！"
+      },
+      "powerUps": {
+        "break": {
+          "shortName": "满级刀",
+          "fullName": "12把黄金旋风刀",
+          "castShout": "全切了！"
+        },
+        "magnet": {
+          "shortName": "全收了",
+          "fullName": "全图一键吸光",
+          "castShout": "一锅端！"
+        },
+        "smash": {
+          "shortName": "雇帮手",
+          "fullName": "加钱雇4个帮手",
+          "castShout": "加钱干活！"
+        }
+      }
+    },
+    "screw": {
+      "name": "3D拆猫屋",
+      "hookTag": "解压拆屋",
+      "enterTaunts": [
+        "别笑你来拆",
+        "拆了再说！",
+        "拆光这破屋！",
+        "别把孔塞满！"
+      ],
+      "crisisShouts": [
+        "只剩1孔了！",
+        "转一转找缝！",
+        "血压上来了！"
+      ],
+      "milestonePops": {
+        "plateDrop": "塌了一块！",
+        "boxFull": "满盒爆金！",
+        "chainPull": "连吸太爽！",
+        "blockedTap": "先拆外板！"
+      },
+      "powerUps": {
+        "break": {
+          "shortName": "加个孔",
+          "fullName": "加钱多开1孔",
+          "castShout": "加钱开位！"
+        },
+        "magnet": {
+          "shortName": "直接吸",
+          "fullName": "一键吸满色盒",
+          "castShout": "秒满一盒！"
+        },
+        "smash": {
+          "shortName": "砸碎板",
+          "fullName": "一锤砸烂挡板",
+          "castShout": "别挡道！"
+        }
+      }
+    },
+    "bus": {
+      "name": "疯狂大堵车",
+      "hookTag": "狂点疏通",
+      "enterTaunts": [
+        "谁把路堵死的",
+        "别笑你来挪",
+        "放我出去！",
+        "按喇叭也没用"
+      ],
+      "crisisShouts": [
+        "只剩1车位！",
+        "后面急哭了！",
+        "要堵死了哥！"
+      ],
+      "milestonePops": {
+        "busFull": "满座走人！",
+        "mysteryReveal": "盲盒翻牌！",
+        "iceBreak": "破冰开走！",
+        "blockedHonk": "前面挡着！"
+      },
+      "powerUps": {
+        "break": {
+          "shortName": "加车位",
+          "fullName": "加钱开VIP车位",
+          "castShout": "加钱开位！"
+        },
+        "magnet": {
+          "shortName": "换队形",
+          "fullName": "重排队首乘客",
+          "castShout": "重新排队！"
+        },
+        "smash": {
+          "shortName": "叫拖车",
+          "fullName": "直接吊走大巴",
+          "castShout": "拖走这辆！"
+        }
+      }
+    },
+    "rescue": {
+      "name": "密室救猫",
+      "hookTag": "滚石惊魂",
+      "enterTaunts": [
+        "快放我出去！",
+        "真要寄了！",
+        "刺要扎过来！",
+        "快炸通泄石！"
+      ],
+      "crisisShouts": [
+        "顶不住了哥！",
+        "巨虫贴脸了！",
+        "快点快点！"
+      ],
+      "milestonePops": {
+        "rocketSpawn": "火箭轰穿！",
+        "bombSpawn": "大坑泄洪！",
+        "pinPulled": "拔销放石！",
+        "doorBurst": "踹门跑路！"
+      },
+      "powerUps": {
+        "break": {
+          "shortName": "放炸药",
+          "fullName": "炸开3×3大通道",
+          "castShout": "轰开它！"
+        },
+        "magnet": {
+          "shortName": "全定住",
+          "fullName": "全场定身12秒",
+          "castShout": "全场定身！"
+        },
+        "smash": {
+          "shortName": "砸块砖",
+          "fullName": "定点敲碎挡路砖",
+          "castShout": "敲碎它！"
+        }
+      }
+    },
+    "tower": {
+      "name": "战力吞噬塔",
+      "hookTag": "吞噬进化",
+      "enterTaunts": [
+        "三年之期已到",
+        "不装了，摊牌",
+        "先吃弱的！",
+        "一口吞了你！"
+      ],
+      "crisisShouts": [
+        "别硬碰红甲！",
+        "先吃蓝的！",
+        "差一点战力！"
+      ],
+      "milestonePops": {
+        "evolve1": "换大刀了！",
+        "evolve2": "圣剑到手！",
+        "evolve3": "满级镰刀！",
+        "bossSlay": "就这？秒了",
+        "slapBounce": "玩脱了！"
+      },
+      "powerUps": {
+        "break": {
+          "shortName": "先干他",
+          "fullName": "直接秒杀1名守卫",
+          "castShout": "先干这货！"
+        },
+        "magnet": {
+          "shortName": "战力翻倍",
+          "fullName": "战力直接翻倍",
+          "castShout": "不装了！"
+        },
+        "smash": {
+          "shortName": "倒带！",
+          "fullName": "倒带悔这一步",
+          "castShout": "悔这一步！"
+        }
+      }
+    }
+  },
+  "comboLadder": [
+    {
+      "min": 2,
+      "text": "x{n} 可以！",
+      "tier": 1
+    },
+    {
+      "min": 4,
+      "text": "x{n} 真顺手",
+      "tier": 1
+    },
+    {
+      "min": 6,
+      "text": "x{n} 停不下来",
+      "tier": 2
+    },
+    {
+      "min": 9,
+      "text": "x{n} 真没用力",
+      "tier": 2
+    },
+    {
+      "min": 12,
+      "text": "x{n} 降维打击",
+      "tier": 2
+    },
+    {
+      "min": 16,
+      "text": "x{n} 脸疼不？",
+      "tier": 3
+    },
+    {
+      "min": 20,
+      "text": "x{n} 还有谁！",
+      "tier": 3
+    }
+  ],
+  "critPops": [
+    "秒了！",
+    "就这？",
+    "带走！",
+    "爆金了！",
+    "真爽！"
+  ],
+  "nearMissFail": {
+    "stamp": "玩脱了！",
+    "badgePrefix": "差一口气！",
+    "progressTemplates": {
+      "gate": "Boss只剩 {left} 血！刚才那下是不是贪了？",
+      "harvest": "雪怪王剩 {left} 血！差点守住整条街！",
+      "screw": "拆完 {pct}%！就差最后 {left} 颗螺丝，血压上来了！",
+      "bus": "挪完 {pct}%！就剩最后 {left} 辆，谁把路堵死的？",
+      "rescue": "碎石已泄 {pct}%！再给 2 秒就踹开门了！",
+      "tower": "只差 {left} 点战力！差点一刀劈死他！"
+    },
+    "taunts": [
+      "差一口气！刚才手滑不算",
+      "就差这一下，两眼一黑！",
+      "别笑，你来你也差点寄",
+      "刚才让着你的，再来！",
+      "差点就赢麻了，我不服！",
+      "血压上来了，干回去！",
+      "差最后一步，借个外挂秒它",
+      "这把纯属玩脱，下把必过"
+    ],
+    "reviveBtn": "看视频续关",
+    "retryBtn": "免费重来",
+    "shareChallengeBtn": "甩给好友试试"
+  },
+  "victory": {
+    "stamps": [
+      "就这？",
+      "全款拿下！",
+      "还有谁？",
+      "脸疼不？"
+    ],
+    "taunts": [
+      "我真没用力，这就结束了？",
+      "不装了，摊牌，我全都要！",
+      "三年之期已到，换下一个！",
+      "别愣着，把小鱼干结一下",
+      "顺手得像开了挂一样",
+      "刚才谁说我过不了的？站出来"
+    ],
+    "nextBtn": "换下一个！",
+    "tripleBtn": "看视频领三倍",
+    "shareFlexBtn": "晒给好友看"
+  },
+  "powerUpBadges": {
+    "adFreeTag": "看视频",
+    "trialTag": "白嫖体验",
+    "readyHint": "抄家伙破局"
+  },
+  "catCity": {
+    "title": "我的猫城",
+    "upgradeBtn": "全款升级！",
+    "maxBadge": "已买断！",
+    "notEnoughCoins": "鱼干差 {need}，再干一关就够",
+    "landmarks": {
+      "kitchen": {
+        "name": "烤鱼大排档",
+        "shortDesc": "躺赚鱼干 · 背包变大",
+        "upgradeDanmaku": [
+          "翻台翻冒烟了，鱼干管够！",
+          "隔壁老板看得眼都红了",
+          "再扩三张桌，背包又大了！"
+        ]
+      },
+      "barracks": {
+        "name": "街头健身房",
+        "shortDesc": "开局多摇人 · 跑得更快",
+        "upgradeDanmaku": [
+          "兄弟练壮了，开局多带一个！",
+          "这排面，谁还敢在半路拦你？",
+          "跑起来带风，割草快一截"
+        ]
+      },
+      "fountain": {
+        "name": "招财许愿池",
+        "shortDesc": "躺赚存更久 · 3倍更肥",
+        "upgradeDanmaku": [
+          "睡一觉起来，钱自己往兜里钻",
+          "真·躺着数钱，越存越肥！",
+          "池子快满出来了，赶紧提！"
+        ]
+      },
+      "garage": {
+        "name": "豪车改装厂",
+        "shortDesc": "发车多爆金 · 满盒多赚",
+        "upgradeDanmaku": [
+          "全款提车，顺带换套拉风漆！",
+          "一脚油门撒一路金币，真爽",
+          "拆完一盒再多掉一波钱！"
+        ]
+      },
+      "palace": {
+        "name": "市中心大平层",
+        "shortDesc": "每天白领外挂 · 放烟花",
+        "upgradeDanmaku": [
+          "翻身住进大平层，俯瞰整条街！",
+          "每天醒来桌上白放免费外挂",
+          "当年看不起我的，现在高攀不起"
+        ]
+      },
+      "beacon": {
+        "name": "地标广告塔",
+        "shortDesc": "皇冠暴击 · 省榜亮金边",
+        "upgradeDanmaku": [
+          "全城大屏轮播你大名，有面儿！",
+          "老家排面直接立住了！",
+          "整片街区归你说了算！"
+        ]
+      }
+    }
+  },
+  "provinceRank": {
+    "title": "全国省榜",
+    "pickProvinceTitle": "选个老家，给家乡撑腰！",
+    "switchProvinceBtn": "换老家",
+    "rankTitles": [
+      "流浪小橘",
+      "巷口大哥",
+      "一条街老大",
+      "全城头牌",
+      "省榜狠人",
+      "全服顶流"
+    ],
+    "boastTemplates": [
+      "刚替【{prov}】抢下 +{n} 冠！",
+      "【{prov}】冲到第 {rank} 名了，把榜一拽下来！",
+      "【{prov}】今天势头猛得很，再顶一把！"
+    ],
+    "provinces": [
+      "广东",
+      "江苏",
+      "山东",
+      "浙江",
+      "河南",
+      "四川",
+      "湖北",
+      "福建",
+      "湖南",
+      "上海",
+      "安徽",
+      "河北",
+      "北京",
+      "陕西",
+      "江西",
+      "重庆",
+      "辽宁",
+      "云南",
+      "广西",
+      "山西",
+      "内蒙古",
+      "贵州",
+      "新疆",
+      "天津",
+      "黑龙江",
+      "吉林",
+      "甘肃",
+      "海南",
+      "宁夏",
+      "青海",
+      "西藏",
+      "香港",
+      "澳门",
+      "台湾"
+    ]
+  },
+  "shareCards": {
+    "victoryBrag": [
+      "刚替{prov}顶上一名，第{stage}关也就那样，有本事破我纪录？",
+      "这关{modeName}真顺手，已经连赢{streak}把了，谁来接盘？",
+      "第{stage}关全款拿下！{prov}还差几把冲榜一，来搭把手"
+    ],
+    "nearMissChallenge": [
+      "别笑，第{stage}关你试你也卡这！差最后一步，帮我看看怎么过",
+      "血压上来了！{modeName}第{stage}关就差一下玩脱了，换你来试试？"
+    ],
+    "dailyTrial": [
+      "今天全服同一道残局，我刚打穿了，敢不敢来比比谁快？"
+    ]
+  },
+  "system": {
+    "settingsTitle": "设置",
+    "music": "配乐",
+    "sfx": "音效",
+    "vibrate": "震动",
+    "liteMode": "省电流畅",
+    "backToLobby": "回猫城",
+    "resume": "接着干",
+    "pauseTitle": "歇两秒",
+    "memoryOnlySave": "没存上，先别关游戏",
+    "adUnavailableFree": "暂无广告，先接着玩",
+    "adClosedEarly": "没看完，不扣次数",
+    "adLoading": "正在摇人送货…",
+    "liteModeFallback": "已切流畅模式",
+    "assetRetry": "加载慢了点，点一下重新拉",
+    "restartConfirm": "这把玩脱了？直接重开！",
+    "confirmYes": "重开！",
+    "confirmNo": "再拼一下",
+    "unsupported": "这台设备暂开不了这项哦"
+  },
+  "bannedAiPatterns": [
+    "转动导水盘",
+    "遇异色就停",
+    "从下往上",
+    "请点击",
+    "请先",
+    "试着开锁",
+    "尝试",
+    "系统检测到",
+    "为您",
+    "本次进度仅保存在内存中",
+    "3D 场景不可用",
+    "启用轻量画面",
+    "素材没加载好",
+    "轻点重试",
+    "暂时没有视频",
+    "未使用续关",
+    "已通关的记录都会保留",
+    "设备不支持",
+    "先点车靠站",
+    "再选开哪扇门",
+    "单门只接",
+    "双门只对本车有效",
+    "每辆车都要坐满",
+    "点下方车辆靠站",
+    "按住看转向",
+    "松开拧下",
+    "移开手指取消",
+    "取下最后一颗轴",
+    "这一步已堵住目标",
+    "同色入盒，凑满后",
+    "每箱水一次全放完",
+    "两滴水不能分开",
+    "排水沟",
+    "左边分\\d+只",
+    "先加\\d+再乘\\d+",
+    "至少\\d+分",
+    "还差\\d+分",
+    "过不了一层",
+    "预计\\d+",
+    "金框所在的一边生效",
+    "拖皇冠或点加减",
+    "每队至少留1只",
+    "再试一招",
+    "小试身手",
+    "渐入佳境",
+    "御膳",
+    "御库",
+    "御试",
+    "御林军",
+    "御前",
+    "御驾",
+    "御贡",
+    "御赏",
+    "皇威",
+    "霸总",
+    "皇家",
+    "猫皇",
+    "大臣捧盘",
+    "进贡",
+    "紫禁",
+    "九龙金冠",
+    "登基",
+    "金銮",
+    "龙辇",
+    "主打一个",
+    "强迫症狂喜",
+    "拉满",
+    "直接掀桌",
+    "天团",
+    "燃爆"
+  ],
+  "ui": {
+    "level": "第{n}关",
+    "chapter": "第{n}章",
+    "today": "每日一局",
+    "menu": "选个玩法",
+    "street": "闹市大街",
+    "me": "我的战绩",
+    "xp": "闯关进度",
+    "cat": "橘猫",
+    "load": "猫王就位中",
+    "play": "开干！",
+    "go": "冲！",
+    "continue": "接着跑",
+    "retry": "再来一把",
+    "next": "下一关",
+    "home": "回大厅",
+    "leave": "退出",
+    "exitDetails": "进度会自动保存",
+    "pause": "暂停",
+    "noAd": "直接续战",
+    "cancel": "取消",
+    "resume": "继续玩",
+    "again": "重来",
+    "yes": "知道了",
+    "bonus": "鱼干",
+    "coins": "小鱼干",
+    "crown": "皇冠",
+    "chapter5": "丰收狂欢",
+    "free": "免费",
+    "bonus3": "三倍领走",
+    "show3": "看视频领三倍",
+    "activate": "立即激活",
+    "simulate": "体验版 · 模拟视频",
+    "watch": "看视频",
+    "adTime": "再等 {n} 秒",
+    "adReward": "看完领取",
+    "missed": "这次没领到",
+    "reward": "领取成功",
+    "busy": "暂时用不了",
+    "best": "本地最佳",
+    "clear": "过关",
+    "rate": "进度",
+    "streak": "连胜",
+    "seconds": "秒",
+    "combo": "连击",
+    "good": "干得漂亮！",
+    "city": "猫城",
+    "chapterUp": "下一章",
+    "build": "建造",
+    "levelUp": "升级",
+    "already": "已满级",
+    "levelNeed": "第{n}关解锁",
+    "rateHour": "每小时",
+    "income": "离线收入",
+    "claim": "收下",
+    "rewarded": "已领取",
+    "offline": "离线收益",
+    "townLevel": "猫城等级",
+    "nextCost": "还差 {n} 条",
+    "daily": "今日残局",
+    "dailyFirst": "首次过关额外获得 15 顶皇冠",
+    "practise": "再练一局",
+    "dailyDone": "今天已拿下",
+    "sign": "签到",
+    "day": "第{n}天",
+    "get": "领取",
+    "tomorrow": "明天继续",
+    "rank": "家乡",
+    "area": "选家乡",
+    "localRank": "家乡战绩",
+    "localNote": "本机记录 · 未连接全国榜",
+    "localHelp": "仅保存在这台设备上",
+    "mine": "我的段位",
+    "localEarned": "本地贡献",
+    "rankNext": "再拿{n}冠晋级",
+    "share": "同题挑战",
+    "challenge": "分享同题",
+    "sent": "从右上角分享",
+    "copyChallenge": "同题链接",
+    "copyOK": "链接已复制",
+    "guide": "玩法",
+    "back": "返回",
+    "quality": "画面",
+    "high": "精细",
+    "med": "均衡",
+    "low": "流畅",
+    "auto": "自动",
+    "accessibility": "减少动效",
+    "off": "关",
+    "on": "开",
+    "tap": "点一下",
+    "aim": "左右滑动",
+    "shoot": "冲散鼠群",
+    "wall": "撞穿金墙",
+    "shout": "给我冲！",
+    "win": "拿下！",
+    "boss": "鼠王来了",
+    "power": "火力",
+    "sweep": "暴走",
+    "comboGate": "队伍翻倍",
+    "stack": "大丰收",
+    "house": "拆屋",
+    "levelSelect": "选关",
+    "skip": "跳过",
+    "challengeFail": "这局没拿下",
+    "freeContinue": "免费续战",
+    "ready": "就绪",
+    "userSelect": "自主选择",
+    "hint": "提示",
+    "warn": "抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。",
+    "age": "适龄提示",
+    "version": "本地体验版",
+    "homeTag": "鱼市风云",
+    "dice": "换道题",
+    "elite": "精英",
+    "start": "起跑",
+    "tapToStart": "滑动开跑",
+    "levelDone": "已通关",
+    "victory": "全场拿下！",
+    "gateHint": "抢蓝门，撞鼠王",
+    "screwHint": "转动房子，点掉螺丝",
+    "harvestHint": "拖动采集，站进光圈建造",
+    "towerHint": "扑向比你弱的对手",
+    "rescueHint": "点同色，放走碎石",
+    "busHint": "点车出发，同色上车",
+    "rewardWait": "等开播",
+    "noVideo": "视频暂不可用",
+    "recover": "接着玩",
+    "dailyLevel": "今日挑战",
+    "personal": "个人战绩",
+    "modeTitle": "六种玩法",
+    "freePlay": "自由闯关",
+    "continueOld": "继续上局",
+    "firstWin": "首通",
+    "swap": "换一批",
+    "theme": "外观",
+    "equip": "穿戴",
+    "remove": "收起",
+    "skinActive": "已穿戴",
+    "score": "战绩",
+    "gift": "领好礼",
+    "collected": "已收下",
+    "retryLoad": "再试一次",
+    "tryGate": "先玩百猫狂飙",
+    "failLoad": "加载慢了点",
+    "replay": "再来",
+    "btnYes": "好",
+    "treasury": "猫城收益",
+    "hot": "冲榜",
+    "failed": "没过关",
+    "fast": "快！",
+    "adAgain": "看视频再来",
+    "adSim": "模拟",
+    "more": "更多",
+    "levelBus": "闯关",
+    "noGift": "明天再来",
+    "hero": "猫王",
+    "titleOne": "闪开！",
+    "titleTwo": "朕来通关",
+    "signToday": "今天签到",
+    "retryFree": "免费重来",
+    "clickPlay": "开始闯关",
+    "tools": "道具",
+    "gate": "百猫狂飙",
+    "title": "闪开！朕来通关",
+    "backstage": "回猫城",
+    "themeAlone": "本地体验",
+    "catTown": "我的猫城",
+    "townGrow": "升级地标",
+    "todayHint": "今天同一道题",
+    "claimMore": "看视频再领",
+    "faster": "加速",
+    "bonusWall": "冲到底",
+    "homeHint": "滑动，即刻开跑",
+    "readyGate": "准备冲！",
+    "harvestDrag": "滑动开工",
+    "harvestSell": "卖货",
+    "harvestHome": "回营",
+    "harvestBoss": "鼠王",
+    "harvestBuild": "建造",
+    "harvestWood": "砍树",
+    "harvestGun": "守住",
+    "shareLine": "{mode}第{stage}关，这把换你来！",
+    "warningTitle": "健康游戏忠告",
+    "adPlay": "模拟视频",
+    "notOpen": "还没解锁",
+    "review": "上一关",
+    "catTalk": "戳我干嘛？",
+    "grab": "抓到我了！",
+    "stageShare": "同题练习",
+    "newRecord": "新纪录",
+    "reclaim": "接着挑战",
+    "powerUsed": "这把用过了",
+    "welcome": "开局好礼",
+    "options": "设置",
+    "evening": "夜市开张",
+    "crownName": "金冠",
+    "gain": "收益",
+    "cityDay": "今日补给",
+    "chosen": "选中了",
+    "previewAd": "本地模拟 · 可以取消",
+    "weekly": "七日礼",
+    "daySum": "连胜 {n} 把",
+    "freeList": "挑一关",
+    "forward": "下一页",
+    "previous": "上一页",
+    "shoutA": "谁在摸我？",
+    "shoutB": "墨镜呢！",
+    "shoutC": "这次我来！",
+    "shoutD": "先来点鱼干",
+    "revived": "接着来！",
+    "collectedCoins": "存好啦！",
+    "rankSeason": "家乡贡献",
+    "bonusNext": "看视频加领",
+    "rankFirst": "去选家乡",
+    "pauseTip": "中途退出会留个存档",
+    "claimGift": "签到领礼",
+    "againChallenge": "重玩本关",
+    "full": "已拿满",
+    "tapHero": "摸摸猫王",
+    "mouth": "喵！",
+    "sweepGate": "横扫",
+    "normal": "基础外观",
+    "unlockHint": "签到解锁装扮",
+    "copyFail": "链接暂未复制",
+    "trial": "练习",
+    "hourCoin": "每小时 {n} 鱼干",
+    "offlineLimit": "最多累积 {n} 小时",
+    "privacy": "不获取定位，可随时更换",
+    "engine": "本地版",
+    "oldRecord": "旧版过关 {n} 次",
+    "unavailable": "暂不可用",
+    "extraFish": "额外鱼干",
+    "moreCoins": "再拿 +{n}",
+    "pinch": "击败鼠王",
+    "setDaily": "今天再来",
+    "health": "适龄建议",
+    "feedback": "音画",
+    "firstGift": "首日见面礼",
+    "late": "明天再来",
+    "progress": "本关进度",
+    "chance": "再给一次机会",
+    "retryLocal": "本次免费",
+    "copyOnly": "复制同题链接",
+    "openReward": "看视频获得",
+    "passed": "过关奖励",
+    "coinsEarned": "赚到",
+    "gotIt": "知道了",
+    "pressCome": "滑动开跑",
+    "stageCount": "第 {n} 关",
+    "rateTag": "倍",
+    "practiceDone": "练习过关！",
+    "newDay": "过零点了，今天是新题",
+    "todayPlay": "挑战新题",
+    "saveHeld": "主线进度仍保留",
+    "stageNo": "第{n}关",
+    "trialPlay": "练一把",
+    "startAnother": "再来一题",
+    "startShort": "开跑",
+    "adGet": "看视频补充",
+    "welcomeCat": "今天也得赢一把",
+    "ctaAlert": "道具",
+    "rush": "加速冲！",
+    "incomeUnlock": "建好就能收鱼干",
+    "springPort": "桃花云港",
+    "lotusBay": "碧荷湾",
+    "mapleFair": "枫灯街",
+    "snowPalace": "雪月城",
+    "homeGlow": "鱼灯巡游",
+    "flyLantern": "放天灯",
+    "quietLantern": "收天灯",
+    "swipeCat": "拖动转身",
+    "smileCat": "点我变脸",
+    "tapLamp": "轻点放灯",
+    "tourStart": "逛四季"
+  }
+}

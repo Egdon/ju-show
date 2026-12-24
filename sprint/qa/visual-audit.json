@@ -1,0 +1,22 @@
+{
+  "season": {
+    "images": 85,
+    "maxCalls": 25,
+    "maxTriangles": 59340
+  },
+  "simple": {
+    "images": 61,
+    "maxCalls": 17,
+    "maxTriangles": 24544
+  },
+  "panorama": {
+    "images": 84,
+    "maxCalls": 25,
+    "maxTriangles": 59546
+  },
+  "runner": {
+    "frames": 899,
+    "darkMax": 0.0,
+    "nearGrayMax": 0.13457854406130268
+  }
+}

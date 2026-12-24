@@ -1,0 +1,317 @@
+[
+  {
+    "name": "char_redpanda_biped",
+    "original": 8032,
+    "triangles": 8032,
+    "bytes": 247596,
+    "clips": [
+      "Death",
+      "Duck",
+      "HitReact",
+      "Idle",
+      "Idle_Gun",
+      "Jump",
+      "Jump_Idle",
+      "Jump_Land",
+      "No",
+      "Punch",
+      "Run",
+      "Run_Gun",
+      "Run_Gun_Shoot",
+      "Walk",
+      "Walk_Gun",
+      "Wave",
+      "Weapon",
+      "Yes"
+    ],
+    "originSHA256": "16bbee54bc61ae94c32a9ef786c1c4a38482342ede76748bcdf262f940dee02e",
+    "lod": 500,
+    "lodBytes": 8968
+  },
+  {
+    "name": "char_shiba_inu_rigged",
+    "original": 1950,
+    "triangles": 1950,
+    "bytes": 167480,
+    "clips": [
+      "AnimalArmature|Attack",
+      "AnimalArmature|Death",
+      "AnimalArmature|Eating",
+      "AnimalArmature|Gallop",
+      "AnimalArmature|Gallop_Jump",
+      "AnimalArmature|Idle",
+      "AnimalArmature|Idle_2",
+      "AnimalArmature|Idle_2_HeadLow",
+      "AnimalArmature|Idle_HitReact_Left",
+      "AnimalArmature|Idle_HitReact_Right",
+      "AnimalArmature|Jump_ToIdle",
+      "AnimalArmature|Walk"
+    ],
+    "originSHA256": "4c8d4d9361a3abd4ef08a9a09aeabf1eb5d4cbddfd4ce271aacf64a254f1dbc1",
+    "lod": 500,
+    "lodBytes": 12292
+  },
+  {
+    "name": "enemy_demon_boss_rigged",
+    "original": 4256,
+    "triangles": 4256,
+    "bytes": 72588,
+    "clips": [
+      "CharacterArmature|Attack",
+      "CharacterArmature|Attack.001",
+      "CharacterArmature|Death",
+      "CharacterArmature|Idle",
+      "CharacterArmature|Jump",
+      "CharacterArmature|Run",
+      "CharacterArmature|Shoot",
+      "CharacterArmature|Walk"
+    ],
+    "originSHA256": "1d21ee204a8080897623171baadcd3b4b10fd24c9c959eae2a94c0042a5462d7",
+    "lod": 472,
+    "lodBytes": 7948
+  },
+  {
+    "name": "enemy_mecha_elite_rigged",
+    "original": 4702,
+    "triangles": 4663,
+    "bytes": 62944,
+    "clips": [
+      "CharacterArmature|Attack",
+      "CharacterArmature|Death",
+      "CharacterArmature|Idle",
+      "CharacterArmature|Jump",
+      "CharacterArmature|Run",
+      "CharacterArmature|Shoot",
+      "CharacterArmature|Walk"
+    ],
+    "originSHA256": "fda86deed47bef0877f0e890de60c41101ca2f06937834b25110392b8b2afd7c",
+    "lod": 309,
+    "lodBytes": 6634
+  },
+  {
+    "name": "enemy_rat_minion_rigged",
+    "original": 4004,
+    "triangles": 4004,
+    "bytes": 131920,
+    "clips": [
+      "RatArmature|Rat_Attack",
+      "RatArmature|Rat_Death",
+      "RatArmature|Rat_Idle",
+      "RatArmature|Rat_Jump",
+      "RatArmature|Rat_Run",
+      "RatArmature|Rat_Walk"
+    ],
+    "originSHA256": "68f67077981102e957059fd00aaf3799e6867c269de900bd52c9f12cec1d5f56",
+    "lod": 90,
+    "lodBytes": 1696,
+    "closeTriangles": 844,
+    "closeBytes": 20572
+  },
+  {
+    "name": "enemy_serpent_boss_rigged",
+    "original": 1714,
+    "triangles": 1714,
+    "bytes": 50188,
+    "clips": [
+      "SnakeArmature|Snake_Attack",
+      "SnakeArmature|Snake_Idle",
+      "SnakeArmature|Snake_Jump",
+      "SnakeArmature|Snake_Walk"
+    ],
+    "originSHA256": "41aab79b037ac1e3ee7935e73b264c3961c08cd74225ef1a60e2f1ac907e79e5",
+    "lod": 284,
+    "lodBytes": 7564,
+    "closeTriangles": 748,
+    "closeBytes": 21328
+  },
+  {
+    "name": "prop_axe_golden",
+    "original": 1556,
+    "triangles": 1556,
+    "bytes": 17136,
+    "clips": [],
+    "originSHA256": "520a88595e7614ba8fd0188e83c9a72161f4e9ee658cd84f90af9d4123574e5d",
+    "lod": 90,
+    "lodBytes": 1936
+  },
+  {
+    "name": "prop_bomb_super",
+    "original": 846,
+    "triangles": 846,
+    "bytes": 8296,
+    "clips": [],
+    "originSHA256": "ec0f798884391c1c2b068552c2ca724d22aad98da2631813ddc10fca2154f1fc",
+    "lod": 102,
+    "lodBytes": 1612
+  },
+  {
+    "name": "prop_bonfire_furnace",
+    "original": 1162,
+    "triangles": 1162,
+    "bytes": 15304,
+    "clips": [],
+    "originSHA256": "a60ceefb5f7784094174856a0a1deb355f140d3255c60cae5d7ad08200c34949",
+    "lod": 162,
+    "lodBytes": 4900
+  },
+  {
+    "name": "prop_chest_gold",
+    "original": 2344,
+    "triangles": 2344,
+    "bytes": 29576,
+    "clips": [],
+    "originSHA256": "f702c92ef95015ec35703280034e8f9fe88f49dcf31de05018c32e47746407c4",
+    "lod": 128,
+    "lodBytes": 2968
+  },
+  {
+    "name": "prop_coin_star",
+    "original": 452,
+    "triangles": 452,
+    "bytes": 7788,
+    "clips": [],
+    "originSHA256": "558caa1769f7b0229c2218a821cf2523e279bb808195325c06364ba1e68889cc",
+    "lod": 54,
+    "lodBytes": 1180
+  },
+  {
+    "name": "prop_cottage_house",
+    "original": 452,
+    "triangles": 452,
+    "bytes": 7256,
+    "clips": [],
+    "originSHA256": "803e770a1e1da8ed8853914900d0377749b8d4fdfba1d574d99a4267d5c00685",
+    "lod": 73,
+    "lodBytes": 1666
+  },
+  {
+    "name": "prop_crown_imperial",
+    "original": 592,
+    "triangles": 592,
+    "bytes": 9836,
+    "clips": [],
+    "originSHA256": "615e631235ef61af91a14131f537640111018e0f445211fba8f2a4fefc336e9d",
+    "lod": 96,
+    "lodBytes": 2188
+  },
+  {
+    "name": "prop_hammer_golden",
+    "original": 1918,
+    "triangles": 1918,
+    "bytes": 24324,
+    "clips": [],
+    "originSHA256": "c9ba0e177491c2fbdcd79992a1f440afe7fa428189a8cfdd0f78b9f1d758805d",
+    "lod": 112,
+    "lodBytes": 2452
+  },
+  {
+    "name": "prop_rock_boulder",
+    "original": 34,
+    "triangles": 34,
+    "bytes": 2864,
+    "clips": [],
+    "originSHA256": "524d464085f88626cbbd89d25a83737d9396a4e2892eb6fd848d69abbdc18425",
+    "lod": 34,
+    "lodBytes": 1432
+  },
+  {
+    "name": "prop_screw_bolt",
+    "original": 36,
+    "triangles": 36,
+    "bytes": 2636,
+    "clips": [],
+    "originSHA256": "bc5aa24bb94df5ecf1fa8598512b8e10e53eda53d9ddeff78623435a77035c21",
+    "lod": 36,
+    "lodBytes": 844
+  },
+  {
+    "name": "prop_screw_nut",
+    "original": 40,
+    "triangles": 40,
+    "bytes": 2568,
+    "clips": [],
+    "originSHA256": "a611f76ef21d7f73e07136825cd189ce715c10829201b49ba9e7918b55a89679",
+    "lod": 40,
+    "lodBytes": 868
+  },
+  {
+    "name": "prop_sword_golden",
+    "original": 872,
+    "triangles": 872,
+    "bytes": 11984,
+    "clips": [],
+    "originSHA256": "249f9508bff98e2453a21e273e888bd81051e5a62597ed7f79bbefae468392ce",
+    "lod": 88,
+    "lodBytes": 1804
+  },
+  {
+    "name": "prop_tree_snow",
+    "original": 1804,
+    "triangles": 1804,
+    "bytes": 25940,
+    "clips": [],
+    "originSHA256": "170507809ffbe93d0a0f3b9f8189edb76486efbd41c045ffa9db7ba53d8bf2ad",
+    "lod": 88,
+    "lodBytes": 2056
+  },
+  {
+    "name": "prop_turret_double",
+    "original": 1504,
+    "triangles": 1504,
+    "bytes": 21780,
+    "clips": [],
+    "originSHA256": "06dbb0e4f89a5a94827f522d518097db73bc00239ffa59902fdc3728ebc9e72a",
+    "lod": 181,
+    "lodBytes": 4498
+  },
+  {
+    "name": "veh_bus_delivery_12seat",
+    "original": 2476,
+    "triangles": 1620,
+    "bytes": 17772,
+    "clips": [],
+    "originSHA256": "3046848fe8d42e99b6a6e81417dbb07c2e98162c3fbf16a2a76c6ae86790286c",
+    "lod": 262,
+    "lodBytes": 5608
+  },
+  {
+    "name": "veh_car_hatchback_4seat",
+    "original": 2088,
+    "triangles": 1424,
+    "bytes": 15368,
+    "clips": [],
+    "originSHA256": "5ca5c761531b2f01a02ad2c07578385045e421b14fbb07e896feed8c481e5e72",
+    "lod": 262,
+    "lodBytes": 4972
+  },
+  {
+    "name": "veh_car_police_special",
+    "original": 2304,
+    "triangles": 1640,
+    "bytes": 18388,
+    "clips": [],
+    "originSHA256": "c4c84fd9f0b976cb0e19aa69f55562cfa0bb74c5159b62c9182405b82d69e081",
+    "lod": 262,
+    "lodBytes": 5224
+  },
+  {
+    "name": "veh_car_sedan_4seat",
+    "original": 2032,
+    "triangles": 1368,
+    "bytes": 14472,
+    "clips": [],
+    "originSHA256": "6a97b67555a005863d0ed29988893fbebee2414f5e6f760818c50cc2034f8ebe",
+    "lod": 262,
+    "lodBytes": 5224
+  },
+  {
+    "name": "veh_car_suv_6seat",
+    "original": 2086,
+    "triangles": 1422,
+    "bytes": 14980,
+    "clips": [],
+    "originSHA256": "5dcaa63a42c11f8a60f9b543abf0d48264eeb6e607e13414ccd3a84f8dd07ee2",
+    "lod": 262,
+    "lodBytes": 5200
+  }
+]

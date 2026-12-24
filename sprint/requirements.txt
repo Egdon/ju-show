@@ -1,0 +1,7 @@
+# npm test 用到 numpy、pillow、fonttools；其余只在重新制作音频、贴图和录像时需要
+numpy==2.4.6
+scipy==1.17.1
+pillow==12.3.0
+fonttools==4.62.1
+brotli==1.2.0
+av==16.1.0

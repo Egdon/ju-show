@@ -1,0 +1,524 @@
+{
+  "high-home": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-menu": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-choose-gate": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-daily": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-settings": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-signin": {
+    "calls": 9,
+    "triangles": 27662,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-rank": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-province-sc": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 21,
+    "page": "home",
+    "t": 0
+  },
+  "ui-city": {
+    "calls": 9,
+    "triangles": 16564,
+    "textures": 7,
+    "geometries": 30,
+    "page": "city",
+    "t": 0
+  },
+  "ui-build": {
+    "calls": 9,
+    "triangles": 16564,
+    "textures": 7,
+    "geometries": 30,
+    "page": "city",
+    "t": 0
+  },
+  "hero-0": {
+    "calls": 9,
+    "triangles": 27802,
+    "textures": 7,
+    "geometries": 23,
+    "page": "home",
+    "t": 0
+  },
+  "hero-1": {
+    "calls": 9,
+    "triangles": 27686,
+    "textures": 7,
+    "geometries": 23,
+    "page": "home",
+    "t": 0
+  },
+  "hero-2": {
+    "calls": 9,
+    "triangles": 28242,
+    "textures": 7,
+    "geometries": 23,
+    "page": "home",
+    "t": 0
+  },
+  "hero-3": {
+    "calls": 9,
+    "triangles": 27686,
+    "textures": 7,
+    "geometries": 24,
+    "page": "home",
+    "t": 0
+  },
+  "high-gate-0": {
+    "calls": 13,
+    "triangles": 13334,
+    "textures": 7,
+    "geometries": 31,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.017777777777777778
+  },
+  "high-gate-1": {
+    "calls": 14,
+    "triangles": 18558,
+    "textures": 7,
+    "geometries": 33,
+    "page": "play",
+    "t": 1.5386666666666682,
+    "score": 15,
+    "progress": 0.05128888888888894
+  },
+  "high-gate-2": {
+    "calls": 17,
+    "triangles": 37802,
+    "textures": 7,
+    "geometries": 35,
+    "page": "play",
+    "t": 4.210666666666662,
+    "score": 60,
+    "progress": 0.1403555555555554
+  },
+  "high-gate-3": {
+    "calls": 18,
+    "triangles": 30140,
+    "textures": 7,
+    "geometries": 35,
+    "page": "play",
+    "t": 6.310666666666655,
+    "score": 236,
+    "progress": 0.21035555555555516
+  },
+  "high-gate-4": {
+    "calls": 16,
+    "triangles": 25664,
+    "textures": 7,
+    "geometries": 35,
+    "page": "play",
+    "t": 6.9106666666666525,
+    "score": 303,
+    "progress": 0.2303555555555551
+  },
+  "high-gate-5": {
+    "calls": 16,
+    "triangles": 34594,
+    "textures": 7,
+    "geometries": 35,
+    "page": "play",
+    "t": 12.887999999999964,
+    "score": 407,
+    "progress": 0.4295999999999988
+  },
+  "high-gate-6": {
+    "calls": 14,
+    "triangles": 26574,
+    "textures": 7,
+    "geometries": 35,
+    "page": "play",
+    "t": 19.988000000000152,
+    "score": 1113,
+    "progress": 0.6642266666666716
+  },
+  "high-gate-7": {
+    "calls": 15,
+    "triangles": 26604,
+    "textures": 7,
+    "geometries": 35,
+    "page": "play",
+    "t": 21.099666666666874,
+    "score": 1113,
+    "progress": 0.6892822222222285
+  },
+  "high-gate-8": {
+    "calls": 14,
+    "triangles": 28504,
+    "textures": 7,
+    "geometries": 35,
+    "page": "play",
+    "t": 25.922000000000445,
+    "score": 3765,
+    "progress": 0.9392444444444467
+  },
+  "clear-gate": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 7,
+    "geometries": 29,
+    "page": "won",
+    "t": 27.766000000000535,
+    "score": 11440,
+    "progress": 1
+  },
+  "ui-win": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 7,
+    "geometries": 29,
+    "page": "won",
+    "t": 27.766000000000535,
+    "score": 11440,
+    "progress": 1
+  },
+  "high-screw-0": {
+    "calls": 21,
+    "triangles": 18178,
+    "textures": 16,
+    "geometries": 43,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "high-screw-1": {
+    "calls": 21,
+    "triangles": 17850,
+    "textures": 16,
+    "geometries": 43,
+    "page": "play",
+    "t": 0.9053333333333332,
+    "score": 100,
+    "progress": 0.2777777777777778
+  },
+  "high-screw-2": {
+    "calls": 21,
+    "triangles": 15274,
+    "textures": 16,
+    "geometries": 43,
+    "page": "play",
+    "t": 2.019333333333336,
+    "score": 245,
+    "progress": 0.4444444444444444
+  },
+  "high-screw-3": {
+    "calls": 20,
+    "triangles": 14260,
+    "textures": 16,
+    "geometries": 43,
+    "page": "play",
+    "t": 3.166666666666665,
+    "score": 455,
+    "progress": 0.5555555555555556
+  },
+  "clear-screw": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 16,
+    "geometries": 40,
+    "page": "won",
+    "t": 7.117333333333319,
+    "score": 870,
+    "progress": 1
+  },
+  "high-harvest-0": {
+    "calls": 10,
+    "triangles": 24465,
+    "textures": 16,
+    "geometries": 44,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "high-harvest-1": {
+    "calls": 15,
+    "triangles": 29718,
+    "textures": 16,
+    "geometries": 48,
+    "page": "play",
+    "t": 3.7086666666666632,
+    "score": 0,
+    "progress": 0.07672131147540984
+  },
+  "high-harvest-2": {
+    "calls": 16,
+    "triangles": 30800,
+    "textures": 16,
+    "geometries": 49,
+    "page": "play",
+    "t": 11.02799999999997,
+    "score": 90,
+    "progress": 0.16622950819672133
+  },
+  "high-harvest-3": {
+    "calls": 16,
+    "triangles": 29724,
+    "textures": 16,
+    "geometries": 50,
+    "page": "play",
+    "t": 23.51600000000032,
+    "score": 525,
+    "progress": 0.5370491803278689
+  },
+  "high-harvest-4": {
+    "calls": 17,
+    "triangles": 35356,
+    "textures": 16,
+    "geometries": 51,
+    "page": "play",
+    "t": 44.344000000000044,
+    "score": 925,
+    "progress": 0.92135
+  },
+  "high-harvest-5": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 16,
+    "geometries": 49,
+    "page": "won",
+    "t": 47.652666666666526,
+    "score": 1440,
+    "progress": 1
+  },
+  "clear-harvest": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 16,
+    "geometries": 49,
+    "page": "won",
+    "t": 47.652666666666526,
+    "score": 1440,
+    "progress": 1
+  },
+  "high-bus-0": {
+    "calls": 13,
+    "triangles": 59316,
+    "textures": 17,
+    "geometries": 58,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "high-bus-1": {
+    "calls": 13,
+    "triangles": 59354,
+    "textures": 17,
+    "geometries": 58,
+    "page": "play",
+    "t": 1.7106666666666688,
+    "score": 24,
+    "progress": 0.1
+  },
+  "high-bus-2": {
+    "calls": 13,
+    "triangles": 59388,
+    "textures": 17,
+    "geometries": 58,
+    "page": "play",
+    "t": 3.1039999999999988,
+    "score": 52,
+    "progress": 0.21666666666666667
+  },
+  "high-bus-3": {
+    "calls": 13,
+    "triangles": 59430,
+    "textures": 17,
+    "geometries": 58,
+    "page": "play",
+    "t": 6.1359999999999895,
+    "score": 88,
+    "progress": 0.36666666666666664
+  },
+  "clear-bus": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 17,
+    "geometries": 61,
+    "page": "won",
+    "t": 13.919333333333292,
+    "score": 240,
+    "progress": 1
+  },
+  "high-rescue-0": {
+    "calls": 15,
+    "triangles": 36319,
+    "textures": 18,
+    "geometries": 70,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "high-rescue-1": {
+    "calls": 15,
+    "triangles": 29784,
+    "textures": 18,
+    "geometries": 71,
+    "page": "play",
+    "t": 4.75266666666666,
+    "score": 0,
+    "progress": 0.3473684210526316
+  },
+  "high-rescue-2": {
+    "calls": 13,
+    "triangles": 26883,
+    "textures": 18,
+    "geometries": 71,
+    "page": "play",
+    "t": 11.35799999999997,
+    "score": 0,
+    "progress": 0.5526315789473684
+  },
+  "high-rescue-3": {
+    "calls": 12,
+    "triangles": 26246,
+    "textures": 18,
+    "geometries": 71,
+    "page": "play",
+    "t": 15.096666666666623,
+    "score": 0,
+    "progress": 0.6
+  },
+  "clear-rescue": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 18,
+    "geometries": 74,
+    "page": "won",
+    "t": 17.41600000000002,
+    "score": 300,
+    "progress": 1
+  },
+  "high-tower-0": {
+    "calls": 25,
+    "triangles": 33151,
+    "textures": 27,
+    "geometries": 92,
+    "page": "play",
+    "t": 0,
+    "score": 8,
+    "progress": 0
+  },
+  "high-tower-1": {
+    "calls": 25,
+    "triangles": 31197,
+    "textures": 27,
+    "geometries": 92,
+    "page": "play",
+    "t": 1.180666666666667,
+    "score": 30,
+    "progress": 0.10673927842069436
+  },
+  "high-tower-2": {
+    "calls": 23,
+    "triangles": 32680,
+    "textures": 27,
+    "geometries": 92,
+    "page": "play",
+    "t": 2.999999999999999,
+    "score": 152,
+    "progress": 0.2722995234853642
+  },
+  "high-tower-3": {
+    "calls": 23,
+    "triangles": 30235,
+    "textures": 27,
+    "geometries": 93,
+    "page": "play",
+    "t": 5.891333333333323,
+    "score": 1952,
+    "progress": 0.6089639210347175
+  },
+  "clear-tower": {
+    "calls": 8,
+    "triangles": 27854,
+    "textures": 18,
+    "geometries": 92,
+    "page": "won",
+    "t": 9.377333333333311,
+    "score": 9904,
+    "progress": 1
+  },
+  "ui-fail": {
+    "calls": 10,
+    "triangles": 25448,
+    "textures": 18,
+    "geometries": 95,
+    "page": "lost",
+    "t": 7.266666666666651,
+    "score": 13,
+    "progress": 0.18166666666666625
+  },
+  "ui-ad": {
+    "calls": 10,
+    "triangles": 25448,
+    "textures": 18,
+    "geometries": 95,
+    "page": "lost",
+    "t": 7.266666666666651,
+    "score": 13,
+    "progress": 0.18166666666666625
+  },
+  "ui-pause": {
+    "calls": 23,
+    "triangles": 21802,
+    "textures": 18,
+    "geometries": 100,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  }
+}

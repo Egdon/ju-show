@@ -1,0 +1,266 @@
+import type { Point, Sprite } from './types'
+export type Ctx = CanvasRenderingContext2D
+export const images: Partial<Record<Sprite, CanvasImageSource & { width: number; height: number }>> = {}
+export const ink = '#24103F'
+export function hit(p: Point, x: number, y: number, w: number, h: number) {
+  return p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h
+}
+export function image(
+  c: Ctx,
+  n: Sprite,
+  x: number,
+  y: number,
+  w: number,
+  h?: number,
+  angle = 0,
+  opacity = 1,
+) {
+  const a = images[n]
+  if (!a || !a.width || !w) return
+  h = h ?? (Math.abs(w) * a.height) / a.width
+  c.save()
+  c.translate(x, y)
+  if (angle) c.rotate(angle)
+  c.globalAlpha *= Math.max(0, Math.min(1, opacity))
+  if (w < 0) c.scale(-1, 1)
+  c.drawImage(a, -Math.abs(w) / 2, -h / 2, Math.abs(w), h)
+  c.restore()
+}
+type Fill = string | CanvasGradient
+export function path(c: Ctx, x: number, y: number, w: number, h: number, r: number) {
+  r = Math.max(0, Math.min(w / 2, h / 2, r))
+  c.beginPath()
+  c.moveTo(x + r, y)
+  c.lineTo(x + w - r, y)
+  c.quadraticCurveTo(x + w, y, x + w, y + r)
+  c.lineTo(x + w, y + h - r)
+  c.quadraticCurveTo(x + w, y + h, x + w - r, y + h)
+  c.lineTo(x + r, y + h)
+  c.quadraticCurveTo(x, y + h, x, y + h - r)
+  c.lineTo(x, y + r)
+  c.quadraticCurveTo(x, y, x + r, y)
+  c.closePath()
+}
+function draw(c: Ctx, f: Fill, s?: string, lw = 1) {
+  if (f) {
+    c.fillStyle = f
+    c.fill()
+  }
+  if (s && lw > 0) {
+    c.strokeStyle = s
+    c.lineWidth = lw
+    c.lineJoin = 'round'
+    c.stroke()
+  }
+}
+export function rect(
+  c: Ctx,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  fill: Fill,
+  stroke?: string,
+  lineWidth = 1,
+) {
+  path(c, x, y, w, h, r)
+  draw(c, fill, stroke, lineWidth)
+}
+export function disc(c: Ctx, x: number, y: number, r: number, f: Fill, s?: string, lw = 1) {
+  if (r <= 0) return
+  c.beginPath()
+  c.arc(x, y, r, 0, 2 * Math.PI)
+  draw(c, f, s, lw)
+}
+export function line(c: Ctx, x: number, y: number, u: number, v: number, col: string, w: number) {
+  c.beginPath()
+  c.moveTo(x, y)
+  c.lineTo(u, v)
+  c.strokeStyle = col
+  c.lineWidth = w
+  c.lineCap = 'round'
+  c.stroke()
+}
+let letterScale = 1
+let hudLimit = -1
+export function startHUD() {
+  hudLimit = 10
+}
+export function roomFor(label: string) {
+  return hudLimit < 0 || (label.match(/[\u3400-\u9fff]/g)?.length || 0) <= hudLimit
+}
+function useLabel(s: string | number) {
+  if (hudLimit < 0 || typeof s !== 'string') return true
+  const n = s.match(/[\u3400-\u9fff]/g)?.length || 0
+  if (n > hudLimit) return false
+  hudLimit -= n
+  return true
+}
+export function finishHUD() {
+  const n = 10 - hudLimit
+  hudLimit = -1
+  return n
+}
+
+// A wider board spreads objects and labels apart without stretching the font.
+export function setLabelStretch(value: number) {
+  letterScale = Math.max(1, value)
+}
+export function text(
+  c: Ctx,
+  s: string | number,
+  x: number,
+  y: number,
+  sz: number,
+  col = ink,
+  edge?: string,
+  sw = 0,
+  maxw = 690,
+) {
+  if (!useLabel(s)) return
+  c.save()
+  c.textAlign = 'center'
+  c.textBaseline = 'middle'
+  c.lineJoin = 'round'
+  const v = String(s)
+  c.font = font(sz)
+  const m = c.measureText(v).width
+  c.translate(x, y + sz * 0.042)
+  const correction = 1 / Math.pow(letterScale, 0.73)
+  c.scale(Math.min(correction, maxw > 0 && m ? maxw / m : 1), 1)
+  if (edge && sw > 0) {
+    c.strokeStyle = edge
+    c.lineWidth = sw * 2
+    c.strokeText(v, 0, 0)
+  }
+  c.fillStyle = col
+  c.fillText(v, 0, 0)
+  c.restore()
+}
+export function panel(
+  c: Ctx,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  top: string,
+  bottom: string,
+  r = 22,
+  d = 7,
+) {
+  const g = c.createLinearGradient(0, y, 0, y + h)
+  g.addColorStop(0, top)
+  g.addColorStop(1, bottom)
+  rect(c, x, y + d, w, h, r, ink, ink, 5)
+  rect(c, x, y, w, h, r, g, ink, 5)
+  if (h > 22 && w > 2 * r + 8) line(c, x + r, y + 5, x + w - r, y + 5, 'rgba(255,255,249,.64)', 3)
+}
+export function star(c: Ctx, x: number, y: number, r: number, f: string, points = 5, angle = 0) {
+  c.beginPath()
+  for (let i = 0; i < points * 2; i++) {
+    const a = angle + (Math.PI * i) / points,
+      l = i % 2 ? r * (points === 4 ? 0.28 : 0.53) : r
+    const u = x + Math.sin(a) * l,
+      v = y - Math.cos(a) * l
+    if (i === 0) c.moveTo(u, v)
+    else c.lineTo(u, v)
+  }
+  c.closePath()
+  draw(c, f)
+}
+export function arrow(c: Ctx, x: number, y: number, u: number, v: number, col: string, w: number) {
+  line(c, x, y, u, v, col, w)
+  const a = Math.atan2(v - y, u - x)
+  for (const h of [-0.76, 0.76])
+    line(c, u, v, u - Math.cos(a + h) * w * 2.6, v - Math.sin(a + h) * w * 2.6, col, w)
+}
+export function shadow(c: Ctx, x: number, y: number, rx: number, ry: number) {
+  c.save()
+  c.translate(x, y)
+  c.scale(Math.max(0.01, rx), Math.max(0.01, ry))
+  disc(c, 0, 0, 1, 'rgba(31,5,52,.29)')
+  c.restore()
+}
+
+let faceName = ''
+export function setFont(name: string) {
+  faceName = name
+}
+export function font(size: number) {
+  return (
+    (faceName ? '' : 'bold ') +
+    Math.round(size) +
+    'px ' +
+    (faceName ? '"' + faceName + '", ' : '') +
+    '"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+  )
+}
+export function drawNineSlice(c: Ctx, id: string, x: number, y: number, w: number, h: number, pad = 14) {
+  const src = images[id]
+  if (!src?.width || !src?.height) return false
+  const W = src.width,
+    H = src.height,
+    s = Math.min(Math.floor(W / 3), Math.floor(H / 3), pad)
+  const d = Math.min(w * 0.25, h * 0.38, s * 1.45)
+  const xs = [0, s, W - s, W],
+    ys = [0, s, H - s, H],
+    u = [x, x + d, x + w - d, x + w],
+    v = [y, y + d, y + h - d, y + h]
+  for (let a = 0; a < 3; a++)
+    for (let b = 0; b < 3; b++) {
+      c.drawImage(
+        src,
+        xs[a],
+        ys[b],
+        xs[a + 1] - xs[a],
+        ys[b + 1] - ys[b],
+        u[a],
+        v[b],
+        u[a + 1] - u[a] + 0.34,
+        v[b + 1] - v[b] + 0.34,
+      )
+    }
+  return true
+}
+export function viralText(
+  c: Ctx,
+  s: string | number,
+  x: number,
+  y: number,
+  sz: number,
+  top = '#fffef3',
+  bottom = '#ffbc19',
+  width = 680,
+  outline = '#351035',
+  depth = sz * 0.09,
+) {
+  if (!useLabel(s)) return
+  c.save()
+  const str = String(s)
+  c.font = font(sz)
+  c.textAlign = 'center'
+  c.textBaseline = 'middle'
+  c.lineJoin = 'round'
+  const w = c.measureText(str).width
+  c.translate(x, y + sz * 0.045)
+  c.scale(Math.min(1 / Math.pow(letterScale, 0.73), width / Math.max(w, 1)), 1)
+  const fill = c.createLinearGradient(0, -sz * 0.48, 0, sz * 0.5)
+  fill.addColorStop(0, top)
+  fill.addColorStop(0.48, top)
+  fill.addColorStop(0.52, bottom)
+  fill.addColorStop(1, bottom)
+  c.strokeStyle = outline
+  c.lineWidth = sz * 0.21
+  c.strokeText(str, 0, depth)
+  c.strokeText(str, 0, 0)
+  c.strokeStyle = '#a93314'
+  c.lineWidth = sz * 0.092
+  c.strokeText(str, 0, depth * 0.72)
+  c.strokeStyle = '#fff9e5'
+  c.lineWidth = sz * 0.048
+  c.strokeText(str, 0, 0)
+  c.fillStyle = fill
+  c.fillText(str, 0, 0)
+  c.restore()
+}

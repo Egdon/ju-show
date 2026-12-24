@@ -1,0 +1,696 @@
+{
+  "result": [
+    {
+      "i": 0,
+      "id": "gate",
+      "at": {
+        "calls": 11,
+        "triangles": 8408,
+        "textures": 1,
+        "geometries": 12
+      },
+      "stage": {
+        "calls": 11,
+        "triangles": 8408,
+        "textures": 1,
+        "geometries": 0
+      },
+      "heap": 42413754,
+      "ms": 4.738709677611628,
+      "p95": 4
+    },
+    {
+      "i": 1,
+      "id": "screw",
+      "at": {
+        "calls": 12,
+        "triangles": 11390,
+        "textures": 2,
+        "geometries": 12
+      },
+      "stage": {
+        "calls": 12,
+        "triangles": 11390,
+        "textures": 2,
+        "geometries": 0
+      },
+      "heap": 42996708,
+      "ms": 6.625806451564835,
+      "p95": 52.5
+    },
+    {
+      "i": 2,
+      "id": "harvest",
+      "at": {
+        "calls": 8,
+        "triangles": 6207,
+        "textures": 2,
+        "geometries": 9
+      },
+      "stage": {
+        "calls": 8,
+        "triangles": 6207,
+        "textures": 2,
+        "geometries": 0
+      },
+      "heap": 43418855,
+      "ms": 5.080645161530664,
+      "p95": 2.100000001490116
+    },
+    {
+      "i": 3,
+      "id": "bus",
+      "at": {
+        "calls": 10,
+        "triangles": 10956,
+        "textures": 7,
+        "geometries": 11
+      },
+      "stage": {
+        "calls": 10,
+        "triangles": 10956,
+        "textures": 7,
+        "geometries": 0
+      },
+      "heap": 34357051,
+      "ms": 5.090322580549024,
+      "p95": 2
+    },
+    {
+      "i": 4,
+      "id": "rescue",
+      "at": {
+        "calls": 14,
+        "triangles": 16541,
+        "textures": 8,
+        "geometries": 14
+      },
+      "stage": {
+        "calls": 14,
+        "triangles": 16541,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 31384045,
+      "ms": 5.135483871063879,
+      "p95": 2
+    },
+    {
+      "i": 5,
+      "id": "tower",
+      "at": {
+        "calls": 16,
+        "triangles": 8920,
+        "textures": 8,
+        "geometries": 18
+      },
+      "stage": {
+        "calls": 16,
+        "triangles": 8920,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 40090490,
+      "ms": 5.738709677371286,
+      "p95": 2.600000001490116
+    },
+    {
+      "i": 6,
+      "id": "gate",
+      "at": {
+        "calls": 11,
+        "triangles": 7039,
+        "textures": 8,
+        "geometries": 11
+      },
+      "stage": {
+        "calls": 11,
+        "triangles": 7039,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 34906405,
+      "ms": 5.270967741887415,
+      "p95": 2
+    },
+    {
+      "i": 7,
+      "id": "screw",
+      "at": {
+        "calls": 15,
+        "triangles": 14838,
+        "textures": 8,
+        "geometries": 14
+      },
+      "stage": {
+        "calls": 15,
+        "triangles": 14838,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 41695074,
+      "ms": 6.958064516225169,
+      "p95": 49.900000005960464
+    },
+    {
+      "i": 8,
+      "id": "harvest",
+      "at": {
+        "calls": 8,
+        "triangles": 6557,
+        "textures": 8,
+        "geometries": 9
+      },
+      "stage": {
+        "calls": 8,
+        "triangles": 6557,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 42722414,
+      "ms": 4.829032258160653,
+      "p95": 1.7000000029802322
+    },
+    {
+      "i": 9,
+      "id": "bus",
+      "at": {
+        "calls": 13,
+        "triangles": 24536,
+        "textures": 8,
+        "geometries": 13
+      },
+      "stage": {
+        "calls": 13,
+        "triangles": 24536,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 47115634,
+      "ms": 5.451612903225806,
+      "p95": 2.1999999955296516
+    },
+    {
+      "i": 10,
+      "id": "rescue",
+      "at": {
+        "calls": 16,
+        "triangles": 16821,
+        "textures": 8,
+        "geometries": 17
+      },
+      "stage": {
+        "calls": 16,
+        "triangles": 16821,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 50004110,
+      "ms": 4.974193548483234,
+      "p95": 1.5
+    },
+    {
+      "i": 11,
+      "id": "tower",
+      "at": {
+        "calls": 18,
+        "triangles": 10410,
+        "textures": 8,
+        "geometries": 19
+      },
+      "stage": {
+        "calls": 18,
+        "triangles": 10410,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 48687788,
+      "ms": 5.290322580645161,
+      "p95": 2.7000000029802322
+    },
+    {
+      "i": 12,
+      "id": "gate",
+      "at": {
+        "calls": 11,
+        "triangles": 7034,
+        "textures": 8,
+        "geometries": 11
+      },
+      "stage": {
+        "calls": 11,
+        "triangles": 7034,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 58872915,
+      "ms": 5.206451612855157,
+      "p95": 2.100000001490116
+    },
+    {
+      "i": 13,
+      "id": "screw",
+      "at": {
+        "calls": 14,
+        "triangles": 12686,
+        "textures": 8,
+        "geometries": 13
+      },
+      "stage": {
+        "calls": 14,
+        "triangles": 12686,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 54089539,
+      "ms": 5.980645161242254,
+      "p95": 47.30000000447035
+    },
+    {
+      "i": 14,
+      "id": "harvest",
+      "at": {
+        "calls": 8,
+        "triangles": 5369,
+        "textures": 8,
+        "geometries": 9
+      },
+      "stage": {
+        "calls": 8,
+        "triangles": 5369,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 46266854,
+      "ms": 4.577419354790641,
+      "p95": 1
+    },
+    {
+      "i": 15,
+      "id": "bus",
+      "at": {
+        "calls": 12,
+        "triangles": 23748,
+        "textures": 8,
+        "geometries": 12
+      },
+      "stage": {
+        "calls": 12,
+        "triangles": 23748,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 61046523,
+      "ms": 4.580645161290323,
+      "p95": 1.8000000044703484
+    },
+    {
+      "i": 16,
+      "id": "rescue",
+      "at": {
+        "calls": 17,
+        "triangles": 18214,
+        "textures": 8,
+        "geometries": 17
+      },
+      "stage": {
+        "calls": 17,
+        "triangles": 18214,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 45963625,
+      "ms": 4.670967741839347,
+      "p95": 1.8999999985098839
+    },
+    {
+      "i": 17,
+      "id": "tower",
+      "at": {
+        "calls": 18,
+        "triangles": 9781,
+        "textures": 8,
+        "geometries": 19
+      },
+      "stage": {
+        "calls": 18,
+        "triangles": 9781,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 59684537,
+      "ms": 4.312903225662247,
+      "p95": 2.5
+    },
+    {
+      "i": 18,
+      "id": "gate",
+      "at": {
+        "calls": 11,
+        "triangles": 7736,
+        "textures": 8,
+        "geometries": 11
+      },
+      "stage": {
+        "calls": 11,
+        "triangles": 7736,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 51715109,
+      "ms": 4.083870967790004,
+      "p95": 2.100000001490116
+    },
+    {
+      "i": 19,
+      "id": "screw",
+      "at": {
+        "calls": 14,
+        "triangles": 14736,
+        "textures": 8,
+        "geometries": 13
+      },
+      "stage": {
+        "calls": 14,
+        "triangles": 14736,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 63235545,
+      "ms": 4.319354838661609,
+      "p95": 29.399999998509884
+    },
+    {
+      "i": 20,
+      "id": "harvest",
+      "at": {
+        "calls": 8,
+        "triangles": 3827,
+        "textures": 8,
+        "geometries": 9
+      },
+      "stage": {
+        "calls": 8,
+        "triangles": 3827,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 53886978,
+      "ms": 3.4967741935003187,
+      "p95": 1.6000000014901161
+    },
+    {
+      "i": 21,
+      "id": "bus",
+      "at": {
+        "calls": 12,
+        "triangles": 22068,
+        "textures": 8,
+        "geometries": 12
+      },
+      "stage": {
+        "calls": 12,
+        "triangles": 22068,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 51320410,
+      "ms": 3.345161290418717,
+      "p95": 1.8999999985098839
+    },
+    {
+      "i": 22,
+      "id": "rescue",
+      "at": {
+        "calls": 16,
+        "triangles": 18053,
+        "textures": 8,
+        "geometries": 17
+      },
+      "stage": {
+        "calls": 16,
+        "triangles": 18053,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 53071386,
+      "ms": 3.1451612903225805,
+      "p95": 1.1999999955296516
+    },
+    {
+      "i": 23,
+      "id": "tower",
+      "at": {
+        "calls": 18,
+        "triangles": 9545,
+        "textures": 8,
+        "geometries": 19
+      },
+      "stage": {
+        "calls": 18,
+        "triangles": 9545,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 66325516,
+      "ms": 4.590322580789366,
+      "p95": 2.5
+    },
+    {
+      "i": 24,
+      "id": "gate",
+      "at": {
+        "calls": 11,
+        "triangles": 8408,
+        "textures": 8,
+        "geometries": 12
+      },
+      "stage": {
+        "calls": 11,
+        "triangles": 8408,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 58203948,
+      "ms": 4.3967741936925915,
+      "p95": 3
+    },
+    {
+      "i": 25,
+      "id": "screw",
+      "at": {
+        "calls": 12,
+        "triangles": 11390,
+        "textures": 8,
+        "geometries": 12
+      },
+      "stage": {
+        "calls": 12,
+        "triangles": 11390,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 68199736,
+      "ms": 4.109677419066429,
+      "p95": 26
+    },
+    {
+      "i": 26,
+      "id": "harvest",
+      "at": {
+        "calls": 8,
+        "triangles": 6207,
+        "textures": 8,
+        "geometries": 9
+      },
+      "stage": {
+        "calls": 8,
+        "triangles": 6207,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 59004030,
+      "ms": 3.345161290178376,
+      "p95": 1.6000000014901161
+    },
+    {
+      "i": 27,
+      "id": "bus",
+      "at": {
+        "calls": 10,
+        "triangles": 10956,
+        "textures": 8,
+        "geometries": 11
+      },
+      "stage": {
+        "calls": 10,
+        "triangles": 10956,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 69694578,
+      "ms": 3.277419354886778,
+      "p95": 1.3999999985098839
+    },
+    {
+      "i": 28,
+      "id": "rescue",
+      "at": {
+        "calls": 14,
+        "triangles": 16541,
+        "textures": 8,
+        "geometries": 14
+      },
+      "stage": {
+        "calls": 14,
+        "triangles": 16541,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 72000550,
+      "ms": 3.0806451612903225,
+      "p95": 1.5
+    },
+    {
+      "i": 29,
+      "id": "tower",
+      "at": {
+        "calls": 16,
+        "triangles": 8920,
+        "textures": 8,
+        "geometries": 18
+      },
+      "stage": {
+        "calls": 16,
+        "triangles": 8920,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 67422536,
+      "ms": 4.07419354829096,
+      "p95": 2
+    },
+    {
+      "i": 30,
+      "id": "gate",
+      "at": {
+        "calls": 11,
+        "triangles": 7039,
+        "textures": 8,
+        "geometries": 11
+      },
+      "stage": {
+        "calls": 11,
+        "triangles": 7039,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 60761180,
+      "ms": 3.980645161242254,
+      "p95": 1.7999999970197678
+    },
+    {
+      "i": 31,
+      "id": "screw",
+      "at": {
+        "calls": 15,
+        "triangles": 14838,
+        "textures": 8,
+        "geometries": 14
+      },
+      "stage": {
+        "calls": 15,
+        "triangles": 14838,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 72014648,
+      "ms": 5.690322580837434,
+      "p95": 45
+    },
+    {
+      "i": 32,
+      "id": "harvest",
+      "at": {
+        "calls": 8,
+        "triangles": 6557,
+        "textures": 8,
+        "geometries": 9
+      },
+      "stage": {
+        "calls": 8,
+        "triangles": 6557,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 62948288,
+      "ms": 4.432258064468061,
+      "p95": 1.6000000014901161
+    },
+    {
+      "i": 33,
+      "id": "bus",
+      "at": {
+        "calls": 13,
+        "triangles": 24536,
+        "textures": 8,
+        "geometries": 13
+      },
+      "stage": {
+        "calls": 13,
+        "triangles": 24536,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 60802968,
+      "ms": 5.006451612999363,
+      "p95": 1.9000000059604645
+    },
+    {
+      "i": 34,
+      "id": "rescue",
+      "at": {
+        "calls": 16,
+        "triangles": 16821,
+        "textures": 8,
+        "geometries": 17
+      },
+      "stage": {
+        "calls": 16,
+        "triangles": 16821,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 61497732,
+      "ms": 4.835483870919673,
+      "p95": 1.6999999955296516
+    },
+    {
+      "i": 35,
+      "id": "tower",
+      "at": {
+        "calls": 18,
+        "triangles": 10410,
+        "textures": 8,
+        "geometries": 19
+      },
+      "stage": {
+        "calls": 18,
+        "triangles": 10410,
+        "textures": 8,
+        "geometries": 0
+      },
+      "heap": 39107650,
+      "ms": 5.054838709773556,
+      "p95": 2.600000001490116
+    }
+  ],
+  "peakCalls": 18,
+  "peakTris": 24548,
+  "after": {
+    "calls": 18,
+    "triangles": 10410,
+    "textures": 0,
+    "geometries": 0
+  }
+}

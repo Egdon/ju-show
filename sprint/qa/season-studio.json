@@ -1,0 +1,826 @@
+{
+  "season-home-1": {
+    "calls": 11,
+    "triangles": 44564,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-home-3": {
+    "calls": 11,
+    "triangles": 44564,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-home-5": {
+    "calls": 11,
+    "triangles": 44564,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-home-6": {
+    "calls": 11,
+    "triangles": 45540,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-home-11": {
+    "calls": 11,
+    "triangles": 44236,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-home-16": {
+    "calls": 11,
+    "triangles": 45712,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-home-26": {
+    "calls": 11,
+    "triangles": 45540,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-tour-0": {
+    "calls": 11,
+    "triangles": 43984,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-tour-1": {
+    "calls": 11,
+    "triangles": 44960,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-tour-2": {
+    "calls": 11,
+    "triangles": 43656,
+    "textures": 18,
+    "geometries": 90,
+    "page": "home",
+    "t": 0
+  },
+  "season-tour-3": {
+    "calls": 11,
+    "triangles": 45272,
+    "textures": 18,
+    "geometries": 91,
+    "page": "home",
+    "t": 0
+  },
+  "season-tour-lit": {
+    "calls": 11,
+    "triangles": 45132,
+    "textures": 18,
+    "geometries": 91,
+    "page": "home",
+    "t": 0
+  },
+  "season-city": {
+    "calls": 9,
+    "triangles": 16564,
+    "textures": 18,
+    "geometries": 94,
+    "page": "city",
+    "t": 0
+  },
+  "season-gate-1-0": {
+    "calls": 13,
+    "triangles": 12754,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.017777777777777778
+  },
+  "season-gate-1-1": {
+    "calls": 17,
+    "triangles": 25640,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 14.121333333333293,
+    "score": 1080,
+    "progress": 0.4707111111111098
+  },
+  "season-gate-1-2": {
+    "calls": 13,
+    "triangles": 26276,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 24.544666666667045,
+    "score": 1291,
+    "progress": 0.8933333333333333
+  },
+  "season-gate-2-0": {
+    "calls": 13,
+    "triangles": 12754,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 2,
+    "progress": 0.013333333333333332
+  },
+  "season-gate-2-1": {
+    "calls": 15,
+    "triangles": 25170,
+    "textures": 18,
+    "geometries": 95,
+    "page": "play",
+    "t": 18.82666666666676,
+    "score": 1184,
+    "progress": 0.470666666666669
+  },
+  "season-gate-2-2": {
+    "calls": 13,
+    "triangles": 26836,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 32.92200000000069,
+    "score": 3741,
+    "progress": 0.9199999999999999
+  },
+  "season-gate-3-0": {
+    "calls": 13,
+    "triangles": 13062,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 3,
+    "progress": 0.013008130081300813
+  },
+  "season-gate-3-1": {
+    "calls": 15,
+    "triangles": 25328,
+    "textures": 18,
+    "geometries": 95,
+    "page": "play",
+    "t": 19.29333333333345,
+    "score": 1345,
+    "progress": 0.47056910569105975
+  },
+  "season-gate-3-2": {
+    "calls": 14,
+    "triangles": 26766,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 33.68866666666732,
+    "score": 3979,
+    "progress": 0.921951219512195
+  },
+  "season-gate-4-0": {
+    "calls": 13,
+    "triangles": 13062,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0.5333333333333333,
+    "score": 3,
+    "progress": 0.012698412698412698
+  },
+  "season-gate-4-1": {
+    "calls": 14,
+    "triangles": 25472,
+    "textures": 18,
+    "geometries": 94,
+    "page": "play",
+    "t": 19.754666666666807,
+    "score": 1336,
+    "progress": 0.4703492063492097
+  },
+  "season-gate-4-2": {
+    "calls": 15,
+    "triangles": 26822,
+    "textures": 18,
+    "geometries": 95,
+    "page": "play",
+    "t": 35.288666666667226,
+    "score": 3584,
+    "progress": 0.810463492063507
+  },
+  "season-screw-1-0": {
+    "calls": 21,
+    "triangles": 18178,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-screw-1-1": {
+    "calls": 21,
+    "triangles": 15214,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 2.186000000000002,
+    "score": 350,
+    "progress": 0.5
+  },
+  "season-screw-1-2": {
+    "calls": 18,
+    "triangles": 12494,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 5.022666666666659,
+    "score": 725,
+    "progress": 0.8333333333333334
+  },
+  "season-screw-2-0": {
+    "calls": 23,
+    "triangles": 21802,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-screw-2-1": {
+    "calls": 20,
+    "triangles": 14490,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 9.736666666666643,
+    "score": 1115,
+    "progress": 0.48148148148148145
+  },
+  "season-screw-2-2": {
+    "calls": 17,
+    "triangles": 11964,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 17.154000000000007,
+    "score": 1985,
+    "progress": 0.8148148148148148
+  },
+  "season-screw-3-0": {
+    "calls": 23,
+    "triangles": 17966,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-screw-3-1": {
+    "calls": 23,
+    "triangles": 14082,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 6.950666666666653,
+    "score": 910,
+    "progress": 0.47619047619047616
+  },
+  "season-screw-3-2": {
+    "calls": 17,
+    "triangles": 11978,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 12.687333333333298,
+    "score": 1635,
+    "progress": 0.8333333333333334
+  },
+  "season-screw-4-0": {
+    "calls": 24,
+    "triangles": 20852,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-screw-4-1": {
+    "calls": 19,
+    "triangles": 13952,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 8.289333333333316,
+    "score": 950,
+    "progress": 0.4888888888888889
+  },
+  "season-screw-4-2": {
+    "calls": 17,
+    "triangles": 12110,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 14.934666666666622,
+    "score": 1760,
+    "progress": 0.8222222222222222
+  },
+  "season-harvest-1-0": {
+    "calls": 10,
+    "triangles": 24465,
+    "textures": 18,
+    "geometries": 91,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-harvest-1-1": {
+    "calls": 16,
+    "triangles": 30676,
+    "textures": 18,
+    "geometries": 93,
+    "page": "play",
+    "t": 21.307333333333546,
+    "score": 440,
+    "progress": 0.48590163934426234
+  },
+  "season-harvest-1-2": {
+    "calls": 17,
+    "triangles": 35424,
+    "textures": 18,
+    "geometries": 94,
+    "page": "play",
+    "t": 41.746000000000194,
+    "score": 835,
+    "progress": 0.8141
+  },
+  "season-harvest-2-0": {
+    "calls": 10,
+    "triangles": 21937,
+    "textures": 18,
+    "geometries": 91,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-harvest-2-1": {
+    "calls": 24,
+    "triangles": 37602,
+    "textures": 24,
+    "geometries": 101,
+    "page": "play",
+    "t": 36.2580000000005,
+    "score": 1680,
+    "progress": 0.4790769230769231
+  },
+  "season-harvest-2-2": {
+    "calls": 24,
+    "triangles": 41818,
+    "textures": 24,
+    "geometries": 101,
+    "page": "play",
+    "t": 55.61933333333274,
+    "score": 2976,
+    "progress": 0.8109375
+  },
+  "season-harvest-3-0": {
+    "calls": 10,
+    "triangles": 20537,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-harvest-3-1": {
+    "calls": 23,
+    "triangles": 33392,
+    "textures": 24,
+    "geometries": 101,
+    "page": "play",
+    "t": 40.86000000000024,
+    "score": 1820,
+    "progress": 0.4711836734693878
+  },
+  "season-harvest-3-2": {
+    "calls": 24,
+    "triangles": 39938,
+    "textures": 24,
+    "geometries": 101,
+    "page": "play",
+    "t": 64.40199999999892,
+    "score": 3073,
+    "progress": 0.8103412809724171
+  },
+  "season-harvest-4-0": {
+    "calls": 10,
+    "triangles": 15497,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-harvest-4-1": {
+    "calls": 23,
+    "triangles": 26914,
+    "textures": 24,
+    "geometries": 101,
+    "page": "play",
+    "t": 37.23866666666711,
+    "score": 1840,
+    "progress": 0.4710258620689656
+  },
+  "season-harvest-4-2": {
+    "calls": 23,
+    "triangles": 34070,
+    "textures": 24,
+    "geometries": 101,
+    "page": "play",
+    "t": 65.2473333333322,
+    "score": 3304,
+    "progress": 0.8122479094933596
+  },
+  "season-bus-1-0": {
+    "calls": 10,
+    "triangles": 48744,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-bus-1-1": {
+    "calls": 9,
+    "triangles": 29920,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 3.8159999999999963,
+    "score": 23,
+    "progress": 0.4791666666666667
+  },
+  "season-bus-1-2": {
+    "calls": 8,
+    "triangles": 16584,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 6.598666666666654,
+    "score": 39,
+    "progress": 0.8125
+  },
+  "season-bus-2-0": {
+    "calls": 13,
+    "triangles": 59316,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-bus-2-1": {
+    "calls": 11,
+    "triangles": 59262,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 7.2519999999999865,
+    "score": 113,
+    "progress": 0.4708333333333333
+  },
+  "season-bus-2-2": {
+    "calls": 10,
+    "triangles": 47116,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 10.989333333333304,
+    "score": 195,
+    "progress": 0.8125
+  },
+  "season-bus-3-0": {
+    "calls": 13,
+    "triangles": 59322,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-bus-3-1": {
+    "calls": 12,
+    "triangles": 59156,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 5.297333333333326,
+    "score": 85,
+    "progress": 0.4722222222222222
+  },
+  "season-bus-3-2": {
+    "calls": 10,
+    "triangles": 37352,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 9.090666666666648,
+    "score": 146,
+    "progress": 0.8111111111111111
+  },
+  "season-bus-4-0": {
+    "calls": 13,
+    "triangles": 59340,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-bus-4-1": {
+    "calls": 12,
+    "triangles": 59218,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 5.219999999999992,
+    "score": 74,
+    "progress": 0.47435897435897434
+  },
+  "season-bus-4-2": {
+    "calls": 10,
+    "triangles": 33680,
+    "textures": 18,
+    "geometries": 96,
+    "page": "play",
+    "t": 7.757333333333318,
+    "score": 127,
+    "progress": 0.8141025641025641
+  },
+  "season-rescue-1-0": {
+    "calls": 15,
+    "triangles": 36319,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-rescue-1-1": {
+    "calls": 14,
+    "triangles": 27869,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 9.024666666666645,
+    "score": 0,
+    "progress": 0.47368421052631576
+  },
+  "season-rescue-1-2": {
+    "calls": 7,
+    "triangles": 19719,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 15.773999999999953,
+    "score": 157,
+    "progress": 0.8462745098039216
+  },
+  "season-rescue-2-0": {
+    "calls": 22,
+    "triangles": 40835,
+    "textures": 25,
+    "geometries": 97,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-rescue-2-1": {
+    "calls": 19,
+    "triangles": 31819,
+    "textures": 25,
+    "geometries": 97,
+    "page": "play",
+    "t": 11.863333333333301,
+    "score": 0,
+    "progress": 0.4769230769230769
+  },
+  "season-rescue-2-2": {
+    "calls": 13,
+    "triangles": 29203,
+    "textures": 25,
+    "geometries": 97,
+    "page": "play",
+    "t": 19.123333333333438,
+    "score": 516,
+    "progress": 0.8130030959752321
+  },
+  "season-rescue-3-0": {
+    "calls": 16,
+    "triangles": 37899,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-rescue-3-1": {
+    "calls": 12,
+    "triangles": 28716,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 10.321333333333307,
+    "score": 0,
+    "progress": 0.4923076923076923
+  },
+  "season-rescue-3-2": {
+    "calls": 9,
+    "triangles": 21733,
+    "textures": 18,
+    "geometries": 97,
+    "page": "play",
+    "t": 14.814666666666621,
+    "score": 154,
+    "progress": 0.8116838487972509
+  },
+  "season-rescue-4-0": {
+    "calls": 23,
+    "triangles": 38308,
+    "textures": 25,
+    "geometries": 97,
+    "page": "play",
+    "t": 0,
+    "score": 0,
+    "progress": 0
+  },
+  "season-rescue-4-1": {
+    "calls": 19,
+    "triangles": 30649,
+    "textures": 25,
+    "geometries": 97,
+    "page": "play",
+    "t": 7.254666666666651,
+    "score": 0,
+    "progress": 0.48333333333333334
+  },
+  "season-rescue-4-2": {
+    "calls": 15,
+    "triangles": 27848,
+    "textures": 25,
+    "geometries": 97,
+    "page": "play",
+    "t": 14.281333333333292,
+    "score": 298,
+    "progress": 0.8102292768959436
+  },
+  "season-tower-1-0": {
+    "calls": 24,
+    "triangles": 27387,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 0,
+    "score": 5,
+    "progress": 0
+  },
+  "season-tower-1-1": {
+    "calls": 23,
+    "triangles": 26145,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 1.7753333333333357,
+    "score": 16,
+    "progress": 0.5448000000000001
+  },
+  "season-tower-1-2": {
+    "calls": 22,
+    "triangles": 26461,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 3.517333333333331,
+    "score": 30,
+    "progress": 0.8300000000000001
+  },
+  "season-tower-2-0": {
+    "calls": 25,
+    "triangles": 33151,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 0,
+    "score": 8,
+    "progress": 0
+  },
+  "season-tower-2-1": {
+    "calls": 22,
+    "triangles": 30188,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 4.977333333333326,
+    "score": 1062,
+    "progress": 0.4936473791695031
+  },
+  "season-tower-2-2": {
+    "calls": 22,
+    "triangles": 28704,
+    "textures": 27,
+    "geometries": 103,
+    "page": "play",
+    "t": 7.0966666666666525,
+    "score": 5384,
+    "progress": 0.8953846153846154
+  },
+  "season-tower-3-0": {
+    "calls": 25,
+    "triangles": 30303,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 0,
+    "score": 9,
+    "progress": 0
+  },
+  "season-tower-3-1": {
+    "calls": 23,
+    "triangles": 28492,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 3.5666666666666638,
+    "score": 173,
+    "progress": 0.5609281767955802
+  },
+  "season-tower-3-2": {
+    "calls": 22,
+    "triangles": 27274,
+    "textures": 27,
+    "geometries": 103,
+    "page": "play",
+    "t": 4.980666666666659,
+    "score": 447,
+    "progress": 0.8640000000000001
+  },
+  "season-tower-4-0": {
+    "calls": 25,
+    "triangles": 29997,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 0,
+    "score": 9,
+    "progress": 0
+  },
+  "season-tower-4-1": {
+    "calls": 23,
+    "triangles": 28192,
+    "textures": 27,
+    "geometries": 102,
+    "page": "play",
+    "t": 2.861333333333333,
+    "score": 213,
+    "progress": 0.5665866420437058
+  },
+  "season-tower-4-2": {
+    "calls": 22,
+    "triangles": 26901,
+    "textures": 27,
+    "geometries": 103,
+    "page": "play",
+    "t": 4.275333333333328,
+    "score": 449,
+    "progress": 0.848888888888889
+  }
+}

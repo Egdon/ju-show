@@ -1,0 +1,922 @@
+{
+  "sfx_count": 30,
+  "bgm_count": 3,
+  "total_sfx_bytes": 159243,
+  "total_sfx_kib": 155.51,
+  "total_bgm_bytes": 478706,
+  "total_bgm_kib": 467.49,
+  "grand_total_bytes": 637949,
+  "grand_total_kib": 623.0,
+  "synthetic_fallback_count": 0,
+  "all_cc0_or_public_domain": true,
+  "bgm": [
+    {
+      "id": "bgm_action_rush",
+      "spec_03_alias": "bgm_rush_electro",
+      "filename": "bgm_action_rush.mp3",
+      "encoder_preset": "-abr 1 -b:a 52k",
+      "title": "Awake! (Megawall-10)",
+      "composer": "cynicmusic",
+      "url": "https://opengameart.org/content/awake-megawall-10",
+      "direct_file": "https://opengameart.org/sites/default/files/awake10_megaWall.mp3",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "modes": "gate (百猫狂飙) / tower (御塔吞噬)",
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 25.057,
+      "size_bytes": 164651,
+      "bitrate_kbps": 52.6,
+      "lufs_i": -15.4,
+      "true_peak_dbtp": -1.7,
+      "rms_dbfs": -15.13,
+      "sample_peak_dbfs": -1.86
+    },
+    {
+      "id": "bgm_chill_groove",
+      "spec_03_alias": "bgm_chill_asmr_groove",
+      "filename": "bgm_chill_groove.mp3",
+      "encoder_preset": "-abr 1 -b:a 52k",
+      "title": "Enchanted Tiki 86",
+      "composer": "cynicmusic",
+      "url": "https://opengameart.org/content/enchanted-tiki-86",
+      "direct_file": "https://opengameart.org/sites/default/files/enchanted%20tiki%2086.mp3",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "modes": "screw (皇上拆猫屋) / bus (御驾大堵车) / harvest (猫王大丰收) / 猫城大厅",
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 25.286,
+      "size_bytes": 158174,
+      "bitrate_kbps": 50.0,
+      "lufs_i": -15.6,
+      "true_peak_dbtp": -3.1,
+      "rms_dbfs": -14.78,
+      "sample_peak_dbfs": -3.1
+    },
+    {
+      "id": "bgm_crisis_tension",
+      "spec_03_alias": "bgm_crisis_looming",
+      "filename": "bgm_crisis_tension.mp3",
+      "encoder_preset": "-abr 1 -b:a 52k",
+      "title": "Battle Theme A",
+      "composer": "cynicmusic",
+      "url": "https://opengameart.org/content/battle-theme-a",
+      "direct_file": "https://opengameart.org/sites/default/files/battleThemeA.mp3",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "modes": "rescue (密室救驾) / Boss 终局压迫",
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 25.495,
+      "size_bytes": 155881,
+      "bitrate_kbps": 48.9,
+      "lufs_i": -15.5,
+      "true_peak_dbtp": -2.5,
+      "rms_dbfs": -14.95,
+      "sample_peak_dbfs": -2.52
+    }
+  ],
+  "sfx": [
+    {
+      "index": 1,
+      "id": "ui_tap_crisp",
+      "filename": "ui_tap_crisp.mp3",
+      "category": "全局公共",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "wooden_02.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Interface Sounds",
+          "file": "click_002.ogg",
+          "url": "https://opengameart.org/content/interface-sounds",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.131,
+      "size_bytes": 1567,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -12.97,
+      "sample_peak_dbfs": -2.09
+    },
+    {
+      "index": 2,
+      "id": "combo_chime_c5",
+      "filename": "combo_chime_c5.mp3",
+      "category": "全局连击母音",
+      "sources": [
+        {
+          "pack": "Kenney Interface Sounds",
+          "file": "glass_002.ogg + bong_001.ogg",
+          "url": "https://opengameart.org/content/interface-sounds",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Casino Audio",
+          "file": "chips-collide-1.ogg",
+          "url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.157,
+      "size_bytes": 1881,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.0,
+      "rms_dbfs": -17.55,
+      "sample_peak_dbfs": -2.02
+    },
+    {
+      "index": 3,
+      "id": "coin_rollup_tick",
+      "filename": "coin_rollup_tick.mp3",
+      "category": "全局计分滚动",
+      "sources": [
+        {
+          "pack": "Kenney Casino Audio",
+          "file": "chips-collide-1.ogg",
+          "url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.131,
+      "size_bytes": 1567,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -1.2,
+      "rms_dbfs": -23.22,
+      "sample_peak_dbfs": -1.67
+    },
+    {
+      "index": 4,
+      "id": "coin_shower_burst",
+      "filename": "coin_shower_burst.mp3",
+      "category": "全局大奖爆金",
+      "sources": [
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "handleCoins.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Casino Audio",
+          "file": "chips-handle-5.ogg",
+          "url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.758,
+      "size_bytes": 9091,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -19.2,
+      "true_peak_dbtp": -1.0,
+      "rms_dbfs": -21.24,
+      "sample_peak_dbfs": -1.13
+    },
+    {
+      "index": 5,
+      "id": "powerup_epic_drop",
+      "filename": "powerup_epic_drop.mp3",
+      "category": "全局外挂道具",
+      "sources": [
+        {
+          "pack": "Kenney Music Jingles",
+          "file": "jingles_SAX10.ogg",
+          "url": "https://opengameart.org/content/85-short-music-jingles",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "slam_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.627,
+      "size_bytes": 7523,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -9.1,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -10.01,
+      "sample_peak_dbfs": -2.13
+    },
+    {
+      "index": 6,
+      "id": "win_emperor_3hit",
+      "filename": "win_emperor_3hit.mp3",
+      "category": "全局过关烙印",
+      "sources": [
+        {
+          "pack": "Kenney Music Jingles",
+          "file": "jingles_STEEL02.ogg",
+          "url": "https://opengameart.org/content/85-short-music-jingles",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "gong_01.ogg + wooden_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "handleCoins2.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 1.228,
+      "size_bytes": 14733,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -12.8,
+      "true_peak_dbtp": -1.5,
+      "rms_dbfs": -13.3,
+      "sample_peak_dbfs": -1.49
+    },
+    {
+      "index": 7,
+      "id": "cat_charge_miao",
+      "filename": "cat_charge_miao.mp3",
+      "category": "霸总橘猫真猫录音",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:GettingOutImpatient.ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:GettingOutImpatient.ogg",
+          "license": "Public Domain"
+        },
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "cloth1.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.496,
+      "size_bytes": 5956,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -5.7,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -8.41,
+      "sample_peak_dbfs": -2.1
+    },
+    {
+      "index": 8,
+      "id": "cat_smirk_heh",
+      "filename": "cat_smirk_heh.mp3",
+      "category": "霸总橘猫真猫录音",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:Maullido de gata hembra joven.ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.392,
+      "size_bytes": 4702,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.2,
+      "rms_dbfs": -10.09,
+      "sample_peak_dbfs": -2.22
+    },
+    {
+      "index": 9,
+      "id": "cat_jackpot_purr",
+      "filename": "cat_jackpot_purr.mp3",
+      "category": "霸总橘猫真猫录音",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:Purring cat bertie.ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Purring_cat_bertie.ogg",
+          "license": "Public Domain"
+        },
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "handleCoins2.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "bell_02.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.653,
+      "size_bytes": 7837,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -14.4,
+      "true_peak_dbtp": -1.4,
+      "rms_dbfs": -15.22,
+      "sample_peak_dbfs": -1.8
+    },
+    {
+      "index": 10,
+      "id": "cat_panic_yowl",
+      "filename": "cat_panic_yowl.mp3",
+      "category": "霸总橘猫真猫录音",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:Meow of a Siamese cat - freemaster2.wav",
+          "url": "https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.549,
+      "size_bytes": 6583,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -9.6,
+      "true_peak_dbtp": -1.8,
+      "rms_dbfs": -11.79,
+      "sample_peak_dbfs": -1.79
+    },
+    {
+      "index": 11,
+      "id": "cat_angry_hiss",
+      "filename": "cat_angry_hiss.mp3",
+      "category": "霸总橘猫真猫录音",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:Cat hissing - Zabuhailo.wav",
+          "url": "https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.496,
+      "size_bytes": 5956,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -10.7,
+      "true_peak_dbtp": -1.6,
+      "rms_dbfs": -12.91,
+      "sample_peak_dbfs": -1.75
+    },
+    {
+      "index": 12,
+      "id": "cat_nearmiss_sigh",
+      "filename": "cat_nearmiss_sigh.mp3",
+      "category": "霸总橘猫真猫录音",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:Meow of a pleading cat.oga",
+          "url": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga",
+          "license": "Public Domain"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "spring_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.601,
+      "size_bytes": 7210,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -8.7,
+      "true_peak_dbtp": -2.3,
+      "rms_dbfs": -11.04,
+      "sample_peak_dbfs": -2.32
+    },
+    {
+      "index": 13,
+      "id": "gate_shoot_pop",
+      "filename": "gate_shoot_pop.mp3",
+      "category": "玩法 gate",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "plop_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Interface Sounds",
+          "file": "click_003.ogg",
+          "url": "https://opengameart.org/content/interface-sounds",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.104,
+      "size_bytes": 1254,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -22.45,
+      "sample_peak_dbfs": -2.14
+    },
+    {
+      "index": 14,
+      "id": "gate_pass_chord",
+      "filename": "gate_pass_chord.mp3",
+      "category": "玩法 gate",
+      "sources": [
+        {
+          "pack": "Kenney Music Jingles",
+          "file": "jingles_STEEL10.ogg",
+          "url": "https://opengameart.org/content/85-short-music-jingles",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Interface Sounds",
+          "file": "confirmation_002.ogg",
+          "url": "https://opengameart.org/content/interface-sounds",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.314,
+      "size_bytes": 3762,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.3,
+      "rms_dbfs": -10.44,
+      "sample_peak_dbfs": -2.25
+    },
+    {
+      "index": 15,
+      "id": "gate_crate_smash",
+      "filename": "gate_crate_smash.mp3",
+      "category": "玩法 gate",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "wooded_box_open.ogg + slam_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "handleCoins2.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.392,
+      "size_bytes": 4702,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -17.94,
+      "sample_peak_dbfs": -2.11
+    },
+    {
+      "index": 16,
+      "id": "harvest_whirl_cut",
+      "filename": "harvest_whirl_cut.mp3",
+      "category": "玩法 harvest",
+      "sources": [
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "knifeSlice2.ogg + chop.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.209,
+      "size_bytes": 2508,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -1.2,
+      "rms_dbfs": -16.67,
+      "sample_peak_dbfs": -1.24
+    },
+    {
+      "index": 17,
+      "id": "harvest_stack_suck",
+      "filename": "harvest_stack_suck.mp3",
+      "category": "玩法 harvest",
+      "sources": [
+        {
+          "pack": "Kenney Interface Sounds",
+          "file": "drop_002.ogg",
+          "url": "https://opengameart.org/content/interface-sounds",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.131,
+      "size_bytes": 1567,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.2,
+      "rms_dbfs": -14.79,
+      "sample_peak_dbfs": -2.22
+    },
+    {
+      "index": 18,
+      "id": "harvest_build_pop",
+      "filename": "harvest_build_pop.mp3",
+      "category": "玩法 harvest",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "spring_03.ogg + slam_03.ogg + wooden_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.522,
+      "size_bytes": 6269,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -13.4,
+      "true_peak_dbtp": -2.0,
+      "rms_dbfs": -14.33,
+      "sample_peak_dbfs": -1.97
+    },
+    {
+      "index": 19,
+      "id": "screw_ratchet_out",
+      "filename": "screw_ratchet_out.mp3",
+      "category": "玩法 screw",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "tools_02.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Interface Sounds",
+          "file": "drop_003.ogg",
+          "url": "https://opengameart.org/content/interface-sounds",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.261,
+      "size_bytes": 3135,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -0.3,
+      "rms_dbfs": -17.01,
+      "sample_peak_dbfs": -0.53
+    },
+    {
+      "index": 20,
+      "id": "screw_box_complete",
+      "filename": "screw_box_complete.mp3",
+      "category": "玩法 screw",
+      "sources": [
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "metalLatch.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "bell_02.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.444,
+      "size_bytes": 5329,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -17.8,
+      "true_peak_dbtp": -0.1,
+      "rms_dbfs": -21.51,
+      "sample_peak_dbfs": -0.59
+    },
+    {
+      "index": 21,
+      "id": "screw_plank_fall",
+      "filename": "screw_plank_fall.mp3",
+      "category": "玩法 screw",
+      "sources": [
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "doorClose_1.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "wooden_03.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.47,
+      "size_bytes": 5642,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -13.0,
+      "true_peak_dbtp": -1.1,
+      "rms_dbfs": -15.46,
+      "sample_peak_dbfs": -1.09
+    },
+    {
+      "index": 22,
+      "id": "bus_tire_park",
+      "filename": "bus_tire_park.mp3",
+      "category": "玩法 bus",
+      "sources": [
+        {
+          "pack": "Kenney Interface Sounds",
+          "file": "scratch_003.ogg",
+          "url": "https://opengameart.org/content/interface-sounds",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "slam_03.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.314,
+      "size_bytes": 3762,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -15.32,
+      "sample_peak_dbfs": -2.43
+    },
+    {
+      "index": 23,
+      "id": "bus_blocked_bonk",
+      "filename": "bus_blocked_bonk.mp3",
+      "category": "玩法 bus",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "hit_04.ogg + spring_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.261,
+      "size_bytes": 3135,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.3,
+      "rms_dbfs": -16.47,
+      "sample_peak_dbfs": -2.26
+    },
+    {
+      "index": 24,
+      "id": "bus_full_drift",
+      "filename": "bus_full_drift.mp3",
+      "category": "玩法 bus",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:Car Horn.wav",
+          "url": "https://commons.wikimedia.org/wiki/File:Car_Horn.wav",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Music Jingles",
+          "file": "jingles_SAX15.ogg",
+          "url": "https://opengameart.org/content/85-short-music-jingles",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.575,
+      "size_bytes": 6896,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -10.5,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -11.31,
+      "sample_peak_dbfs": -2.1
+    },
+    {
+      "index": 25,
+      "id": "rescue_gem_break",
+      "filename": "rescue_gem_break.mp3",
+      "category": "玩法 rescue",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "key_open_01.ogg + glass_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.314,
+      "size_bytes": 3762,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -1.4,
+      "rms_dbfs": -15.23,
+      "sample_peak_dbfs": -1.46
+    },
+    {
+      "index": 26,
+      "id": "rescue_rock_stream",
+      "filename": "rescue_rock_stream.mp3",
+      "category": "玩法 rescue",
+      "sources": [
+        {
+          "pack": "Wikimedia Commons",
+          "file": "File:Assorted gravel rock and stones.ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Assorted_gravel_rock_and_stones.ogg",
+          "license": "Public Domain"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.914,
+      "size_bytes": 10971,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -19.3,
+      "true_peak_dbtp": -2.0,
+      "rms_dbfs": -20.9,
+      "sample_peak_dbfs": -2.04
+    },
+    {
+      "index": 27,
+      "id": "rescue_heartbeat",
+      "filename": "rescue_heartbeat.mp3",
+      "category": "玩法 rescue",
+      "sources": [
+        {
+          "pack": "OpenGameArt estevinho",
+          "file": "heartbeat_fast_0.wav",
+          "url": "https://opengameart.org/content/heartbeat-sounds",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.47,
+      "size_bytes": 5642,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -16.9,
+      "true_peak_dbtp": -2.2,
+      "rms_dbfs": -15.02,
+      "sample_peak_dbfs": -2.25
+    },
+    {
+      "index": 28,
+      "id": "tower_slash_kill",
+      "filename": "tower_slash_kill.mp3",
+      "category": "玩法 tower",
+      "sources": [
+        {
+          "pack": "Kenney RPG Audio",
+          "file": "knifeSlice.ogg",
+          "url": "https://opengameart.org/content/50-rpg-sound-effects",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "hit_01.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.287,
+      "size_bytes": 3448,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -0.6,
+      "rms_dbfs": -13.74,
+      "sample_peak_dbfs": -1.12
+    },
+    {
+      "index": 29,
+      "id": "tower_evolve_god",
+      "filename": "tower_evolve_god.mp3",
+      "category": "玩法 tower",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "gong_02.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        },
+        {
+          "pack": "Kenney Music Jingles",
+          "file": "jingles_HIT01.ogg",
+          "url": "https://opengameart.org/content/85-short-music-jingles",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.705,
+      "size_bytes": 8464,
+      "bitrate_kbps": 96.0,
+      "lufs_i": -11.8,
+      "true_peak_dbtp": -2.1,
+      "rms_dbfs": -12.03,
+      "sample_peak_dbfs": -2.09
+    },
+    {
+      "index": 30,
+      "id": "tower_slap_bounce",
+      "filename": "tower_slap_bounce.mp3",
+      "category": "玩法 tower",
+      "sources": [
+        {
+          "pack": "rubberduck 100 CC0 SFX",
+          "file": "hit_02.ogg + spring_03.ogg",
+          "url": "https://opengameart.org/content/100-cc0-sfx",
+          "license": "CC0 1.0"
+        }
+      ],
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_s": 0.366,
+      "size_bytes": 4389,
+      "bitrate_kbps": 96.0,
+      "lufs_i": null,
+      "true_peak_dbtp": -2.0,
+      "rms_dbfs": -18.72,
+      "sample_peak_dbfs": -2.04
+    }
+  ]
+}

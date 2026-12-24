@@ -1,0 +1,10 @@
+# 测试会核对素材的 SHA-256，禁止 git 自动转换换行符（Windows 默认会转）
+* -text
+
+*.glb   binary
+*.blend binary
+*.bin   binary
+*.ttf   binary
+*.woff2 binary
+*.zip   binary
+*.pdf   binary

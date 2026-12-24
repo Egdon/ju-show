@@ -1,0 +1,1124 @@
+{
+  "source": "concept/design/mascot.blend",
+  "sourceSHA256": "3c5b69fa667c6419f8c2261f4721896a96f0af05d289d135fe6cd7a90800f9cc",
+  "sourceTriangles": 196720,
+  "sculptedTriangles": 205180,
+  "sha256": "75d1c34d31906a4508370e752832a649076406e17d0fde846f3229ba6f95c5c4",
+  "bytes": 163582,
+  "vertices": 11655,
+  "high": 22614,
+  "low": 8808,
+  "joints": 24,
+  "palette": [
+    "marmalade",
+    "pale",
+    "rust",
+    "ruby",
+    "lemon",
+    "melon",
+    "pink",
+    "cherry",
+    "cocoa",
+    "ink",
+    "snow",
+    "iris",
+    "eye",
+    "glint",
+    "gold",
+    "bronze",
+    "mint",
+    "carmine",
+    "blue"
+  ],
+  "meshes": [
+    {
+      "name": "Tiger tail",
+      "group": 19,
+      "mat": 0,
+      "source": 864,
+      "sculpted": 864,
+      "high": 252,
+      "low": 98
+    },
+    {
+      "name": "Tail tip",
+      "group": 19,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 106,
+      "low": 40
+    },
+    {
+      "name": "Tail ring",
+      "group": 19,
+      "mat": 2,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 68,
+      "low": 26
+    },
+    {
+      "name": "Tail ring.001",
+      "group": 19,
+      "mat": 2,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 68,
+      "low": 26
+    },
+    {
+      "name": "Tail ring.002",
+      "group": 19,
+      "mat": 2,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 68,
+      "low": 26
+    },
+    {
+      "name": "Flying cape",
+      "group": 20,
+      "mat": 3,
+      "source": 2432,
+      "sculpted": 2432,
+      "high": 540,
+      "low": 210
+    },
+    {
+      "name": "Gold trim",
+      "group": 20,
+      "mat": 4,
+      "source": 16824,
+      "sculpted": 16824,
+      "high": 340,
+      "low": 132
+    },
+    {
+      "name": "Body",
+      "group": 0,
+      "mat": 0,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 556,
+      "low": 216
+    },
+    {
+      "name": "Belly",
+      "group": 0,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 306,
+      "low": 118
+    },
+    {
+      "name": "Leg",
+      "group": 17,
+      "mat": 0,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 144,
+      "low": 56
+    },
+    {
+      "name": "Snow boot",
+      "group": 15,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 170,
+      "low": 66
+    },
+    {
+      "name": "Toe",
+      "group": 15,
+      "mat": 1,
+      "source": 840,
+      "sculpted": 840,
+      "high": 50,
+      "low": 20
+    },
+    {
+      "name": "Toe.001",
+      "group": 15,
+      "mat": 1,
+      "source": 840,
+      "sculpted": 840,
+      "high": 50,
+      "low": 20
+    },
+    {
+      "name": "Toe.002",
+      "group": 15,
+      "mat": 1,
+      "source": 840,
+      "sculpted": 840,
+      "high": 50,
+      "low": 20
+    },
+    {
+      "name": "Leg.001",
+      "group": 18,
+      "mat": 0,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 144,
+      "low": 56
+    },
+    {
+      "name": "Snow boot.001",
+      "group": 16,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 170,
+      "low": 66
+    },
+    {
+      "name": "Toe.003",
+      "group": 16,
+      "mat": 1,
+      "source": 840,
+      "sculpted": 840,
+      "high": 50,
+      "low": 20
+    },
+    {
+      "name": "Toe.004",
+      "group": 16,
+      "mat": 1,
+      "source": 840,
+      "sculpted": 840,
+      "high": 50,
+      "low": 20
+    },
+    {
+      "name": "Toe.005",
+      "group": 16,
+      "mat": 1,
+      "source": 840,
+      "sculpted": 840,
+      "high": 50,
+      "low": 20
+    },
+    {
+      "name": "Orange mochi",
+      "group": 1,
+      "mat": 0,
+      "source": 9408,
+      "sculpted": 9408,
+      "high": 2580,
+      "low": 1006
+    },
+    {
+      "name": "Vanilla bib",
+      "group": 1,
+      "mat": 1,
+      "source": 6560,
+      "sculpted": 6560,
+      "high": 1260,
+      "low": 490
+    },
+    {
+      "name": "Ear outer",
+      "group": 2,
+      "mat": 0,
+      "source": 692,
+      "sculpted": 612,
+      "high": 438,
+      "low": 170
+    },
+    {
+      "name": "Ear blossom",
+      "group": 2,
+      "mat": 5,
+      "source": 692,
+      "sculpted": 612,
+      "high": 252,
+      "low": 98
+    },
+    {
+      "name": "Cheek tuft",
+      "group": 1,
+      "mat": 0,
+      "source": 428,
+      "sculpted": 200,
+      "high": 168,
+      "low": 66
+    },
+    {
+      "name": "Cheek tuft.001",
+      "group": 1,
+      "mat": 0,
+      "source": 428,
+      "sculpted": 200,
+      "high": 168,
+      "low": 66
+    },
+    {
+      "name": "Stripes",
+      "group": 1,
+      "mat": 2,
+      "source": 584,
+      "sculpted": 584,
+      "high": 78,
+      "low": 30
+    },
+    {
+      "name": "Stripes.001",
+      "group": 1,
+      "mat": 2,
+      "source": 584,
+      "sculpted": 584,
+      "high": 78,
+      "low": 30
+    },
+    {
+      "name": "Ear outer.001",
+      "group": 3,
+      "mat": 0,
+      "source": 692,
+      "sculpted": 612,
+      "high": 438,
+      "low": 170
+    },
+    {
+      "name": "Ear blossom.001",
+      "group": 3,
+      "mat": 5,
+      "source": 692,
+      "sculpted": 612,
+      "high": 252,
+      "low": 98
+    },
+    {
+      "name": "Cheek tuft.002",
+      "group": 1,
+      "mat": 0,
+      "source": 428,
+      "sculpted": 200,
+      "high": 168,
+      "low": 66
+    },
+    {
+      "name": "Cheek tuft.003",
+      "group": 1,
+      "mat": 0,
+      "source": 428,
+      "sculpted": 200,
+      "high": 168,
+      "low": 66
+    },
+    {
+      "name": "Stripes.002",
+      "group": 1,
+      "mat": 2,
+      "source": 584,
+      "sculpted": 584,
+      "high": 78,
+      "low": 30
+    },
+    {
+      "name": "Stripes.003",
+      "group": 1,
+      "mat": 2,
+      "source": 584,
+      "sculpted": 584,
+      "high": 78,
+      "low": 30
+    },
+    {
+      "name": "Marmalade stripes",
+      "group": 1,
+      "mat": 2,
+      "source": 1984,
+      "sculpted": 1984,
+      "high": 168,
+      "low": 66
+    },
+    {
+      "name": "Marmalade stripes.001",
+      "group": 1,
+      "mat": 2,
+      "source": 1984,
+      "sculpted": 1984,
+      "high": 168,
+      "low": 66
+    },
+    {
+      "name": "Marmalade stripes.002",
+      "group": 1,
+      "mat": 2,
+      "source": 1984,
+      "sculpted": 1984,
+      "high": 168,
+      "low": 66
+    },
+    {
+      "name": "Blush",
+      "group": 1,
+      "mat": 6,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 142,
+      "low": 54
+    },
+    {
+      "name": "Blush stripe",
+      "group": 1,
+      "mat": 7,
+      "source": 440,
+      "sculpted": 440,
+      "high": 28,
+      "low": 14
+    },
+    {
+      "name": "Blush stripe.001",
+      "group": 1,
+      "mat": 7,
+      "source": 440,
+      "sculpted": 440,
+      "high": 28,
+      "low": 14
+    },
+    {
+      "name": "Whiskers",
+      "group": 1,
+      "mat": 8,
+      "source": 584,
+      "sculpted": 584,
+      "high": 34,
+      "low": 14
+    },
+    {
+      "name": "Whiskers.001",
+      "group": 1,
+      "mat": 8,
+      "source": 584,
+      "sculpted": 584,
+      "high": 36,
+      "low": 14
+    },
+    {
+      "name": "Blush.001",
+      "group": 1,
+      "mat": 6,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 142,
+      "low": 54
+    },
+    {
+      "name": "Blush stripe.002",
+      "group": 1,
+      "mat": 7,
+      "source": 440,
+      "sculpted": 440,
+      "high": 28,
+      "low": 14
+    },
+    {
+      "name": "Blush stripe.003",
+      "group": 1,
+      "mat": 7,
+      "source": 440,
+      "sculpted": 440,
+      "high": 28,
+      "low": 14
+    },
+    {
+      "name": "Whiskers.002",
+      "group": 1,
+      "mat": 8,
+      "source": 584,
+      "sculpted": 584,
+      "high": 34,
+      "low": 12
+    },
+    {
+      "name": "Whiskers.003",
+      "group": 1,
+      "mat": 8,
+      "source": 584,
+      "sculpted": 584,
+      "high": 36,
+      "low": 14
+    },
+    {
+      "name": "Smile",
+      "group": 21,
+      "mat": 9,
+      "source": 680,
+      "sculpted": 680,
+      "high": 194,
+      "low": 76
+    },
+    {
+      "name": "Tongue",
+      "group": 21,
+      "mat": 5,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 144,
+      "low": 56
+    },
+    {
+      "name": "Fang",
+      "group": 21,
+      "mat": 10,
+      "source": 320,
+      "sculpted": 320,
+      "high": 74,
+      "low": 28
+    },
+    {
+      "name": "Mochi cheeks",
+      "group": 23,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 360,
+      "low": 140
+    },
+    {
+      "name": "Whisker smile",
+      "group": 23,
+      "mat": 8,
+      "source": 864,
+      "sculpted": 864,
+      "high": 62,
+      "low": 24
+    },
+    {
+      "name": "Mochi cheeks.001",
+      "group": 23,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 360,
+      "low": 140
+    },
+    {
+      "name": "Whisker smile.001",
+      "group": 23,
+      "mat": 8,
+      "source": 864,
+      "sculpted": 864,
+      "high": 62,
+      "low": 24
+    },
+    {
+      "name": "Nose",
+      "group": 1,
+      "mat": 8,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 188,
+      "low": 72
+    },
+    {
+      "name": "Nose glint",
+      "group": 1,
+      "mat": 6,
+      "source": 624,
+      "sculpted": 624,
+      "high": 52,
+      "low": 20
+    },
+    {
+      "name": "Eye liner",
+      "group": 4,
+      "mat": 8,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 242,
+      "low": 94
+    },
+    {
+      "name": "Eye white",
+      "group": 4,
+      "mat": 10,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 348,
+      "low": 136
+    },
+    {
+      "name": "Amber iris",
+      "group": 6,
+      "mat": 11,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 310,
+      "low": 120
+    },
+    {
+      "name": "Pupil.001",
+      "group": 6,
+      "mat": 12,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 392,
+      "low": 152
+    },
+    {
+      "name": "Eye sparkle",
+      "group": 6,
+      "mat": 13,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 90,
+      "low": 34
+    },
+    {
+      "name": "Eye sparkle.001",
+      "group": 6,
+      "mat": 13,
+      "source": 360,
+      "sculpted": 360,
+      "high": 90,
+      "low": 34
+    },
+    {
+      "name": "Brows",
+      "group": 8,
+      "mat": 8,
+      "source": 584,
+      "sculpted": 198,
+      "high": 144,
+      "low": 56
+    },
+    {
+      "name": "Eye liner.001",
+      "group": 5,
+      "mat": 8,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 242,
+      "low": 94
+    },
+    {
+      "name": "Eye white.001",
+      "group": 5,
+      "mat": 10,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 348,
+      "low": 136
+    },
+    {
+      "name": "Amber iris.001",
+      "group": 7,
+      "mat": 11,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 310,
+      "low": 120
+    },
+    {
+      "name": "Pupil.003",
+      "group": 7,
+      "mat": 12,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 392,
+      "low": 152
+    },
+    {
+      "name": "Eye sparkle.002",
+      "group": 7,
+      "mat": 13,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 90,
+      "low": 34
+    },
+    {
+      "name": "Eye sparkle.003",
+      "group": 7,
+      "mat": 13,
+      "source": 360,
+      "sculpted": 360,
+      "high": 90,
+      "low": 34
+    },
+    {
+      "name": "Brows.001",
+      "group": 9,
+      "mat": 8,
+      "source": 584,
+      "sculpted": 198,
+      "high": 144,
+      "low": 56
+    },
+    {
+      "name": "Royal lining",
+      "group": 10,
+      "mat": 3,
+      "source": 1276,
+      "sculpted": 1276,
+      "high": 214,
+      "low": 82
+    },
+    {
+      "name": "Polished gold crown",
+      "group": 10,
+      "mat": 14,
+      "source": 4960,
+      "sculpted": 4960,
+      "high": 1200,
+      "low": 468
+    },
+    {
+      "name": "Edge",
+      "group": 10,
+      "mat": 4,
+      "source": 1920,
+      "sculpted": 1920,
+      "high": 236,
+      "low": 92
+    },
+    {
+      "name": "Edge.001",
+      "group": 10,
+      "mat": 4,
+      "source": 1920,
+      "sculpted": 1920,
+      "high": 236,
+      "low": 92
+    },
+    {
+      "name": "Crown tip",
+      "group": 10,
+      "mat": 4,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 110,
+      "low": 42
+    },
+    {
+      "name": "Setting.001",
+      "group": 10,
+      "mat": 15,
+      "source": 588,
+      "sculpted": 588,
+      "high": 76,
+      "low": 30
+    },
+    {
+      "name": "Jewel",
+      "group": 10,
+      "mat": 16,
+      "source": 588,
+      "sculpted": 588,
+      "high": 102,
+      "low": 40
+    },
+    {
+      "name": "Sparkle",
+      "group": 10,
+      "mat": 13,
+      "source": 624,
+      "sculpted": 624,
+      "high": 34,
+      "low": 14
+    },
+    {
+      "name": "Crown tip.001",
+      "group": 10,
+      "mat": 4,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 110,
+      "low": 42
+    },
+    {
+      "name": "Setting.003",
+      "group": 10,
+      "mat": 15,
+      "source": 588,
+      "sculpted": 588,
+      "high": 76,
+      "low": 30
+    },
+    {
+      "name": "Jewel.001",
+      "group": 10,
+      "mat": 16,
+      "source": 588,
+      "sculpted": 588,
+      "high": 102,
+      "low": 40
+    },
+    {
+      "name": "Sparkle.001",
+      "group": 10,
+      "mat": 13,
+      "source": 624,
+      "sculpted": 624,
+      "high": 34,
+      "low": 14
+    },
+    {
+      "name": "Crown tip.002",
+      "group": 10,
+      "mat": 4,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 110,
+      "low": 42
+    },
+    {
+      "name": "Setting.005",
+      "group": 10,
+      "mat": 15,
+      "source": 588,
+      "sculpted": 588,
+      "high": 76,
+      "low": 30
+    },
+    {
+      "name": "Jewel.002",
+      "group": 10,
+      "mat": 16,
+      "source": 588,
+      "sculpted": 588,
+      "high": 102,
+      "low": 40
+    },
+    {
+      "name": "Sparkle.002",
+      "group": 10,
+      "mat": 13,
+      "source": 624,
+      "sculpted": 624,
+      "high": 34,
+      "low": 14
+    },
+    {
+      "name": "Crown tip.003",
+      "group": 10,
+      "mat": 4,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 110,
+      "low": 42
+    },
+    {
+      "name": "Setting.007",
+      "group": 10,
+      "mat": 15,
+      "source": 588,
+      "sculpted": 588,
+      "high": 76,
+      "low": 30
+    },
+    {
+      "name": "Jewel.003",
+      "group": 10,
+      "mat": 16,
+      "source": 588,
+      "sculpted": 588,
+      "high": 102,
+      "low": 40
+    },
+    {
+      "name": "Sparkle.003",
+      "group": 10,
+      "mat": 13,
+      "source": 624,
+      "sculpted": 624,
+      "high": 34,
+      "low": 14
+    },
+    {
+      "name": "Crown tip.004",
+      "group": 10,
+      "mat": 4,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 110,
+      "low": 42
+    },
+    {
+      "name": "Setting.009",
+      "group": 10,
+      "mat": 15,
+      "source": 588,
+      "sculpted": 588,
+      "high": 76,
+      "low": 30
+    },
+    {
+      "name": "Jewel.004",
+      "group": 10,
+      "mat": 16,
+      "source": 588,
+      "sculpted": 588,
+      "high": 102,
+      "low": 40
+    },
+    {
+      "name": "Sparkle.004",
+      "group": 10,
+      "mat": 13,
+      "source": 624,
+      "sculpted": 624,
+      "high": 34,
+      "low": 14
+    },
+    {
+      "name": "Silk collar",
+      "group": 0,
+      "mat": 3,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 180,
+      "low": 70
+    },
+    {
+      "name": "Necklace",
+      "group": 0,
+      "mat": 17,
+      "source": 1920,
+      "sculpted": 1920,
+      "high": 120,
+      "low": 46
+    },
+    {
+      "name": "Golden seal",
+      "group": 22,
+      "mat": 14,
+      "source": 1276,
+      "sculpted": 1276,
+      "high": 112,
+      "low": 44
+    },
+    {
+      "name": "Necklace.001",
+      "group": 0,
+      "mat": 4,
+      "source": 1920,
+      "sculpted": 1920,
+      "high": 120,
+      "low": 46
+    },
+    {
+      "name": "Stamp",
+      "group": 22,
+      "mat": 18,
+      "source": 1276,
+      "sculpted": 1276,
+      "high": 102,
+      "low": 40
+    },
+    {
+      "name": "Badge",
+      "group": 22,
+      "mat": 4,
+      "source": 1076,
+      "sculpted": 1076,
+      "high": 128,
+      "low": 50
+    },
+    {
+      "name": "Sleeve",
+      "group": 13,
+      "mat": 0,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 182,
+      "low": 70
+    },
+    {
+      "name": "Mitten",
+      "group": 11,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 302,
+      "low": 118
+    },
+    {
+      "name": "Toes",
+      "group": 11,
+      "mat": 1,
+      "source": 1680,
+      "sculpted": 1680,
+      "high": 164,
+      "low": 64
+    },
+    {
+      "name": "Toes.001",
+      "group": 11,
+      "mat": 1,
+      "source": 1680,
+      "sculpted": 1680,
+      "high": 164,
+      "low": 64
+    },
+    {
+      "name": "Toes.002",
+      "group": 11,
+      "mat": 1,
+      "source": 1680,
+      "sculpted": 1680,
+      "high": 164,
+      "low": 64
+    },
+    {
+      "name": "Sleeve.001",
+      "group": 14,
+      "mat": 0,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 182,
+      "low": 70
+    },
+    {
+      "name": "Mitten.001",
+      "group": 12,
+      "mat": 1,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 302,
+      "low": 118
+    },
+    {
+      "name": "Toes.003",
+      "group": 12,
+      "mat": 1,
+      "source": 1680,
+      "sculpted": 1680,
+      "high": 164,
+      "low": 64
+    },
+    {
+      "name": "Beans",
+      "group": 12,
+      "mat": 5,
+      "source": 1088,
+      "sculpted": 1088,
+      "high": 112,
+      "low": 44
+    },
+    {
+      "name": "Left Beans",
+      "group": 11,
+      "mat": 5,
+      "source": 0,
+      "sculpted": 1088,
+      "high": 88,
+      "low": 34
+    },
+    {
+      "name": "Toes.004",
+      "group": 12,
+      "mat": 1,
+      "source": 1680,
+      "sculpted": 1680,
+      "high": 164,
+      "low": 64
+    },
+    {
+      "name": "Beans.001",
+      "group": 12,
+      "mat": 5,
+      "source": 1088,
+      "sculpted": 1088,
+      "high": 112,
+      "low": 44
+    },
+    {
+      "name": "Left Beans.001",
+      "group": 11,
+      "mat": 5,
+      "source": 0,
+      "sculpted": 1088,
+      "high": 88,
+      "low": 34
+    },
+    {
+      "name": "Toes.005",
+      "group": 12,
+      "mat": 1,
+      "source": 1680,
+      "sculpted": 1680,
+      "high": 164,
+      "low": 64
+    },
+    {
+      "name": "Beans.002",
+      "group": 12,
+      "mat": 5,
+      "source": 1088,
+      "sculpted": 1088,
+      "high": 112,
+      "low": 44
+    },
+    {
+      "name": "Left Beans.002",
+      "group": 11,
+      "mat": 5,
+      "source": 0,
+      "sculpted": 1088,
+      "high": 88,
+      "low": 34
+    },
+    {
+      "name": "Beans.003",
+      "group": 12,
+      "mat": 5,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 112,
+      "low": 44
+    },
+    {
+      "name": "Left Beans.003",
+      "group": 11,
+      "mat": 5,
+      "source": 0,
+      "sculpted": 2400,
+      "high": 88,
+      "low": 34
+    },
+    {
+      "name": "Beans.004",
+      "group": 12,
+      "mat": 5,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 112,
+      "low": 44
+    },
+    {
+      "name": "Left Beans.004",
+      "group": 11,
+      "mat": 5,
+      "source": 0,
+      "sculpted": 2400,
+      "high": 88,
+      "low": 34
+    },
+    {
+      "name": "Beans.005",
+      "group": 12,
+      "mat": 5,
+      "source": 2400,
+      "sculpted": 2400,
+      "high": 112,
+      "low": 44
+    },
+    {
+      "name": "Left Beans.005",
+      "group": 11,
+      "mat": 5,
+      "source": 0,
+      "sculpted": 2400,
+      "high": 88,
+      "low": 34
+    }
+  ]
+}

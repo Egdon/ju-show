@@ -1,0 +1,261 @@
+{
+  "gate-low-2-0": {
+    "calls": 12,
+    "triangles": 11378,
+    "textures": 5,
+    "geometries": 12,
+    "progress": 0
+  },
+  "gate-low-2-1": {
+    "calls": 13,
+    "triangles": 11556,
+    "textures": 5,
+    "geometries": 13,
+    "progress": 0.003333333333333333
+  },
+  "gate-low-2-2": {
+    "calls": 13,
+    "triangles": 12804,
+    "textures": 5,
+    "geometries": 14,
+    "progress": 0.035000000000000024
+  },
+  "gate-low-2-3": {
+    "calls": 13,
+    "triangles": 18296,
+    "textures": 5,
+    "geometries": 15,
+    "progress": 0.09083333333333325
+  },
+  "gate-low-2-4": {
+    "calls": 17,
+    "triangles": 18516,
+    "textures": 5,
+    "geometries": 17,
+    "progress": 0.14833333333333304
+  },
+  "gate-low-2-5": {
+    "calls": 18,
+    "triangles": 18880,
+    "textures": 5,
+    "geometries": 18,
+    "progress": 0.1774999999999996
+  },
+  "gate-low-2-6": {
+    "calls": 15,
+    "triangles": 18876,
+    "textures": 5,
+    "geometries": 19,
+    "progress": 0.3191666666666658
+  },
+  "gate-low-2-7": {
+    "calls": 13,
+    "triangles": 14100,
+    "textures": 5,
+    "geometries": 19,
+    "progress": 0.4775000000000027
+  },
+  "gate-low-2-8": {
+    "calls": 14,
+    "triangles": 18138,
+    "textures": 5,
+    "geometries": 20,
+    "progress": 0.5008333333333372
+  },
+  "gate-low-2-9": {
+    "calls": 15,
+    "triangles": 13948,
+    "textures": 5,
+    "geometries": 22,
+    "progress": 0.5925000000000085
+  },
+  "screw-low-2-0": {
+    "calls": 16,
+    "triangles": 7220,
+    "textures": 10,
+    "geometries": 26,
+    "progress": 0
+  },
+  "screw-low-2-1": {
+    "calls": 17,
+    "triangles": 7002,
+    "textures": 10,
+    "geometries": 27,
+    "progress": 0.09259259259259259
+  },
+  "screw-low-2-2": {
+    "calls": 17,
+    "triangles": 5626,
+    "textures": 10,
+    "geometries": 27,
+    "progress": 0.18518518518518517
+  },
+  "screw-low-2-3": {
+    "calls": 17,
+    "triangles": 5510,
+    "textures": 10,
+    "geometries": 27,
+    "progress": 0.24074074074074073
+  },
+  "harvest-low-2-0": {
+    "calls": 9,
+    "triangles": 13069,
+    "textures": 10,
+    "geometries": 31,
+    "progress": 0
+  },
+  "harvest-low-2-1": {
+    "calls": 14,
+    "triangles": 14112,
+    "textures": 10,
+    "geometries": 36,
+    "progress": 0.02307692307692311
+  },
+  "harvest-low-2-2": {
+    "calls": 15,
+    "triangles": 15367,
+    "textures": 10,
+    "geometries": 37,
+    "progress": 0.06923076923076923
+  },
+  "harvest-low-2-3": {
+    "calls": 15,
+    "triangles": 15799,
+    "textures": 10,
+    "geometries": 38,
+    "progress": 0.4135384615384616
+  },
+  "harvest-low-2-4": {
+    "calls": 16,
+    "triangles": 16395,
+    "textures": 10,
+    "geometries": 39,
+    "progress": 0.5953846153846154
+  },
+  "harvest-low-2-5": {
+    "calls": 16,
+    "triangles": 17895,
+    "textures": 10,
+    "geometries": 39,
+    "progress": 0.5953846153846154
+  },
+  "bus-low-2-0": {
+    "calls": 13,
+    "triangles": 24508,
+    "textures": 15,
+    "geometries": 46,
+    "progress": 0
+  },
+  "bus-low-2-1": {
+    "calls": 13,
+    "triangles": 24496,
+    "textures": 15,
+    "geometries": 46,
+    "progress": 0.1375
+  },
+  "bus-low-2-2": {
+    "calls": 12,
+    "triangles": 24422,
+    "textures": 15,
+    "geometries": 46,
+    "progress": 0.2916666666666667
+  },
+  "bus-low-2-3": {
+    "calls": 11,
+    "triangles": 24346,
+    "textures": 15,
+    "geometries": 46,
+    "progress": 0.4666666666666667
+  },
+  "bus-low-2-4": {
+    "calls": 11,
+    "triangles": 24432,
+    "textures": 15,
+    "geometries": 46,
+    "progress": 0.7
+  },
+  "bus-low-2-5": {
+    "calls": 4,
+    "triangles": 5652,
+    "textures": 15,
+    "geometries": 46,
+    "progress": 1
+  },
+  "rescue-low-2-0": {
+    "calls": 16,
+    "triangles": 22179,
+    "textures": 17,
+    "geometries": 59,
+    "progress": 0
+  },
+  "rescue-low-2-1": {
+    "calls": 15,
+    "triangles": 21359,
+    "textures": 17,
+    "geometries": 60,
+    "progress": 0.12307692307692307
+  },
+  "rescue-low-2-2": {
+    "calls": 14,
+    "triangles": 20393,
+    "textures": 17,
+    "geometries": 60,
+    "progress": 0.3384615384615384
+  },
+  "rescue-low-2-3": {
+    "calls": 14,
+    "triangles": 19993,
+    "textures": 17,
+    "geometries": 60,
+    "progress": 0.4461538461538462
+  },
+  "rescue-low-2-4": {
+    "calls": 14,
+    "triangles": 19881,
+    "textures": 17,
+    "geometries": 60,
+    "progress": 0.4769230769230769
+  },
+  "rescue-low-2-5": {
+    "calls": 13,
+    "triangles": 19825,
+    "textures": 17,
+    "geometries": 60,
+    "progress": 0.4923076923076923
+  },
+  "tower-low-2-0": {
+    "calls": 17,
+    "triangles": 19471,
+    "textures": 17,
+    "geometries": 73,
+    "progress": 0
+  },
+  "tower-low-2-1": {
+    "calls": 17,
+    "triangles": 19365,
+    "textures": 17,
+    "geometries": 73,
+    "progress": 0.05344043567052417
+  },
+  "tower-low-2-2": {
+    "calls": 16,
+    "triangles": 19215,
+    "textures": 17,
+    "geometries": 73,
+    "progress": 0.15961334240980257
+  },
+  "tower-low-2-3": {
+    "calls": 15,
+    "triangles": 18988,
+    "textures": 17,
+    "geometries": 73,
+    "progress": 0.4143662355343772
+  },
+  "tower-low-2-4": {
+    "calls": 15,
+    "triangles": 18804,
+    "textures": 17,
+    "geometries": 75,
+    "progress": 0.6089639210347175
+  }
+}

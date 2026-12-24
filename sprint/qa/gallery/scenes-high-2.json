@@ -1,0 +1,261 @@
+{
+  "gate-high-2-0": {
+    "calls": 12,
+    "triangles": 12098,
+    "textures": 17,
+    "geometries": 82,
+    "progress": 0
+  },
+  "gate-high-2-1": {
+    "calls": 13,
+    "triangles": 12276,
+    "textures": 17,
+    "geometries": 83,
+    "progress": 0.003333333333333333
+  },
+  "gate-high-2-2": {
+    "calls": 13,
+    "triangles": 17204,
+    "textures": 17,
+    "geometries": 84,
+    "progress": 0.035000000000000024
+  },
+  "gate-high-2-3": {
+    "calls": 13,
+    "triangles": 31278,
+    "textures": 17,
+    "geometries": 85,
+    "progress": 0.09083333333333325
+  },
+  "gate-high-2-4": {
+    "calls": 18,
+    "triangles": 37078,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0.14833333333333304
+  },
+  "gate-high-2-5": {
+    "calls": 19,
+    "triangles": 38870,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0.1774999999999996
+  },
+  "gate-high-2-6": {
+    "calls": 16,
+    "triangles": 38610,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0.3191666666666658
+  },
+  "gate-high-2-7": {
+    "calls": 14,
+    "triangles": 25088,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0.4775000000000027
+  },
+  "gate-high-2-8": {
+    "calls": 15,
+    "triangles": 35608,
+    "textures": 17,
+    "geometries": 88,
+    "progress": 0.5008333333333372
+  },
+  "gate-high-2-9": {
+    "calls": 16,
+    "triangles": 25524,
+    "textures": 17,
+    "geometries": 89,
+    "progress": 0.5925000000000085
+  },
+  "screw-high-2-0": {
+    "calls": 23,
+    "triangles": 21802,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0
+  },
+  "screw-high-2-1": {
+    "calls": 23,
+    "triangles": 21558,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0.09259259259259259
+  },
+  "screw-high-2-2": {
+    "calls": 25,
+    "triangles": 18348,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0.18518518518518517
+  },
+  "screw-high-2-3": {
+    "calls": 25,
+    "triangles": 18218,
+    "textures": 17,
+    "geometries": 87,
+    "progress": 0.24074074074074073
+  },
+  "harvest-high-2-0": {
+    "calls": 10,
+    "triangles": 21937,
+    "textures": 17,
+    "geometries": 82,
+    "progress": 0
+  },
+  "harvest-high-2-1": {
+    "calls": 15,
+    "triangles": 27208,
+    "textures": 17,
+    "geometries": 84,
+    "progress": 0.02307692307692311
+  },
+  "harvest-high-2-2": {
+    "calls": 22,
+    "triangles": 32170,
+    "textures": 23,
+    "geometries": 91,
+    "progress": 0.06923076923076923
+  },
+  "harvest-high-2-3": {
+    "calls": 23,
+    "triangles": 33628,
+    "textures": 23,
+    "geometries": 92,
+    "progress": 0.4135384615384616
+  },
+  "harvest-high-2-4": {
+    "calls": 23,
+    "triangles": 35296,
+    "textures": 23,
+    "geometries": 92,
+    "progress": 0.5953846153846154
+  },
+  "harvest-high-2-5": {
+    "calls": 23,
+    "triangles": 38400,
+    "textures": 23,
+    "geometries": 92,
+    "progress": 0.5953846153846154
+  },
+  "bus-high-2-0": {
+    "calls": 13,
+    "triangles": 59316,
+    "textures": 17,
+    "geometries": 90,
+    "progress": 0
+  },
+  "bus-high-2-1": {
+    "calls": 13,
+    "triangles": 59300,
+    "textures": 17,
+    "geometries": 90,
+    "progress": 0.1375
+  },
+  "bus-high-2-2": {
+    "calls": 13,
+    "triangles": 59534,
+    "textures": 17,
+    "geometries": 90,
+    "progress": 0.2916666666666667
+  },
+  "bus-high-2-3": {
+    "calls": 11,
+    "triangles": 59130,
+    "textures": 17,
+    "geometries": 90,
+    "progress": 0.4666666666666667
+  },
+  "bus-high-2-4": {
+    "calls": 11,
+    "triangles": 59458,
+    "textures": 17,
+    "geometries": 90,
+    "progress": 0.7
+  },
+  "bus-high-2-5": {
+    "calls": 4,
+    "triangles": 9460,
+    "textures": 17,
+    "geometries": 90,
+    "progress": 1
+  },
+  "rescue-high-2-0": {
+    "calls": 22,
+    "triangles": 40835,
+    "textures": 24,
+    "geometries": 98,
+    "progress": 0
+  },
+  "rescue-high-2-1": {
+    "calls": 21,
+    "triangles": 38287,
+    "textures": 24,
+    "geometries": 98,
+    "progress": 0.12307692307692307
+  },
+  "rescue-high-2-2": {
+    "calls": 20,
+    "triangles": 34225,
+    "textures": 24,
+    "geometries": 98,
+    "progress": 0.3384615384615384
+  },
+  "rescue-high-2-3": {
+    "calls": 20,
+    "triangles": 32433,
+    "textures": 24,
+    "geometries": 98,
+    "progress": 0.4461538461538462
+  },
+  "rescue-high-2-4": {
+    "calls": 20,
+    "triangles": 31729,
+    "textures": 24,
+    "geometries": 98,
+    "progress": 0.4769230769230769
+  },
+  "rescue-high-2-5": {
+    "calls": 19,
+    "triangles": 31377,
+    "textures": 24,
+    "geometries": 98,
+    "progress": 0.4923076923076923
+  },
+  "tower-high-2-0": {
+    "calls": 25,
+    "triangles": 33081,
+    "textures": 26,
+    "geometries": 101,
+    "progress": 0
+  },
+  "tower-high-2-1": {
+    "calls": 25,
+    "triangles": 31169,
+    "textures": 26,
+    "geometries": 101,
+    "progress": 0.05344043567052417
+  },
+  "tower-high-2-2": {
+    "calls": 24,
+    "triangles": 31047,
+    "textures": 26,
+    "geometries": 101,
+    "progress": 0.15961334240980257
+  },
+  "tower-high-2-3": {
+    "calls": 23,
+    "triangles": 31174,
+    "textures": 26,
+    "geometries": 101,
+    "progress": 0.4143662355343772
+  },
+  "tower-high-2-4": {
+    "calls": 23,
+    "triangles": 29728,
+    "textures": 26,
+    "geometries": 102,
+    "progress": 0.6089639210347175
+  }
+}

@@ -1,0 +1,3185 @@
+{
+  "tag": "harvest",
+  "count": 465,
+  "fps": 30,
+  "cues": [
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1700.000000000002,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.8367913312584669
+        }
+      ],
+      "duck": false,
+      "pan": -0.1090320553643295
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1733.3333333333353,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1665290395761165,
+          "gain": 0.8680704852558008
+        }
+      ],
+      "duck": false,
+      "pan": -0.10228353123747919
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1766.6666666666688,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.90105552363434
+        }
+      ],
+      "duck": false,
+      "pan": -0.09549866225506681
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1800.0000000000023,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.3093845751749735,
+          "gain": 0.952419987811207
+        }
+      ],
+      "duck": false,
+      "pan": -0.08867715401806038
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1833.3333333333358,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.7948913021452287
+        }
+      ],
+      "duck": false,
+      "pan": -0.0818187089384673
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1866.6666666666692,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5274351309146432,
+          "gain": 0.8681298951454433
+        }
+      ],
+      "duck": false,
+      "pan": -0.07492302619633603
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1900.0000000000025,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.970988452173801
+        }
+      ],
+      "duck": false,
+      "pan": -0.06798980169594794
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 1933.333333333336,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.9140819599236567
+        }
+      ],
+      "duck": false,
+      "pan": -0.06101872802122159
+    },
+    {
+      "id": "harvest_build_pop",
+      "priority": 0,
+      "at": 1933.333333333336,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_build_pop",
+          "rate": 0.9516493235714734,
+          "gain": 0.9353023686891205
+        }
+      ],
+      "duck": true,
+      "pan": -0.06101872802122159
+    },
+    {
+      "id": "powerup_epic_drop",
+      "priority": 0,
+      "at": 2533.333333333334,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "powerup_epic_drop",
+          "rate": 1,
+          "gain": 0.75
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 2633.333333333334,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.0392592260318434,
+          "gain": 0.6066909178633122
+        }
+      ],
+      "duck": false,
+      "pan": 0.6509913614830585
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 2700,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.8809024981925683
+        }
+      ],
+      "duck": false,
+      "pan": 0.2949453444513747
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 2733.3333333333335,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.9228377106462448
+        }
+      ],
+      "duck": false,
+      "pan": 0.2778565285275524
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 2833.333333333333,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.080059738892306,
+          "gain": 0.7134201898432517
+        }
+      ],
+      "duck": false,
+      "pan": 0.5908158279906957
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 2866.666666666666,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.0392592260318434,
+          "gain": 0.6970603398974586
+        }
+      ],
+      "duck": false,
+      "pan": 0.44410597893512177
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 2899.9999999999995,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.080059738892306,
+          "gain": 0.8565698401857229
+        }
+      ],
+      "duck": false,
+      "pan": 0.5425203428480062
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 2933.3333333333326,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.122462048309373,
+          "gain": 0.8286434745887121
+        }
+      ],
+      "duck": false,
+      "pan": 0.5420538094670102
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 2999.999999999999,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.1665290395761165,
+          "gain": 0.7149675379476068
+        }
+      ],
+      "duck": false,
+      "pan": 0.5427901092177946
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3066.6666666666656,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2123260668135445,
+          "gain": 0.7888121474888962
+        }
+      ],
+      "duck": false,
+      "pan": 0.38848620459789596
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3099.9999999999986,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2599210498948732,
+          "gain": 0.7565477725360633
+        }
+      ],
+      "duck": false,
+      "pan": 0.3867224256021803
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 3133.333333333332,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.122462048309373,
+          "gain": 0.6009334755093135
+        }
+      ],
+      "duck": false,
+      "pan": 0.47799665634135646
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3133.333333333332,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.3093845751749735,
+          "gain": 0.6723654219112071
+        }
+      ],
+      "duck": false,
+      "pan": 0.39097013559420646
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3199.999999999998,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.360790000174377,
+          "gain": 0.6660804322996138
+        }
+      ],
+      "duck": false,
+      "pan": 0.48582986399613365
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 3233.3333333333317,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.1665290395761165,
+          "gain": 0.6182712334760662
+        }
+      ],
+      "duck": false,
+      "pan": 0.7218927225182022
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3233.3333333333317,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4142135623730951,
+          "gain": 0.6770785801442419
+        }
+      ],
+      "duck": false,
+      "pan": 0.3305872723909848
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3266.6666666666647,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4697344922755988,
+          "gain": 0.7942017391679104
+        }
+      ],
+      "duck": false,
+      "pan": 0.4646840744518266
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 3333.333333333331,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2123260668135445,
+          "gain": 0.665058438241968
+        }
+      ],
+      "duck": false,
+      "pan": 0.6690653377814095
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3333.333333333331,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5274351309146432,
+          "gain": 0.725402011138047
+        }
+      ],
+      "duck": false,
+      "pan": 0.32701248005665523
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3366.6666666666647,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7024493630535188
+        }
+      ],
+      "duck": false,
+      "pan": 0.3770119022797868
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3399.9999999999977,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.8038404026275803
+        }
+      ],
+      "duck": false,
+      "pan": 0.24040926900978768
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 3433.3333333333308,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2599210498948732,
+          "gain": 0.7321456164619983
+        }
+      ],
+      "duck": false,
+      "pan": 0.6236708850709306
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3466.6666666666642,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.6860158502642271
+        }
+      ],
+      "duck": false,
+      "pan": 0.522080297907071
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3499.9999999999973,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7164062850623522
+        }
+      ],
+      "duck": false,
+      "pan": 0.5614687149583764
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3533.3333333333308,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.8571370148825749
+        }
+      ],
+      "duck": false,
+      "pan": 0.6006456014802224
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3599.999999999997,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7272629339250776
+        }
+      ],
+      "duck": false,
+      "pan": 0.5086739514750005
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3633.3333333333303,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7600233318493168
+        }
+      ],
+      "duck": false,
+      "pan": 0.2794610845227658
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3666.6666666666633,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7430123803336116
+        }
+      ],
+      "duck": false,
+      "pan": 0.44388470334709557
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 3733.33333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.8597693928967176
+        }
+      ],
+      "duck": false,
+      "pan": 0.48731213648911764
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 3733.33333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.174802103936399,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0.08774640006115328
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4533.333333333327,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0392592260318434,
+          "gain": 0.9982702758394884
+        }
+      ],
+      "duck": false,
+      "pan": -0.1643356301254605
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4633.333333333327,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.9541386588961256
+        }
+      ],
+      "duck": false,
+      "pan": -0.10822692169393724
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4699.999999999993,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 1.021339491029477
+        }
+      ],
+      "duck": false,
+      "pan": -0.07094508587177965
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4766.66666666666,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 1.0262226016985652
+        }
+      ],
+      "duck": false,
+      "pan": -0.03376201200925285
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4833.333333333326,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 0.8181584981677568
+        }
+      ],
+      "duck": false,
+      "pan": 0.003322679034632851
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4899.999999999993,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.8687914508535932
+        }
+      ],
+      "duck": false,
+      "pan": 0.03886409275827718
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 4966.666666666659,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5274351309146432,
+          "gain": 0.9475066065142291
+        }
+      ],
+      "duck": false,
+      "pan": 0.05795778097366196
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5033.333333333325,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.8201020065229684
+        }
+      ],
+      "duck": false,
+      "pan": 0.06564067220129238
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5099.999999999992,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.898062500302283
+        }
+      ],
+      "duck": false,
+      "pan": 0.06862087425360039
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5166.666666666658,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.8224505996248521
+        }
+      ],
+      "duck": false,
+      "pan": 0.06976827561894178
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5233.333333333325,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.923201002250666
+        }
+      ],
+      "duck": false,
+      "pan": 0.06897599420850879
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5299.999999999991,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.9973837144068733
+        }
+      ],
+      "duck": false,
+      "pan": 0.053895861705753605
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5366.666666666657,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.8588536829649155
+        }
+      ],
+      "duck": false,
+      "pan": 0.02882928024355146
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5733.333333333323,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.7880344430987534
+        }
+      ],
+      "duck": false,
+      "pan": 0.2933454094522039
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5766.666666666656,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1665290395761165,
+          "gain": 1.0194605379205155
+        }
+      ],
+      "duck": false,
+      "pan": 0.27863460044713534
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5799.999999999989,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.8354947328836303
+        }
+      ],
+      "duck": false,
+      "pan": 0.2638640637659293
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5833.333333333322,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.9863396522463522
+        }
+      ],
+      "duck": false,
+      "pan": 0.24903509863486986
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5866.666666666655,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.3093845751749735,
+          "gain": 0.7894971706469678
+        }
+      ],
+      "duck": false,
+      "pan": 0.23414839235468146
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5899.999999999989,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 0.8715767868677023
+        }
+      ],
+      "duck": false,
+      "pan": 0.21920425062921634
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5933.333333333322,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.7940578027467851
+        }
+      ],
+      "duck": false,
+      "pan": 0.20420274082493362
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5966.666666666655,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4697344922755988,
+          "gain": 0.8623932679422498
+        }
+      ],
+      "duck": false,
+      "pan": 0.18914378108438587
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 5999.999999999988,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5274351309146432,
+          "gain": 0.8127917606987971
+        }
+      ],
+      "duck": false,
+      "pan": 0.17402719575903755
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 6033.333333333322,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.9803895455534279
+        }
+      ],
+      "duck": false,
+      "pan": 0.16004226924554246
+    },
+    {
+      "id": "harvest_build_pop",
+      "priority": 0,
+      "at": 6033.333333333322,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_build_pop",
+          "rate": 0.990787666826509,
+          "gain": 0.8164318522567617
+        }
+      ],
+      "duck": true,
+      "pan": 0.16004226924554246
+    },
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 6033.333333333322,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 6666.666666666652,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.0392592260318434,
+          "gain": 0.6702410664603863
+        }
+      ],
+      "duck": false,
+      "pan": 0.44000816611515337
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 6866.666666666652,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.080059738892306,
+          "gain": 0.7050610517963963
+        }
+      ],
+      "duck": false,
+      "pan": 0.676222296330948
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 6899.999999999985,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.0392592260318434,
+          "gain": 0.8453982476832509
+        }
+      ],
+      "duck": false,
+      "pan": 0.27798354994182717
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 6933.3333333333185,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.080059738892306,
+          "gain": 0.6552401688212461
+        }
+      ],
+      "duck": false,
+      "pan": 0.4231692053242278
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 6966.6666666666515,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.122462048309373,
+          "gain": 0.6587901946314882
+        }
+      ],
+      "duck": false,
+      "pan": 0.2976141020784518
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 7066.6666666666515,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.122462048309373,
+          "gain": 0.7457858532854583
+        }
+      ],
+      "duck": false,
+      "pan": 0.2645257168274968
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7099.9999999999845,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.1665290395761165,
+          "gain": 0.8156769734367546
+        }
+      ],
+      "duck": false,
+      "pan": 0.5413113589113916
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7133.333333333318,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2123260668135445,
+          "gain": 0.7408016548848204
+        }
+      ],
+      "duck": false,
+      "pan": 0.6379790957761315
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7166.666666666651,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2599210498948732,
+          "gain": 0.7278291290495376
+        }
+      ],
+      "duck": false,
+      "pan": 0.6979309549489496
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7233.333333333318,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.3093845751749735,
+          "gain": 0.786441004386268
+        }
+      ],
+      "duck": false,
+      "pan": 0.623271572245298
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7299.999999999984,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.360790000174377,
+          "gain": 0.8528865089403562
+        }
+      ],
+      "duck": false,
+      "pan": 0.2658469723326094
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7333.333333333317,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4142135623730951,
+          "gain": 0.8000150276489153
+        }
+      ],
+      "duck": false,
+      "pan": 0.4515702864695549
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 7366.666666666651,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.1665290395761165,
+          "gain": 0.6479054548309957
+        }
+      ],
+      "duck": false,
+      "pan": 0.5329184236336523
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7366.666666666651,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4697344922755988,
+          "gain": 0.732724376307081
+        }
+      ],
+      "duck": false,
+      "pan": 0.10987811490477384
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7433.333333333317,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5274351309146432,
+          "gain": 0.6801180366508874
+        }
+      ],
+      "duck": false,
+      "pan": 0.1960535007076618
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 7466.66666666665,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2123260668135445,
+          "gain": 0.7263810876312854
+        }
+      ],
+      "duck": false,
+      "pan": 0.15345436508997495
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7466.66666666665,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.8029672255422133
+        }
+      ],
+      "duck": false,
+      "pan": 0.5320727813310463
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7499.999999999983,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.778778887704023
+        }
+      ],
+      "duck": false,
+      "pan": 0.5940291141391981
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7599.999999999983,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7663745573020827
+        }
+      ],
+      "duck": false,
+      "pan": 0.49653589966782063
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7633.333333333316,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7581237435695467
+        }
+      ],
+      "duck": false,
+      "pan": 0.4396176350068212
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 7666.666666666649,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2599210498948732,
+          "gain": 0.5743583065621187
+        }
+      ],
+      "duck": false,
+      "pan": 0.4634812194861499
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7666.666666666649,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7338950946752885
+        }
+      ],
+      "duck": false,
+      "pan": 0.466762155958448
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7733.333333333316,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.76324281812156
+        }
+      ],
+      "duck": false,
+      "pan": 0.14052878414103623
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7766.666666666649,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.8484487864554464
+        }
+      ],
+      "duck": false,
+      "pan": 0.20103719619834567
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7799.999999999982,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7168453399765109
+        }
+      ],
+      "duck": false,
+      "pan": 0.0504475761237414
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 7866.666666666649,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.8096932527669608
+        }
+      ],
+      "duck": false,
+      "pan": 0.17403178875674302
+    },
+    {
+      "id": "combo_chime_c5",
+      "priority": 1,
+      "at": 7866.666666666649,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "combo_chime_c5",
+          "rate": 3.174802103936399,
+          "gain": 1
+        }
+      ],
+      "duck": false,
+      "pan": 0.14543758556813027
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 8466.666666666648,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2123260668135445,
+          "gain": 0.6106881792113578
+        }
+      ],
+      "duck": false,
+      "pan": -1
+    },
+    {
+      "id": "powerup_epic_drop",
+      "priority": 0,
+      "at": 8466.666666666648,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "powerup_epic_drop",
+          "rate": 1,
+          "gain": 0.75
+        }
+      ],
+      "duck": true,
+      "pan": 0
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 9799.999999999976,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0392592260318434,
+          "gain": 1.0082533592060672
+        }
+      ],
+      "duck": false,
+      "pan": -0.04977861084238179
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 9899.999999999976,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 1.0167033218694406
+        }
+      ],
+      "duck": false,
+      "pan": -0.012971632815377
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 9966.666666666642,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.8832612353221747
+        }
+      ],
+      "duck": false,
+      "pan": 0.005374396897292715
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10033.333333333308,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.8831785335456522
+        }
+      ],
+      "duck": false,
+      "pan": 0.02181783650792618
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10099.999999999975,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 0.8642773897518884
+        }
+      ],
+      "duck": false,
+      "pan": 0.03781666543585595
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10166.66666666664,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.7884219695026091
+        }
+      ],
+      "duck": false,
+      "pan": 0.053173621267481194
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10233.333333333308,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5274351309146432,
+          "gain": 0.9412972104369938
+        }
+      ],
+      "duck": false,
+      "pan": 0.061913812063798444
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10299.999999999975,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.9640921417341487
+        }
+      ],
+      "duck": false,
+      "pan": 0.07160468265346304
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10366.66666666664,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.8856707208386775
+        }
+      ],
+      "duck": false,
+      "pan": 0.08330801805654366
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10433.333333333307,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.8999229287815933
+        }
+      ],
+      "duck": false,
+      "pan": 0.09616674143540267
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 10499.999999999973,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.9888182648184617
+        }
+      ],
+      "duck": false,
+      "pan": 0.10945312418787694
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 11466.666666666637,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.0392592260318434,
+          "gain": 0.6120739173729937
+        }
+      ],
+      "duck": false,
+      "pan": -0.4503134490976264
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11599.999999999969,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.0392592260318434,
+          "gain": 0.6535117470887435
+        }
+      ],
+      "duck": false,
+      "pan": -0.3626752569567668
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 11666.666666666635,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.080059738892306,
+          "gain": 0.6238125821588707
+        }
+      ],
+      "duck": false,
+      "pan": -0.4188612257907791
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11699.999999999969,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.080059738892306,
+          "gain": 0.784115214340829
+        }
+      ],
+      "duck": false,
+      "pan": -0.38500358597243056
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11733.333333333303,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.122462048309373,
+          "gain": 0.6679786131545506
+        }
+      ],
+      "duck": false,
+      "pan": -0.38597010922660463
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11766.666666666635,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.1665290395761165,
+          "gain": 0.7086446958688817
+        }
+      ],
+      "duck": false,
+      "pan": -0.47378599734624194
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11766.666666666635,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.8318376132145846
+        }
+      ],
+      "duck": false,
+      "pan": -0.1498005605917402
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11799.999999999969,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.8386847434935883
+        }
+      ],
+      "duck": false,
+      "pan": -0.14466937390940476
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11833.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2123260668135445,
+          "gain": 0.8087135000605459
+        }
+      ],
+      "duck": false,
+      "pan": -0.4313769447269823
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11833.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1665290395761165,
+          "gain": 0.9003723624917492
+        }
+      ],
+      "duck": false,
+      "pan": -0.13921898976887392
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11866.666666666635,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2599210498948732,
+          "gain": 0.7742653885581974
+        }
+      ],
+      "duck": false,
+      "pan": -0.3590870815023156
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11866.666666666635,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.9195974805306859
+        }
+      ],
+      "duck": false,
+      "pan": -0.1332809570260821
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11899.999999999969,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.3093845751749735,
+          "gain": 0.8571054412463687
+        }
+      ],
+      "duck": false,
+      "pan": -0.318536193869403
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11899.999999999969,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.8948337941085257
+        }
+      ],
+      "duck": false,
+      "pan": -0.12736684062414316
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11933.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.3093845751749735,
+          "gain": 0.8510829529691315
+        }
+      ],
+      "duck": false,
+      "pan": -0.12144281121545883
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 11966.666666666635,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.122462048309373,
+          "gain": 0.7436337193117626
+        }
+      ],
+      "duck": false,
+      "pan": -0.33856985250912697
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11966.666666666635,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.360790000174377,
+          "gain": 0.7968623124481259
+        }
+      ],
+      "duck": false,
+      "pan": -0.3830903642515355
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11966.666666666635,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 0.932292111710407
+        }
+      ],
+      "duck": false,
+      "pan": -0.11535027195879953
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 11999.999999999967,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4142135623730951,
+          "gain": 0.7398325527633758
+        }
+      ],
+      "duck": false,
+      "pan": -0.41394116463931574
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 11999.999999999967,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.9255582839160017
+        }
+      ],
+      "duck": false,
+      "pan": -0.10919618384304515
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 12033.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4697344922755988,
+          "gain": 0.674927312994762
+        }
+      ],
+      "duck": false,
+      "pan": -0.16359480324697415
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 12033.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4697344922755988,
+          "gain": 1.016147435791137
+        }
+      ],
+      "duck": false,
+      "pan": -0.10311003694493795
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 12066.666666666635,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5274351309146432,
+          "gain": 0.9844129366973755
+        }
+      ],
+      "duck": false,
+      "pan": -0.09743935661235699
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 12099.999999999967,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5274351309146432,
+          "gain": 0.6549807139008462
+        }
+      ],
+      "duck": false,
+      "pan": -0.4199816580036633
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 12099.999999999967,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.8269502070716048
+        }
+      ],
+      "duck": false,
+      "pan": -0.09353044741988062
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 12133.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.9156361572765259
+        }
+      ],
+      "duck": false,
+      "pan": -0.09083443600636577
+    },
+    {
+      "id": "harvest_build_pop",
+      "priority": 0,
+      "at": 12133.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_build_pop",
+          "rate": 0.9517710954183712,
+          "gain": 0.9155713272038554
+        }
+      ],
+      "duck": true,
+      "pan": -0.09083443600636577
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 12233.333333333301,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7448749761077633
+        }
+      ],
+      "duck": false,
+      "pan": -0.280812543509548
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 12266.666666666633,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.5874010519681994,
+          "gain": 0.7405111337496717
+        }
+      ],
+      "duck": false,
+      "pan": -0.25762158630809184
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 12433.3333333333,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.8857888628752338
+        }
+      ],
+      "duck": false,
+      "pan": 0.27287473493313996
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 12766.666666666631,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.7881023026894236
+        }
+      ],
+      "duck": false,
+      "pan": 0.2771141470234167
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 13166.66666666663,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.3093845751749735,
+          "gain": 0.9459727092360204
+        }
+      ],
+      "duck": false,
+      "pan": 0.06518288225835502
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 13633.333333333296,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 1.019983000692536
+        }
+      ],
+      "duck": false,
+      "pan": -0.09113495271628283
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 13899.999999999962,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0392592260318434,
+          "gain": 0.9607378272147116
+        }
+      ],
+      "duck": false,
+      "pan": 0.28829259028787124
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 13933.333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.0392592260318434,
+          "gain": 0.6511256191703687
+        }
+      ],
+      "duck": false,
+      "pan": 0.48824402003383005
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 13933.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.9800078127152757
+        }
+      ],
+      "duck": false,
+      "pan": 0.2731130141308049
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 13966.666666666628,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.863358040675314
+        }
+      ],
+      "duck": false,
+      "pan": 0.2579554393500097
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 13999.999999999962,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1665290395761165,
+          "gain": 0.9348001944698834
+        }
+      ],
+      "duck": false,
+      "pan": 0.2428126125811995
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14033.333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.080059738892306,
+          "gain": 0.7394573955765038
+        }
+      ],
+      "duck": false,
+      "pan": 0.3976995503764611
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14033.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.8511036920655446
+        }
+      ],
+      "duck": false,
+      "pan": 0.22768021835428098
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14066.666666666628,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.9724698952984733
+        }
+      ],
+      "duck": false,
+      "pan": 0.2125556962454188
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14099.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.3093845751749735,
+          "gain": 0.9212558044289986
+        }
+      ],
+      "duck": false,
+      "pan": 0.19743753061830693
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14133.333333333294,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.122462048309373,
+          "gain": 0.6645085194109979
+        }
+      ],
+      "duck": false,
+      "pan": 0.39230421003272414
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14133.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 0.8146753349552681
+        }
+      ],
+      "duck": false,
+      "pan": 0.18232482619805523
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14166.666666666628,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.0392592260318434,
+          "gain": 0.6578957624660373
+        }
+      ],
+      "duck": false,
+      "pan": 0.3538646866001042
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14166.666666666628,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.9159112820882219
+        }
+      ],
+      "duck": false,
+      "pan": 0.16721705521799493
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14199.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.080059738892306,
+          "gain": 0.8229650724499009
+        }
+      ],
+      "duck": false,
+      "pan": 0.3745606312907362
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14199.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4697344922755988,
+          "gain": 0.8017842995738715
+        }
+      ],
+      "duck": false,
+      "pan": 0.15329554791247074
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14233.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.122462048309373,
+          "gain": 0.6606304211823554
+        }
+      ],
+      "duck": false,
+      "pan": 0.3315631831622402
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14233.333333333294,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5274351309146432,
+          "gain": 1.021850999664307
+        }
+      ],
+      "duck": false,
+      "pan": 0.1437361059245979
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14266.666666666626,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.834414398698609
+        }
+      ],
+      "duck": false,
+      "pan": 0.13729392445566696
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14299.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.1665290395761165,
+          "gain": 0.7142514726638115
+        }
+      ],
+      "duck": false,
+      "pan": 0.35178591018453176
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14299.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.5874010519681994,
+          "gain": 0.8499948730529204
+        }
+      ],
+      "duck": false,
+      "pan": 0.1328825232155863
+    },
+    {
+      "id": "harvest_build_pop",
+      "priority": 0,
+      "at": 14299.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_build_pop",
+          "rate": 0.9936112112598494,
+          "gain": 0.9644449138364313
+        }
+      ],
+      "duck": true,
+      "pan": 0.1328825232155863
+    },
+    {
+      "id": "cat_charge_miao",
+      "priority": 0,
+      "at": 14299.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "cat_charge_miao",
+          "rate": 1,
+          "gain": 0.65
+        }
+      ],
+      "duck": false,
+      "pan": 0
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14299.99999999996,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2123260668135445,
+          "gain": 0.6202574971281914
+        }
+      ],
+      "duck": false,
+      "pan": -0.3936915288049627
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14399.99999999996,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2123260668135445,
+          "gain": 0.6981033480892778
+        }
+      ],
+      "duck": false,
+      "pan": 0.2645300300576726
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14433.333333333292,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.2599210498948732,
+          "gain": 0.6719517605938917
+        }
+      ],
+      "duck": false,
+      "pan": 0.25016394194202907
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14466.666666666626,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.3093845751749735,
+          "gain": 0.7915616297172976
+        }
+      ],
+      "duck": false,
+      "pan": 0.45137374537353975
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14533.333333333292,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.360790000174377,
+          "gain": 0.7866469796162948
+        }
+      ],
+      "duck": false,
+      "pan": 0.3886208961046315
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14566.666666666626,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4142135623730951,
+          "gain": 0.7548587979879476
+        }
+      ],
+      "duck": false,
+      "pan": 0.463179711651601
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 14599.999999999958,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.4697344922755988,
+          "gain": 0.7472880416863191
+        }
+      ],
+      "duck": false,
+      "pan": 0.35697282331264607
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14633.333333333292,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.2599210498948732,
+          "gain": 0.6299023564481214
+        }
+      ],
+      "duck": false,
+      "pan": -1
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14866.666666666624,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.0392592260318434,
+          "gain": 0.7867302360463946
+        }
+      ],
+      "duck": false,
+      "pan": 0.10257429889696033
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14899.999999999958,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.080059738892306,
+          "gain": 0.9515321945732085
+        }
+      ],
+      "duck": false,
+      "pan": 0.11215275273529748
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14933.33333333329,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.122462048309373,
+          "gain": 0.8020955145802119
+        }
+      ],
+      "duck": false,
+      "pan": 0.12160361610430089
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14933.33333333329,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.3093845751749735,
+          "gain": 0.7192407549253298
+        }
+      ],
+      "duck": false,
+      "pan": -0.03409308457656124
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14966.666666666624,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.1665290395761165,
+          "gain": 0.9379479025848173
+        }
+      ],
+      "duck": false,
+      "pan": 0.12911503477173894
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 14999.999999999958,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.360790000174377,
+          "gain": 0.6705497369026118
+        }
+      ],
+      "duck": false,
+      "pan": 0.42712648948559223
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 14999.999999999958,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2123260668135445,
+          "gain": 0.8952956417594938
+        }
+      ],
+      "duck": false,
+      "pan": 0.13071707947349184
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 15033.33333333329,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.2599210498948732,
+          "gain": 0.9520441274734415
+        }
+      ],
+      "duck": false,
+      "pan": 0.12844773176032112
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 15066.666666666624,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.3093845751749735,
+          "gain": 0.8378061486792256
+        }
+      ],
+      "duck": false,
+      "pan": 0.12380582030310892
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 15099.999999999956,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.360790000174377,
+          "gain": 0.9462696068152197
+        }
+      ],
+      "duck": false,
+      "pan": 0.1177778117270454
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 15133.33333333329,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4142135623730951,
+          "gain": 0.8637256904459236
+        }
+      ],
+      "duck": false,
+      "pan": 0.11098412748492292
+    },
+    {
+      "id": "coin_rollup_tick",
+      "priority": 1,
+      "at": 15166.666666666624,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "coin_rollup_tick",
+          "rate": 1.4697344922755988,
+          "gain": 0.8713498938585741
+        }
+      ],
+      "duck": false,
+      "pan": 0.10434674484763207
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15233.33333333329,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.0392592260318434,
+          "gain": 0.7744012771397502
+        }
+      ],
+      "duck": false,
+      "pan": 0.33334128456493645
+    },
+    {
+      "id": "harvest_whirl_cut",
+      "priority": 3,
+      "at": 15233.33333333329,
+      "mergeMs": 45,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_whirl_cut",
+          "rate": 1.4142135623730951,
+          "gain": 0.697768115042015
+        }
+      ],
+      "duck": false,
+      "pan": -0.8588142402406069
+    },
+    {
+      "id": "harvest_stack_suck",
+      "priority": 1,
+      "at": 15266.666666666622,
+      "mergeMs": 32,
+      "pulse": 1,
+      "layers": [
+        {
+          "id": "harvest_stack_suck",
+          "rate": 1.080059738892306,
+          "gain": 0.8142899498560983
+        }
+      ],
+      "duck": false,
+      "pan": 0.3008506431580634
+    }
+  ],
+  "notes": [
+    {
+      "id": "bgm_chill_groove",
+      "speed": 1,
+      "t": 0,
+      "paused": false
+    }
+  ],
+  "stats": {
+    "harvest-0000": {
+      "calls": 10,
+      "triangles": 24465,
+      "textures": 17,
+      "geometries": 104,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 0,
+      "score": 0,
+      "progress": 0,
+      "charge": 0,
+      "danger": 0
+    },
+    "harvest-0030": {
+      "calls": 10,
+      "triangles": 21695,
+      "textures": 17,
+      "geometries": 104,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 0.7333333333333333,
+      "score": 0,
+      "progress": 0,
+      "charge": 0,
+      "danger": 0
+    },
+    "harvest-0060": {
+      "calls": 13,
+      "triangles": 23438,
+      "textures": 17,
+      "geometries": 105,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 1.6753333333333351,
+      "score": 0,
+      "progress": 0.06393442622950818,
+      "charge": 0,
+      "danger": 0
+    },
+    "harvest-0090": {
+      "calls": 15,
+      "triangles": 30124,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 2.6173333333333337,
+      "score": 0,
+      "progress": 0.07672131147540984,
+      "charge": 0,
+      "danger": 0
+    },
+    "harvest-0120": {
+      "calls": 15,
+      "triangles": 28048,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 3.58933333333333,
+      "score": 0,
+      "progress": 0.07672131147540984,
+      "charge": 0,
+      "danger": 0
+    },
+    "harvest-0150": {
+      "calls": 15,
+      "triangles": 28228,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 4.589333333333327,
+      "score": 55,
+      "progress": 0.07672131147540984,
+      "charge": 0.171875,
+      "danger": 0
+    },
+    "harvest-0180": {
+      "calls": 14,
+      "triangles": 27342,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 5.561333333333324,
+      "score": 100,
+      "progress": 0.1572786885245902,
+      "charge": 0.3125,
+      "danger": 0
+    },
+    "harvest-0210": {
+      "calls": 16,
+      "triangles": 28852,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 6.5033333333333205,
+      "score": 100,
+      "progress": 0.16622950819672133,
+      "charge": 0.3125,
+      "danger": 0
+    },
+    "harvest-0240": {
+      "calls": 16,
+      "triangles": 27894,
+      "textures": 17,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 7.475333333333317,
+      "score": 100,
+      "progress": 0.16622950819672133,
+      "charge": 0.3125,
+      "danger": 0
+    },
+    "harvest-0270": {
+      "calls": 20,
+      "triangles": 32270,
+      "textures": 23,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 8.417333333333314,
+      "score": 175,
+      "progress": 0.16622950819672133,
+      "charge": 0,
+      "danger": 0
+    },
+    "harvest-0300": {
+      "calls": 20,
+      "triangles": 35260,
+      "textures": 23,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 9.41733333333331,
+      "score": 225,
+      "progress": 0.16622950819672133,
+      "charge": 0.078125,
+      "danger": 0
+    },
+    "harvest-0330": {
+      "calls": 21,
+      "triangles": 36254,
+      "textures": 23,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 10.417333333333307,
+      "score": 345,
+      "progress": 0.16622950819672133,
+      "charge": 0.265625,
+      "danger": 0
+    },
+    "harvest-0360": {
+      "calls": 21,
+      "triangles": 36754,
+      "textures": 23,
+      "geometries": 106,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 11.417333333333303,
+      "score": 345,
+      "progress": 0.2685245901639345,
+      "charge": 0.265625,
+      "danger": 0
+    },
+    "harvest-0390": {
+      "calls": 21,
+      "triangles": 36008,
+      "textures": 23,
+      "geometries": 107,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 12.3593333333333,
+      "score": 465,
+      "progress": 0.319672131147541,
+      "charge": 0.3125,
+      "danger": 0
+    },
+    "harvest-0420": {
+      "calls": 22,
+      "triangles": 37316,
+      "textures": 23,
+      "geometries": 107,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 13.359333333333296,
+      "score": 585,
+      "progress": 0.3861639344262295,
+      "charge": 0.359375,
+      "danger": 0
+    },
+    "harvest-0450": {
+      "calls": 23,
+      "triangles": 37592,
+      "textures": 23,
+      "geometries": 107,
+      "page": "play",
+      "stage": 1,
+      "mode": "harvest",
+      "t": 14.301333333333293,
+      "score": 630,
+      "progress": 0.6265573770491804,
+      "charge": 0.546875,
+      "danger": 0
+    },
+    "events": {}
+  },
+  "musicGain": 0.65,
+  "duckGain": 0.28,
+  "mix": {
+    "source": "OfflineAudioContext",
+    "sampleRate": 44100,
+    "channels": 2,
+    "samples": 683550,
+    "peak": 0.8699232339859009,
+    "clipped": 0,
+    "stereoDifference": 0.017458966771805175,
+    "panners": 9,
+    "limiter": 0.8912509381337456,
+    "attack": 0.0010000000474974513,
+    "peakVoices": 10,
+    "accepted": 182,
+    "dropped": 0,
+    "ducks": [
+      1.933333333333336,
+      2.533333333333334,
+      6.033333333333323,
+      8.466666666666647,
+      12.1333333333333,
+      14.29999999999996
+    ],
+    "duckTime": 0.171,
+    "active": 683550,
+    "attenuated": 45246,
+    "duckFraction": 0.06619267061663375,
+    "gaps": [],
+    "sfxGain": 0.85
+  }
+}

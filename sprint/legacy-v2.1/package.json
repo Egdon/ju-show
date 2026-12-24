@@ -1,0 +1,41 @@
+{
+  "name": "ju-show",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "verify:levels": "tsx tools/levels.ts",
+    "verify:budget": "node --expose-gc --import tsx tools/bench.ts",
+    "build": "node tools/build.mjs",
+    "build:fast": "node tools/build.mjs --fast",
+    "test:packages": "node --test tools/test-native.mjs tools/test-native-gl.mjs",
+    "verify": "npm run check && npm test && npm run verify:levels && npm run build && npm run test:packages && npm run verify:budget",
+    "preview": "node tools/preview.mjs",
+    "inspect": "node tools/studio.mjs showcase",
+    "reel": "node tools/reel.mjs",
+    "test:legacy": "npm --prefix legacy-v1 test && npm --prefix legacy-v1 run test:packages",
+    "test:laya": "npm --prefix legacy-v1 run test:laya",
+    "build:laya": "npm --prefix legacy-v1 run build:laya",
+    "test:retained": "node --expose-gc tools/retained.mjs",
+    "verify:scenery": "tsx tools/scenery.ts",
+    "verify:media": "python tools/audit_media.py"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "@types/node": "22.19.3",
+    "@types/three": "0.160.0",
+    "esbuild": "0.25.12",
+    "gltfpack": "1.3.0",
+    "meshoptimizer": "1.3.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "proto_tap_crisp.mp3",
+    "duration_s": 0.095,
+    "bitrate": "64k",
+    "size_bytes": 1252,
+    "rms_dbfs": -11.49,
+    "peak_dbfs": -1.5
+  },
+  {
+    "name": "proto_screw_asmr.mp3",
+    "duration_s": 0.27,
+    "bitrate": "64k",
+    "size_bytes": 2715,
+    "rms_dbfs": -11.61,
+    "peak_dbfs": -1.2
+  },
+  {
+    "name": "proto_heavy_smash.mp3",
+    "duration_s": 0.36,
+    "bitrate": "64k",
+    "size_bytes": 3342,
+    "rms_dbfs": -10.74,
+    "peak_dbfs": -0.8
+  },
+  {
+    "name": "proto_combo_escalation_12x.mp3",
+    "duration_s": 1.65,
+    "bitrate": "64k",
+    "size_bytes": 13791,
+    "rms_dbfs": -9.88,
+    "peak_dbfs": -0.9
+  },
+  {
+    "name": "proto_cat_emperor_meow.mp3",
+    "duration_s": 0.42,
+    "bitrate": "64k",
+    "size_bytes": 3969,
+    "rms_dbfs": -12.07,
+    "peak_dbfs": -1.2
+  }
+]
