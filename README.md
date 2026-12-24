@@ -54,7 +54,7 @@ npm test
 
 ## 协作流程
 
-1. 开工前在 GitHub Issues 建一条任务，写清要改什么、动哪些文件，并指派给自己。
+1. 开工前在 [Issues](https://github.com/Egdon/ju-show/issues) 里找到对应任务，指派给自己。没有就新建一条，写清要改什么、动哪些文件。
 2. 从最新的 `main` 开分支，例如 `feat/kitten-colors`、`fix/hero-hit`。
 3. 改完在 `sprint/` 里跑检查：
 
@@ -67,7 +67,7 @@ npm test
 
    请逐条运行。构建和测试同时跑时，测试进程出现过一次异常退出。
 4. 提交 PR，写清改了什么。画面有变化时附上前后截图或录屏。
-5. 另一个人看过再合并，不要直接推 `main`。
+5. 另一个人看过再合并。`main` 已加保护，必须走 PR，并且测试通过才能合并。
 
 ### 避免冲突
 
@@ -95,7 +95,7 @@ npm run test:retained
 
 ## 后续要求
 
-按下面的顺序做。每一项开工前先建 Issue 认领。
+按下面的顺序做。每一项都已建成 [Issue](https://github.com/Egdon/ju-show/issues)，开工前把它指派给自己。
 
 ### 1. 新橘猫收尾
 
