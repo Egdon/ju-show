@@ -149,6 +149,48 @@ test('hero / a renderer that cannot skin never loads it and keeps the plush cat'
   k.dispose()
 })
 
+test('hero / equipped accessories survive the run and reset on the next mount at every detail level', async (t) => {
+  const b = await ready(t)
+  for (const tier of ['low', 'med', 'high'] as const) {
+    function outfit(skin: number) {
+      const k = new Kit(720, 1280, 1, tier, b)
+      k.skin = skin
+      const rig = k.hero()!
+      k.group.add(rig.root)
+      const part = (name: string) => rig.root.getObjectByName(name)!
+      const body = part('hero_' + tier) as T.SkinnedMesh
+      const shades = part('hero_shades')
+      rig.drive(0, 5.9, false)
+      rig.pose(0, 'run')
+      rig.pose(0.1, 'run')
+      const result = {
+        costume: (body.material as T.ShaderMaterial).uniforms.costume.value,
+        glasses: shades.visible,
+        crown: part('crown').scale.x,
+        medal: part('medal').scale.x,
+        cape: part('cape_L_1').position.x - part('cape_R_1').position.x,
+      }
+      rig.face('panic_roll')
+      for (let i = 2; i <= 5; i++) rig.pose(i / 10, 'run')
+      assert.equal(shades.visible, false, 'leave the panic expression visible')
+      rig.face('shades_jackpot')
+      rig.pose(0.6, 'happy')
+      assert.ok(shades.visible, 'every outfit keeps the victory glasses')
+      k.dispose()
+      return result
+    }
+    const plain = outfit(0)
+    assert.equal(plain.glasses, false)
+    assert.ok(outfit(2).glasses)
+    assert.ok(outfit(3).medal > plain.medal)
+    const cape = outfit(5)
+    assert.ok(cape.cape > plain.cape && cape.costume === 5)
+    const royal = outfit(7)
+    assert.ok(royal.crown > plain.crown && royal.costume === 7)
+    assert.deepEqual(outfit(0), plain)
+  }
+})
+
 test('hero / each tier draws its own mesh and survives every behaviour with finite bones', async (t) => {
   const b = await ready(t)
   // a clip that still names a removed mesh or a missing bone makes three complain

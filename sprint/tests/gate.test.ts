@@ -256,6 +256,54 @@ function gateBank() {
   return new AssetBank(catalog, null, async (_, path) => new Uint8Array(readFileSync(path)).buffer)
 }
 
+test('gate / gilded shots keep all four weapon forms and white critical hits', async (t) => {
+  const bank = gateBank()
+  t.after(() => bank.dispose())
+  await bank.ensure('gate', 'low')
+  for (const skin of [0, 3]) {
+    const k = new Kit(720, 1280, 1, 'low', bank)
+    k.skin = skin
+    const g = create({ ...mockCtx('gate', 1), skin })
+    const board = g.mount(k)
+    const rays = k.group.getObjectByName('gate:royal crossfire') as T.InstancedMesh
+    play(g, 0.1, true, 30)
+    const shot = g.shots[0]
+    const tint = new T.Color()
+    const colors = new Set<number>()
+    for (const tier of [0, 1, 2, 3]) {
+      for (const critical of [false, true]) {
+        g.shots = [{ ...shot, tier, critical }]
+        board.sync(g.clock, 0)
+        assert.ok(rays.count > 0)
+        assert.equal(rays.instanceMatrix.array[7], tier)
+        rays.getColorAt(0, tint)
+        if (critical) assert.ok(tint.equals(new T.Color(0xffffff)))
+        else {
+          if (skin === 3) assert.ok(tint.r > tint.g && tint.g > 0.5 && tint.b < 0.1)
+          colors.add(tint.getHex())
+        }
+      }
+    }
+    assert.equal(colors.size, skin === 3 ? 1 : 4)
+    board.dispose?.()
+    k.dispose()
+  }
+})
+
+test('gate / the Canvas fallback distinguishes all four sign-in skins from the original', () => {
+  const pictures = new Set<string>()
+  for (const skin of [0, 2, 3, 5, 7]) {
+    const g = create({ ...mockCtx('gate', 1), level: campaign(1), skin })
+    play(g, 70 / 30, true, 30)
+    const canvas = createCanvas(180, 320)
+    const c = canvas.getContext('2d')
+    c.scale(0.25, 0.25)
+    g.lite(c as unknown as Canvas, g.clock)
+    pictures.add(canvas.toDataURL())
+  }
+  assert.equal(pictures.size, 5)
+})
+
 test('gate / crowded upgrades stay legible on both themes without optional graphics helpers', async () => {
   const bank = gateBank()
   const canvas = createCanvas(180, 320).getContext('2d') as unknown as Canvas

@@ -225,7 +225,7 @@ export function palace(g: Stampede, c: Canvas, time: number) {
   }
 }
 
-function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: number, turn = 0) {
+function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: number, turn = 0, skin = 0) {
   c.save()
   c.translate(x, y)
   c.scale((r / 50) * (1 - 0.46 * sin(turn * Math.PI)), r / 50)
@@ -261,9 +261,31 @@ function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: nu
       line(c, 16 * d, -33, 11 * d, -9 - Math.abs(d) * 7, '#be5619', 6)
     }
     if (hero) {
-      polygon(c, red, dark, 3, -28, 31, 26, 31, 39 + sin(t * 9) * 7, 71, -36, 76)
+      if (skin === 2) {
+        line(c, -47, 2, 47, 2, ink, 10)
+        disc(c, 0, 2, 5, gold)
+      }
+      c.save()
+      if (skin === 5) c.scale(1.32, 1)
+      polygon(
+        c,
+        skin === 5 ? '#ff143e' : red,
+        skin === 5 ? gold : dark,
+        3,
+        -28, 31,
+        26, 31,
+        39 + sin(t * 9) * 7, 71,
+        -36, 76,
+      )
       star(c, 0, 50, 11, gold)
+      c.restore()
+      c.save()
+      if (skin === 7) {
+        c.translate(0, 10)
+        c.scale(1.3, 1.3)
+      }
       polygon(c, gold, '#ac3e17', 2, -18, -34, -24, -61, -9, -50, 0, -68, 12, -49, 26, -61, 18, -34)
+      c.restore()
     }
     line(c, 17, 56, 43, 42 + sin(t * 9) * 8, '#ffad37', 12)
     c.restore()
@@ -283,6 +305,13 @@ function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: nu
   }
   disc(c, 0, 12, 4, dark)
   if (hero) {
+    if (skin === 2) {
+      line(c, -47, -5, 47, -5, ink, 5)
+      for (const d of [-1, 1]) {
+        rect(c, d * 19 - 16, -14, 32, 25, 10, ink, gold, 2)
+        line(c, d * 19 - 6, 4, d * 19 + 1, -8, '#99bfed', 3)
+      }
+    }
     line(c, 0, -36, 0, -26, '#ce4c1b', 7)
     c.beginPath()
     c.moveTo(-11, 18)
@@ -299,6 +328,7 @@ function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: nu
       for (let j = -1; j <= 1; j++) disc(c, d * 38 + j * 7, h - 6 + Math.abs(j) * 2, 3, '#ff85aa')
     }
     c.translate(-3, -39)
+    if (skin === 7) c.scale(1.3, 1.3)
     c.rotate(-0.1 + sin(t * 5) * 0.063)
     polygon(c, gold, '#ac3e17', 2, -18, 5, -28, -24, -10, -12, 0, -32, 11, -11, 28, -24, 19, 5)
     line(c, -17, 0, 18, 0, '#ff7921', 5)
@@ -322,7 +352,7 @@ export function parade(g: Stampede, c: Canvas, x: number, t: number) {
   const heroY = 833 + sin(9 * t) * 6
   if (g.shield > 0) disc(c, x, heroY, 113, '#f8ea3d3d', '#ffe769', 5)
   shadow(c, x, 931, 74, 24)
-  ginger(c, x, heroY, 67, true, t, victoryTurn(g))
+  ginger(c, x, heroY, 67, true, t, victoryTurn(g), g.ctx.skin)
 }
 
 export function guardian(

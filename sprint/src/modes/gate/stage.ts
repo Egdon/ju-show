@@ -310,7 +310,7 @@ export function mount(g: Stampede, k: Stage): Board {
     new T.MeshPhongMaterial({ emissive: 0x74350b, shininess: 82, specular: 0xffbd43 }),
     23,
   )
-  const rays = barrage(field, vision)
+  const rays = barrage(field, vision, g.ctx.skin === 3)
   const slots = new Float32Array(3 * 23)
   const unit = (breed: Target['breed']) => {
     const forge = () => minion(breed)
@@ -1689,7 +1689,7 @@ export function lite(g: Stampede, c: Canvas, t: number) {
       const dx = 360 + shot.end * (126 + y * 0.109) - x
       const at = x + dx * u,
         v = 766 + (y - 766) * u
-      const color = glow[shot.tier]
+      const color = g.ctx.skin === 3 ? (shot.critical ? '#fff' : '#ffcf16') : glow[shot.tier]
       if (shot.tier === 3) {
         line(c, x, 766, at, v, color, 22)
         line(c, x, 766, at, v, '#fff5af', 7)

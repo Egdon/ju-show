@@ -9,13 +9,13 @@ const diameters = [0.45, 0.48, 0.186, 0.81]
 // perpendicular to its projected direction in view space so even very short
 // or off-axis bolts remain legible. One indexed quad per column in a single
 // instanced submission. No duplicate Canvas layer, no per-shot materials.
-export function barrage(field: T.Group, vision: VisibilityMask) {
+export function barrage(field: T.Group, vision: VisibilityMask, gilded: boolean) {
   const shader = new T.ShaderMaterial({
-    uniforms: vision.uniforms,
+    uniforms: { ...vision.uniforms, gilded: { value: gilded } },
     depthWrite: false,
     transparent: true,
     side: T.DoubleSide,
-    blending: T.AdditiveBlending,
+    blending: gilded ? T.NormalBlending : T.AdditiveBlending,
     vertexShader: `
    varying vec2 coords;
    varying vec3 tint;
@@ -35,6 +35,7 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
     fragmentShader:
       veil +
       `
+   uniform bool gilded;
    varying vec2 coords;
    varying vec3 tint;
    varying vec3 shape;
@@ -61,7 +62,15 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
         float rim=1.-smoothstep(.0,.067,abs(s-.61));
         c=(tint*(.77*plasma+.48*glow+.57*rim)+vec3(1.,.77,.16)*core)*along;
       }
-      gl_FragColor=vec4(c,shape.y*fxVisibility());
+      float alpha=shape.y*fxVisibility();
+      // Pure addition turns gold white over the blue gates. Keep the
+      // coloured core opaque and fade the edges with their brightness.
+      if(gilded){
+        float coverage=max(c.r,max(c.g,c.b));
+        c/=max(.48,min(1.,coverage));
+        alpha*=min(1.,coverage);
+      }
+      gl_FragColor=vec4(c,alpha);
    }`,
   })
   shader.forceSinglePass = true
@@ -113,6 +122,9 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
       if (a?.done) continue
       const tier = shot.tier,
         age = (g.clock - shot.start) / shot.flight
+      // Keep the weapon silhouette and the white critical-hit cue. Widen
+      // only the luminous ribbon, never the simulation's collision area.
+      const color = shot.critical ? 0xffffff : gilded ? 0xffbc09 : palette[tier]
       const z = a ? Math.min(-0.71, worldZ(a, g.time)) : -19
       const ty = a?.kind === 'boss' ? 1.93 : a?.kind === 'box' ? 0.86 : 0.62
       const main = !shot.linked && !shot.support
@@ -152,8 +164,8 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
             sx + dx * v,
             sy + dy * v,
             sz + dz * v,
-            width,
-            shot.critical ? 0xffffff : palette[tier],
+            width * (gilded ? 1.3 : 1),
+            color,
             tier,
             bright * energy,
           )

@@ -153,16 +153,24 @@ export function disposeHero(asset: HeroAsset) {
 function velvet() {
   return new T.ShaderMaterial({
     name: 'Hero velvet',
-    uniforms: { map: { value: null as T.Texture | null }, dusk: { value: 0.12 } },
+    uniforms: {
+      map: { value: null as T.Texture | null },
+      dusk: { value: 0.12 },
+      costume: { value: 0 },
+      unpack: { value: new T.Matrix4() },
+    },
     vertexShader: `
     #include <common>
     #include <morphtarget_pars_vertex>
     #include <skinning_pars_vertex>
+    uniform mat4 unpack;
+    varying vec3 rest;
     varying vec2 coord;
     varying vec3 facing;
     varying vec3 seen;
     void main(){
       coord=uv;
+      rest=(unpack*vec4(position,1.)).xyz;
       #include <beginnormal_vertex>
       #include <morphnormal_vertex>
       #include <skinbase_vertex>
@@ -178,12 +186,31 @@ function velvet() {
     fragmentShader: `
     uniform sampler2D map;
     uniform float dusk;
+    uniform int costume;
+    varying vec3 rest;
     varying vec2 coord;
     varying vec3 facing;
     varying vec3 seen;
     void main(){
       vec3 N=normalize(facing),V=normalize(seen);
       vec3 paint=texture2D(map,coord).rgb;
+      // The camera follows from behind. Continue the temples around the
+      // head in bind space so the strap follows every turn and flinch.
+      if(costume==2 && coord.y<.70 && rest.z<.10){
+        float d=abs(rest.y-2.09+.10*rest.z);
+        float clasp=abs(rest.x)+d;
+        vec3 band=mix(vec3(.013,.019,.044),vec3(1.,.66,.095),1.-smoothstep(.085,.115,clasp));
+        paint=mix(paint,band,1.-smoothstep(.085,.115,d));
+      }
+      // See CAPE_OUT and the gold swatch in tools/hero_model.py. glTF
+      // stores V from the top, unlike the Blender atlas coordinates.
+      if(costume==5 && coord.x<.50 && coord.y>.71){
+        float braid=abs(coord.y-.92+.21*abs(coord.x-.25));
+        paint*=vec3(1.55,.64,1.1);
+        paint=mix(paint,vec3(1.,.65,.10),1.-smoothstep(.009,.016,braid));
+      }
+      if(costume==7 && coord.x>.668 && coord.x<.73 && coord.y>.946)
+        paint=paint*vec3(1.3,1.35,1.)+vec3(.33,.17,.02);
       float w=clamp(.44+.56*dot(N,vec3(-.49,.73,.47)),0.,1.);
       float f=dot(N,vec3(.85,.25,.465))*.5+.5;
       float rim=pow(1.-clamp(dot(N,V),0.,1.),2.1);
@@ -227,6 +254,20 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
   const shades = meshes.find((m) => m.name === 'hero_shades')!
   const material = kit.lease('hero-velvet', velvet)
   material.uniforms.map.value = asset.atlas
+  material.uniforms.unpack.value.copy(body.matrix)
+  const costume = kit.skin
+  material.uniforms.costume.value = costume
+  // Only the cloned skeleton is dressed. Keep the shared GLB untouched
+  // and let the existing animation tracks drive the crown and cape.
+  if (costume === 3) bones.get('medal')!.scale.multiplyScalar(1.15)
+  if (costume === 5) {
+    for (const name of ['cape_L_1', 'cape_R_1']) {
+      const side = bones.get(name)!
+      side.position.x *= 1.55
+      side.scale.x *= 1.35
+    }
+  }
+  if (costume === 7) bones.get('crown')!.scale.multiplyScalar(1.3)
   for (const mesh of meshes) {
     if (mesh !== body && mesh !== shades) {
       mesh.removeFromParent()
@@ -414,8 +455,11 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
   }
 
   function express(dt: number, time: number) {
-    const shaded = expression === 'shades_jackpot'
+    const shaded =
+      expression === 'shades_jackpot' ||
+      (costume === 2 && (expression === 'smirk_scheming' || expression === 'berserk_redeye'))
     glasses = approach(glasses, +shaded, dt * 6)
+    if (costume === 2) material.uniforms.costume.value = glasses > 0.5 ? 2 : 0
     shades!.visible = glasses > 0.001
     if (shades!.visible) shades!.morphTargetInfluences![0] = (1 - glasses) ** 2
     const slots = body!.morphTargetDictionary!,
