@@ -1,4 +1,4 @@
-import { station, helmetCount, victoryTurn } from './formation'
+import { station, helmetCount, victoryTurn, coatIndex } from './formation'
 // Portrait Canvas fallback. Keep this independent of WebGL and image decode.
 import { seasonFor } from '../../core/config'
 import type { Canvas } from '../../core/types'
@@ -225,13 +225,16 @@ export function palace(g: Stampede, c: Canvas, time: number) {
   }
 }
 
-function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: number, turn = 0, skin = 0) {
+const coats = ['#ff9227', '#adcbe7', '#fff0cf', '#292737']
+function ginger(c: Canvas, x: number, y: number, r: number, coat: number | undefined, t: number, turn = 0, skin = 0) {
+  const hero = coat === undefined
+  const paint = coat === undefined ? '#ff9420' : coats[coat]
   c.save()
   c.translate(x, y)
   c.scale((r / 50) * (1 - 0.46 * sin(turn * Math.PI)), r / 50)
   const stroke = hero ? 3 : 4
   if (!hero) {
-    disc(c, 0, 46, 28, '#ff9227', dark, 3)
+    disc(c, 0, 46, 28, paint, dark, 3)
     disc(c, 0, 47, 20, '#ffeec6')
     for (const d of [-1, 1]) disc(c, d * 20, 61 + d * sin(12 * t) * 7, 12, '#fff1d5', dark, 3)
   }
@@ -243,7 +246,8 @@ function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: nu
     for (const d of [-1, 1]) disc(c, 24 * d, 66 + d * 5 * sin(13 * t), 15, '#fff6e4', dark, 2)
   }
   for (const d of [-1, 1]) {
-    polygon(c, '#ff9420', dark, stroke, d * 49, -7, d * 43, -52, d * 8, -29)
+    const ear = coat === 2 ? coats[d < 0 ? 3 : 0] : paint
+    polygon(c, ear, dark, stroke, d * 49, -7, d * 43, -52, d * 8, -29)
     if (hero) polygon(c, '#ff7294', dark, 0, d * 43, -18, d * 39, -44, d * 19, -29)
   }
   c.save()
@@ -254,11 +258,17 @@ function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: nu
     fur.addColorStop(0.6, '#ff9e29')
     fur.addColorStop(1, '#ed681e')
     disc(c, 0, 0, 50, fur, dark, stroke)
-  } else disc(c, 0, 0, 50, '#ff9e29', dark, stroke)
+  } else disc(c, 0, 0, 50, paint, dark, stroke)
   c.restore()
   if (turn < 0.5) {
-    for (const d of [-1, 0, 1]) {
-      line(c, 16 * d, -33, 11 * d, -9 - Math.abs(d) * 7, '#be5619', 6)
+    if (coat === 2) {
+      disc(c, -24, -12, 18, coats[3])
+      disc(c, 24, -14, 20, coats[0])
+    } else if (coat === 3) {
+      polygon(c, pearl, dark, 0, -25, 31, 0, 15, 25, 31, 0, 39)
+    } else {
+      for (const d of [-1, 0, 1])
+        line(c, 16 * d, -33, 11 * d, -9 - Math.abs(d) * 7, coat === 1 ? '#42567c' : '#be5619', 6)
     }
     if (hero) {
       if (skin === 2) {
@@ -287,7 +297,7 @@ function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: nu
       polygon(c, gold, '#ac3e17', 2, -18, -34, -24, -61, -9, -50, 0, -68, 12, -49, 26, -61, 18, -34)
       c.restore()
     }
-    line(c, 17, 56, 43, 42 + sin(t * 9) * 8, '#ffad37', 12)
+    line(c, 17, 56, 43, 42 + sin(t * 9) * 8, hero ? '#ffad37' : paint, 12)
     c.restore()
     return
   }
@@ -345,14 +355,19 @@ export function parade(g: Stampede, c: Canvas, x: number, t: number) {
     const at = 360 + slot.x * 99
     const h = 814 + slot.z * 79 + sin(t * 14 + i * 2.4) * 4
     shadow(c, at, h + 29, 23, 9)
-    ginger(c, at, h, 24, false, g.ctx.reduce ? 0 : t + i * 0.2)
-    if (i < hats) rect(c, at - 17, h - 31, 34, 16, 8, gold, ink, 2)
+    ginger(c, at, h, 24, coatIndex(i), g.ctx.reduce ? 0 : t + i * 0.2)
+    if (i < hats) {
+      rect(c, at - 14, h - 23, 28, 15, 7, '#165575', ink, 2)
+      line(c, at, h - 22, at, h - 9, gold, 3)
+      line(c, at - 14, h - 9, at + 14, h - 9, gold, 4)
+      polygon(c, red, dark, 1, at, h - 32, at + 4, h - 24, at, h - 20, at - 4, h - 24)
+    }
   }
   if (g.cats <= 0) return
   const heroY = 833 + sin(9 * t) * 6
   if (g.shield > 0) disc(c, x, heroY, 113, '#f8ea3d3d', '#ffe769', 5)
   shadow(c, x, 931, 74, 24)
-  ginger(c, x, heroY, 67, true, t, victoryTurn(g), g.ctx.skin)
+  ginger(c, x, heroY, 67, undefined, t, victoryTurn(g), g.ctx.skin)
 }
 
 export function guardian(

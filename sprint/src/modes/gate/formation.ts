@@ -1,6 +1,11 @@
 import type { Stampede } from './index'
 import { clamp } from './level'
 
+// Use the global slot, even when the front row is drawn separately.
+export function coatIndex(slot: number) {
+  return slot % 4
+}
+
 // The two front ranks leave a notch behind the leader's cape. At either
 // edge compress only the outside half, then shift the remaining span inward.
 export function station(i: number, count: number, center: number) {

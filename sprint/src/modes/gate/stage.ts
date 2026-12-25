@@ -1,7 +1,7 @@
 import { fireKoi } from './koi'
 import { warLion, paradeLion } from './lion'
 import { strength, crest, duel, digits } from './signals'
-import { station, helmetCount, victoryTurn } from './formation'
+import { station, helmetCount, victoryTurn, coatIndex } from './formation'
 import { barrage, crystal, hitTint, coinFinish } from './optics'
 import { coreLane } from './level'
 import {
@@ -22,7 +22,7 @@ import type { Stage, Board, Canvas, Point } from '../../core/types'
 import { clamp, laneAt, worldZ, type Target } from './level'
 import { Spring } from '../../core/spring'
 import { rng } from '../../core/config'
-import { kitten } from '../../world/kittens'
+import { follower, fur, guardHelmet } from './squad'
 import { market } from '../../world/market'
 import { ink, image, text, rect, line, disc, star, arrow, viralText, hanCount } from '../../paint'
 
@@ -283,15 +283,17 @@ export function mount(g: Stampede, k: Stage): Board {
   const vision = new VisibilityMask()
   vision.apply(lit)
   foregroundFog(skin)
+  const furMaterial = k.lease?.('gate:kitten fur', fur) ?? fur()
+  const outfit = new T.Color()
   const troops = new Instances(
     k,
     'gate:gold squad',
-    k.cub?.(low ? 'tiny' : 'far') ?? kitten(low ? 'tiny' : 'far'),
-    skin,
+    follower(k, low ? 'tiny' : 'far'),
+    furMaterial,
     maxCats,
   )
   const vanguard = hi
-    ? new Instances(k, 'gate:front kittens', k.cub?.('near') ?? kitten('near'), skin, 9)
+    ? new Instances(k, 'gate:front kittens', follower(k, 'near'), furMaterial, 9)
     : undefined
   const red = new T.MeshPhongMaterial({ vertexColors: true, shininess: 43, specular: 0x392c30 })
   foregroundFog(red)
@@ -306,8 +308,8 @@ export function mount(g: Stampede, k: Stage): Board {
   const helmets = new Instances(
     k,
     'gate:gold guard',
-    new T.SphereGeometry(1, low ? 6 : 10, low ? 3 : 4, 0, 2 * PI, 0, PI * 0.535),
-    new T.MeshPhongMaterial({ emissive: 0x74350b, shininess: 82, specular: 0xffbd43 }),
+    k.fixture?.('gate:helmet', low ? 'low' : 'full', () => guardHelmet(low)) ?? guardHelmet(low),
+    new T.MeshPhongMaterial({ vertexColors: true, shininess: 60, specular: 0x54361b }),
     23,
   )
   const rays = barrage(field, vision, g.ctx.skin === 3)
@@ -560,27 +562,15 @@ export function mount(g: Stampede, k: Stage): Board {
         s / sqrt(squeeze),
         s * squeeze,
         s * 0.92,
-        i % 9 === 0 ? 0xffdb8e : 0xffffff,
+        outfit.setRGB(coatIndex(i), sin(tick) * rate, 0),
         yaw,
         lean,
         0.12 + 0.087 * sin(tick),
       )
       if (i < hats) {
-        // Resolve the crown point through the exact kitten transform. The
-        // rim rides the nape, below the ear tips, through every landing.
-        v.set(0, 0.71, 0.047).applyMatrix4(layer.cursor.matrix)
-        helmets.put(
-          v.x,
-          v.y,
-          v.z,
-          (s * 0.392) / sqrt(squeeze),
-          s * 0.265 * squeeze,
-          s * 0.345,
-          g.rank >= 12 ? 0xffc219 : 0xff9a09,
-          yaw,
-          lean,
-          layer.cursor.rotation.x,
-        )
+        // The helmet is authored in the same space as the kitten.
+        helmets.mesh.setMatrixAt(helmets.mesh.count, layer.cursor.matrix)
+        helmets.mesh.setColorAt(helmets.mesh.count++, outfit.setHex(g.rank >= 12 ? 0xffefba : 0xffffff))
       }
       slots[i * 3] = x
       slots[i * 3 + 1] = y

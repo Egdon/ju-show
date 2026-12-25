@@ -60,11 +60,39 @@ test('geometry / boot mesh matches all authored attributes, index buffers, mater
     encoding: 'utf8',
   })
   assert.match(report, /Verified 10 tower templates/)
+  assert.match(report, /Verified 3 gate templates/)
   const raw = readFileSync('assets/models/tower_fixtures.bin')
   assert.equal(decodeTemplates(new Uint8Array(raw).buffer).size, 10)
   for (const length of [4, 30, Math.floor(raw.length / 2), raw.length - 7]) {
     assert.throws(() => decodeTemplates(new Uint8Array(raw.subarray(0, length)).buffer))
   }
+})
+test('geometry / a missing kitten template keeps the formation usable and retries after memory pressure', async () => {
+  const { bank } = assets()
+  const path = bank.catalog.gate_fixtures
+  bank.catalog.gate_fixtures = 'missing.bin'
+  await bank.ensure('gate', 'low')
+  assert.ok(bank.ready('gate', 'low'))
+  for (const fallback of [true, false]) {
+    if (!fallback) {
+      bank.catalog.gate_fixtures = path
+      bank.trim()
+      assert.equal(bank.ready('gate', 'low'), false)
+      await bank.ensure('gate', 'low')
+    }
+    const kit = new Kit(720, 1280, 1, 'low', bank)
+    const board = all.gate.create(mockCtx('gate', 1)).mount(kit)
+    board.sync(0, 0)
+    const troop = kit.group.getObjectByName('gate:gold squad') as T.InstancedMesh
+    assert.ok(troop.count > 0)
+    assert.equal(troop.geometry.userData.template, fallback ? undefined : 'gate_fixtures')
+    assert.equal(troop.geometry.getAttribute('color').itemSize, 4)
+    board.dispose?.()
+    kit.dispose()
+    bank.trim('gate')
+    assert.ok(bank.ready('gate', 'low'))
+  }
+  bank.dispose()
 })
 test('geometry / no template loads at boot, actual consumption in both low-tier first towers, version mismatch and damaged data fall back', async () => {
   for (const bad of [false, true]) {

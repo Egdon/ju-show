@@ -1,5 +1,19 @@
 import * as T from 'three'
 export type Detail = 'near' | 'far' | 'tiny'
+
+// For stand-alone meshes only. Pack the body joint and dye mask alongside
+// the fixed pigment, leaving five of WebGL 1's eight attributes for instances.
+export function packKitten(g: T.BufferGeometry) {
+  const { color, bodyPart, fur } = g.attributes
+  const rgba = new T.BufferAttribute(new Float32Array(4 * color.count), 4)
+  for (let i = 0; i < color.count; i++)
+    rgba.setXYZW(i, color.getX(i), color.getY(i), color.getZ(i), 2 * bodyPart.getX(i) + fur.getX(i))
+  g.setAttribute('color', rgba)
+  g.deleteAttribute('bodyPart')
+  g.deleteAttribute('fur')
+  return g
+}
+
 type P = [number, number, number]
 const { PI, sin, cos, sqrt } = Math
 const butter = 0xfff0d7,

@@ -12,7 +12,9 @@ export async function credits() {
   const notice = [
     '闪开！朕来通关 · 美术与声音来源',
     '橘猫取自项目原作 concept/design/mascot.blend。游戏版重塑耳朵、脸颊绒毛和眉弓，补齐双侧肉垫。',
-    '鱼灯巡游、四季花饰、云港楼阁、玉石宫桥、幼猫和灯光动画为本项目制作。',
+    '鱼灯巡游、四季花饰、云港楼阁、玉石宫桥和灯光动画为本项目制作。',
+    '百猫狂飙小猫的头部改编自 Bunnyyyy（bunnytdlamk）的 Cats - Rigged and Posed（meow-town-cats.glb），重塑脸颊和耳尖并减面。四色花纹、身体和头盔由本项目制作。',
+    'https://sketchfab.com/3d-models/cats-rigged-and-posed-f38f91b5fa7b43968b8c45d5160b0268 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/',
     'Kenney Vleugels · https://kenney.nl/assets · CC0 1.0',
     'Quaternius / Tomás Laulhé · https://quaternius.com/ · CC0 1.0',
     '授权材料随项目研究档案保存。角色和场景经顶点烘焙、简化和重着色。',

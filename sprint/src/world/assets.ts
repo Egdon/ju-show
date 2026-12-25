@@ -206,22 +206,23 @@ export class AssetBank {
   readonly materials = new Materials()
   // The slots are semantic (not per seed/level). A geometry is replaced on
   // a view or season change, never accumulated in a history of levels.
-  private tower?: Templates
+  private readonly templates = new Map<string, Templates>()
   private generation = 0
-  private async loadTower() {
-    const id = 'tower_fixtures',
+  private async loadTemplates(mode: 'tower' | 'gate') {
+    const id = mode + '_fixtures',
       url = this.url(id)
-    if (!url || this.tower) return
+    if (!url || this.templates.has(mode)) return
     if (!this.queue.has(id)) {
       const generation = this.generation
       this.queue.set(
         id,
         this.read(this.api, url)
           .then((bytes) => {
-            if (!this.obsolete && generation === this.generation) this.tower = decodeTemplates(bytes)
+            if (!this.obsolete && generation === this.generation) this.templates.set(mode, decodeTemplates(bytes))
           })
           .catch(() => {
-            /* Optimisation only. Generate the real layout on a miss. */
+            // An empty table selects the procedural fallback for this visit.
+            if (!this.obsolete && generation === this.generation) this.templates.set(mode, new Map())
           })
           .finally(() => this.queue.delete(id)),
       )
@@ -232,16 +233,20 @@ export class AssetBank {
   fixture(slot: string, version: string, build: () => T.BufferGeometry) {
     const current = this.fixtures.get(slot)
     if (current?.version === version) return current.mesh
-    const row = slot.startsWith('tower:') ? this.tower?.get(slot + '/' + version) : undefined
-    const mesh = shared(row ? fromTemplate(row, 'tower_fixtures') : build())
+    const mode = slot.split(':', 1)[0]
+    const row = this.templates.get(mode)?.get(slot + '/' + version)
+    const mesh = shared(row ? fromTemplate(row, mode + '_fixtures') : build())
     current?.mesh.dispose()
     this.fixtures.set(slot, { version, mesh })
     return mesh
   }
-  trim() {
+  trim(active?: ModeId | 'home') {
     for (const { mesh } of this.fixtures.values()) mesh.dispose()
     this.fixtures.clear()
-    this.tower = undefined
+    // Low quality has to mount synchronously on a memory warning. Keep the
+    // active squad's small CPU template, but release all of its GPU buffers.
+    for (const mode of this.templates.keys())
+      if (mode !== 'gate' || active !== 'gate') this.templates.delete(mode)
     this.generation++
   }
   releaseGPU() {
@@ -529,6 +534,7 @@ export class AssetBank {
   }
   ready(mode: ModeId | 'home', quality: Quality) {
     if (this.url('mochi') && !this.mascot) return false
+    if (mode === 'gate' && this.url('gate_fixtures') && !this.templates.has('gate')) return false
     if (this.wantsHero(mode) && !this.hero) return false
     return this.ids(mode, quality).every(
       (id) =>
@@ -541,7 +547,7 @@ export class AssetBank {
   }
   async ensure(mode: ModeId | 'home', quality: Quality = 'high') {
     if (this.obsolete) throw Error('Inactive asset bank')
-    if (mode === 'tower' && quality === 'low') await this.loadTower()
+    if (mode === 'tower' && quality === 'low') await this.loadTemplates('tower')
     if (!this.mascot && this.url('mochi')) {
       this.heroReady ??= this.read(this.api, this.url('mochi'))
         .then((data) => {
@@ -557,6 +563,7 @@ export class AssetBank {
         })
       await this.heroReady
     }
+    const squad = mode === 'gate' ? this.loadTemplates('gate') : undefined
     const captain = this.wantsHero(mode) && !this.hero ? this.loadHero() : undefined
     await Promise.all(
       this.ids(mode, quality).map(async (id) => {
@@ -580,7 +587,7 @@ export class AssetBank {
         return this.queue.get(id)
       }),
     )
-    await captain
+    await Promise.all([captain, squad])
   }
   geometry(id: string, lod = false, quality?: Quality) {
     if (!lod && quality && (quality === 'low' || (quality === 'med' && id === 'enemy_rat_minion_rigged'))) {

@@ -256,6 +256,50 @@ function gateBank() {
   return new AssetBank(catalog, null, async (_, path) => new Uint8Array(readFileSync(path)).buffer)
 }
 
+test('gate / four coats share the same rows and helmets follow the exact runner transforms', async (t) => {
+  const bank = gateBank()
+  t.after(() => bank.dispose())
+  for (const quality of ['low', 'med', 'high'] as const) {
+    await bank.ensure('gate', quality)
+    const k = new Kit(720, 1280, 1, quality, bank)
+    const g = create({ ...mockCtx('gate', 1), quality })
+    const board = g.mount(k)
+    const batch = (id: string) => k.group.getObjectByName('gate:' + id) as T.InstancedMesh
+    const hats = batch('gold guard')
+    const rows = [batch('front kittens'), batch('gold squad')].filter(Boolean)
+    assert.equal(rows.length, quality === 'high' ? 2 : 1)
+    for (const row of rows) {
+      assert.equal(row.geometry.userData.template, 'gate_fixtures')
+      assert.equal(row.geometry.getAttribute('color').itemSize, 4)
+      assert.equal(row.material, rows[0].material)
+      const limit = row === batch('front kittens') ? 782 : quality === 'low' ? 62 : 324
+      assert.ok(row.geometry.index!.count / 3 <= limit)
+    }
+    assert.ok(hats.geometry.getAttribute('color'))
+    board.sync(0, 0)
+    assert.equal(hats.count, 0)
+    g.cats = 1000
+    for (const clock of [0.1, 0.32, 0.66]) {
+      g.clock = clock
+      board.sync(clock, 1 / 30)
+      let n = 0
+      const body = new T.Matrix4(), helmet = new T.Matrix4()
+      for (const row of rows) {
+        for (let i = 0; i < row.count; i++, n++) {
+          assert.equal(row.instanceColor!.getX(i), n % 4)
+          row.getMatrixAt(i, body)
+          hats.getMatrixAt(n, helmet)
+          assert.ok(body.equals(helmet))
+        }
+      }
+      assert.equal(n, 23)
+      assert.equal(hats.count, n)
+    }
+    board.dispose?.()
+    k.dispose()
+  }
+})
+
 test('gate / gilded shots keep all four weapon forms and white critical hits', async (t) => {
   const bank = gateBank()
   t.after(() => bank.dispose())

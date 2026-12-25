@@ -510,8 +510,9 @@ export function mount(options: Options) {
       if (disposed) return
       game.memoryWarning(Number(e?.level) || 1)
       engine?.free()
-      assets.trim()
-      assets.releaseExcept(game.mode ? game.level.mode : 'home', game.quality)
+      const active = game.mode ? game.level.mode : 'home'
+      assets.trim(active)
+      assets.releaseExcept(active, game.quality)
       interrupt()
       density.pressure()
       tier = game.quality
