@@ -279,6 +279,60 @@ test('hero / a planted paw travels with the road at both road speeds and any sca
   }
 })
 
+test('hero / a hit gives a short flinch without tipping the running captain over', async (t) => {
+  const b = await ready(t)
+  for (const reduced of [false, true]) {
+    const k = new Kit(720, 1280, 1, 'high', b)
+    const runner = k.hero()!, struck = k.hero()!
+    k.group.add(runner.root, struck.root)
+    const peaks = { head: 0, chest: 0 }
+    // Compare identical strides, so the normal waddle is not counted as recoil.
+    for (let frame = -45; frame <= 24; frame++) {
+      if (frame === 0) struck.hit()
+      for (const rig of [runner, struck]) {
+        rig.drive(0, 5.9, reduced)
+        rig.pose((frame + 45) / 30, 'run')
+      }
+      for (const name of ['head', 'chest'] as const) {
+        const a = runner.root.getObjectByName(name)!.getWorldQuaternion(new T.Quaternion())
+        const z = struck.root.getObjectByName(name)!.getWorldQuaternion(new T.Quaternion())
+        const degrees = T.MathUtils.radToDeg(a.angleTo(z))
+        peaks[name] = Math.max(peaks[name], degrees)
+        if (frame >= 22) assert.ok(degrees < 0.1, name + ' did not settle')
+      }
+    }
+    for (const [name, peak] of Object.entries(peaks)) {
+      assert.ok(peak > (reduced ? 1 : 5) && peak < (reduced ? 7 : 14), name + ' flinch ' + peak)
+    }
+    k.dispose()
+  }
+})
+
+test('hero / victory brows curve up in the middle on all three meshes', async (t) => {
+  const b = await ready(t)
+  for (const tier of ['low', 'med', 'high']) {
+    const body = b.hero!.scene.getObjectByName('hero_' + tier) as T.SkinnedMesh
+    const { position, uv } = body.geometry.attributes
+    const victory = body.geometry.morphAttributes.position[body.morphTargetDictionary!.shades_jackpot]
+    // The brow swatch in hero_model.py, with glTF's top-down V axis.
+    const brows: T.Vector3[][] = [[], []]
+    for (let i = 0; i < uv.count; i++) {
+      if (uv.getX(i) < 0.866 || uv.getX(i) > 0.928 || uv.getY(i) < 0.838 || uv.getY(i) > 0.89) continue
+      const p = new T.Vector3().fromBufferAttribute(position, i)
+      p.add(new T.Vector3().fromBufferAttribute(victory, i)).applyMatrix4(body.matrix)
+      brows[Number(p.x > 0)].push(p)
+    }
+    for (const points of brows) {
+      const { min, max } = new T.Box3().setFromPoints(points)
+      const height = (region: number) => {
+        const part = points.filter(p => Math.round((p.x - min.x) / (max.x - min.x) * 2) === region)
+        return part.reduce((sum, p) => sum + p.y, 0) / part.length
+      }
+      assert.ok(height(1) > Math.max(height(0), height(2)) + 0.02, tier + ' victory arch')
+    }
+  }
+})
+
 test('hero / only a new weapon spins, and reduced motion never does', async (t) => {
   const b = await ready(t)
   const turn = (kind: 'evolve' | 'core', reduce: boolean) => {

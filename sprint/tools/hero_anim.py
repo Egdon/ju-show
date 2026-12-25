@@ -635,6 +635,11 @@ def hit():
                             crown_t=(0, 0, -.01), ear_L=(9, 3, 0), ear_R=(9, 3, 0)))
     settle = keyed(base, dict(hips=(-.006, -.008, -.035), chest_rot=(-2.5, 0, 0), head_rot=(-2.5, 1, 1.5),
                               ear_L=(-3, 0, 0), ear_R=(-3, 0, 0)))
+    # The game adds this clip to a moving, banking runner. Soften the
+    # stacked rotations relative to frame zero, keeping the ear and paw snap.
+    for pose in (jolt, squash, over, back, settle):
+        for key in ('hips_rot', 'spine_rot', 'chest_rot', 'head_rot', 'head_t', 'crown_rot'):
+            pose[key] = base[key] + .4 * (pose[key] - base[key])
     raised_tail(jolt)
     raised_tail(squash, .6, 1.4, .5)
     raised_tail(over, .35)

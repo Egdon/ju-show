@@ -715,14 +715,14 @@ def orient_closed(verts, tris):
     return tris if vol > 0 else tris[:, ::-1]
 
 
-# (turn in degrees, inner end up; lift; thickness) against the mascot's brows,
+# (turn in degrees, inner end up; lift; thickness; optional arch) against the mascot's brows,
 # which slope down to the nose by 18 (R) and 28 (L) degrees: too cross for a
 # resting face. The rest shape levels them and the everyday smirk cocks one.
 BROW_REST = {'L': (28, .045, .86), 'R': (18, .048, .86)}
 BROW_POSE = {
     'panic_roll': {'L': (19, .095, 1.0), 'R': (19, .095, 1.0)},
     'smirk_scheming': {'L': (24, .112, .86), 'R': (19, .046, .86)},
-    'shades_jackpot': {'L': (24, .085, 1.0), 'R': (14, .165, 1.0)},
+    'shades_jackpot': {'L': (34, .13, .83, .07), 'R': (21, .20, .83, .07)},
     'berserk_redeye': {'L': (-13, -.035, 1.28), 'R': (-13, -.035, 1.28)},
     'wronged_tears': {'L': (36, .06, .92), 'R': (36, .06, .92)},
     'throne_rain': {'L': (16, .11, .9), 'R': (16, .11, .9)},
@@ -745,7 +745,7 @@ def brow_parts(src, head, lod):
         height = head(p)
         inward = 1.0 if side == 'R' else -1.0
 
-        def pose(angle, dy, thick, p=p, c=c, n=n, u=u, r=r, inward=inward, height=height):
+        def pose(angle, dy, thick, arch=0., *, p=p, c=c, n=n, u=u, r=r, inward=inward, height=height):
             a = np.radians(angle) * inward
             q = p - c
             x, y, z = q @ r, q @ u, q @ n
@@ -755,6 +755,10 @@ def brow_parts(src, head, lod):
             y = slope * x + off * thick
             x2 = x * np.cos(a) - y * np.sin(a)
             y2 = x * np.sin(a) + y * np.cos(a) + dy
+            if arch:
+                # Round the victory brows above the lenses at every mesh detail.
+                across = 2 * (x2 - x2.min()) / np.ptp(x2) - 1
+                y2 += arch * (.5 - across ** 2)
             moved = c + x2[:, None] * r + y2[:, None] * u + z[:, None] * n
             return head.stick(moved, height)
 
