@@ -722,7 +722,8 @@ BROW_REST = {'L': (28, .045, .86), 'R': (18, .048, .86)}
 BROW_POSE = {
     'panic_roll': {'L': (19, .095, 1.0), 'R': (19, .095, 1.0)},
     'smirk_scheming': {'L': (24, .112, .86), 'R': (19, .046, .86)},
-    'shades_jackpot': {'L': (24, .085, 1.0), 'R': (14, .165, 1.0)},
+    # Strongly leveled + lifted: inner ends up, whole brow raised — festive, not fierce.
+    'shades_jackpot': {'L': (34, .155, .88), 'R': (32, .16, .88)},
     'berserk_redeye': {'L': (-13, -.035, 1.28), 'R': (-13, -.035, 1.28)},
     'wronged_tears': {'L': (36, .06, .92), 'R': (36, .06, .92)},
     'throne_rain': {'L': (16, .11, .9), 'R': (16, .11, .9)},

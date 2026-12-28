@@ -260,6 +260,46 @@ test('hero / only a new weapon spins, and reduced motion never does', async (t) 
   assert.ok(turn('evolve', true) < 0.5)
 })
 
+test('hero / check-in skins change shades, medal, cape, crown and gold', async (t) => {
+  const b = await ready(t)
+  const k = new Kit(720, 1280, 1, 'high', b)
+  const rig = k.hero()!
+  const body = skinned(rig.root).find((m) => m.name === 'hero_high')!
+  const shades = skinned(rig.root).find((m) => m.name === 'hero_shades')!
+  const crown = rig.root.getObjectByName('crown')!
+  const medal = rig.root.getObjectByName('medal')!
+  const cape = rig.root.getObjectByName('cape_C_1')!
+  const coat = body.material as T.ShaderMaterial
+
+  k.skin = 0
+  rig.face!('smirk_scheming')
+  run(rig, 0.4, 5.9, 0)
+  assert.equal(shades.visible, false)
+  assert.equal(coat.uniforms.goldLevel.value, 0)
+  assert.equal(crown.scale.x, 1)
+  assert.equal(medal.scale.x, 1)
+  assert.equal(cape.scale.x, 1)
+
+  k.skin = 2
+  run(rig, 0.5, 5.9, 1)
+  assert.ok(shades.visible)
+
+  k.skin = 3
+  run(rig, 0.2, 5.9, 2)
+  assert.ok(medal.scale.x > 1.2)
+
+  k.skin = 5
+  run(rig, 0.2, 5.9, 3)
+  assert.ok(cape.scale.x > 1.3)
+  assert.ok(cape.scale.z > 1.1)
+
+  k.skin = 7
+  run(rig, 0.2, 5.9, 4)
+  assert.equal(coat.uniforms.goldLevel.value, 1)
+  assert.ok(crown.scale.x > 1.15)
+  k.dispose()
+})
+
 test('hero / the heavier seasonal bridge takes one mesh step down', async (t) => {
   const b = await ready(t)
   for (const [theme, quality, mesh] of [

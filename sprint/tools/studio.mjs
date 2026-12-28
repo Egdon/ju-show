@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { createServer } from 'node:http'
 import { browserAssets, embedAssets } from './catalog.mjs'
 const tool = process.argv[2] || 'showcase'
-if (!['showcase', 'reel', 'gallery', 'compare'].includes(tool)) throw Error(tool)
+if (!['showcase', 'reel', 'gallery', 'compare', 'hero-shots'].includes(tool)) throw Error(tool)
 const out = await mkdtemp(join(tmpdir(), 'ju-' + tool + '-'))
 async function compile() {
   const bundle = await build({

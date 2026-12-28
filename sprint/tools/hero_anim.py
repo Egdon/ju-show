@@ -611,30 +611,33 @@ def fire():
 
 
 def hit():
+    # Lateral yaw/roll used to stack through hips→spine→chest→head and read as a
+    # near-fall. Keep the squash/recoil punch, but cut the side lean so the
+    # round captain stays planted and cute.
     base = idle(0)
-    jolt = keyed(base, dict(hips=(.04, .22, -.03), hips_rot=(-9, 6, -8), spine_rot=(-8, 0, -6),
-                            chest_rot=(-9, 4, -7), head_rot=(-11, -4, 8), head_t=(0, .08, .03), jaw=24,
-                            reach_L=(0, 0, -12), reach_R=(0, 0, 14), abd_L=76, abd_R=82, fwd_L=42, fwd_R=34,
-                            bend_L=18, bend_R=20, shrug_L=0, shrug_R=1, off_L=(.45, -.18, -.08),
-                            off_R=(.43, -.17, -.08), ankle_L=(.40, -.2, .42), foot_L=-28, ankle_R=(-.35, .2, .21),
-                            ear_L=(52, 36, 0), ear_R=(52, 36, 0), crown_t=(.05, 0, .09),
-                            crown_rot=(-16, 0, -16), cape_L=(14, 28, 46), cape_C=(12, 24, 40),
-                            cape_R=(14, 28, 46), flare=16, medal=(-10, 0, 18)))
-    squash = keyed(base, dict(hips=(.02, .12, -.24), hips_rot=(8, 3, 0), spine_rot=(12, 0, 0),
-                              chest_rot=(16, 0, 0), head_rot=(11, -2, -7), head_t=(0, -.04, -.06), jaw=3,
-                              abd_L=72, abd_R=72, fwd_L=24, fwd_R=24, bend_L=42, bend_R=42,
-                              off_L=(.28, -.13, 0), off_R=(.28, -.13, 0), ankle_R=(-.35, .2, .21),
-                              cape_L=(-4, -8, -10), cape_C=(-4, -8, -10), cape_R=(-4, -8, -10),
-                              ear_L=(28, 40, 0), ear_R=(28, 40, 0), crown_t=(0, 0, -.035), crown_rot=(14, 0, 9),
-                              medal=(-8, 0, -14)))
-    over = keyed(base, dict(hips=(-.03, -.04, .05), chest_rot=(-11, 0, -3), spine_rot=(-5, 0, 0),
-                            head_rot=(-7, 3, 5), jaw=10, abd_L=58, abd_R=58, fwd_L=-8, fwd_R=-8, off_L=(.07, 0, 0),
-                            off_R=(.07, 0, 0), crown_t=(0, 0, .08), crown_rot=(-9, 0, -6), ear_L=(-18, -10, 0),
-                            ear_R=(-18, -10, 0), medal=(-12, 0, 8)))
-    back = keyed(base, dict(hips=(.02, .025, -.09), chest_rot=(6, 0, 2), head_rot=(7, -2, -4),
-                            crown_t=(0, 0, -.01), ear_L=(9, 3, 0), ear_R=(9, 3, 0)))
-    settle = keyed(base, dict(hips=(-.006, -.008, -.035), chest_rot=(-2.5, 0, 0), head_rot=(-2.5, 1, 1.5),
-                              ear_L=(-3, 0, 0), ear_R=(-3, 0, 0)))
+    jolt = keyed(base, dict(hips=(.03, .16, -.02), hips_rot=(-7, 2.5, -3.5), spine_rot=(-6, 0, -2.5),
+                            chest_rot=(-7, 1.5, -3), head_rot=(-8, -1.5, 3.5), head_t=(0, .05, .02), jaw=18,
+                            reach_L=(0, 0, -8), reach_R=(0, 0, 9), abd_L=70, abd_R=74, fwd_L=32, fwd_R=26,
+                            bend_L=14, bend_R=16, shrug_L=0, shrug_R=1, off_L=(.36, -.14, -.06),
+                            off_R=(.34, -.13, -.06), ankle_L=(.40, -.2, .42), foot_L=-22, ankle_R=(-.35, .2, .21),
+                            ear_L=(36, 24, 0), ear_R=(36, 24, 0), crown_t=(.03, 0, .06),
+                            crown_rot=(-10, 0, -10), cape_L=(10, 20, 32), cape_C=(8, 16, 28),
+                            cape_R=(10, 20, 32), flare=12, medal=(-7, 0, 12)))
+    squash = keyed(base, dict(hips=(.015, .09, -.18), hips_rot=(6, 1.5, 0), spine_rot=(9, 0, 0),
+                              chest_rot=(12, 0, 0), head_rot=(8, -1, -3), head_t=(0, -.03, -.04), jaw=3,
+                              abd_L=66, abd_R=66, fwd_L=18, fwd_R=18, bend_L=34, bend_R=34,
+                              off_L=(.22, -.1, 0), off_R=(.22, -.1, 0), ankle_R=(-.35, .2, .21),
+                              cape_L=(-3, -6, -8), cape_C=(-3, -6, -8), cape_R=(-3, -6, -8),
+                              ear_L=(20, 28, 0), ear_R=(20, 28, 0), crown_t=(0, 0, -.025), crown_rot=(10, 0, 6),
+                              medal=(-6, 0, -10)))
+    over = keyed(base, dict(hips=(-.02, -.03, .035), chest_rot=(-8, 0, -1.5), spine_rot=(-4, 0, 0),
+                            head_rot=(-5, 1.5, 2.5), jaw=8, abd_L=54, abd_R=54, fwd_L=-6, fwd_R=-6, off_L=(.05, 0, 0),
+                            off_R=(.05, 0, 0), crown_t=(0, 0, .055), crown_rot=(-6, 0, -4), ear_L=(-12, -7, 0),
+                            ear_R=(-12, -7, 0), medal=(-8, 0, 5)))
+    back = keyed(base, dict(hips=(.015, .02, -.06), chest_rot=(4, 0, 1), head_rot=(5, -1, -2),
+                            crown_t=(0, 0, -.008), ear_L=(6, 2, 0), ear_R=(6, 2, 0)))
+    settle = keyed(base, dict(hips=(-.004, -.006, -.025), chest_rot=(-1.8, 0, 0), head_rot=(-1.8, .6, 1),
+                              ear_L=(-2, 0, 0), ear_R=(-2, 0, 0)))
     raised_tail(jolt)
     raised_tail(squash, .6, 1.4, .5)
     raised_tail(over, .35)
