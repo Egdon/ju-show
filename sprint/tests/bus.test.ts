@@ -652,7 +652,8 @@ test('bus • overlapping touch areas prefer a free exit within 0.22 but never e
   assert.equal(bus.pick(deliberate), blocked)
   assert.equal(bus.pick(blocked.pad), blocked)
   const first = bus.rides[0].pad
-  assert.equal(bus.pick({ x: first.x - first.w * 0.586, y: first.y }), undefined)
+  // Outside the shared 1.20 hot-zone (half-extent 0.60 of pad width).
+  assert.equal(bus.pick({ x: first.x - first.w * 0.601, y: first.y }), undefined)
   bus.down(deliberate)
   assert.equal(bus.free, 5)
   assert.equal(blocked.bumped, bus.clock)

@@ -222,29 +222,39 @@ export function vehicle(bus: Bus, r: Ride): Pose {
         a.roll = 0.22 * Math.sin(t * 2 * PI)
       }
     } else {
-      drivePose(r.route ?? planDrive(p, r.slot), (t - 0.075) / 0.925, a)
-      a.squeeze = 1 - 0.15 * Math.sin(PI * clamp(t / 0.23))
+      // 0ms launch — no planted hold; first frame already rides the route.
+      drivePose(r.route ?? planDrive(p, r.slot), t, a)
+      // Rear squat (1.12, 0.88, 0.92) over the first ~48ms, then settle.
+      const squat = Math.sin(PI * clamp(t / 0.23))
+      a.squeeze = 1 - 0.12 * squat
       a.pitch = -0.12 * Math.sin(PI * t)
+      a.width = mix(p.width, a.width, v) * (1 + 0.12 * squat)
+      a.length = mix(p.length, targetLength, v) * (1 - 0.08 * squat)
     }
-    a.width = mix(p.width, a.width, v)
-    a.length = mix(p.length, targetLength, v)
+    if (freeze || r.tow) {
+      a.width = mix(p.width, a.width, v)
+      a.length = mix(p.length, targetLength, v)
+    }
   } else if (r.phase === 'docked') {
     if (!freeze) {
       const dip = Math.sin(PI * clamp((time - r.filled) / 0.119))
       a.pitch = r.pitch.x
-      a.squeeze = 1 - 0.16 * dip
-      a.width *= 1 + 0.095 * dip
-      a.length *= 1 + 0.064 * dip
+      // Land dip matches (1.08, 0.88, 1.08).
+      a.squeeze = 1 - 0.12 * dip
+      a.width *= 1 + 0.08 * dip
+      a.length *= 1 + 0.08 * dip
       a.y += r.pitch.x * 25
     }
   } else if (r.phase === 'leaving') {
-    const t = clamp((time - r.exit - 0.028) / (exitTime - 0.028))
+    // Juice tier-2 already owns the 28ms hitstop — do not double-hold the pose.
+    const t = clamp((time - r.exit) / exitTime)
     if (!freeze) {
       a.angle = mix(dockAngle, PI * 0.54, out(t * 1.87))
       a.x = tx + (854 - tx) * t ** 1.77 - 14 * Math.sin(t * PI)
       a.y = ty + 31 * Math.sin(PI * t) + 8 * t
       a.roll = 0.21 * Math.sin(PI * t)
-      if (time - r.exit < 0.066) a.color = '#ffe464'
+      // Gold flash ≈ 2 frames.
+      if (time - r.exit < 0.033) a.color = '#ffe464'
     } else a.size = 1 - t
   }
   return a

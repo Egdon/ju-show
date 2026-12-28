@@ -182,15 +182,16 @@ export class Bus implements Mode {
   }
   pick({ x, y }: Point) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return
-    let distance = 1.17,
+    // Shared 18%–22% hot-zone band (HIT_PAD = 1.20).
+    const pad = 1.2
+    let distance = pad,
       winner: Ride | undefined
     for (const r of this.rides)
       if (this.visible(r)) {
         const p = r.pad
         const d = Math.max(Math.abs(x - p.x) / (p.w * 0.5), Math.abs(y - p.y) / (p.h * 0.5))
-        // Preserve the original outer hit boundary. Only candidates in
-        // overlapping touch areas receive the clear-exit preference.
-        if (d >= 1.17) continue
+        // Prefer a free exit when two pads overlap under the expanded touch.
+        if (d >= pad) continue
         const rank = this.blocker(r) ? d : d - 0.22
         if (rank < distance) {
           distance = rank
@@ -316,7 +317,7 @@ export class Bus implements Mode {
           r.phase = 'docked'
           r.route = undefined
           r.arrival = this.clock
-          if (!this.ctx.reduce) r.pitch.kick(7)
+          if (!this.ctx.reduce) r.pitch.kick(6)
           f.sound('bus_tire_park', 0, pan(bayX[r.slot]))
           f.hit(bayX[r.slot], dockY, 1, colors[r.car.color])
         } else pending = true
@@ -334,13 +335,16 @@ export class Bus implements Mode {
         this.land(this.rides[flyer.car])
       }
     }
+    // Steady 45ms boarding clock — no leftover-accumulator jitter.
     const period = 0.045 / (1 + this.ctx.buff)
-    this.waiting -= dt
-    if (this.waiting <= 0 && this.cursor < this.queue.length) {
+    if (this.cursor < this.queue.length) {
       const car = this.docked(this.head)
       if (car) {
-        this.board(car)
-        this.waiting += period
+        this.waiting += dt
+        while (this.waiting >= period && this.cursor < this.queue.length && this.docked(this.head)) {
+          this.board(this.docked(this.head)!)
+          this.waiting -= period
+        }
       } else this.waiting = 0
     }
     this.flow.step(this.cursor, dt, 'crowdBoids')

@@ -319,9 +319,11 @@ function whirl(c: Canvas, s: Valley, time: number) {
     arc(c, 0, 0, d - 6, -pi, pi, 'rgba(255,130,12,.26)', 25)
     arc(c, 0, 0, d + 3, -pi, pi, 'rgba(255,230,73,.75)', 4)
   }
+  const striking = s.plan.forest.some((_, i) => s.clock - s.strikes[i] < 0.05)
   for (let i = 0; i < n; i++) {
     const angle = spin + (i * tau) / n
-    const start = angle - (charge ? 0.46 : n <= 4 ? 1.09 : 0.62)
+    const stretch = striking ? 1.3 : 1
+    const start = angle - (charge ? 0.46 : n <= 4 ? 1.09 : 0.62) * stretch
     const cross = Math.sin(angle - 0.23) < -0.64 && n <= 4
     c.globalAlpha = cross ? 0.12 : 1
     arc(c, 0, 0, d - 9, start, angle - 0.065, 'rgba(136,56,9,.68)', charge ? 15 : 12)
@@ -332,7 +334,7 @@ function whirl(c: Canvas, s: Valley, time: number) {
       star(c, (d - 9) * Math.cos(u), (d - 9) * Math.sin(u), charge ? 13 : 10, '#fff98f', 4, angle)
     }
     if (i < 2 && !s.reduced) {
-      image(c, 'vfx_slash_whirl_wide', 0, 0, 2.25 * d, 2.24 * d, angle - 1.97, 0.3)
+      image(c, 'vfx_slash_whirl_wide', 0, 0, 2.25 * d * stretch, 2.24 * d * stretch, angle - 1.97, striking ? 0.48 : 0.3)
     }
   }
   c.restore()
@@ -748,9 +750,10 @@ function gesture(c: Canvas, s: Valley, time: number) {
     c.globalAlpha = 0.64
     disc(c, 0, 0, 70, 'rgba(24,17,48,.28)', snow, 4.3)
     disc(c, 0, 0, 9, '#ffec97')
-    line(c, 0, 0, j.u * 0.75, j.v * 0.75, '#ffeb68', 9)
-    disc(c, j.u * 0.75, j.v * 0.75, 28, '#ffd139', edge, 4)
-    disc(c, j.u * 0.75 - 3, j.v * 0.75 - 4, 14, '#fff5ab')
+    // Knob tracks the full stick vector so visual radius matches sim clamp (95).
+    line(c, 0, 0, j.u, j.v, '#ffeb68', 9)
+    disc(c, j.u, j.v, 28, '#ffd139', edge, 4)
+    disc(c, j.u - 3, j.v - 4, 14, '#fff5ab')
     c.restore()
   } else if (s.auto) {
     const { x, y } = s.project(s.target.x, s.target.z, 0.02)
