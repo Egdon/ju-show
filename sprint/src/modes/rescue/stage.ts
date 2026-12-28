@@ -143,6 +143,7 @@ function spawns(k: Stage, g: Rescue, room: T.Group) {
   return () => {
     const a = g.ambient,
       r = rescuePose(g)
+    // Face escalates with urgency — calm worry early, panic only when the wall closes in.
     const mode = r.lost
       ? 'wronged_tears'
       : r.win
@@ -151,7 +152,9 @@ function spawns(k: Stage, g: Rescue, room: T.Group) {
           : 'shades_jackpot'
         : g.frozen || g.rushing > 0.3
           ? 'smirk_scheming'
-          : 'panic_roll'
+          : g.urgency > 0.35
+            ? 'panic_roll'
+            : 'smirk_scheming'
     if (face !== mode) {
       face = mode
       rig.face(mode)
@@ -444,12 +447,17 @@ export function mountRoom(game: Rescue, k: Stage): Board {
     for (let i = 0; i < f.live; i++) {
       const t = i * 16,
         a = i * 1.761 + (f.x[i] - f.y[i] * 0.33) / f.r
-      const c = r * Math.cos(a),
-        s = r * Math.sin(a)
-      matrix[t] = c
-      matrix[t + 1] = s
-      matrix[t + 4] = -s
-      matrix[t + 5] = c
+      // Stretch falling stones into a pour (Y up, X inverse) — 0 extra draws.
+      const fall = Math.max(0, (f.py[i] - f.y[i]) / Math.max(1e-3, f.r))
+      const stretch = 1 + 0.35 * Math.min(1.4, fall)
+      const rx = r / stretch,
+        ry = r * stretch
+      const ca = Math.cos(a),
+        sa = Math.sin(a)
+      matrix[t] = rx * ca
+      matrix[t + 1] = ry * sa
+      matrix[t + 4] = -rx * sa
+      matrix[t + 5] = ry * ca
       matrix[t + 10] = r
       matrix[t + 12] = (f.x[i] - 360) * p
       matrix[t + 13] = (640 - f.y[i]) * p

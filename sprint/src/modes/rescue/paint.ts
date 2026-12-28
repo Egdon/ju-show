@@ -859,8 +859,10 @@ function particles(c: Canvas, g: Rescue) {
       }
     } else if (p.kind === 'tile') {
       if (age < 0.07) {
+        // Milk flash expands 1 → 1.18 before shards fly.
+        const pop = 1 + 0.18 * Math.sin(Math.min(1, age / 0.05) * Math.PI)
         c.globalAlpha *= 1 - age / 0.07
-        rect(c, x - 42, y - 42, 84, 84, 14, milk)
+        rect(c, x - 42 * pop, y - 42 * pop, 84 * pop, 84 * pop, 14 * pop, milk)
       } else
         for (let j = 0; j < (g.low ? 3 : 7); j++) {
           const a = j * 2.399 + i * 1.32,

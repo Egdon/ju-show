@@ -359,7 +359,8 @@ export class Rescue implements Mode {
     if (!move.hits.length) {
       if (source) {
         this.last = i
-        this.particle(X(i), Y(i), '#ff466b', 'deny')
+        // Deny mark tracks the visual (falling) center, not the rest slot.
+        this.particle(X(i), Y(i) + this.fall[i], '#ff466b', 'deny')
         this.ctx.fx.sound('ui_tap_crisp', 0, this.pan(X(i)))
         this.since = 2
       }
@@ -371,6 +372,7 @@ export class Rescue implements Mode {
       hy = Y(i) + this.fall[i]
     const fx = this.ctx.fx
     const special = move.kind === 'bomb' || move.kind === 'rocket' || !!tool || move.chained > 0
+    const made = !!move.made
     const cascade = move.chained >= 2 || move.removed.length >= 18
     const n0 = this.cleared
     const shade = source >= WALL ? '#ffa65e' : gems[pigment(source)]
@@ -406,11 +408,14 @@ export class Rescue implements Mode {
         this.healedAt = this.time
       }
     }
-    this.catBounce.kick(cascade ? 10 : special ? 7 : 2.5)
+    this.catBounce.kick(cascade ? 10 : special || made ? 7 : 2.5)
     if (move.made || special || move.hits.length > 4) this.particle(hit, hy, shade, 'burst')
     if (move.made && !special) this.word(move.made > 8 ? 'bombSpawn' : 'rocketSpawn', hit, hy - 35)
     if (cascade) fx.pop(this.left(hit), hy - 32, '×' + move.removed.length, '#fff36e')
-    fx.hit(this.left(hit), hy, cascade ? 3 : special ? 2 : 1, shade)
+    // Create rocket/bomb and detonation get explicit stops; cascade keeps tier 3.
+    const stop = cascade ? undefined : made ? (move.made! > 8 ? 0.055 : 0.04) : special ? 0.04 : undefined
+    const tier: 1 | 2 | 3 = cascade ? 3 : special || made ? 2 : 1
+    fx.hit(this.left(hit), hy, tier, shade, stop)
     const n1 = this.cleared
     for (let j = 0; j < this.cfg.pins; j++)
       if (this.pins & (1 << j) && n0 < this.lock[j] && n1 >= this.lock[j]) {
@@ -439,13 +444,23 @@ export class Rescue implements Mode {
     if (c < 0 || c >= COLS || p.y < TOP - 2 || p.y > TOP + ROWS * STEP + 2) return
     // Follow a falling gem by its visible center. A simultaneous second tap
     // can still reach a compacted cell even before its animation has settled.
+    // Shared hot-zone (~20%) plus swept trail while a gem is falling.
+    const pad = (STEP / 2) * 1.2
     let best = -1,
-      dist = STEP / 2 + 1
+      dist = pad
     for (let r = 0; r < ROWS; r++) {
       const k = at(c, r)
-      const gap = Math.abs(Y(k) + this.fall[k] - p.y)
-      if (this.cells[k] && gap < dist) {
-        dist = gap
+      if (!this.cells[k]) continue
+      const visual = Y(k) + this.fall[k]
+      const rest = Y(k)
+      const gap = Math.abs(visual - p.y)
+      // Prefer gems whose fall trail contains the tap.
+      const swept =
+        this.fall[k] < 0 && p.y <= rest + pad && p.y >= visual - pad
+          ? Math.min(gap, Math.abs((visual + rest) * 0.5 - p.y) * 0.5)
+          : gap
+      if (swept < dist) {
+        dist = swept
         best = k
       }
     }
@@ -596,7 +611,8 @@ export class Rescue implements Mode {
       const impacts = this.timer <= this.duration * 0.3 ? 2 : this.timer <= this.duration * 0.6 ? 1 : 0
       while (this.strikes < impacts) {
         this.strikes++
-        if (this.strikes === 1) this.ctx.fx.sound('cat_angry_hiss', 0, this.pan(427))
+        // Strike 1 and 2 both sting — second hit used to be silent.
+        this.ctx.fx.sound(this.strikes === 1 ? 'cat_angry_hiss' : 'cat_panic_yowl', 0, this.pan(427))
         this.life = Math.max(1, this.life - 1)
         if (!this.ctx.reduce) this.catBounce.kick(5)
       }
@@ -617,7 +633,7 @@ export class Rescue implements Mode {
     this.streamVoice -= dt
     this.flowPulse = Math.max(0, this.flowPulse - dt)
     if (this.field.drained > before || this.field.falling >= 3) {
-      if (this.field.drained > before) this.flowPulse = 0.3
+      if (this.field.drained > before || this.field.falling >= 3) this.flowPulse = 0.3
       if (this.streamVoice <= 0) {
         // Follow the current waterfall instead of keeping it fixed to
         // one speaker when the shaft is mirrored or a side channel opens.
@@ -643,7 +659,7 @@ export class Rescue implements Mode {
     this.pulse -= dt
     if (danger > 0.1 && this.pulse <= 0) {
       this.pulse = 0.8 - danger * 0.52
-      if (!this.ctx.reduce) this.pressureKick.kick(6)
+      if (!this.ctx.reduce) this.pressureKick.kick(14)
     }
   }
   mount(k: Stage): Board {

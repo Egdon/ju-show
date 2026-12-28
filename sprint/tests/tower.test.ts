@@ -23,7 +23,7 @@ import { guardianSpot, fishDepth, marketGrade } from '../src/modes/tower/market'
 import { powerPlacement } from '../src/modes/tower/paint'
 import { AssetBank } from '../src/world/assets'
 import { campaign, daily, dayKey } from '../src/campaign/director'
-import { JuiceController, levels as hits } from '../src/core/juice'
+import { JuiceController } from '../src/core/juice'
 
 const tiers: Quality[] = ['low', 'med', 'high']
 const rates = [30, 60]
@@ -1017,6 +1017,8 @@ test('tower • power suffixes express actual integer strength without rounding 
 })
 
 test('tower • the shared hitstop is the only time removed at 30, 60 and 120 Hz', () => {
+  // Mode-local stops: slash 42ms / evolve 55ms / finish 60ms (override juice defaults).
+  const stops = { slash: 0.042, evolve: 0.055, finish: 0.06 }
   for (const hz of [30, 60, 120])
     for (const reduce of [false, true]) {
       const c = mockCtx('tower', 1)
@@ -1031,7 +1033,7 @@ test('tower • the shared hitstop is the only time removed at 30, 60 and 120 Hz
       })
       c.fx = fx
       const g = new Tower(c)
-      const press = (mode: Tower, id: number, tier: 2 | 3) => {
+      const press = (mode: Tower, id: number, kind: keyof typeof stops) => {
         let held = 0,
           accounted = 0
         const start = mode.time
@@ -1044,15 +1046,18 @@ test('tower • the shared hitstop is the only time removed at 30, 60 and 120 Hz
           mode.update(dt)
           assert.ok(Math.abs(mode.contactAge - prior - dt) < 1e-8)
         }
-        const expected = reduce ? 0 : hits[tier].stop
+        const expected = reduce ? 0 : stops[kind]
         assert.ok(held <= 0.06000001 && Math.abs(held - expected) < 1e-8)
         assert.ok(Math.abs(mode.time - start - accounted) < 1e-8)
         assert.equal(mode.score, mode.displayed)
       }
-      for (const id of [1, 2, 3, 4]) press(g, id, 3)
+      press(g, 1, 'evolve')
+      press(g, 2, 'evolve')
+      press(g, 3, 'evolve')
+      press(g, 4, 'finish')
       const h = new Tower({ ...mockCtx('tower', 2), fx, reduce })
-      press(h, 2, 3)
-      press(h, 4, 2)
+      press(h, 2, 'evolve')
+      press(h, 4, 'slash')
     }
 })
 
