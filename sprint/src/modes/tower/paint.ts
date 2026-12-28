@@ -415,11 +415,16 @@ function splash(c: Canvas, g: Tower) {
     }
     if (!calm) {
       const burst = sin(PI * Math.pow(u, 0.72))
+      const hero = g.hero()
+      const inhale = clamp((u - 0.22) / 0.55)
       for (let i = 0; i < (low ? 10 : final ? 39 : 16); i++) {
         const a = i * 2.39996 + u * 1.13
         const d = h * (final ? 1.9 : 0.8) * (0.6 + (i % 5) / 10) * burst
-        const px = x + cos(a) * d
-        const py = center + sin(a) * d * 0.91 - 27 * burst
+        // Pop outward, then inhale into the emperor.
+        const ox = x + cos(a) * d
+        const oy = center + sin(a) * d * 0.91 - 27 * burst
+        const px = ox + (hero.x - ox) * inhale
+        const py = oy + (hero.y - hero.size * 0.35 - oy) * inhale
         if (i % 3 === 0) star(c, px, py, 5 + 5 * burst, '#fffbdf', 4, a)
         else disc(c, px, py, 3 + (i % 3), i % 2 ? color : '#ff553a', '#fff4a1', 1.5)
       }
@@ -429,11 +434,12 @@ function splash(c: Canvas, g: Tower) {
 }
 
 function finalGlory(c: Canvas, g: Tower) {
-  const v = g.dramatic
+  if (g.finishTime < 0) return
+  const v = Math.max(g.dramatic, clamp(1 - g.actionAge / 0.16) * 0.35)
   if (v <= 0) return
   const t = g.timeScale
   c.save()
-  c.globalAlpha *= v
+  c.globalAlpha *= Math.max(v, 0.35)
   const h = g.hero()
   const x = h.x,
     y = h.y - h.size * 0.55

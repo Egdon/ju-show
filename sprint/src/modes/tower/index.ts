@@ -245,8 +245,14 @@ export class Tower implements Mode {
   get bounceTime() {
     return this.shot?.type === 'fail' ? this.contactAge : -1e3
   }
+  /** Boss finisher visual clock: 0.3× for the first 160ms, then realtime. */
+  get actionAge() {
+    const t = this.contactAge
+    if (t < 0 || this.ctx.reduce || this.shot?.type !== 'finish') return t
+    return Math.min(t, 0.16) * 0.3 + Math.max(0, t - 0.16)
+  }
   get dramatic() {
-    return this.finishTime >= 0 ? smooth((this.contactAge - 0.035) / 0.48) : 0
+    return this.finishTime >= 0 ? smooth((this.actionAge - 0.035) / 0.48) : 0
   }
   get timeScale() {
     return this.ctx.reduce ? 0 : this.time
@@ -352,16 +358,20 @@ export class Tower implements Mode {
   pick(p: Point) {
     if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || p.y < 111 || p.y > 1066 || p.x < 2 || p.x > 718)
       return -1
-    let best = 1.24,
+    // 18%–22% hot-zone: accept radius uses pad² ≈ 1.44 for +20%.
+    const pad = this.dragging ? 1.46 : 1.4
+    let best = pad,
       id = -1
     for (const r of this.map.rooms) {
       const cx = r.x,
         cy = r.y - r.size * 0.48
-      const rx = Math.min(r.width * 0.51, 164),
+      const rx = Math.min(r.width * 0.56, 178),
         ry = Math.min(r.size * 0.78, 130)
       const value = ((cx - p.x) / rx) ** 2 + ((cy - p.y) / ry) ** 2
-      if (value < best) {
-        best = value
+      // Prefer live frontier rooms when pads overlap after expansion.
+      const rank = value + (this.live(r) ? 0 : 0.08)
+      if (rank < best) {
+        best = rank
         id = r.id
       }
     }
@@ -385,6 +395,8 @@ export class Tower implements Mode {
     if (id !== this.hover && this.riskyHover) this.ctx.fx.danger(0)
     if (id !== this.hover && id >= 0) this.ctx.fx.sound('ui_tap_crisp', 0, pan(this.map.rooms[id].x))
     this.hover = id
+    // Drag commits on release so cancel / risky preview stay intact.
+    // Tap-on-room already 0ms-commits in down(); hot-zone pad covers fluency.
   }
   up(p: Point) {
     if (!this.dragging) return
@@ -523,12 +535,15 @@ export class Tower implements Mode {
       )
     }
     if (foe(r) && a.evolved) fx.sound('tower_slash_kill', 0, pan(x))
-    fx.hit(x, y, big ? 3 : 2, big ? '#ffde35' : '#78edff')
+    // Spec stops: slash 42ms / evolve 55ms / finish 60ms (override juice defaults).
+    const stop = a.type === 'finish' ? 0.06 : a.evolved ? 0.055 : 0.042
+    fx.hit(x, y, big ? 3 : 2, big ? '#ffde35' : '#78edff', stop)
+    if (a.type === 'finish') fx.rush?.(true)
     if (!this.ctx.reduce) {
       this.squash.kick(big ? 19 : 11)
-      this.numberSpring.kick(big ? 27 : 20)
+      this.numberSpring.kick(big ? 27 : 24)
       this.shine.kick(big ? 26 : 13)
-      this.camera.kick(big ? 3.9 : 1.8)
+      this.camera.kick(big ? 6.4 : 1.8)
     }
   }
   update(dt: number) {

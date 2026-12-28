@@ -2,6 +2,7 @@ import type { Guard } from './types'
 import { CameraTraumaShaker } from './spring'
 import { rng } from './config'
 import { dict, number } from './copy'
+import { INPUT_BUFFER_MS } from './input'
 import type { FX, Point, Canvas, Quality, Power, PowerAdvice } from './types'
 import { disc, image, ink, line, star, text, viralText, hanCount, transientLimit } from '../paint'
 const { sin, cos, PI, max, min } = Math
@@ -32,7 +33,7 @@ export class ZeroConfirmInputBus {
   flush(now: number, apply: (p: Point) => void, end: (p: Point) => void) {
     const event = this.buffered
     this.clear()
-    if (!event || now - event.at > 120 || now - event.at < 0) return false
+    if (!event || now - event.at > INPUT_BUFFER_MS || now - event.at < 0) return false
     apply(event.p)
     if (event.end) end(event.end)
     return true

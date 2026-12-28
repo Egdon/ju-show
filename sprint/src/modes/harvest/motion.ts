@@ -51,6 +51,26 @@ export const popScale = (secs: number) => {
   const t = clamp(secs / 0.39)
   return t >= 1 ? 1 : Math.max(0.001, 1 - Math.cos(t * 9.5) * (1 - t) ** 3)
 }
+/** Anisotropic build overshoot: (1.35, 0.65) → (0.88, 1.18) → (1, 1). */
+export function buildSquash(secs: number) {
+  const t = clamp(secs / 0.32)
+  if (t >= 1) return { sx: 1, sy: 1, y: 0 }
+  if (t < 0.28) {
+    const u = t / 0.28
+    return {
+      sx: 1.35 - 0.47 * u,
+      sy: 0.65 + 0.53 * u,
+      y: -0.55 * (1 - u),
+    }
+  }
+  const u = (t - 0.28) / 0.72
+  const bounce = Math.sin(u * Math.PI)
+  return {
+    sx: 0.88 + 0.12 * u + 0.04 * bounce,
+    sy: 1.18 - 0.18 * u - 0.06 * bounce,
+    y: 0,
+  }
+}
 export function radius(s: Valley) {
   if (!s.lit) return 0
   let target = Math.min(s.heat, 18 * (s.clock - s.lit))
@@ -79,8 +99,9 @@ export const visual = (): Visual => ({ x: 0, y: 0, z: 0, yaw: 0, tilt: 0, scale:
 const layerX = new Float32Array(stackLimit)
 const layerZ = new Float32Array(stackLimit)
 for (let i = 0; i < stackLimit; i++) {
-  layerX[i] = 0.015 * i ** 1.35
-  layerZ[i] = 0.0045 * i ** 1.2
+  // Spec whip: δ_i = -0.018 i^1.35 (v-u) - 0.006 i^1.2 v, clamp 1.8m, Δy 0.22
+  layerX[i] = 0.018 * i ** 1.35
+  layerZ[i] = 0.006 * i ** 1.2
 }
 export function stack(s: Valley, i: number, time: number, pt: Visual) {
   const n = s.stackCount
@@ -88,10 +109,12 @@ export function stack(s: Valley, i: number, time: number, pt: Visual) {
   const k = s.reduced ? 0.22 : 1
   const x = -k * (layerX[i] * (s.velocity.x - s.swayX.x) + layerZ[i] * s.velocity.x)
   const z = -k * (layerX[i] * (s.velocity.z - s.swayZ.x) + layerZ[i] * s.velocity.z)
-  const e = 1 / Math.max(1, Math.hypot(x, z) / 1.7)
+  const e = 1 / Math.max(1, Math.hypot(x, z) / 1.8)
   const age = s.clock - Math.max(s.lastGather, s.lastCash)
   const wave = age - 0.008 * (n - 1 - i)
   const lift = wave >= 0 && wave < 0.24 ? 0.052 * Math.sin(28 * wave) * (1 - wave / 0.24) : 0
+  // Compress wave travels down the column as a soft squash (not just a Y bob).
+  const squash = wave >= 0 && wave < 0.24 ? 1 - 0.12 * Math.sin(Math.PI * (wave / 0.24)) : 1
   pt.x =
     s.pos.x +
     1.13 +
@@ -99,7 +122,7 @@ export function stack(s: Valley, i: number, time: number, pt: Visual) {
     0.032 * Math.sin(time * 6 - i * 0.31) +
     Math.sin(time * 2.8 + i * 0.055) * 0.0068 * i
   pt.z = s.pos.z - 0.68 + z * e - 0.004 * i
-  pt.y = s.lift + 1.39 + i * 0.219 + lift + 0.038 * Math.sin(time * 12) * running(s)
+  pt.y = s.lift + 1.39 + i * 0.22 + lift + 0.038 * Math.sin(time * 12) * running(s)
   // A cash-out can add over ten layers between two camera frames.
   // Bend only the projecting tip towards the camera until the spring
   // catches up. Reserve a strip for every layer instead of flattening
@@ -119,7 +142,11 @@ export function stack(s: Valley, i: number, time: number, pt: Visual) {
   pt.yaw = 0.109 * Math.sin(i * 1.75) + 0.18 * Math.sin(time * 2) + 0.19
   pt.tilt = -Math.atan2(x * e, Math.max(1, i * 0.22))
   pt.kind = i >= n - bags ? s.pack[i - (n - bags)] : 2
-  pt.scale = i >= n - 1 && age < 0.18 && !s.reduced ? 0.54 + 0.65 * popScale(age * 2.3) : 1
+  // Top block: 0.2 → 1.22 → 1.0 over ~160ms.
+  if (i >= n - 1 && age < 0.16 && !s.reduced) {
+    const u = age / 0.16
+    pt.scale = u < 0.35 ? 0.2 + (1.22 - 0.2) * (u / 0.35) : 1.22 - 0.22 * ((u - 0.35) / 0.65)
+  } else pt.scale = squash
 }
 export function axe(s: Valley, i: number, time: number, pt: Visual) {
   const n = s.axeCount

@@ -475,17 +475,18 @@ export class Valley {
     this.lastCutCue = this.clock
     this.ctx.fx.sound('harvest_whirl_cut', this.cutStep, this.pan(at))
   }
-  private hit(spot: Spot, tier: 1 | 2 | 3, color: string, pop?: string | number) {
+  private hit(spot: Spot, tier: 1 | 2 | 3, color: string, pop?: string | number, stop?: number) {
     if (this.simulate) return
     const p = this.project(spot.x, spot.z, 0.95)
     if (p.x < -36 || p.x > 756 || p.y < 100 || p.y > 1098) return
-    this.ctx.fx.hit(p.x, p.y, tier, color)
+    this.ctx.fx.hit(p.x, p.y, tier, color, stop)
     if (pop !== undefined) this.ctx.fx.pop(clamp(p.x, 96, 624), clamp(p.y - 80, 220, 960), pop, color)
   }
   down(p: Point) {
     if (this.end || this.joystick.held || !finite(p.x, -5000, 5000) || !finite(p.y, -5000, 5000)) return
     this.active = true
     this.auto = false
+    this.movement.x = this.movement.z = 0
     const j = this.joystick
     j.x = p.x
     j.y = p.y
@@ -499,18 +500,24 @@ export class Valley {
     let dx = (p.x - j.x) * this.view.stretch,
       dz = p.y - j.y
     const dist = Math.hypot(dx, dz)
-    if (!j.drag && dist < 9) return
+    // Shared tap slop (12px) — anything shorter stays a light tap-to-walk.
+    if (!j.drag && dist < 12) return
     j.drag = true
-    if (dist > 95) {
-      j.x += (dx - (dx * 95) / dist) / this.view.stretch
-      j.y += dz - (dz * 95) / dist
-      dx *= 95 / dist
-      dz *= 95 / dist
+    const stick = 95
+    if (dist > stick) {
+      j.x += (dx - (dx * stick) / dist) / this.view.stretch
+      j.y += dz - (dz * stick) / dist
+      dx *= stick / dist
+      dz *= stick / dist
     }
     j.u = dx
     j.v = dz
     dz /= Math.sin(this.view.pitch)
-    const scale = 1 / Math.max(68, Math.hypot(dx, dz))
+    // Deadzone remap keeps the outer ring at full speed and kills 1px jitter.
+    const reach = Math.hypot(dx, dz)
+    const dead = 6
+    const live = Math.max(0, reach - dead)
+    const scale = live <= 0 ? 0 : live / ((stick - dead) * Math.max(1e-6, reach))
     this.movement.x = dx * scale
     this.movement.z = dz * scale
   }
@@ -569,16 +576,17 @@ export class Valley {
   private chopTree(i: number) {
     const tree = this.plan.forest[i]
     this.strikes[i] = this.clock
+    // Bark chips still flash, juice and foley — only the killing blow drops loot.
+    if (this.clock - this.lastFoley > 0.05) {
+      this.cutCue(tree)
+      this.lastFoley = this.clock
+      this.hit(tree, 1, '#FFCC48')
+    }
     if (--this.marked[i] > 0) return
     this.marked[i] = tree.bark
     this.trees[i] = 5.25 + 0.43 * (i % 7)
     const kind: Material = tree.meat ? 1 : 0
     for (let k = 0; k < tree.drops; k++) this.drop(tree, kind, k)
-    if (this.clock - this.lastFoley > 0.083) {
-      this.cutCue(tree)
-      this.lastFoley = this.clock
-      this.hit(tree, 1, '#FFCC48')
-    }
   }
   private drop(at: Spot, kind: Material, k: number) {
     if (this.supplies.length >= 54) return
@@ -637,7 +645,8 @@ export class Valley {
       if (this.pack.length >= this.limit && !this.warnFull) {
         this.warnFull = true
         this.ctx.fx.sound('combo_chime_c5', 12, this.pan(this.pos))
-        this.hit(this.pos, 2, '#BBFF49')
+        // Tier 1 keeps MAX as a bubble — never hitch the stick with a freeze.
+        this.hit(this.pos, 1, '#BBFF49')
       }
     }
   }
@@ -717,7 +726,8 @@ export class Valley {
       message = '+' + this.capacity
     } else if (pad.kind === 'expand') this.expand = true
     this.ctx.fx.sound('harvest_build_pop', this.finished, this.pan(pad))
-    this.hit(pad, 3, '#FFD13E', message)
+    // Spec pad climax: 40ms hitstop + gold flash; keep tier-3 particles/shake.
+    this.hit(pad, 3, '#FFD13E', message, 0.04)
     for (let n = 0; n < 10; n++) this.flight('puff', pad, 0.2, pad, 0.1, 2, 0.57, 1.33)
     if (this.wave < this.plan.waves.length && this.finished >= this.plan.waves[this.wave].threshold) {
       this.spawn(this.plan.waves[this.wave].count, false)
@@ -1170,7 +1180,8 @@ export class Valley {
           : this.next.kind === 'tree'
             ? 0.15
             : 0.42
-    const scale = d < threshold ? 0 : 79 / d
+    // Stick clamp is 95px; pilot deflection still maps to full analog speed.
+    const scale = d < threshold ? 0 : 95 / d
     this.move({ x: j.x + (dx * scale) / this.view.stretch, y: j.y + dz * scale * Math.sin(this.view.pitch) })
   }
   update(dt: number) {

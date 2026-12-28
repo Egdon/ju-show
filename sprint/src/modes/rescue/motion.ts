@@ -40,7 +40,8 @@ export function rescuePose(g: Rescue) {
 }
 export function wallX(g: Rescue) {
   const p = clamp(1 - g.timer / g.duration)
-  const kick = g.ctx.reduce || g.frozen ? 0 : Math.sin(g.ambient * 6) * 2 + g.pressureKick.x * 19
+  // Stronger shove so each heartbeat kick reads as a metal piston punch.
+  const kick = g.ctx.reduce || g.frozen ? 0 : Math.sin(g.ambient * 6) * 2 + g.pressureKick.x * 48
   const exit =
     g.phase === 'escape'
       ? ease(g.elapsed / 0.4) * 235
@@ -57,6 +58,10 @@ export function pinPosition(g: Rescue, i: number) {
 export function tileScale(g: Rescue, i: number) {
   if (g.ctx.reduce) return 1
   const bounce = g.hitAge[i]
-  if (bounce < 0.3) return 1 + Math.sin(bounce * 28) * 0.25 * (1 - bounce / 0.3)
+  // Frame-0 pop: expand immediately, then settle (was sin(0)=1 flat).
+  if (bounce < 0.3) {
+    const u = Math.min(1, bounce / 0.06)
+    return 1 + Math.sin(u * Math.PI) * 0.22 * (1 - bounce / 0.3)
+  }
   return g.cells[i] > 4 && g.cells[i] < 13 ? 0.975 + 0.035 * Math.sin(g.time * 6 + i) : 1
 }

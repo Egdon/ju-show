@@ -525,9 +525,10 @@ export function towerScene(k: Stage, g: Tower): Board {
       temp.scale.setScalar(mix(54, 77, landing) * clamp(g.finishTime / 0.16))
       crown.stamp(temp)
     }
-    if (!reduced && tier >= 2 && age >= 0 && age < 0.28 && !upset && a?.type !== 'return') {
+    // Next-hit weapon stamp from tier 1 (axe) upward — reuse existing relic pool.
+    if (!reduced && tier >= 1 && age >= 0 && age < 0.28 && !upset && a?.type !== 'return') {
       const full = clamp(age / 0.07) * clamp((0.28 - age) / 0.135)
-      const h = body * full * (tier === 3 ? 2.4 : 1.8)
+      const h = body * full * (tier === 3 ? 2.4 : tier === 2 ? 1.8 : 1.45)
       temp.position.copy(pos)
       temp.position.y += h * 1.08 + (1 - full) * body * 0.49
       temp.rotation.set(0.1, face, PI - 0.15 * dir, 'YXZ')
@@ -579,7 +580,11 @@ export function towerScene(k: Stage, g: Tower): Board {
       emperor(t)
       if (g.finishTime >= 0.024) shower(t)
       for (const pool of pools) pool.done()
-      zoom = 1 + (g.ctx.reduce ? 0 : Math.max(-0.012, Math.min(0.038, g.camera.x * 0.5)) + g.dramatic * 0.057)
+      // Evolve/finish push-in up to ~6%; idle stays at rest zoom for projection tests.
+      const cap = !g.ctx.reduce && (g.shot?.evolved || g.shot?.type === 'finish') ? 0.06 : 0.038
+      zoom =
+        1 +
+        (g.ctx.reduce ? 0 : Math.max(-0.012, Math.min(cap, g.camera.x * 0.5)) + g.dramatic * 0.057)
       if (zoom !== 1) {
         camera.zoom = restZoom * zoom
         camera.updateProjectionMatrix()

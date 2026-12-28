@@ -3,6 +3,7 @@ import type { Board, CatRig, Face, Stage } from '../../core/types'
 import {
   axe,
   grantColor,
+  buildSquash,
   popScale,
   projectile,
   radius,
@@ -703,15 +704,17 @@ export function board(s: Valley, k: Stage): Board {
       const dz = g.z - s.pos.z
       const crowd = dz > -0.47 && dz < 3.14 ? clamp((Math.abs(g.x - s.pos.x) - 0.22) * 0.77) : 1
       const scale = g.size * (g.meat ? 2.69 : 2.41) * up * (0.18 + 0.82 * crowd)
-      const recoil = hit ? Math.sin(age * 15) : 0
-      const bend = fall ? clamp(age * 6) ** 2 * 1.29 : recoil * 0.27
+      // Spec: 25ms target stall, then squash (1.25, 0.78); white flash ≤64ms.
+      const stall = hit && age < 0.025
+      const recoil = hit && !stall ? Math.sin(Math.min(1, (age - 0.025) / 0.12) * Math.PI) : 0
+      const bend = fall ? clamp(age * 6) ** 2 * 1.29 : recoil * 0.22
       const lean = (!low && !s.reduced ? 0.034 * Math.sin(i * 2 + time * 1.8) : 0) + bend
-      const height = scale * (1 - recoil * 0.27) * (fall ? 1 - clamp((age - 0.118) * 12) : 1)
+      const height = scale * (1 - recoil * 0.22) * (fall ? 1 - clamp((age - 0.118) * 12) : 1)
       if (height < 0.002) continue
       tint.copy(pineTint)
       if (g.meat) tint.setRGB(1.44, 1.03, 1.26)
       if (age < 0.064) tint.setRGB(4, 4, 4)
-      const w = scale * (1 + 0.14 * recoil) * 0.92
+      const w = scale * (1 + 0.25 * recoil) * 0.92
       const batch = pineClose && dist2(g, s.pos) < 20 && pineClose.mesh.count < 20 ? pineClose : trees
       batch.add(g.x, 0.027, g.z, w, height, w, i * 7.35, lean, 0.025 * Math.sin(i), tint)
       shade(g.x + 0.17, g.z - 0.13, scale * 0.95, scale * 0.72)
@@ -722,10 +725,13 @@ export function board(s: Valley, k: Stage): Board {
     const age = s.clock - s.lit
     booth.visible = s.lit > 0
     if (!s.lit) return
-    const kick = popScale(age)
-    booth.scale.setScalar(kick + 0.045 * saleBounce(s))
+    const birth = buildSquash(age)
+    const kick = birth.sx
+    const bounce = 0.045 * saleBounce(s)
+    booth.scale.set(kick + bounce, birth.sy + bounce, kick + bounce)
+    booth.position.y = birth.y
     const size = (s.expand ? 1.94 : 1.67) * kick
-    hearth.add(0, 0, 0, size * 0.82, size * (1 + 0.038 * Math.sin(time * 9)), size * 0.82, 0, 0, 0, heatTint)
+    hearth.add(0, birth.y, 0, size * 0.82, size * birth.sy * (1 + 0.038 * Math.sin(time * 9)), size * 0.82, 0, 0, 0, heatTint)
     if (sun) sun.intensity = 4.85 + 0.62 * Math.sin(time * 11) + 0.45 * Math.cos(time * 18)
     shade(0, 0, 3.74, 3.17)
     shade(0, 5.23, 3.73, 2.3)
@@ -788,16 +794,17 @@ export function board(s: Valley, k: Stage): Board {
       const p = pads[i]
       if (s.builtAt[i] < 0) continue
       const t = s.clock - s.builtAt[i]
-      const b = popScale(t)
+      const birth = buildSquash(t)
+      const b = birth.sx
       if (p.kind === 'tower') {
         const target = s.towerTarget(p.upgrade - 1)
         const yaw = target ? Math.atan2(target.x - p.x, target.z - p.z) : pi
         const kickBack = Math.max(0, s.cooldowns[p.upgrade - 1] - 0.18) * 1.87
-        bases.add(p.x, 0, p.z, 2 * b, 2.1 * b * (1 - kickBack), 2 * b, yaw, 0, 0, towerColor)
+        bases.add(p.x, birth.y, p.z, 2 * b, 2.1 * birth.sy * (1 - kickBack), 2 * b, yaw, 0, 0, towerColor)
         shade(p.x, p.z, 2.36 * b)
       } else if (p.kind === 'helper' || p.kind === 'bag' || p.kind === 'expand') {
         const h = (p.kind === 'expand' ? 1.93 : 1.66) * b
-        homes.add(p.x, 0.015, p.z, h, h, h, 0.26 * Math.sign(p.x), 0, 0, houseTint[i % 4])
+        homes.add(p.x, 0.015 + birth.y, p.z, h, h * birth.sy, h, 0.26 * Math.sign(p.x), 0, 0, houseTint[i % 4])
         shade(p.x, p.z, h * 1.55)
       }
     }

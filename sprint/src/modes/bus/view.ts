@@ -23,6 +23,9 @@ function van(c: Canvas, p: Pose, type: number) {
   c.rotate(-p.angle)
   c.scale(p.size, p.size)
   shadow(c, w * 0.09, h * 0.077, w * 0.59, h * 0.58)
+  // Lite fallback mirrors WebGL brake nod / drift roll.
+  c.rotate(p.pitch)
+  c.transform(1, 0, Math.tan(p.roll || 0) * 0.35, 1, 0, 0)
   c.scale(1, p.squeeze)
   const edge = '#283047'
   for (const d of [-1, 1]) {
