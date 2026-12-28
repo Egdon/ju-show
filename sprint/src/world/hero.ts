@@ -149,11 +149,16 @@ export function disposeHero(asset: HeroAsset) {
 
 // The same soft velvet response as the plush shader of the other cats, driven
 // by the painted atlas. It is lit in view space and not tone mapped, so the
-// authored orange and gold survive both themes.
+// authored orange and gold survive both themes. goldLevel is the check-in
+// crown costume: a warm metal lift without new geometry.
 function velvet() {
   return new T.ShaderMaterial({
     name: 'Hero velvet',
-    uniforms: { map: { value: null as T.Texture | null }, dusk: { value: 0.12 } },
+    uniforms: {
+      map: { value: null as T.Texture | null },
+      dusk: { value: 0.12 },
+      goldLevel: { value: 0 },
+    },
     vertexShader: `
     #include <common>
     #include <morphtarget_pars_vertex>
@@ -178,6 +183,7 @@ function velvet() {
     fragmentShader: `
     uniform sampler2D map;
     uniform float dusk;
+    uniform float goldLevel;
     varying vec2 coord;
     varying vec3 facing;
     varying vec3 seen;
@@ -192,7 +198,9 @@ function velvet() {
       vec3 sky=mix(vec3(1.,.77,.48),vec3(.69,.86,1.),dusk);
       vec3 c=paint*light+sky*rim*(.085+.11*back)*(.35+.65*paint);
       vec3 R=reflect(-V,N);
-      c+=vec3(.11)*pow(clamp(dot(R,vec3(-.51,.62,.60)),0.,1.),36.);
+      float shine=pow(clamp(dot(R,vec3(-.51,.62,.60)),0.,1.),36.);
+      c+=vec3(.11)*shine;
+      c+=goldLevel*vec3(.22,.092,.007)*(.55+shine*1.4+paint.r*.35);
       vec3 top=max(c-.82,vec3(0.));
       gl_FragColor=vec4(min(c,vec3(.82))+top/(1.+top*5.5),1.);
       #include <colorspace_fragment>
@@ -309,10 +317,29 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
 
   // the way the chest faces, measured against the bind pose
   const chest = bones.get('chest')!
+  const crown = bones.get('crown')
+  const medal = bones.get('medal')
+  // Only the three cape roots — scaling every link would compound.
+  const capeRoots = ['cape_L_1', 'cape_C_1', 'cape_R_1']
+    .map((n) => bones.get(n))
+    .filter((b): b is T.Object3D => !!b)
   model.updateWorldMatrix(true, true)
   const unbound = chest.getWorldQuaternion(new T.Quaternion()).invert()
   const facing = new T.Quaternion(),
     ahead = new T.Vector3()
+
+  // Check-in skins mirror the plush cat: shades on the run, a bigger medal,
+  // a fuller cape, and a gilded crown — bone scales only, no extra draws.
+  function costume() {
+    const id = kit.skin
+    material.uniforms.goldLevel.value = id === 7 ? 1 : 0
+    if (crown) crown.scale.setScalar(id === 7 ? 1.22 : 1)
+    if (medal) medal.scale.setScalar(id === 3 ? 1.28 : 1)
+    // Wider + slightly longer cape reads clearly without new meshes.
+    const wide = id === 5 ? 1.48 : 1
+    const long = id === 5 ? 1.22 : 1
+    for (const bone of capeRoots) bone.scale.set(wide, 1, long)
+  }
 
   function update(dt: number, want: Base) {
     if (want !== state) {
@@ -397,6 +424,7 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
 
     for (const t of trailing) t.bone.quaternion.copy(t.rest)
     mixer.update(0)
+    costume()
     // cape and tail trail behind a slide and swing through when it stops
     const drag = sway.step(max(-1, min(1, steer)), dt, 'capeTailLag') * (calm ? 0.3 : 1)
     root.updateWorldMatrix(true, true)
@@ -414,7 +442,14 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
   }
 
   function express(dt: number, time: number) {
-    const shaded = expression === 'shades_jackpot'
+    const running = state === 'run' || state === 'run_start'
+    const calmFace =
+      expression !== 'panic_roll' &&
+      expression !== 'wronged_tears' &&
+      expression !== 'berserk_redeye' &&
+      expression !== 'throne_rain'
+    // Skin 2 keeps the cool shades on while sprinting, matching the plush cat.
+    const shaded = expression === 'shades_jackpot' || (kit.skin === 2 && running && calmFace)
     glasses = approach(glasses, +shaded, dt * 6)
     shades!.visible = glasses > 0.001
     if (shades!.visible) shades!.morphTargetInfluences![0] = (1 - glasses) ** 2
