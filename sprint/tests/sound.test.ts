@@ -890,3 +890,51 @@ for (const target of ['wx', 'tt'] as const) {
     assert.equal(events.size, 0)
   })
 }
+
+test('audio • wx hybrid BGM falls back to WebAudio on InnerAudio creation or runtime error without churn', async (t) => {
+  for (const mode of ['throw', 'error'] as const) {
+    const contexts: Context[] = [],
+      players: Inner[] = []
+    let createCalls = 0
+    const api: Record<string, any> = {
+      getFileSystemManager: () => ({
+        readFile: (req: { filePath: string; success: (r: object) => void }) => {
+          req.success({ data: new Uint8Array(sample(req.filePath)).buffer })
+        },
+      }),
+      createWebAudioContext: () => {
+        const ctx = new Context()
+        contexts.push(ctx)
+        return ctx
+      },
+      createInnerAudioContext: () => {
+        createCalls++
+        if (mode === 'throw') throw Error('inner audio unavailable')
+        const player = new Inner()
+        players.push(player)
+        return player
+      },
+      setInnerAudioOption() {},
+    }
+    const board = new SoundBoard(api, 'wx', String, { streamMusic: true })
+    t.after(() => board.dispose())
+    board.musicFor('gate')
+    board.unlock()
+    await flush()
+    const ctx = contexts[0]
+    assert.ok(ctx)
+    if (mode === 'error') {
+      assert.equal(players.length, 1)
+      players[0].error!()
+      await flush()
+      assert.equal(players[0].destroyed, true)
+    }
+    assert.ok(ctx.song, mode + ' should fall back BGM to WebAudio')
+    assert.equal(ctx.song.buffer?.bytes, sample('bgm_action_rush').length)
+    const callsAfterFallback = createCalls
+    for (let i = 0; i < 6; i++) board.unlock()
+    await flush()
+    assert.equal(createCalls, callsAfterFallback)
+    assert.equal(ctx.live.length, 1)
+  }
+})

@@ -389,12 +389,16 @@ export function mount(options: Options) {
           void assets
             .ensure(id, targetQuality)
             .catch((err) => {
-              if (disposed) return
+              if (disposed || sceneMode() !== id || game.quality !== targetQuality) return
               console.warn('Asset upgrade fallback:', err instanceof Error ? err.message : String(err))
               if (targetQuality !== 'low') {
-                game.quality = 'low'
+                const downgrade = game as Game & { fallbackQuality?: (q: Quality) => void }
+                if (typeof downgrade.fallbackQuality === 'function') downgrade.fallbackQuality('low')
+                else {
+                  game.quality = 'low'
+                  if (game.context) game.context.quality = 'low'
+                }
                 tier = 'low'
-                if (game.context) game.context.quality = 'low'
                 pendingResize = true
                 if (!assets.ready(id, 'low')) return assets.ensure(id, 'low').catch(disable)
               } else {
@@ -641,28 +645,23 @@ export function mount(options: Options) {
     try {
       const updater = api?.getUpdateManager?.()
       updater?.onUpdateReady?.(() => {
-        if (disposed) return
-        if (typeof api.showModal === 'function') {
-          try {
-            api.showModal({
-              title: dict.lobby.gameTitle,
-              content: dict.system.boardChanged,
-              showCancel: true,
-              confirmText: dict.system.confirmYes,
-              cancelText: dict.system.confirmNo,
-              success: (res: { confirm?: boolean }) => {
-                if (res?.confirm) {
-                  try {
-                    updater.applyUpdate?.()
-                  } catch {}
-                }
-              },
-            })
-            return
-          } catch {}
-        }
+        if (disposed || typeof api?.showModal !== 'function') return
+        game.pauseOnHide()
         try {
-          updater.applyUpdate?.()
+          api.showModal({
+            title: dict.lobby.gameTitle,
+            content: dict.system.boardChanged,
+            showCancel: true,
+            confirmText: dict.system.confirmYes,
+            cancelText: dict.system.confirmNo,
+            success: (res: { confirm?: boolean }) => {
+              if (disposed || !res?.confirm) return
+              game.checkpoint()
+              try {
+                updater.applyUpdate?.()
+              } catch {}
+            },
+          })
         } catch {}
       })
     } catch {}

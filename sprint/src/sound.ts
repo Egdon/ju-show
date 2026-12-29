@@ -489,6 +489,7 @@ export class SoundBoard {
   private disposed = false
   private streaming = false
   private innerOptionSet = false
+  private bgmStreamFailed = false
   private mode: Scene = 'home'
   private pauses = new Set<Channel>()
   private listeners: Array<() => void> = []
@@ -533,6 +534,7 @@ export class SoundBoard {
   private get streamBgm() {
     return (
       Boolean(this.options.streamMusic) &&
+      !this.bgmStreamFailed &&
       this.target !== 'web' &&
       typeof this.api?.createInnerAudioContext === 'function'
     )
@@ -574,7 +576,9 @@ export class SoundBoard {
       if (mixer && !mixer.buffers.has(id)) void this.load(mixer, id).catch(() => {})
     }
     if (this.music) {
-      if ((!mixer || this.streamBgm) && !this.musicSlot) this.makeSlot(true)
+      if ((!mixer || this.streamBgm) && !this.musicSlot) {
+        if (!this.makeSlot(true) && mixer && this.streamBgm) this.bgmStreamFailed = true
+      }
       if (!this.streamBgm) prepare(musicId(this.mode))
     }
     if (!this.effects) return
@@ -674,6 +678,7 @@ export class SoundBoard {
   private makeSlot(loop: boolean): Slot | undefined {
     try {
       const player: Inner = this.target === 'web' ? new Audio() : this.api.createInnerAudioContext()
+      if (!player) return
       const slot: Slot = { player }
       player.autoplay = false
       player.loop = loop
@@ -695,7 +700,8 @@ export class SoundBoard {
   }
 
   private discard(slot: Slot) {
-    if (slot === this.musicSlot) this.musicSlot = undefined
+    const wasMusic = slot === this.musicSlot
+    if (wasMusic) this.musicSlot = undefined
     else {
       const i = this.pool.indexOf(slot)
       if (i < 0) return
@@ -703,10 +709,18 @@ export class SoundBoard {
     }
     if (slot.voice) this.stop(slot.voice)
     attempt(() => slot.player.destroy?.())
+    if (wasMusic && this.options.streamMusic && this.mixer && !this.disposed && !this.bgmStreamFailed) {
+      this.bgmStreamFailed = true
+      if (this.live && this.music && !this.song) {
+        this.song = { layer: { id: musicId(this.mode), rate: this.speed, gain: musicGain } }
+        this.playVoice(this.song)
+      }
+    }
   }
 
   private stream(v: Voice) {
     let slot = this.musicSlot
+    const hadBgmStream = !v.cue && this.streamBgm
     if (v.cue) {
       slot = this.pool.find((s) => !s.voice)
       if (!slot && this.pool.length < 8) slot = this.makeSlot(false)
@@ -718,7 +732,14 @@ export class SoundBoard {
         }
       }
     } else if (!slot) slot = this.makeSlot(true)
-    if (!slot) return this.stop(v)
+    if (!slot) {
+      if (hadBgmStream && this.mixer && !this.disposed) {
+        this.bgmStreamFailed = true
+        if (this.active(v)) this.playVoice(v)
+        return
+      }
+      return this.stop(v)
+    }
     v.slot = slot
     slot.voice = v
     const player = slot.player
@@ -981,6 +1002,7 @@ export class SoundBoard {
     if (this.disposed || this.streaming) return
     this.reset()
     this.bytes.clear()
+    this.bgmStreamFailed = false
     this.streaming = true
     this.open()
     if (this.unlocked) this.activate(true)

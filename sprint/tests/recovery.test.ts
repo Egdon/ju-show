@@ -10,6 +10,8 @@ import { campaign } from '../src/campaign/director'
 import { fresh, loadSave, restartsBoard } from '../src/core/save'
 import { modes } from '../src/core/types'
 import { layout, mount } from '../src/host'
+import { AssetBank } from '../src/world/assets'
+import { WorldRenderer } from '../src/world/render'
 import { fixture } from './fixture'
 
 const base = Date.parse('2026-12-15T11:12:00+08:00')
@@ -352,9 +354,27 @@ test('runtime / quality parsing, iOS tiering, capsule layout, retryLayout clear,
     assert.ok(calls.includes('showShareMenu'))
     assert.ok(calls.includes('setKeepScreenOn'))
     assert.ok(timelineCb && typeof timelineCb().title === 'string' && typeof timelineCb().query === 'string')
+    // Update during play must pause before showModal, and must not force-restart if showModal throws or is missing.
+    app.game.page = 'play'
+    app.game.overlay = ''
+    const origShowModal = api.showModal
+    api.showModal = () => {
+      throw Error('modal unavailable')
+    }
     updateReadyCb?.()
+    assert.equal(app.game.overlay, 'pause')
+    assert.equal(appliedUpdate, 0)
+    api.showModal = undefined
+    updateReadyCb?.()
+    assert.equal(appliedUpdate, 0)
+    api.showModal = origShowModal
+    app.game.overlay = ''
+    updateReadyCb?.()
+    assert.equal(app.game.overlay, 'pause')
     assert.ok(calls.includes('showModal'))
     assert.equal(appliedUpdate, 1)
+    app.game.page = 'home'
+    app.game.overlay = ''
 
     // Trigger MemoryWarning -> clears retryLayout cache.
     const beforeMem = cached(lvl)
@@ -386,4 +406,139 @@ test('runtime / quality parsing, iOS tiering, capsule layout, retryLayout clear,
     else Reflect.deleteProperty(globalThis, 'requestAnimationFrame')
   }
   assert.equal(timelineCb, undefined)
+})
+
+test('runtime / stale asset upgrade rejection ignores superseded tier and active failure invokes fallbackQuality', async (t) => {
+  const realReady = AssetBank.prototype.ready
+  const realEnsure = AssetBank.prototype.ensure
+  const realWorldReady = WorldRenderer.prototype.ready
+  const realWorldFrame = WorldRenderer.prototype.frame
+  const origWarn = console.warn
+  const rejectors: Array<(err: Error) => void> = []
+  let readyOverride: (mode: string, q: string) => boolean = () => true
+  let ensureImpl: (mode: string, q: string) => Promise<void> = () => Promise.resolve()
+  AssetBank.prototype.ready = function (mode, q) {
+    return readyOverride(mode, q)
+  }
+  AssetBank.prototype.ensure = function (mode, q = 'high') {
+    return ensureImpl(mode, q)
+  }
+  WorldRenderer.prototype.ready = () => ({ sync() {} })
+  WorldRenderer.prototype.frame = () => ({ sync() {} })
+  console.warn = () => {}
+
+  let frameCb: FrameRequestCallback | undefined
+  const origRaf = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame')
+  Object.defineProperty(globalThis, 'requestAnimationFrame', {
+    configurable: true,
+    value: (cb: FrameRequestCallback) => {
+      frameCb = cb
+      return 1
+    },
+  })
+  const secondary = createCanvas(4, 4) as any
+  const api: any = {
+    getWindowInfo: () => ({ windowWidth: 360, windowHeight: 640, pixelRatio: 1, safeArea: { top: 0, bottom: 640 } }),
+    getDeviceInfo: () => ({ modelLevel: 3 }),
+    setStorageSync() {},
+    createCanvas: () => secondary,
+  }
+  void frameCb
+  try {
+    // Minimal WebGL1 test double sufficient for Three.js WebGLRenderer construction & draw() upgrade path.
+    let nextEnum = 0x10000
+    const glTarget: Record<string, any> = {
+      canvas: secondary,
+      getContextAttributes: () => ({ alpha: false }),
+      isContextLost: () => false,
+      getShaderPrecisionFormat: () => ({ rangeMin: 127, rangeMax: 127, precision: 23 }),
+      getExtension: (name: string) =>
+        name === 'ANGLE_instanced_arrays'
+          ? { vertexAttribDivisorANGLE() {}, drawElementsInstancedANGLE() {}, drawArraysInstancedANGLE() {} }
+          : name === 'OES_element_index_uint' || name === 'OES_standard_derivatives'
+            ? {}
+            : null,
+      getParameter: (id: number) => {
+        if (id === fakeGl.VERSION) return 'WebGL 1.0'
+        if (id === fakeGl.SHADING_LANGUAGE_VERSION) return 'WebGL GLSL ES 1.0'
+        if (id === fakeGl.SCISSOR_BOX || id === fakeGl.VIEWPORT) return [0, 0, secondary.width, secondary.height]
+        return 256
+      },
+      getShaderInfoLog: () => '',
+      getProgramInfoLog: () => '',
+      getShaderParameter: () => true,
+      getProgramParameter: (_: unknown, id: number) => (id === fakeGl.LINK_STATUS ? true : 0),
+      getUniformLocation: () => ({}),
+      getAttribLocation: () => 0,
+      getSupportedExtensions: () => ['ANGLE_instanced_arrays', 'OES_element_index_uint'],
+    }
+    const fakeGl: any = new Proxy(glTarget, {
+      get(obj, key) {
+        if (typeof key !== 'string') return
+        if (!(key in obj)) {
+          if (/^[A-Z][A-Z0-9_]*$/.test(key)) obj[key] = nextEnum++
+          else if (key.startsWith('create')) obj[key] = () => ({})
+          else obj[key] = () => {}
+        }
+        return obj[key]
+      },
+    })
+    secondary.getContext = (kind: string) => (kind === 'webgl' ? fakeGl : null)
+
+    const app = mount({
+      canvas: createCanvas(360, 640),
+      api,
+      target: 'wx',
+      packs: {},
+      assets: {},
+    })
+    try {
+      await app.ready
+      assert.ok(app.stats(), 'mock WebGL engine should be active')
+      const fallbackCalls: string[] = []
+      ;(app.game as any).fallbackQuality = (q: 'low' | 'med' | 'high') => {
+        fallbackCalls.push(q)
+        app.game.quality = q
+      }
+
+      // Case 1: stale 'high' rejection after switching to 'med' must NOT overwrite 'med' to 'low'.
+      readyOverride = (_, q) => q !== 'high'
+      ensureImpl = (_, q) =>
+        q === 'high'
+          ? new Promise<void>((_, reject) => {
+              rejectors.push(reject)
+            })
+          : Promise.resolve()
+      app.game.quality = 'high'
+      app.redraw()
+      assert.equal(rejectors.length, 1)
+      app.game.quality = 'med'
+      rejectors.shift()!(Error('stale high fail'))
+      await settle()
+      await settle()
+      assert.equal(app.game.quality, 'med')
+      assert.deepEqual(fallbackCalls, [])
+
+      // Case 2: active 'high' rejection invokes fallbackQuality('low') and preserves WebGL engine.
+      app.game.quality = 'high'
+      app.redraw()
+      assert.equal(rejectors.length, 1)
+      rejectors.shift()!(Error('active high fail'))
+      await settle()
+      await settle()
+      assert.equal(app.game.quality, 'low')
+      assert.deepEqual(fallbackCalls, ['low'])
+      assert.ok(app.stats(), 'WebGL engine should stay active after low-tier fallback')
+    } finally {
+      app.dispose()
+    }
+  } finally {
+    AssetBank.prototype.ready = realReady
+    AssetBank.prototype.ensure = realEnsure
+    WorldRenderer.prototype.ready = realWorldReady
+    WorldRenderer.prototype.frame = realWorldFrame
+    console.warn = origWarn
+    if (origRaf) Object.defineProperty(globalThis, 'requestAnimationFrame', origRaf)
+    else Reflect.deleteProperty(globalThis, 'requestAnimationFrame')
+  }
 })
