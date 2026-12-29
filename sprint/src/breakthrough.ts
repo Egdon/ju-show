@@ -82,7 +82,7 @@ export function breakthrough(u: Interface, deck: Arsenal, wave: number) {
   g.hotspots.length = 0
   c.save()
   // Clean dark slate-navy backdrop with soft warm spotlight (zero deep purple)
-  c.fillStyle = 'rgba(15, 23, 42, 0.80)'
+  c.fillStyle = 'rgba(15, 23, 42, 0.90)'
   c.fillRect(-5000, -5000, 10000, 10000)
   const light = c.createRadialGradient(360, 420, 12, 360, 420, 620)
   light.addColorStop(0, 'rgba(56, 189, 248, 0.24)')
@@ -102,7 +102,7 @@ export function breakthrough(u: Interface, deck: Arsenal, wave: number) {
   rect(c, 222, 84, 276, 52, 26, 'rgba(255, 255, 255, 0.14)', 'rgba(255, 255, 255, 0.36)', 2)
   text(c, number(copy.wave, wave), 360, 110, 28, '#fef08a', ink, 2, 244)
   viralText(c, copy.title, 360, 194, 78, white, '#ffd43b', 560, '#0f172a', 7)
-  text(c, copy.free, 360, 268, 30, '#e2e8f0', ink, 2.5, 580)
+  text(c, copy.free, 360, 264, 30, '#e2e8f0', ink, 2.5, 580)
   for (const sign of [-1, 1]) {
     star(c, 360 + sign * 268, 184, 18, '#fde047', 4, t * 0.5)
     star(c, 360 + sign * 292, 218, 9, white, 4)
@@ -114,7 +114,7 @@ export function breakthrough(u: Interface, deck: Arsenal, wave: number) {
       soft = schoolSoft[school],
       deep = schoolDeep[school]
     const borderCol = fresh ? gold : main
-    u.pose('draft:' + i, 134 + i * 226, 538, 210, 434, () => {
+    u.pose('draft:' + i, 134 + i * 226, 524, 210, 434, () => {
       // Soft drop shadow + creamy porcelain card body
       rect(c, -104, -206, 208, 428, 30, 'rgba(15, 28, 54, 0.34)')
       const surface = c.createLinearGradient(0, -214, 0, 214)
@@ -144,30 +144,30 @@ export function breakthrough(u: Interface, deck: Arsenal, wave: number) {
   })
   // Compact modern synergy strip
   const active = deck.links.length
-  text(c, copy.pair + ' ' + active + '/' + pairs.length, 118, 798, 26, '#fde047', ink, 2, 180)
-  text(c, active === pairs.length ? copy.full : copy.pairHint, 444, 798, 25, '#cbd5e1', ink, 2, 438)
+  text(c, copy.pair + ' ' + active + '/' + pairs.length, 118, 774, 28, '#fde047', ink, 2, 180)
+  text(c, active === pairs.length ? copy.full : copy.pairHint, 444, 774, 26, '#e2e8f0', ink, 2, 438)
   pairs.forEach(({ a, b, effect }, i) => {
     const x = 134 + (i % 3) * 226,
-      y = 856 + Math.floor(i / 3) * 70,
+      y = 835 + Math.floor(i / 3) * 88,
       live = deck.links.includes(i)
     rect(
       c,
-      x - 103,
-      y - 29,
-      206,
-      58,
-      16,
-      live ? 'rgba(16, 185, 129, 0.28)' : 'rgba(255, 255, 255, 0.10)',
-      live ? '#34d399' : 'rgba(255, 255, 255, 0.22)',
+      x - 104,
+      y - 38,
+      208,
+      76,
+      18,
+      live ? 'rgba(16, 185, 129, 0.30)' : 'rgba(255, 255, 255, 0.12)',
+      live ? '#34d399' : 'rgba(255, 255, 255, 0.26)',
       2,
     )
     for (const [j, s] of [a, b].entries()) {
-      const dx = x - 79 + j * 25
-      disc(c, dx, y - 10, 11, schoolMain[s], '#ffffff', 1.8)
-      text(c, copy.schools[s][0], dx, y - 10, 16, white)
+      const dx = x - 78 + j * 29
+      disc(c, dx, y - 15, 13, schoolMain[s], '#ffffff', 1.8)
+      text(c, copy.schools[s][0], dx, y - 15, 19, white)
     }
-    text(c, copy.links[i], x + 22, y - 11, 22, live ? '#a7f3d0' : white, undefined, 0, 142)
-    text(c, effects(effect)[0], x, y + 13, 21, live ? '#fef08a' : '#cbd5e1', undefined, 0, 188)
+    text(c, copy.links[i], x + 30, y - 15, 25, live ? '#a7f3d0' : white, undefined, 0, 126)
+    text(c, effects(effect)[0], x, y + 18, 25, live ? '#fef08a' : '#e2e8f0', undefined, 0, 192)
   })
   // Bottom video + cash-out row (non-overlapping, invariant bank y = 1160)
   const ads = g.mayUseAd && deck.cards.length > 0

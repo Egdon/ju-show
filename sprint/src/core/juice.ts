@@ -6,6 +6,10 @@ import { INPUT_BUFFER_MS } from './input'
 import type { FX, Point, Canvas, Quality, Power, PowerAdvice } from './types'
 import { disc, image, ink, line, star, text, viralText, hanCount, transientLimit } from '../paint'
 const { sin, cos, PI, max, min } = Math
+declare const PRODUCTION_BUILD: boolean
+function isProduction() {
+  return typeof PRODUCTION_BUILD !== 'undefined' && Boolean(PRODUCTION_BUILD)
+}
 export const levels = {
   1: { shake: 0, stop: 0, count: 3, duration: 0.16, scale: 38, life: 0.3 },
   2: { shake: 0.24, stop: 0.028, count: 12, duration: 0.295, scale: 101, life: 0.48 },
@@ -138,6 +142,7 @@ export class JuiceController implements FX {
           current.caption = caption
           current.han = han
           current.color = tint
+          current.repeats = 1
           current.age = min(current.age, 0.25)
           return
         }
@@ -215,8 +220,12 @@ export class JuiceController implements FX {
     if (!Number.isFinite(x) || !Number.isFinite(y) || caption === '') return
     const s = String(caption),
       han = hanCount(s)
-    if (han > transientLimit)
-      throw new RangeError('Transient HUD Han overflow ' + han + '/' + transientLimit + ' ' + s)
+    if (han > transientLimit) {
+      const msg = 'Transient HUD Han overflow ' + han + '/' + transientLimit + ' ' + s
+      if (!isProduction()) throw new RangeError(msg)
+      console.warn(msg)
+      return
+    }
     const p: Pop = {
       x: anchor - 360 + max(han ? 209 : 66, min(han ? 511 : 654, x - anchor + 360)),
       y: max(han ? 305 : 216, min(1000, y)),
@@ -247,7 +256,7 @@ export class JuiceController implements FX {
     const match = (v: Pop) => v.caption === s
     const duplicate = this.waiting.find(match) ?? this.labels.find(match)
     if (duplicate) {
-      duplicate.repeats++
+      if (!s.includes('×')) duplicate.repeats++
       if (!this.waiting.length) duplicate.age = min(duplicate.age, 0.32)
       return duplicate
     }
@@ -411,7 +420,7 @@ export class JuiceController implements FX {
         if (large)
           viralText(
             c,
-            p.repeats > 1 ? p.caption + ' ×' + p.repeats : p.caption,
+            p.repeats > 1 && !p.caption.includes('×') ? p.caption + ' ×' + p.repeats : p.caption,
             0,
             0,
             46,

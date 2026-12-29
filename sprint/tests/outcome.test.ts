@@ -109,11 +109,14 @@ test('loss / alternate templates do not invent boss HP, 65% is inclusive and cit
   assert.ok(view.labels.includes(fmt(meta.template, meta)))
   assert.ok(!view.labels.some((t) => t.includes('Boss')))
   assert.ok(!view.labels.includes(dict.nearMissFail.badgePrefix))
+  assert.ok(!view.labels.includes(dict.nearMissFail.stamp))
+  assert.ok(view.labels.includes(ui.reclaim))
   assert.ok(!view.buttons.has('city'))
   meta.pct = 65
   save.fishCoins = firstPrice
   view = draw()
   assert.ok(view.labels.includes(dict.nearMissFail.badgePrefix))
+  assert.ok(view.labels.includes(dict.nearMissFail.stamp))
   assert.ok(view.buttons.has('city'))
   save.city.levels.kitchen = 10
   save.fishCoins = 100000

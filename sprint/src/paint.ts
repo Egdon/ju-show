@@ -82,6 +82,10 @@ export function line(c: Ctx, x: number, y: number, u: number, v: number, col: st
   c.lineCap = 'round'
   c.stroke()
 }
+declare const PRODUCTION_BUILD: boolean
+function isProduction() {
+  return typeof PRODUCTION_BUILD !== 'undefined' && Boolean(PRODUCTION_BUILD)
+}
 let letterScale = 1
 // Only the FX layer enters this scope. Count a logical caption once, even
 // when its outline, depth and face are drawn in separate canvas passes.
@@ -107,17 +111,30 @@ export function hanCount(value: string | number) {
 export function startHUD() {
   transientCount = 0
 }
-export function countTransient(label: string | number) {
-  if (transientCount < 0) return
-  transientCount += hanCount(label)
-  if (transientCount > transientLimit)
-    throw new RangeError('Transient HUD Han overflow ' + transientCount + '/' + transientLimit + ' ' + label)
+export function countTransient(label: string | number): boolean {
+  if (transientCount < 0) return true
+  const next = transientCount + hanCount(label)
+  if (next > transientLimit) {
+    const msg = 'Transient HUD Han overflow ' + next + '/' + transientLimit + ' ' + label
+    if (!isProduction()) {
+      transientCount = next
+      throw new RangeError(msg)
+    }
+    console.warn(msg)
+    return false
+  }
+  transientCount = next
+  return true
 }
 export function finishHUD() {
   const count = Math.max(0, transientCount)
   transientCount = -1
   return count
 }
+
+type FitMetrics = { size: number; x: number }
+const fitCache = new Map<string, FitMetrics>()
+const FIT_CACHE_LIMIT = 512
 
 // A wider board spreads objects and labels apart without stretching the font.
 export function setLabelStretch(value: number) {
@@ -126,6 +143,14 @@ export function setLabelStretch(value: number) {
 // Preserve the weight of the strokes in a narrow button. Reduce font size
 // uniformly before applying the last (at most 16%) horizontal correction.
 export function fitLabel(c: Ctx, v: string, sz: number, width: number) {
+  const key = `${faceName}|${sz}|${letterScale.toFixed(2)}|${width}|${v}`
+  const cached = fitCache.get(key)
+  if (cached) {
+    fitCache.delete(key)
+    fitCache.set(key, cached)
+    c.font = font(cached.size)
+    return cached
+  }
   c.font = font(sz)
   let measured = c.measureText(v).width
   const floor = 0.84
@@ -140,7 +165,16 @@ export function fitLabel(c: Ctx, v: string, sz: number, width: number) {
       measured = c.measureText(v).width
     }
   }
-  return { size: sz, x: Math.max(floor, Math.min(correction, width > 0 && measured ? width / measured : 1)) }
+  const metrics: FitMetrics = {
+    size: sz,
+    x: Math.max(floor, Math.min(correction, width > 0 && measured ? width / measured : 1)),
+  }
+  if (fitCache.size >= FIT_CACHE_LIMIT) {
+    const oldest = fitCache.keys().next().value
+    if (oldest !== undefined) fitCache.delete(oldest)
+  }
+  fitCache.set(key, metrics)
+  return metrics
 }
 export function text(
   c: Ctx,
@@ -152,10 +186,11 @@ export function text(
   edge?: string,
   sw = 0,
   maxw = 690,
+  align: CanvasTextAlign = 'center',
 ) {
-  countTransient(s)
+  if (!countTransient(s)) return
   c.save()
-  c.textAlign = 'center'
+  c.textAlign = align
   c.textBaseline = 'middle'
   c.lineJoin = 'round'
   const v = String(s)
@@ -217,18 +252,29 @@ export function shadow(c: Ctx, x: number, y: number, rx: number, ry: number) {
   c.restore()
 }
 
+const fallbackFaces = '"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
 let faceName = ''
+let fontPrefix = 'bold '
+let fontSuffix = 'px ' + fallbackFaces
+const fontCache = new Map<number, string>()
+
 export function setFont(name: string) {
+  if (faceName === name) return
   faceName = name
+  fontPrefix = name ? '' : 'bold '
+  fontSuffix = 'px ' + (name ? '"' + name + '", ' : '') + fallbackFaces
+  fontCache.clear()
+  fitCache.clear()
 }
 export function font(size: number) {
-  return (
-    (faceName ? '' : 'bold ') +
-    Math.round(size) +
-    'px ' +
-    (faceName ? '"' + faceName + '", ' : '') +
-    '"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif'
-  )
+  const px = Math.round(size)
+  let value = fontCache.get(px)
+  if (value === undefined) {
+    value = fontPrefix + px + fontSuffix
+    if (fontCache.size >= 128) fontCache.clear()
+    fontCache.set(px, value)
+  }
+  return value
 }
 export function drawNineSlice(c: Ctx, id: string, x: number, y: number, w: number, h: number, pad = 14) {
   const src = images[id]
@@ -269,10 +315,9 @@ export function viralText(
   outline = '#1b2a4a',
   depth = sz * 0.08,
 ) {
-  countTransient(s)
+  if (!countTransient(s)) return
   c.save()
   const str = String(s)
-  c.font = font(sz)
   c.textAlign = 'center'
   c.textBaseline = 'middle'
   c.lineJoin = 'round'

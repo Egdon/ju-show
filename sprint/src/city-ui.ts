@@ -48,11 +48,12 @@ function upgradePanel(u: Interface) {
   const now = benefitValues(s, id),
     next = benefitValues(s, id, Math.min(lv + 1, 10))
   const currentX = full ? 491 : 362
+  const leftX = 68
   const t = animTime(g)
   frame(c, 839, 1230)
-  text(c, b.name, 157, 881, 34, dark, undefined, 0, 215)
-  labelCapsule(c, 316, 881, 94, 40, '#e0f2fe', '#7dd3fc', 2)
-  text(c, 'Lv.' + lv, 316, 880, 26, teal)
+  text(c, b.name, leftX, 881, 34, dark, undefined, 0, 186, 'left')
+  labelCapsule(c, 296, 881, 94, 40, '#e0f2fe', '#7dd3fc', 2)
+  text(c, 'Lv.' + lv, 296, 880, 26, teal)
   for (let j = 0; j < 10; j++) {
     const on = j < lv,
       step = j === lv && !locked
@@ -71,7 +72,7 @@ function upgradePanel(u: Interface) {
     if (on || step) line(c, x + 5, 873, x + 17, 873, 'rgba(255,255,255,0.75)', 2.5)
     if (step && !g.options.reduce) star(c, x + 11, 865, 5 + 2 * Math.sin(t * 5), '#ffffff', 4)
   }
-  text(c, b.shortDesc, 189, 932, 24, muted, undefined, 0, 282)
+  text(c, b.shortDesc, leftX, 932, 23, muted, undefined, 0, 256, 'left')
   text(c, labels.current, currentX, 932, 23, muted)
   if (!full) text(c, labels.next, 567, 932, 23, emerald)
   for (let row = 0; row < 2; row++) {
@@ -80,7 +81,7 @@ function upgradePanel(u: Interface) {
     const future = stat(b.benefits[row], next[row])
     const changed = now[row] !== next[row]
     rect(c, 52, y - 24, 616, 48, 16, row ? '#f1f5fa' : mist, rim, 1.5)
-    text(c, current.title, 160, y, 28, '#334155', undefined, 0, 195)
+    text(c, current.title, leftX, y, 27, '#334155', undefined, 0, 210, 'left')
     text(c, current.value, currentX, y, 31, full ? emerald : dark, undefined, 0, 136)
     if (full) continue
     if (changed) {

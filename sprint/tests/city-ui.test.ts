@@ -54,6 +54,9 @@ test('city • all six panels agree with combat and economy at every adjacent le
       assert.equal(JSON.stringify(s), before)
       assert.equal(ids.filter((v) => v.startsWith('select:')).length, 6)
       assert.ok(copy.includes(dict.catCity.landmarks[id].name))
+      const nameLabel = labels.find((l) => l.s === dict.catCity.landmarks[id].name && Math.abs(l.y - 881) < 18)!
+      const descLabel = labels.find((l) => l.s === dict.catCity.landmarks[id].shortDesc && Math.abs(l.y - 932) < 18)!
+      assert.ok(nameLabel && descLabel && Math.abs(nameLabel.x - descLabel.x) < 1)
       assert.ok(copy.includes(number(compare.earnings, income(s))))
       assert.equal(ids.includes('build'), level < 10)
       assert.equal(copy.includes(dict.catCity.maxBadge), level === 10)
@@ -63,6 +66,7 @@ test('city • all six panels agree with combat and economy at every adjacent le
         const values = benefitValues(s, id),
           after = benefitValues(s, id, Math.min(10, level + 1))
         const row = labels.filter((l) => Math.abs(l.y - (980 + 56 * j)) < 18).sort((a, b) => a.x - b.x)
+        assert.ok(Math.abs(row[0].x - nameLabel.x) < 1, id + ' left baseline aligned')
         const normalized = (v: string) => v.replace(/\s/g, '')
         const actual = normalized(row[0].s + row[1].s)
         assert.equal(actual, normalized(number(t, values[j])), id + ' current ' + level)
