@@ -4,6 +4,7 @@ import { SoundBoard } from './sound'
 import { AssetBank, type Platform, type Catalog } from './world/assets'
 import { WorldRenderer, measures } from './world/render'
 import { Registry, type Packs } from './core/registry'
+import { clearRetryLayouts } from './core/config'
 import { chooseQuality, maxWidth, FramePacer, TimeBank, RenderDensity } from './core/quality'
 import { key, legacyKey, loadSave } from './core/save'
 import { RewardGateV2, InterstitialGate } from './core/ad-manager'
@@ -18,6 +19,7 @@ export type Viewport = {
   top: number
   bottom: number
   side?: number
+  cap?: { top: number; bottom: number; left: number; right: number }
 }
 // Keep both full-bleed canvases on the same optical center. Only the usable
 // control area is inset. Values are CSS pixels, not backing-store pixels.
@@ -44,10 +46,18 @@ function localViewport(api: any): Viewport {
   const i = api.getWindowInfo?.() || api.getSystemInfoSync?.() || {}
   const width = i.windowWidth || i.screenWidth || 360,
     height = i.windowHeight || i.screenHeight || 640
-  let top = Math.max(0, i.safeArea?.top || i.statusBarHeight || 0)
+  const top = Math.max(0, i.safeArea?.top || i.statusBarHeight || 0)
+  let cap: Viewport['cap']
   try {
-    const cap = api.getMenuButtonBoundingClientRect?.()
-    if (cap?.bottom && cap.bottom < height * 0.24) top = Math.max(top, cap.bottom + 3)
+    const rect = api.getMenuButtonBoundingClientRect?.()
+    if (rect?.bottom && rect.bottom < height * 0.24) {
+      cap = {
+        top: Number(rect.top) || 0,
+        bottom: Number(rect.bottom),
+        left: Number(rect.left) || 0,
+        right: Number(rect.right) || 0,
+      }
+    }
   } catch {
     /* no native capsule */
   }
@@ -57,15 +67,24 @@ function localViewport(api: any): Viewport {
     dpr: i.pixelRatio || 1,
     top,
     bottom: Math.max(0, height - (i.safeArea?.bottom || height)),
+    ...(cap ? { cap } : {}),
   }
 }
 export function layout(v: Viewport) {
   const width = Math.max(1, v.width),
     height = Math.max(1, v.height)
-  const top = Math.min(v.top, height * 0.22),
-    bottom = Math.min(v.bottom, height * 0.16)
+  let top = Math.min(v.top, height * 0.22)
+  const bottom = Math.min(v.bottom, height * 0.16)
   const side = Math.min(width * 0.15, Math.max(0, v.side || 0))
-  const k = Math.min((width - 2 * side) / 720, (height - top - bottom) / 1280)
+  let k = Math.min((width - 2 * side) / 720, (height - top - bottom) / 1280)
+  let y = top + (height - top - bottom - 1280 * k) / 2
+  // Only shift down if the top-right HUD (logical y >= 14) would collide with
+  // the native capsule; tall modern screens clear it via natural vertical slack.
+  if (v.cap?.bottom && v.cap.bottom < height * 0.24 && y + 14 * k < v.cap.bottom + 3) {
+    top = Math.min(height * 0.22, Math.max(top, v.cap.bottom + 3 - 14 * k))
+    k = Math.min((width - 2 * side) / 720, (height - top - bottom) / 1280)
+    y = top + (height - top - bottom - 1280 * k) / 2
+  }
   const ratio = Math.min(2.5, Math.max(1, v.dpr), (width > height ? 1920 : 1152) / width, 2200 / height)
   return {
     width,
@@ -75,7 +94,8 @@ export function layout(v: Viewport) {
     side,
     spare: Math.max(0, (height - top - bottom) / (2 * k) - 640),
     x: (width - 720 * k) / 2,
-    y: top + (height - top - bottom - 1280 * k) / 2,
+    y,
+    cap: v.cap,
   }
 }
 export function decodeQuery(q: string) {
@@ -116,7 +136,7 @@ export function mount(options: Options) {
   const packs = new Registry(options.packs, api)
   const ads = new RewardGateV2(api, target, options.unit, options.verification)
   const interstitial = new InterstitialGate(api, options.interstitial || '')
-  const snd = new SoundBoard(api, target, assets.url)
+  const snd = new SoundBoard(api, target, assets.url, { streamMusic: !web })
   const telemetry = new Telemetry(api, options.sceneId)
   const startedAt = Date.now()
   const pace = new FramePacer(),
@@ -133,10 +153,12 @@ export function mount(options: Options) {
     density.interrupt()
   }
   let loadOwner = 0,
-    upgrading = false
+    upgrading = false,
+    pendingResize = false
   let hidden = false,
     disposed = false,
     pause = false,
+    interstitialActive = false,
     active: number | undefined
   let game: Game,
     engine: WorldRenderer | undefined,
@@ -194,7 +216,7 @@ export function mount(options: Options) {
       // are also needed by the Canvas2D path on devices without WebGL.
       await Promise.all([assets.featureArt(id), engine ? assets.ensure(id, game.quality) : undefined])
       if (disposed || owner !== loadOwner) return
-      if (game.page !== id) engine?.retire()
+      if (engine?.activeScene && engine.activeScene !== id) engine.retire()
       assets.transition(id, game.quality)
       return pack
     },
@@ -254,29 +276,50 @@ export function mount(options: Options) {
     if (layered) surface?.remove?.()
     surface = engine = undefined
   }
+  function sceneMode() {
+    return game.page === 'play' ? game.level.mode : 'home'
+  }
   function layer() {
     if (forceLite || present || disposed || tried) return
     tried = true
-    try {
-      if (web) surface = document.createElement('canvas')
-      else {
-        try {
-          surface = api.createOffscreenCanvas?.({ type: 'webgl', width: 4, height: 4 })
-        } catch {}
-        if (!surface || surface === canvas) surface = api.createCanvas?.()
+    const candidates: Array<() => any> = web
+      ? [() => document.createElement('canvas')]
+      : target === 'wx'
+        ? [
+            () => api.createCanvas?.(),
+            () => api.createOffscreenCanvas?.({ type: 'webgl', width: 4, height: 4 }),
+          ]
+        : [
+            () => api.createOffscreenCanvas?.({ type: 'webgl', width: 4, height: 4 }),
+            () => api.createCanvas?.(),
+          ]
+    let lastError: unknown
+    for (const make of candidates) {
+      let candidate: any
+      try {
+        candidate = make()
+      } catch {
+        continue
       }
-      if (!surface || surface === canvas) return
-      tier = game.quality
-      engine = new WorldRenderer(surface, assets, tier)
-      engine.resolutionFactor = density.factor
-      if (layered) {
-        surface.id = 'world'
-        surface.setAttribute('aria-hidden', 'true')
-        document.body.insertBefore(surface, canvas)
+      if (!candidate || candidate === canvas) continue
+      try {
+        surface = candidate
+        tier = game.quality
+        engine = new WorldRenderer(surface, assets, tier)
+        engine.resolutionFactor = density.factor
+        if (layered) {
+          surface.id = 'world'
+          surface.setAttribute('aria-hidden', 'true')
+          document.body.insertBefore(surface, canvas)
+        }
+        return
+      } catch (error) {
+        lastError = error
+        disable()
       }
-    } catch (error) {
-      console.warn('GL init:', error instanceof Error ? error.message : 'n/a')
-      disable()
+    }
+    if (lastError !== undefined) {
+      console.warn('GL init:', lastError instanceof Error ? lastError.message : 'n/a')
     }
   }
   function resize() {
@@ -292,11 +335,38 @@ export function mount(options: Options) {
         viewport = safeWebViewport(viewport, window.getComputedStyle(document.documentElement))
     } else viewport = localViewport(api)
     if (!viewport.width || !viewport.height) return
-    size = layout(viewport)
+    const nextSize = layout(viewport)
+    if (!web) {
+      if (game.quality === 'low') nextSize.ratio = Math.min(nextSize.ratio, maxWidth.low / nextSize.width)
+      else if (game.quality === 'med')
+        nextSize.ratio = Math.min(nextSize.ratio, 1.75, maxWidth.med / nextSize.width)
+      else
+        nextSize.ratio = Math.min(nextSize.ratio, 2, 1080 / nextSize.width, 1920 / nextSize.height)
+    } else if (game.quality === 'low') {
+      nextSize.ratio = Math.min(nextSize.ratio, maxWidth.low / nextSize.width)
+    }
+    const w = Math.max(1, Math.round(nextSize.width * nextSize.ratio))
+    const h = Math.max(1, Math.round(nextSize.height * nextSize.ratio))
+    if (
+      engine &&
+      game.ready &&
+      game.quality !== 'low' &&
+      !assets.ready(sceneMode(), game.quality) &&
+      canvas.width > 1 &&
+      canvas.height > 1
+    ) {
+      // Keep the previous rendered frame visible while higher-tier assets load.
+      pendingResize = true
+      draw()
+      return
+    }
+    pendingResize = false
+    size = nextSize
     view = measures(size)
-    if (game.quality === 'low') size.ratio = Math.min(size.ratio, maxWidth.low / size.width)
-    canvas.width = Math.max(1, Math.round(size.width * size.ratio))
-    canvas.height = Math.max(1, Math.round(size.height * size.ratio))
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w
+      canvas.height = h
+    }
     if (surface && layered) {
       const top = size.y + (640 - view.height * 0.5) * size.scale
       Object.assign(surface.style, {
@@ -311,16 +381,34 @@ export function mount(options: Options) {
   function draw() {
     if (disposed) return
     if (engine && game.ready) {
-      const id = game.page === 'play' ? game.level.mode : 'home'
-      if (!assets.ready(id, game.quality)) {
+      const id = sceneMode()
+      const targetQuality = game.quality
+      if (!assets.ready(id, targetQuality)) {
         if (!upgrading) {
           upgrading = true
           void assets
-            .ensure(id, game.quality)
-            .catch(disable)
+            .ensure(id, targetQuality)
+            .catch((err) => {
+              if (disposed) return
+              console.warn('Asset upgrade fallback:', err instanceof Error ? err.message : String(err))
+              if (targetQuality !== 'low') {
+                game.quality = 'low'
+                tier = 'low'
+                if (game.context) game.context.quality = 'low'
+                pendingResize = true
+                if (!assets.ready(id, 'low')) return assets.ensure(id, 'low').catch(disable)
+              } else {
+                disable()
+              }
+            })
             .finally(() => {
               upgrading = false
-              if (!disposed) draw()
+              if (!disposed) {
+                if (pendingResize) {
+                  pendingResize = false
+                  resize()
+                } else draw()
+              }
             })
         }
         return
@@ -334,12 +422,15 @@ export function mount(options: Options) {
     try {
       renderView(c, game, view, ratio * scale, engine, false, layered)
     } catch (e) {
-      if (!engine) {
+      if (!engine || !(engine.faulted || engine.awaitingHUD)) {
         c.restore()
         throw e
       }
       console.warn('Rendering fallback', String(e))
       disable()
+      c.setTransform(1, 0, 0, 1, 0, 0)
+      c.clearRect(0, 0, canvas.width, canvas.height)
+      c.setTransform(ratio * scale, 0, 0, ratio * scale, ratio * x, ratio * y)
       renderView(c, game, view, ratio * scale)
     }
     c.restore()
@@ -350,7 +441,7 @@ export function mount(options: Options) {
     return [p, { x: 360 + (p.x - 360) / view.stretch, y: p.y }] as const
   }
   function start(id: number, x: number, y: number) {
-    if (hidden || !game.ready || !Number.isFinite(x + y)) return
+    if (hidden || interstitialActive || !game.ready || !Number.isFinite(x + y)) return
     snd.unlock()
     const [s, p] = point(x, y)
     if (active !== undefined) {
@@ -373,12 +464,12 @@ export function mount(options: Options) {
     draw()
   }
   function move(id: number, x: number, y: number) {
-    if (active !== id || !Number.isFinite(x + y)) return
+    if (interstitialActive || active !== id || !Number.isFinite(x + y)) return
     const [s, p] = point(x, y)
     game.move(s, p)
   }
   function end(id: number, x: number, y: number) {
-    if (active !== id) return
+    if (interstitialActive || active !== id) return
     snd.unlock()
     active = undefined
     if (!Number.isFinite(x + y)) {
@@ -396,7 +487,7 @@ export function mount(options: Options) {
   }
   let direction: Point | undefined
   function keyboard(e: KeyboardEvent) {
-    if (!game.ready || hidden) return
+    if (!game.ready || hidden || interstitialActive) return
     const key = e.key
     if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return
     snd.unlock()
@@ -509,6 +600,7 @@ export function mount(options: Options) {
     sub('MemoryWarning', (e) => {
       if (disposed) return
       game.memoryWarning(Number(e?.level) || 1)
+      clearRetryLayouts()
       engine?.free()
       assets.trim()
       assets.releaseExcept(game.mode ? game.level.mode : 'home', game.quality)
@@ -529,11 +621,51 @@ export function mount(options: Options) {
         }, 300)
       resize()
     })
-    sub('ShareAppMessage', () =>
+    const sharePayload = () =>
       game.page === 'play' || game.page === 'won' || game.page === 'lost'
         ? game.quickLink
-        : { title: dict.lobby.gameTitle },
-    )
+        : { title: dict.lobby.gameTitle }
+    sub('ShareAppMessage', sharePayload)
+    sub('ShareTimeline', () => {
+      const payload = sharePayload()
+      return { title: payload.title, query: 'query' in payload ? payload.query : '' }
+    })
+    try {
+      void Promise.resolve(
+        api?.showShareMenu?.({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] }),
+      ).catch(() => {})
+    } catch {}
+    try {
+      void Promise.resolve(api?.setKeepScreenOn?.({ keepScreenOn: true })).catch(() => {})
+    } catch {}
+    try {
+      const updater = api?.getUpdateManager?.()
+      updater?.onUpdateReady?.(() => {
+        if (disposed) return
+        if (typeof api.showModal === 'function') {
+          try {
+            api.showModal({
+              title: dict.lobby.gameTitle,
+              content: dict.system.boardChanged,
+              showCancel: true,
+              confirmText: dict.system.confirmYes,
+              cancelText: dict.system.confirmNo,
+              success: (res: { confirm?: boolean }) => {
+                if (res?.confirm) {
+                  try {
+                    updater.applyUpdate?.()
+                  } catch {}
+                }
+              },
+            })
+            return
+          } catch {}
+        }
+        try {
+          updater.applyUpdate?.()
+        } catch {}
+      })
+    } catch {}
   }
   let frameId: any,
     activeStage = 0,
@@ -545,82 +677,106 @@ export function mount(options: Options) {
       : (f: FrameRequestCallback) => setTimeout(() => f(Date.now()), 16)
   function frame(timestamp: number) {
     if (disposed) return
-    if (!hidden) {
-      const current = Number.isFinite(timestamp) ? timestamp : Date.now()
-      const throttled =
-        game.quality === 'low' || Boolean(game.overlay && active === undefined && !game.adActive)
-      const rawMs = pace.sample(current, throttled)
-      if (rawMs !== undefined) {
-        const playable = game.ready && !pause && !game.adActive && !game.overlay
-        const begin = engine && playable ? measureTime() : undefined
-        if (!playable || !rawMs) bank.reset()
-        const elapsed = (playable ? bank.advance(rawMs) : Math.min(100, rawMs)) / 1000
-        const pieces = Math.max(1, Math.ceil(elapsed * 30))
-        let total = 0
-        for (let i = 0; i < pieces; i++) {
-          game.tick(elapsed / pieces)
-          total += game.frameDelta
-        }
-        game.frameDelta = total
-        if (tier !== game.quality) {
-          tier = game.quality
-          interrupt()
-          resize()
-        } else {
-          draw()
-          if (
-            engine &&
-            begin !== undefined &&
-            game.page === previousPage &&
-            !game.adActive &&
-            !game.overlay &&
-            !upgrading
-          ) {
-            density.observe(rawMs, measureTime() - begin, tier)
-            engine.resolutionFactor = density.factor
-          } else density.interrupt()
-        }
-        if (
-          game.page === 'play' &&
-          game.level.channel === 'campaign' &&
-          game.age > 2 &&
-          !game.overlay &&
-          activeStage !== game.level.stage
-        ) {
-          activeStage = game.level.stage
-          const mode = campaign(activeStage + 1).mode
-          if (!packs.packs[mode]) {
-            const began = Date.now()
-            const send = (ok: boolean) =>
-              telemetry.emit('subpkg_load', {
-                pkg_name: mode,
-                ok,
-                preload: true,
-                ms_cost: Date.now() - began,
-              })
-            packs.open(mode).then(
-              () => send(true),
-              () => send(false),
-            )
+    try {
+      if (!hidden) {
+        const current = Number.isFinite(timestamp) ? timestamp : Date.now()
+        const throttled =
+          game.quality === 'low' || Boolean(game.overlay && active === undefined && !game.adActive)
+        const rawMs = pace.sample(current, throttled)
+        if (rawMs !== undefined) {
+          const playable = game.ready && !pause && !game.adActive && !game.overlay
+          const begin = engine && playable ? measureTime() : undefined
+          if (!playable || !rawMs) bank.reset()
+          const elapsed = (playable ? bank.advance(rawMs) : Math.min(100, rawMs)) / 1000
+          const pieces = Math.max(1, Math.ceil(elapsed * 30))
+          let total = 0
+          for (let i = 0; i < pieces; i++) {
+            game.tick(elapsed / pieces)
+            total += game.frameDelta
           }
+          game.frameDelta = total
+          if (tier !== game.quality) {
+            tier = game.quality
+            interrupt()
+            resize()
+          } else {
+            draw()
+            if (
+              engine &&
+              begin !== undefined &&
+              game.page === previousPage &&
+              !game.adActive &&
+              !game.overlay &&
+              !upgrading
+            ) {
+              density.observe(rawMs, measureTime() - begin, tier)
+              engine.resolutionFactor = density.factor
+            } else density.interrupt()
+          }
+          if (
+            game.page === 'play' &&
+            game.level.channel === 'campaign' &&
+            game.age > 2 &&
+            !game.overlay &&
+            activeStage !== game.level.stage
+          ) {
+            activeStage = game.level.stage
+            const mode = campaign(activeStage + 1).mode
+            if (!packs.packs[mode]) {
+              const began = Date.now()
+              const send = (ok: boolean) =>
+                telemetry.emit('subpkg_load', {
+                  pkg_name: mode,
+                  ok,
+                  preload: true,
+                  ms_cost: Date.now() - began,
+                })
+              packs.open(mode).then(
+                () => send(true),
+                () => send(false),
+              )
+            }
+          }
+          if (
+            (previousPage === 'won' || previousPage === 'lost') &&
+            game.page === 'home' &&
+            !game.adActive &&
+            lastHome !== game.actionCount
+          ) {
+            lastHome = game.actionCount
+            if (options.interstitial) {
+              const now = port.clock()
+              const stage = game.level.stage
+              const record = game.record
+              const eligible = interstitial.eligible(save, stage, now)
+              if (eligible) {
+                interstitialActive = true
+                cancel()
+                port.suspend(true)
+              }
+              void interstitial
+                .tryShow(save, stage, now)
+                .then((result) => {
+                  if (disposed) return
+                  telemetry.emit('interstitial_try', { ...record, result })
+                  if (result === 'shown') port.save(JSON.stringify(save))
+                })
+                .finally(() => {
+                  if (eligible) {
+                    interstitialActive = false
+                    if (!disposed) port.suspend(false)
+                  }
+                })
+            }
+          }
+          previousPage = game.page
         }
-        if (
-          (previousPage === 'won' || previousPage === 'lost') &&
-          game.page === 'home' &&
-          !game.adActive &&
-          lastHome !== game.actionCount
-        ) {
-          lastHome = game.actionCount
-          if (options.interstitial)
-            void interstitial.tryShow(save, game.level.stage).then((result) => {
-              telemetry.emit('interstitial_try', { ...game.record, result })
-              if (result === 'shown') port.save(JSON.stringify(save))
-            })
-        }
-        previousPage = game.page
       }
+    } catch (e) {
+      console.warn('Frame error:', e instanceof Error ? e.message : String(e))
+    } finally {
+      if (!disposed) frameId = raf(frame)
     }
-    frameId = raf(frame)
   }
   resize()
   frameId = raf(frame)
@@ -652,6 +808,7 @@ export function mount(options: Options) {
         } catch {}
       if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frameId)
       else clearTimeout(frameId)
+      clearRetryLayouts()
       game.destroy()
       snd.dispose()
       disable()

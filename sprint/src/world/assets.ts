@@ -12,6 +12,7 @@ import type { ModeId, Bucket, Quality } from '../core/types'
 
 export type Platform = 'web' | 'wx' | 'tt'
 export type Catalog = Record<string, string>
+const anisotropyFor: Record<Quality, number> = { low: 1, med: 2, high: 4 }
 export const matcaps = [
   '',
   '01_24k_gold',
@@ -335,6 +336,7 @@ export class AssetBank {
   readonly globalPool = new Map<number, T.Texture>()
   private readonly surfaceImages = new Map<string, HTMLImageElement>()
   private readonly textures = new Map<string, T.Texture>()
+  private qualityTier: Quality = 'high'
   readonly url: (id: string) => string
   constructor(
     readonly catalog: Catalog,
@@ -343,7 +345,19 @@ export class AssetBank {
   ) {
     this.url = (id: string) => catalog[id] || ''
   }
-  texture(id: string, repeatX = 1, repeatY = 1): T.Texture | null {
+  setQuality(quality: Quality) {
+    if (this.qualityTier === quality) return
+    this.qualityTier = quality
+    const level = anisotropyFor[quality]
+    for (const [key, tx] of this.textures) {
+      if (key.startsWith('tex_contact_shadow/')) continue
+      if (tx.anisotropy !== level) {
+        tx.anisotropy = level
+        tx.needsUpdate = true
+      }
+    }
+  }
+  texture(id: string, repeatX = 1, repeatY = 1, quality = this.qualityTier): T.Texture | null {
     const image = this.surfaceImages.get(id)
     if (!image) return null
     const key = id + '/' + repeatX + '/' + repeatY
@@ -352,16 +366,17 @@ export class AssetBank {
     // Three r160 deduplicates GL uploads by Source. Clones share the pixels
     // but keep independent UV transforms for e.g. long planks and short rails.
     const base = repeatX === 1 && repeatY === 1
-    const tx = base ? new T.Texture(image) : this.texture(id)!.clone()
+    const tx = base ? new T.Texture(image) : this.texture(id, 1, 1, quality)!.clone()
+    const level = anisotropyFor[quality]
     tx.name = id
     tx.colorSpace = id.endsWith('_albedo') ? T.SRGBColorSpace : T.NoColorSpace
     if (id === heroAtlas) {
       // glTF coordinates start at the top left and the charts never tile.
       tx.flipY = false
-      tx.anisotropy = 4
+      tx.anisotropy = level
     } else if (id !== 'tex_contact_shadow') {
       tx.wrapS = tx.wrapT = T.RepeatWrapping
-      tx.anisotropy = 4
+      tx.anisotropy = level
       tx.repeat.set(repeatX, repeatY)
     }
     tx.needsUpdate = true
@@ -541,6 +556,7 @@ export class AssetBank {
   }
   async ensure(mode: ModeId | 'home', quality: Quality = 'high') {
     if (this.obsolete) throw Error('Inactive asset bank')
+    this.setQuality(quality)
     if (mode === 'tower' && quality === 'low') await this.loadTower()
     if (!this.mascot && this.url('mochi')) {
       this.heroReady ??= this.read(this.api, this.url('mochi'))
@@ -599,6 +615,7 @@ export class AssetBank {
     return new AnimatedActor(item.model, item.geo.userData.anchor, height, tint)
   }
   transition(mode: ModeId | 'home', quality: Quality) {
+    this.setQuality(quality)
     this.releaseExcept(mode, quality, true)
   }
   releaseExcept(mode?: ModeId | 'home', quality?: Quality, warm = false) {

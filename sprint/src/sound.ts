@@ -488,6 +488,7 @@ export class SoundBoard {
   private unlocked = false
   private disposed = false
   private streaming = false
+  private innerOptionSet = false
   private mode: Scene = 'home'
   private pauses = new Set<Channel>()
   private listeners: Array<() => void> = []
@@ -510,6 +511,7 @@ export class SoundBoard {
     private readonly api: any,
     private readonly target: Target,
     private readonly url: (id: string) => string,
+    private readonly options: { streamMusic?: boolean } = {},
   ) {
     if (target === 'web' || !api) return
     const listen = (name: string, fn: () => void) =>
@@ -526,6 +528,14 @@ export class SoundBoard {
 
   private get live() {
     return this.unlocked && !this.disposed && !this.pauses.size
+  }
+
+  private get streamBgm() {
+    return (
+      Boolean(this.options.streamMusic) &&
+      this.target !== 'web' &&
+      typeof this.api?.createInnerAudioContext === 'function'
+    )
   }
 
   private async read(id: string): Promise<ArrayBuffer> {
@@ -564,8 +574,8 @@ export class SoundBoard {
       if (mixer && !mixer.buffers.has(id)) void this.load(mixer, id).catch(() => {})
     }
     if (this.music) {
-      if (!mixer && !this.musicSlot) this.makeSlot(true)
-      prepare(musicId(this.mode))
+      if ((!mixer || this.streamBgm) && !this.musicSlot) this.makeSlot(true)
+      if (!this.streamBgm) prepare(musicId(this.mode))
     }
     if (!this.effects) return
     if (!mixer) {
@@ -590,6 +600,11 @@ export class SoundBoard {
   }
 
   private open() {
+    // Configure iOS mute-switch compliance on WX regardless of WebAudio vs InnerAudio.
+    if (this.target === 'wx' && !this.innerOptionSet) {
+      this.innerOptionSet = true
+      attempt(() => this.api?.setInnerAudioOption?.({ obeyMuteSwitch: true, mixWithOther: false }))
+    }
     if (!this.streaming) {
       let ctx: AudioContext | undefined
       try {
@@ -608,9 +623,6 @@ export class SoundBoard {
       }
     }
     this.streaming = true
-    // The WX global option is specific to InnerAudio, not WebAudio.
-    if (this.target === 'wx')
-      attempt(() => this.api?.setInnerAudioOption?.({ obeyMuteSwitch: true, mixWithOther: false }))
   }
 
   private activate(prepare = false, checkClock = false) {
@@ -652,6 +664,7 @@ export class SoundBoard {
 
   private reset() {
     clearTimeout(this.watchdog)
+    clearTimeout(this.duckTimer)
     this.silence()
     this.stopSong(true)
     this.mixer?.close()
@@ -734,7 +747,7 @@ export class SoundBoard {
 
   private playVoice(v: Voice) {
     const mixer = this.mixer
-    if (!mixer) return this.stream(v)
+    if (!mixer || (!v.cue && this.streamBgm)) return this.stream(v)
     // A slow first read must not dump several seconds of old hits into the
     // current frame. Music can safely start late and has no cue timestamp.
     const ready = () => {
@@ -806,8 +819,8 @@ export class SoundBoard {
 
   private duck(active: boolean) {
     clearTimeout(this.duckTimer)
-    const gain = this.mixer?.duck(active) ? undefined : this.mixer?.bgm.gain
     const slot = this.song?.slot
+    const gain = slot ? undefined : this.mixer?.duck(active) ? undefined : this.mixer?.bgm.gain
     if (!slot && !gain) return
     const t = now()
     const recover = () => {

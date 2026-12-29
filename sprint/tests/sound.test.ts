@@ -359,7 +359,7 @@ test('audio • native WX priorities, 8 ms fade and pulse ramps, P0 sidechain', 
   await flush()
   const ctx = contexts[0]
   assert.equal(players.length, 0)
-  assert.equal(options.length, 0)
+  assert.deepEqual(options, [{ obeyMuteSwitch: true, mixWithOther: false }])
   board.play('gate_shoot_pop')
   await flush()
   const shot = ctx.effects[0],
@@ -811,3 +811,82 @@ test('audio • TT supports WebAudio when present and resumes from the integrate
   board.tempo(1)
   assert.deepEqual(ctx.song.playbackRate.ramps.at(-1), ['linear', 1, 2 + tempoRamp])
 })
+
+for (const target of ['wx', 'tt'] as const) {
+  test('audio • ' + target + ' hybrid mode streams BGM on InnerAudio while keeping WebAudio SFX', async (t) => {
+    let time = 0
+    mockGlobal(t, 'performance', { now: () => time })
+    t.mock.timers.enable({ apis: ['setTimeout'] })
+    const contexts: Context[] = [],
+      players: Inner[] = [],
+      reads: string[] = [],
+      options: object[] = []
+    const events = new Map<string, () => void>()
+    const api: Record<string, any> = {
+      getFileSystemManager: () => ({
+        readFile: (req: { filePath: string; success: (r: object) => void }) => {
+          reads.push(req.filePath)
+          req.success({ data: new Uint8Array(sample(req.filePath)).buffer })
+        },
+      }),
+      createWebAudioContext: () => {
+        const ctx = new Context()
+        contexts.push(ctx)
+        return ctx
+      },
+      createInnerAudioContext: () => {
+        const player = new Inner()
+        players.push(player)
+        return player
+      },
+      setInnerAudioOption: (o: object) => {
+        options.push(o)
+      },
+    }
+    for (const key of ['Hide', 'Show', 'AudioInterruptionBegin', 'AudioInterruptionEnd', 'MemoryWarning']) {
+      api['on' + key] = (fn: () => void) => events.set(key, fn)
+      api['off' + key] = (fn: () => void) => {
+        if (events.get(key) === fn) events.delete(key)
+      }
+    }
+    const board = new SoundBoard(api, target, String, { streamMusic: true })
+    t.after(() => board.dispose())
+    board.musicFor('gate')
+    board.unlock()
+    await flush()
+    const ctx = contexts[0]
+    assert.ok(ctx)
+    assert.equal(ctx.song, undefined)
+    assert.ok(!reads.some((id) => id.startsWith('bgm_')))
+    assert.equal(players.length, 1)
+    const song = players[0]
+    assert.equal(song.loop, true)
+    assert.equal(song.playing, true)
+    assert.equal(song.src, 'bgm_action_rush')
+    if (target === 'wx') assert.deepEqual(options, [{ obeyMuteSwitch: true, mixWithOther: false }])
+    board.play('gate_crate_smash')
+    await flush()
+    assert.equal(ctx.effects.length, 1)
+    assert.equal(song.volume, duckGain)
+    time = 290
+    t.mock.timers.tick(290)
+    assert.equal(song.volume, musicGain)
+    board.tempo(1.06)
+    assert.equal(song.playbackRate, 1.06)
+    song.currentTime = 4.5
+    events.get('Hide')!()
+    assert.equal(song.playing, false)
+    events.get('Show')!()
+    assert.equal(song.playing, true)
+    assert.equal(song.currentTime, 4.5)
+    board.musicFor('rescue')
+    assert.equal(song.src, 'bgm_crisis_tension')
+    assert.ok(!reads.some((id) => id.startsWith('bgm_')))
+    events.get('MemoryWarning')!()
+    assert.equal(ctx.state, 'closed')
+    assert.equal(song.playing, true)
+    board.dispose()
+    assert.equal(song.destroyed, true)
+    assert.equal(events.size, 0)
+  })
+}

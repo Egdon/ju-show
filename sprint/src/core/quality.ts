@@ -1,20 +1,73 @@
 import type { Quality } from './types'
+function parseMemoryMb(value: unknown): number {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : Number.NaN
+  if (value === null || value === undefined) return Number.NaN
+  const text = String(value).trim()
+  if (!text) return Number.NaN
+  const parsed = Number.parseFloat(text)
+  if (!Number.isFinite(parsed)) return Number.NaN
+  return /\bgb\b/i.test(text) ? parsed * 1024 : parsed
+}
+function iosQuality(info: any, ram: number): Quality {
+  const model = String(info.model ?? '')
+  const iphoneId = /iPhone(\d+),/i.exec(model)
+  if (iphoneId) {
+    const gen = Number(iphoneId[1])
+    if (gen >= 13) return 'high'
+    if (gen <= 10) return 'low'
+    return ram >= 5500 ? 'high' : 'med'
+  }
+  const ipadId = /iPad(\d+),/i.exec(model)
+  if (ipadId) {
+    const gen = Number(ipadId[1])
+    if (gen >= 13) return 'high'
+    if (gen <= 7) return 'low'
+    return 'med'
+  }
+  const iphoneName = /\biPhone\s*(\d+)/i.exec(model)
+  if (iphoneName) {
+    const gen = Number(iphoneName[1])
+    if (gen >= 12) return 'high'
+    if (gen <= 8) return 'low'
+    return 'med'
+  }
+  if (ram >= 5500) return 'high'
+  const dpr = Number(info.pixelRatio) || 1
+  const sw = Number(info.screenWidth || info.windowWidth) || 0
+  const sh = Number(info.screenHeight || info.windowHeight) || 0
+  const longPx = Math.max(sw, sh) * dpr
+  const shortPx = Math.min(sw, sh) * dpr
+  if (longPx > 0) {
+    if ((dpr >= 3 && longPx >= 2500) || (shortPx >= 1536 && longPx >= 2200)) return 'high'
+    if (longPx < 1600) return 'low'
+  }
+  return 'med'
+}
 export function benchmark(info: any = {}): Quality {
   const lv = Number(info.modelLevel)
   if (lv === 3) return 'low'
   if (lv === 1) return 'high'
   if (lv === 2) return 'med'
-  const ram = Number(info.memorySize)
+  const ram = parseMemoryMb(info.memorySize)
   if (ram > 0 && ram < 2700) return 'low'
   const value = Number(info.benchmarkLevel)
   if (value > 0) return value <= 10 ? 'low' : value < 23 ? 'med' : 'high'
+  const platform = String(info.platform ?? '').toLowerCase()
+  const system = String(info.system ?? '').toLowerCase()
+  const model = String(info.model ?? '')
+  if (platform === 'ios' || system.startsWith('ios') || /\b(iphone|ipad)\b/i.test(model)) {
+    return iosQuality(info, ram)
+  }
   return 'med'
 }
 export function chooseQuality(api: any): Promise<Quality> {
   if (!api) return Promise.resolve('high')
   const sys = (() => {
     try {
-      return api.getDeviceInfo?.() || api.getSystemInfoSync?.() || {}
+      const dev = api.getDeviceInfo?.() || {}
+      const win = api.getWindowInfo?.() || {}
+      if (Object.keys(dev).length || Object.keys(win).length) return { ...win, ...dev }
+      return api.getSystemInfoSync?.() || {}
     } catch {
       return {}
     }

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import * as T from 'three'
+import { Image } from '@napi-rs/canvas'
 import { Kit, disposeTree } from '../src/world/kit'
 import { AssetBank, applyMatcap } from '../src/world/assets'
 import { owned, shared } from '../src/world/lifetime'
@@ -84,4 +85,24 @@ test('shared mesh / clones are local and batching releases only the local input'
   k.dispose()
   base.dispose()
   assert.equal(keep, 1)
+})
+test('bank / texture anisotropy scales by quality tier (low: 1, med: 2, high: 4)', async () => {
+  const png = 'assets/textures/tex_vinyl_wood_albedo.png'
+  const b = new AssetBank(
+    { tex_vinyl_wood_albedo: png, tex_contact_shadow: 'assets/textures/tex_contact_shadow.png' },
+    { createImage: () => new Image() },
+  )
+  await b.art()
+  const wood = b.texture('tex_vinyl_wood_albedo')!
+  const shadow = b.texture('tex_contact_shadow')!
+  assert.equal(wood.anisotropy, 4)
+  assert.equal(shadow.anisotropy, 1)
+  b.setQuality('med')
+  assert.equal(wood.anisotropy, 2)
+  assert.equal(b.texture('tex_vinyl_wood_albedo', 2, 2)!.anisotropy, 2)
+  b.setQuality('low')
+  assert.equal(wood.anisotropy, 1)
+  assert.equal(b.texture('tex_vinyl_wood_albedo', 3, 1)!.anisotropy, 1)
+  assert.equal(shadow.anisotropy, 1)
+  b.dispose()
 })
