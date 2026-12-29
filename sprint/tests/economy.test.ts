@@ -298,9 +298,20 @@ test('endless / wall payout and additional waves have independent caps, with no 
   )
 })
 
-test('economy / city modeBuff starts at zero, scales from landmarks across all modes and caps at 10%', () => {
+test('economy / city modeBuff starts at zero, scales monotonically above legacy barracks/garage buffs and caps at 10%', () => {
   const s = fresh(start)
   for (const id of modes) assert.equal(modeBuff(s, id), 0)
+  for (const b of [0, 1, 5, 7, 10]) {
+    s.city.levels.barracks = b
+    s.city.levels.garage = 0
+    s.city.levels.palace = 0
+    s.city.levels.beacon = 0
+    for (const id of modes) {
+      const legacy = Math.min(0.1, (id === 'bus' ? s.city.levels.garage : b) * 0.01)
+      assert.ok(modeBuff(s, id) >= legacy - 1e-12, id + ' at barracks=' + b)
+    }
+  }
+  s.city.levels.barracks = 0
   s.city.levels.garage = 4
   assert.ok(modeBuff(s, 'bus') > 0 && modeBuff(s, 'tower') > 0 && modeBuff(s, 'screw') > 0)
   s.city.levels.beacon = 5

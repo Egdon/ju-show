@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { fixture } from './fixture'
-import { makeLevel } from '../src/core/config'
+import { makeLevel, mockCtx } from '../src/core/config'
 import { campaign } from '../src/campaign/director'
 import { loadSave } from '../src/core/save'
 import { modes, powers } from '../src/core/types'
@@ -432,4 +432,63 @@ test('game / quality tier upgrade remounts harvest cleanly while preserving run 
   assert.equal(after.clock, clock)
   assert.equal(after.cash, cash)
   g.destroy()
+})
+
+test('game / legacy barracks checkpoints restore cleanly on stage 11 rescue and stage 36 tower, and fallbackQuality remounts rescue', async () => {
+  // Stage 11 (rescue) with barracks=1 (legacy buff=0.01)
+  {
+    const level = campaign(11)
+    const legacy = all.rescue.create({ ...mockCtx('rescue', level.index), level, buff: 0.01 })
+    const cp = { level, state: legacy.save(), elapsed: 500, used: 0, revived: false }
+    legacy.dispose?.()
+    const f = fixture(),
+      g = f.game
+    f.save.campaignStage = 11
+    f.save.campaignClearedMax = 10
+    f.save.city.levels.barracks = 1
+    f.save.checkpoint = cp
+    await g.begin(level, cp)
+    assert.equal(g.context?.restored, true)
+    assert.equal(g.overlay, 'pause')
+    assert.equal(g.save.checkpoint, cp)
+    g.destroy()
+  }
+  // Stage 36 (tower) with barracks=7 (legacy buff=0.07)
+  {
+    const level = campaign(36)
+    const legacy = all.tower.create({ ...mockCtx('tower', level.index), level, buff: 0.07 })
+    for (let i = 0; i < 60 && legacy.status === 'playing'; i++) {
+      legacy.pilot()
+      legacy.update(1 / 30)
+    }
+    const cp = { level, state: legacy.save(), elapsed: 2000, used: 0, revived: false }
+    legacy.dispose?.()
+    const f = fixture(),
+      g = f.game
+    f.save.campaignStage = 36
+    f.save.campaignClearedMax = 35
+    f.save.city.levels.barracks = 7
+    f.save.checkpoint = cp
+    await g.begin(level, cp)
+    assert.equal(g.context?.restored, true)
+    assert.equal(g.overlay, 'pause')
+    assert.equal(g.save.checkpoint, cp)
+    g.destroy()
+  }
+  // fallbackQuality syncs manual option and remounts rescue down to low rock budget
+  {
+    const f = fixture(),
+      g = f.game
+    f.save.options.quality = 'high'
+    g.quality = 'high'
+    await g.boot(makeLevel('rescue', 1))
+    const before = (g.mode!.save() as { field: { size: number } }).field.size
+    assert.ok(before > 140)
+    g.fallbackQuality('low')
+    assert.equal(g.quality, 'low')
+    assert.equal(g.options.quality, 'low')
+    assert.equal(g.context?.quality, 'low')
+    assert.equal((g.mode!.save() as { field: { size: number } }).field.size, 140)
+    g.destroy()
+  }
 })

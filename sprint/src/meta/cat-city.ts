@@ -63,13 +63,13 @@ export function modeBuff(s: SaveDataV2, mode: ModeId) {
       score = town.garage + town.palace * 0.5 + town.barracks * 0.5
       break
     case 'rescue':
-      score = town.beacon + town.palace + town.barracks * 0.5
+      score = town.barracks + town.beacon + town.palace
       break
     case 'tower':
-      score = town.garage + town.beacon + town.palace * 0.5 + town.barracks * 0.5
+      score = town.barracks + town.garage + town.beacon + town.palace * 0.5
       break
     case 'screw':
-      score = town.garage + town.palace * 0.5
+      score = town.barracks + town.garage + town.palace * 0.5
       break
   }
   return Math.min(0.1, Math.max(0, score * 0.01))

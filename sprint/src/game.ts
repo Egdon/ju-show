@@ -734,6 +734,15 @@ export class Game {
       }
     }
   }
+  fallbackQuality(q: Quality) {
+    if (this.disposed) return
+    this.quality = q
+    if (this.options.quality !== 'auto' && this.options.quality !== q) {
+      this.options.quality = q
+      this.persist()
+    }
+    this.remount(q)
+  }
   memoryWarning(level: number) {
     this.port.telemetry.emit('mem_warning', { ...this.record, tier_before: this.quality, level })
     this.quality = 'low'

@@ -49,13 +49,12 @@ float pebble(vec2 uv){
               mix(hashTile(p+vec2(0.,1.)),hashTile(p+1.),f.x),f.y);
 }
 vec3 wet(vec3 c,vec2 uv,float meters,float speed){
-   vec2 wuv=vec2(uv.x,mod(uv.y,10.));
-   float pool=pebble(wuv*vec2(1.7,2.8));
-   float ripple=pebble(wuv*vec2(4.8,19.7))-.5;
+   float pool=pebble(vec2(uv.x*1.7,mod(uv.y,128.)*3.));
+   float ripple=pebble(vec2(uv.x*4.8,mod(uv.y,32.)*20.))-.5;
    float varnish=.29+.68*smoothstep(.12,.9,pool+.18*ripple);
    c+=vec3(.04,.082,.108)*varnish*(.46+ripple);
    vec3 glow=vec3(0.);
-   float sway=sin(mod(wuv.y,1.)*6.2831853);
+   float sway=sin(mod(uv.y,1.)*6.2831853);
    for(int i=0;i<6;++i){
       vec4 lamp=sources[i];
       if(lamp.z<=0.)continue;
@@ -272,7 +271,7 @@ export function skyway(k: Stage, g: Stampede) {
     void main(){
       float x=abs(point.x), m=point.y+63., z=m+shift;
       float zTile=mod(z,100.);
-      vec2 p=vec2(point.x,zTile);
+      vec2 p=vec2(point.x,mod(z,128.));
       float distanceFade=smoothstep(6.,27.,m);
       float grain=(hashTile(floor(vec2(point.x,mod(z,16.))*vec2(76.,48.)))-.5)*(1.-distanceFade);
       vec3 slate=mix(vec3(.220,.267,.341),vec3(.286,.341,.431),.86-.21*x);
@@ -284,7 +283,7 @@ export function skyway(k: Stage, g: Stampede) {
         slate+=dot(relief,vec2(-.083,.095))*(1.-distanceFade);
         p+=relief*.128;
       #else
-        slate+=grain*.029+(.5-pebble(p*vec2(2.1,.69)))*.017;
+        slate+=grain*.029+(.5-pebble(p*vec2(2.1,1.)))*.017;
       #endif
       slate*=1.-.42*smoothstep(2.53,3.38,x);
       float aa=.009+.0016*max(m,0.);
