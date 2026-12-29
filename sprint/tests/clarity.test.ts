@@ -92,5 +92,19 @@ test('optics / labels shrink when necessary without flattening to less than 84 p
       assert.ok(c.measureText(s).width * m.x <= width + 0.6)
     }
   }
+  const orig = c.measureText.bind(c)
+  let calls = 0
+  c.measureText = ((t: string) => {
+    calls++
+    return orig(t)
+  }) as typeof c.measureText
+  setLabelStretch(1)
+  fitLabel(c, '缓存测试 123', 32, 180)
+  const first = calls
+  assert.ok(first > 0)
+  const cached = fitLabel(c, '缓存测试 123', 32, 180)
+  assert.equal(calls, first)
+  assert.ok(cached.size > 0 && cached.x >= 0.84)
+  c.measureText = orig
   setLabelStretch(1)
 })

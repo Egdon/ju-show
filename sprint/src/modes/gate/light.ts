@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Stage, Guard } from '../../core/types'
+import { commitInstances } from '../../world/instances'
 import type { Stampede } from './index'
 import { laneAt, worldZ } from './level'
 import { Die } from './forge'
@@ -37,6 +38,7 @@ export const wetGlaze = `
 uniform vec4 sources[6];
 uniform float pilotX;
 float hashTile(vec2 p){
+   p=mod(p,128.);
    vec3 a=fract(p.xyx*vec3(.1371,.1573,.1769));
    a+=dot(a,a.zxy+21.62);
    return fract((a.x+a.y)*a.z);
@@ -48,17 +50,19 @@ float pebble(vec2 uv){
               mix(hashTile(p+vec2(0.,1.)),hashTile(p+1.),f.x),f.y);
 }
 vec3 wet(vec3 c,vec2 uv,float meters,float speed){
-   float pool=pebble(uv*vec2(1.7,2.8));
-   float ripple=pebble(uv*vec2(4.8,19.7))-.5;
+   float pool=pebble(vec2(uv.x*1.7,mod(uv.y,128.)*3.));
+   float ripple=pebble(vec2(uv.x*4.8,mod(uv.y,32.)*20.))-.5;
    float varnish=.29+.68*smoothstep(.12,.9,pool+.18*ripple);
    c+=vec3(.04,.082,.108)*varnish*(.46+ripple);
+   vec3 glow=vec3(0.);
+   float sway=sin(mod(uv.y,1.)*6.2831853);
    for(int i=0;i<6;++i){
       vec4 lamp=sources[i];
       if(lamp.z<=0.)continue;
       float behind=lamp.y-meters;
       if(behind<-.41||behind>5.35)continue;
       float touch=1.-smoothstep(.14,1.13,abs(lamp.x-pilotX));
-      float u=abs(uv.x-lamp.x+.096*ripple+.027*sin(uv.y*6.74));
+      float u=abs(uv.x-lamp.x+.096*ripple+.027*sway);
       float distance=max(0.,behind);
       float w=lamp.z+.035*distance;
       float edge=1.-smoothstep(w*.71,w+.17,u);
@@ -67,13 +71,18 @@ vec3 wet(vec3 c,vec2 uv,float meters,float speed){
       float rim=1.-smoothstep(.046,.155,abs(u-lamp.z*.9)+.042*distance);
       vec3 light=lamp.w<0.?vec3(1.,.022,.104):lamp.w>1.5?vec3(1.,.52,.031):vec3(.019,.496,1.);
       float flare=exp(-abs(behind)*8.2)*edge;
-      c+=light*(.23*halo+streak*(.56*edge+.63*rim)*varnish*(.75+.43*touch)+.52*flare);
-      c+=vec3(.44,.59,.55)*flare*.42;
+      glow+=light*(.23*halo+streak*(.56*edge+.63*rim)*varnish*(.75+.43*touch)+.52*flare);
+      glow+=vec3(.44,.59,.55)*flare*.42;
    }
-   return c;
+   float peak=max(glow.r,max(glow.g,glow.b));
+   c+=glow/(1.+peak*.85);
+   vec3 over=max(c-.88,vec3(0.));
+   return min(c,vec3(.88))+over/(vec3(1.)+over*4.);
 }
 `
 export function foregroundFog(mat: T.Material) {
+  if (mat.userData.foregroundFog) return
+  mat.userData.foregroundFog = true
   const previous = mat.onBeforeCompile
   const signature = mat.customProgramCacheKey()
   mat.customProgramCacheKey = () => signature + '-hero-haze'
@@ -110,6 +119,7 @@ export class VisibilityMask {
   }
   readonly canvasArea: Guard = { x: 360, y: 780, rx: 93, ry: 109, laneX: 0, laneY: 0, halfW: 0, halfH: 0 }
   private readonly work = new T.Vector3()
+  private readonly points = [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }]
   apply(material: T.Material) {
     material.transparent = true
     material.depthWrite = false
@@ -131,9 +141,9 @@ export class VisibilityMask {
   }
   project(k: Stage, g: Stampede, w: number, h: number, canvas: boolean) {
     this.viewport.set(1 / w, -1 / h, k.width / k.stretch, k.height)
-    const at = (x: number, y: number, z: number) => k.project(this.work.set(x * k.stretch, y, z))
-    const feet = at(g.x * 2.19, 0, 0.1),
-      nose = at(g.x * 2.19, 1.22, 0)
+    const center = g.x * 2.19 * k.stretch
+    const feet = k.project(this.work.set(center, 0, 0.1), this.points[0]),
+      nose = k.project(this.work.set(center, 1.22, 0), this.points[1])
     this.hero.set(
       nose.x,
       (nose.y + feet.y) * 0.5,
@@ -141,9 +151,10 @@ export class VisibilityMask {
       Math.max(112, feet.y - nose.y + 44),
     )
     if (g.warning) {
-      const a = at(g.strikeLane * 2.19, 0, -6.25),
-        b = at(g.strikeLane * 2.19, 0, 2.2)
-      const edge = at(g.strikeLane * 2.19 + 1.04, 0, 2.2)
+      const lane = g.strikeLane * 2.19 * k.stretch
+      const a = k.project(this.work.set(lane, 0, -6.25), this.points[0]),
+        b = k.project(this.work.set(lane, 0, 2.2), this.points[1])
+      const edge = k.project(this.work.set(lane + 1.04 * k.stretch, 0, 2.2), this.points[2])
       this.lane.set(
         (a.x + b.x) * 0.5,
         (a.y + b.y) * 0.5,
@@ -151,17 +162,17 @@ export class VisibilityMask {
         Math.abs(b.y - a.y) * 0.5 + 12,
       )
     } else this.lane.set(0, 0, 0, 0)
-    if (canvas)
-      Object.assign(this.canvasArea, {
-        x: this.hero.x,
-        y: this.hero.y,
-        rx: this.hero.z,
-        ry: this.hero.w,
-        laneX: this.lane.x,
-        laneY: this.lane.y,
-        halfW: this.lane.z,
-        halfH: this.lane.w,
-      })
+    if (canvas) {
+      const area = this.canvasArea
+      area.x = this.hero.x
+      area.y = this.hero.y
+      area.rx = this.hero.z
+      area.ry = this.hero.w
+      area.laneX = this.lane.x
+      area.laneY = this.lane.y
+      area.halfW = this.lane.z
+      area.halfH = this.lane.w
+    }
   }
 }
 
@@ -206,9 +217,7 @@ export function contacts(k: Stage, field: T.Group, limit: number) {
       mesh.setColorAt(mesh.count++, tint.setRGB(alpha, 0, 0))
     },
     commit() {
-      mesh.visible = mesh.count > 0
-      mesh.instanceMatrix.needsUpdate = true
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+      commitInstances(mesh)
     },
   }
 }
@@ -264,23 +273,24 @@ export function skyway(k: Stage, g: Stampede) {
     #endif
     void main(){
       float x=abs(point.x), m=point.y+63., z=m+shift;
-      vec2 p=vec2(point.x,z);
+      float zTile=mod(z,100.);
+      vec2 p=vec2(point.x,mod(z,128.));
       float distanceFade=smoothstep(6.,27.,m);
-      float grain=(hashTile(floor(p*vec2(76.,48.)))-.5)*(1.-distanceFade);
+      float grain=(hashTile(floor(vec2(point.x,mod(z,16.))*vec2(76.,48.)))-.5)*(1.-distanceFade);
       vec3 slate=mix(vec3(.220,.267,.341),vec3(.286,.341,.431),.86-.21*x);
       #ifdef ROAD_SURFACE
-        vec2 tile=p*.25;
+        vec2 tile=vec2(point.x,z)*.25;
         vec3 pigment=texture2D(albedo,tile).rgb;
         vec2 relief=texture2D(normalMap,tile).xy*2.-1.;
         slate*=clamp(sqrt(pigment)/vec3(.445,.528,.614),vec3(.76),vec3(1.24));
         slate+=dot(relief,vec2(-.083,.095))*(1.-distanceFade);
         p+=relief*.128;
       #else
-        slate+=grain*.029+(.5-pebble(p*vec2(2.1,.69)))*.017;
+        slate+=grain*.029+(.5-pebble(p*vec2(2.1,1.)))*.017;
       #endif
       slate*=1.-.42*smoothstep(2.53,3.38,x);
       float aa=.009+.0016*max(m,0.);
-      float dash=1.-smoothstep(.197,.210+aa,abs(fract(z*.47)-.5));
+      float dash=1.-smoothstep(.197,.210+aa,abs(fract(zTile*.47)-.5));
       float divider=1.-smoothstep(.021,.021+aa,abs(x-1.095));
       slate=mix(slate,vec3(.81,.9,.99),divider*dash*.72);
       float verge=1.-smoothstep(.022,.022+aa,abs(x-3.125));
@@ -288,7 +298,7 @@ export function skyway(k: Stage, g: Stampede) {
       slate=mix(slate,vec3(.99,.715,.205),verge*.97);
       slate=mix(slate,vec3(.73,.88,.95),inset*.54);
       float streak=(1.-smoothstep(.0,.17,abs(x-2.91)))*rush;
-      slate+=vec3(.53,.238,.031)*streak*step(.36,fract(z*.26));
+      slate+=vec3(.53,.238,.031)*streak*step(.36,fract(zTile*.26));
       vec3 c=wet(slate,p,m,rush);
       gl_FragColor=vec4(mix(c,vec3(.72,.88,.97),smoothstep(10.,44.,m)),1.);
     }`,

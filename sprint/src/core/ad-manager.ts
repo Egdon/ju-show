@@ -90,8 +90,11 @@ export class InterstitialGate {
   async tryShow(save: SaveDataV2, stage: number, now = Date.now()) {
     if (!this.eligible(save, stage, now)) return 'cooldown'
     this.busy = true
+    let ad: any
+    let shown = false
+    let failed = false
     try {
-      const ad = (this.active = this.active ?? this.api?.createInterstitialAd?.({ adUnitId: this.unit }))
+      ad = this.active = this.active ?? this.api?.createInterstitialAd?.({ adUnitId: this.unit })
       if (!ad?.show) return 'err'
       const subscribes = typeof ad.onClose === 'function'
       let stop: () => void = () => {},
@@ -117,12 +120,16 @@ export class InterstitialGate {
           // Neither the watchdog nor the native callback depends on it.
           Promise.resolve(ad.show()).then(() => {
             if (settled) return
+            shown = true
             if (!subscribes) return closed()
             clearTimeout(timer)
             timer = setTimeout(stop, 90000)
           }, stop)
         })
-        if (!ok) return 'err'
+        if (!ok) {
+          failed = !shown
+          return 'err'
+        }
         resetStats(save, now)
         save.adStats.interstitialToday++
         save.adStats.lastInterstitialAt = now
@@ -139,9 +146,15 @@ export class InterstitialGate {
         } catch {}
       }
     } catch {
+      failed = !shown
       return 'err'
     } finally {
       this.busy = false
+      if (failed && ad && this.active === ad) {
+        try {
+          void Promise.resolve(ad.load?.()).catch(() => {})
+        } catch {}
+      }
     }
   }
   dispose() {

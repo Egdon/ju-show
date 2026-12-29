@@ -324,3 +324,51 @@ test('panel / simultaneous numeric pops fan apart so numbers never overlap on id
   fx.tick(0.85)
   assert.equal(fx.pending, 0)
 })
+
+test('panel / repeated combo captions never append a second multiplier and production guards do not throw', () => {
+  const fx = effects(),
+    trace = recorder()
+  const top = number(dict.comboLadder.at(-1)!.text, 20)
+  fx.pop(360, 420, top)
+  fx.pop(360, 420, top)
+  drawFX(fx, trace.c)
+  assert.deepEqual(
+    trace.labels.map((p) => p.label),
+    [top],
+  )
+  assert.ok(!trace.labels[0].label.includes(' ×2'))
+  const prev = (globalThis as Record<string, unknown>).PRODUCTION_BUILD
+  const warn = console.warn
+  const warnings: string[] = []
+  console.warn = (...args: unknown[]) => warnings.push(args.join(' '))
+  ;(globalThis as Record<string, unknown>).PRODUCTION_BUILD = true
+  try {
+    assert.doesNotThrow(() => fx.pop(360, 420, '一二三四五六七八九十一'))
+    startHUD()
+    try {
+      text(trace.c, '一二三四五六七八九十', 360, 240, 34)
+      assert.doesNotThrow(() => text(trace.c, '溢', 360, 280, 34))
+    } finally {
+      assert.equal(finishHUD(), 10)
+    }
+    assert.ok(warnings.length >= 2)
+  } finally {
+    console.warn = warn
+    if (prev === undefined) delete (globalThis as Record<string, unknown>).PRODUCTION_BUILD
+    else (globalThis as Record<string, unknown>).PRODUCTION_BUILD = prev
+  }
+})
+
+test('panel / progress percentage sits cleanly to the right of the star track across all progress values', () => {
+  const trace = recorder()
+  const host = fake('gate', 'break')
+  const u = new Interface(trace.c, host as unknown as Game)
+  for (const pct of [0, 0.44, 0.55, 0.6, 1]) {
+    trace.clear()
+    host.mode.progress = pct
+    progress(u)
+    const label = trace.labels.find((l) => l.label === Math.floor(pct * 100) + '%' && l.y < 100)
+    assert.ok(label, 'missing percentage at ' + pct)
+    assert.ok(label.x >= 520, 'percentage must stay right of moving star at ' + pct + ': ' + label.x)
+  }
+})

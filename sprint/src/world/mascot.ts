@@ -5,12 +5,18 @@ const pigment = [
   0xff902c, 0xfff0d6, 0xcf521b, 0xe01448, 0xffd54c, 0xff6689, 0xff8999, 0xf63752, 0x49182c, 0x250c26,
   0xfffffb, 0x944318, 0x220f23, 0xfffdf7, 0xffad12, 0xd56912, 0x23eddf, 0x990b32, 0x00bc84,
 ].map((v) => new T.Color(v))
-export type MascotKit = { high: T.BufferGeometry; low: T.BufferGeometry }
+export type MascotKit = {
+  high: T.BufferGeometry
+  low: T.BufferGeometry
+  soles: [number[], number[]]
+  stitches?: [child: number, parent: number][]
+}
 export function readMascot(buffer: ArrayBuffer): MascotKit {
   if (buffer.byteLength < 32) throw Error('Missing character data')
   const [mark, count, byteLen, nf, detail, nl, simple, bones] = new Uint32Array(buffer, 0, 8)
+  const v2 = mark === 0x324f454d
   if (
-    mark !== 0x574f454d ||
+    (!v2 && mark !== 0x574f454d) ||
     bones !== 24 ||
     nf > 300000 ||
     nl > nf ||
@@ -21,15 +27,20 @@ export function readMascot(buffer: ArrayBuffer): MascotKit {
     byteLen + detail + simple + 32 !== buffer.byteLength
   )
     throw Error('Invalid mascot table')
-  const v = new Uint8Array(12 * count),
+  const stride = v2 ? 16 : 12
+  const soles: [number[], number[]] = [[], []]
+  const stitches: [number, number][] = []
+  const slot = new Int8Array(bones * bones).fill(-1)
+  const v = new Uint8Array(stride * count),
     data = new DataView(v.buffer)
-  MeshoptDecoder.decodeVertexBuffer(v, count, 12, new Uint8Array(buffer, 32, byteLen))
+  MeshoptDecoder.decodeVertexBuffer(v, count, stride, new Uint8Array(buffer, 32, byteLen))
   const pos = new Float32Array(count * 3),
     normal = new Int8Array(count * 3),
-    color = new Float32Array(count * 3),
-    params = new Uint8Array(count * 3)
+    color = new Uint16Array(count * 3),
+    params = new Uint8Array(count * 3),
+    seamData = new Uint8Array(count * 2)
   for (let i = 0; i < count; i++) {
-    const j = i * 12,
+    const j = i * stride,
       idx = i * 3
     for (let d = 0; d < 3; d++) {
       pos[idx + d] = data.getInt16(j + d * 2, true) / 8192
@@ -38,21 +49,38 @@ export function readMascot(buffer: ArrayBuffer): MascotKit {
     const material = v[j + 9],
       joint = v[j + 11]
     if (!pigment[material] || joint >= bones) throw Error('Invalid character part')
-    pigment[material].toArray(color, idx)
+    if ((joint === 15 || joint === 16) && pos[idx + 1] < 0) soles[joint - 15].push(idx)
+    const c = pigment[material]
+    color[idx] = Math.round(c.r * 65535)
+    color[idx + 1] = Math.round(c.g * 65535)
+    color[idx + 2] = Math.round(c.b * 65535)
     params[idx] = material
     params[idx + 1] = v[j + 10]
     params[idx + 2] = joint
+    if (v2) {
+      const joint2 = v[j + 12]
+      if (joint2 >= bones) throw Error('Invalid character seam')
+      const weight = v[j + 13]
+      if (weight && joint !== joint2) {
+        const key = joint * bones + joint2
+        if (slot[key] < 0) slot[key] = stitches.push([joint, joint2]) - 1
+        seamData[i * 2] = slot[key]
+        seamData[i * 2 + 1] = weight
+      }
+    }
   }
   const p = new T.BufferAttribute(pos, 3),
     n = new T.BufferAttribute(normal, 3, true)
-  const rgb = new T.BufferAttribute(color, 3),
-    tags = new T.BufferAttribute(params, 3)
+  const rgb = new T.BufferAttribute(color, 3, true),
+    tags = new T.BufferAttribute(params, 3),
+    seam = new T.BufferAttribute(seamData, 2)
   function tier(offset: number, size: number, m: number) {
     const g = new T.BufferGeometry()
     g.setAttribute('position', p)
     g.setAttribute('normal', n)
     g.setAttribute('color', rgb)
     g.setAttribute('plush', tags)
+    g.setAttribute('seam', seam)
     const ix = new Uint16Array(m)
     MeshoptDecoder.decodeIndexBuffer(new Uint8Array(ix.buffer), m, 2, new Uint8Array(buffer, offset, size))
     g.setIndex(new T.BufferAttribute(ix, 1))
@@ -61,31 +89,29 @@ export function readMascot(buffer: ArrayBuffer): MascotKit {
     g.boundingBox = new T.Box3(new T.Vector3(-1.73, -0.09, -1.17), new T.Vector3(1.73, 3.22, 1.65))
     return g
   }
-  return { high: tier(32 + byteLen, detail, nf), low: tier(32 + byteLen + detail, simple, nl) }
+  return {
+    high: tier(32 + byteLen, detail, nf),
+    low: tier(32 + byteLen + detail, simple, nl),
+    soles,
+    stitches: v2 ? stitches : undefined,
+  }
 }
 
-// Retessellate the cape after decoding. Both LODs share the original vertex
-// slots and rig, with a coarse index stream for distant silhouettes.
-export function finishMascot({ high, low }: MascotKit) {
-  const { position, normal, color, plush } = high.attributes
-  const slots: number[] = []
-  for (let i = 0; i < plush.count; i++) if (plush.getZ(i) === 20) slots.push(i)
-  const columns = Math.min(24, 2 * Math.floor((slots.length / 18 - 1) / 2))
-  if (columns < 8) return
+// The packer bakes the closed cape directly into MEO2. Original MEOW files
+// use this same pattern on load, with their existing cape vertex slots.
+export function weaveCape(
+  columns: number,
+  at: (column: number, ring: number) => number,
+  vertex: (index: number, p: T.Vector3, n: T.Vector3, mat: number, ao: number) => void,
+  detail: number[],
+  lite: number[],
+) {
   const point = (u: number, t: number) =>
     new T.Vector3(
       u * (0.48 + 0.66 * t) - 0.53 * t * t,
       0.016 - 0.937 * t + (0.137 * u * u + 0.029 * Math.cos(6.1 * u)) * t,
       -0.62 * t - 0.118 * Math.sin(t * Math.PI) + 0.082 * t * Math.sin(7.8 * u + 0.67 * t),
     )
-  const at = (i: number, ring: number) => slots[i * 18 + ring]
-  const vertex = (idx: number, p: T.Vector3, n: T.Vector3, mat: number, ao: number) => {
-    position.setXYZ(idx, p.x, p.y, p.z)
-    normal.setXYZ(idx, n.x, n.y, n.z)
-    const c = pigment[mat]
-    color.setXYZ(idx, c.r, c.g, c.b)
-    plush.setXYZ(idx, mat, ao, 20)
-  }
   for (let i = 0; i <= columns; i++) {
     const u = (2 * i) / columns - 1
     for (let j = 0; j <= 5; j++) {
@@ -111,21 +137,9 @@ export function finishMascot({ high, low }: MascotKit) {
       }
     }
   }
-  for (const g of [high, low]) {
-    const index = g.index!
-    const next: number[] = []
-    for (let j = 0; j < index.count; j += 3) {
-      const i = index.getX(j),
-        joint = plush.getZ(i),
-        mat = plush.getX(i)
-      // Paint the tail rings and cheek rouge on the underlying fur, avoiding
-      // intersections with the separately simplified raised appliqués.
-      if (joint === 20 || (joint === 19 && mat === 2)) continue
-      if (joint === 1 && (mat === 7 || (mat === 6 && Math.abs(position.getX(i)) > 0.4))) continue
-      next.push(i, index.getX(j + 1), index.getX(j + 2))
-    }
-    const step = g === high ? 1 : 2
-    const fabric = g === high ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [0, 2, 4, 5, 6, 7, 9, 11]
+  for (const next of [detail, lite]) {
+    const step = next === detail ? 1 : 2
+    const fabric = next === detail ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [0, 2, 4, 5, 6, 7, 9, 11]
     for (const loop of [fabric, [12, 13, 14, 15, 16, 17]]) {
       for (let i = 0; i < columns; i += step) {
         for (let j = 0; j < loop.length; j++) {
@@ -146,8 +160,43 @@ export function finishMascot({ high, low }: MascotKit) {
       if (i === columns)
         for (let j = start; j < next.length; j += 3) [next[j], next[j + 1]] = [next[j + 1], next[j]]
     }
-    g.setIndex(next)
   }
+}
+
+export function finishMascot({ high, low, stitches }: MascotKit) {
+  if (stitches) return
+  const { position, normal, color, plush } = high.attributes
+  const slots: number[] = []
+  for (let i = 0; i < plush.count; i++) if (plush.getZ(i) === 20) slots.push(i)
+  const columns = Math.min(24, 2 * Math.floor((slots.length / 18 - 1) / 2))
+  if (columns < 8) return
+  const vertex = (idx: number, p: T.Vector3, n: T.Vector3, mat: number, ao: number) => {
+    position.setXYZ(idx, p.x, p.y, p.z)
+    normal.setXYZ(idx, n.x, n.y, n.z)
+    const c = pigment[mat]
+    color.setXYZ(idx, c.r, c.g, c.b)
+    plush.setXYZ(idx, mat, ao, 20)
+  }
+  const retained = (g: T.BufferGeometry) => {
+    const index = g.index!
+    const next: number[] = []
+    for (let j = 0; j < index.count; j += 3) {
+      const i = index.getX(j),
+        joint = plush.getZ(i),
+        mat = plush.getX(i)
+      // Paint the tail rings and cheek rouge on the underlying fur, avoiding
+      // intersections with the separately simplified raised appliqués.
+      if (joint === 20 || (joint === 19 && mat === 2)) continue
+      if (joint === 1 && (mat === 7 || (mat === 6 && Math.abs(position.getX(i)) > 0.4))) continue
+      next.push(i, index.getX(j + 1), index.getX(j + 2))
+    }
+    return next
+  }
+  const detail = retained(high),
+    lite = retained(low)
+  weaveCape(columns, (i, ring) => slots[i * 18 + ring], vertex, detail, lite)
+  high.setIndex(detail)
+  low.setIndex(lite)
 }
 
 // 24 affine 3x4 joints, one draw call. No bone textures or animated GLB data
@@ -158,6 +207,7 @@ export function plush(matrices: Float32Array) {
     side: T.DoubleSide,
     uniforms: {
       rig: { value: matrices },
+      stitchRig: { value: new Float32Array(8 * 12) },
       tick: { value: 0 },
       goldLevel: { value: 0 },
       dusk: { value: 0 },
@@ -166,7 +216,8 @@ export function plush(matrices: Float32Array) {
     },
     vertexShader: `
      attribute vec3 plush;
-     uniform vec4 rig[72]; uniform float tick, shadesLift;
+     attribute vec2 seam;
+     uniform vec4 rig[72], stitchRig[24]; uniform float tick, shadesLift;
      varying vec3 norm; varying vec3 col; varying vec2 mask; varying vec3 pt;
      varying vec3 localP; varying vec4 original;
      void main(){
@@ -212,6 +263,15 @@ export function plush(matrices: Float32Array) {
        vec3 correction=max(vec3(.000001),vec3(dot(axes[0],axes[0]),dot(axes[1],axes[1]),dot(axes[2],axes[2])));
        vec3 n=axes*(localNormal/correction);
        localP=vec3(dot(a,pos),dot(b,pos),dot(c,pos));
+       float w2=seam.y/255.;
+       if(w2>.001){
+         int j2=int(seam.x+.5)*3;
+         vec4 a2=stitchRig[j2],b2=stitchRig[j2+1],c2=stitchRig[j2+2];
+         mat3 ax2=mat3(vec3(a2.x,b2.x,c2.x),vec3(a2.y,b2.y,c2.y),vec3(a2.z,b2.z,c2.z));
+         vec3 cor2=max(vec3(.000001),vec3(dot(ax2[0],ax2[0]),dot(ax2[1],ax2[1]),dot(ax2[2],ax2[2])));
+         localP=mix(localP,vec3(dot(a2,pos),dot(b2,pos),dot(c2,pos)),w2);
+         n=mix(n,ax2*(localNormal/cor2),w2);
+       }
        vec4 mvPosition=modelViewMatrix*vec4(localP,1.);
        norm=normalize(normalMatrix*n);
        col=color;mask=vec2(plush.x,plush.y/255.);pt=mvPosition.xyz;

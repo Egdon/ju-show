@@ -98,8 +98,16 @@ export function seasonFor(level: Level): Season {
 
 // Immediate retries are common. Retain only the most recently generated
 // blueprint per mode. Mutable counters/positions live in the run, not here.
+const retryLayoutClearers = new Set<() => void>()
+export function clearRetryLayouts() {
+  for (const clear of retryLayoutClearers) clear()
+}
 export function retryLayout<T>(build: (level: Level) => T) {
-  let key: string | undefined, previous: T
+  let key: string | undefined, previous: T | undefined
+  retryLayoutClearers.add(() => {
+    key = undefined
+    previous = undefined
+  })
   return (level: Level) => {
     const token = [
       level.channel,
@@ -114,6 +122,6 @@ export function retryLayout<T>(build: (level: Level) => T) {
       previous = build(level)
       key = token
     }
-    return previous
+    return previous as T
   }
 }

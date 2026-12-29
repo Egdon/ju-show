@@ -2,6 +2,7 @@ import * as T from 'three'
 import { veil, type VisibilityMask } from './light'
 import { clamp, worldZ } from './level'
 import type { Stampede } from './index'
+import { commitInstances } from '../../world/instances'
 
 const palette = [0xffa113, 0x11d9ff, 0xff7910, 0xfa16b6]
 const diameters = [0.45, 0.48, 0.186, 0.81]
@@ -71,6 +72,7 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
   const tint = new T.Color()
   mesh.setColorAt(0, tint)
+  mesh.instanceColor!.setUsage(T.DynamicDrawUsage)
   mesh.count = 0
   field.add(mesh)
   const m = new T.Matrix4()
@@ -91,7 +93,7 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
     mesh.setMatrixAt(mesh.count, m)
     mesh.setColorAt(mesh.count++, tint.setHex(color).convertLinearToSRGB())
   }
-  return (g: Stampede, cats: Float32Array) => {
+  return (g: Stampede, cats: Float32Array, mx = 0, my = 0.91, mz = -0.49) => {
     mesh.count = 0
     const counter = g.clock - g.lastCounter
     if (counter < 0.27) {
@@ -122,9 +124,9 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
       for (let j = 0; j < count; j++) {
         const leader = j === 0
         const src = leader || !n ? -1 : ((shot.id * 5 + j * 7) % n) * 3
-        const source = src < 0 ? shot.lane * 2.19 : cats[src]
-        const sy = src < 0 ? 0.91 : cats[src + 1] + 0.47
-        const sz = src < 0 ? -0.49 : cats[src + 2] - 0.19
+        const source = src < 0 ? shot.lane * 2.19 + (shot.id & 1 ? mx : -mx) : cats[src]
+        const sy = src < 0 ? my : cats[src + 1] + 0.47
+        const sz = src < 0 ? mz : cats[src + 2] - 0.19
         const stagger = (j * 0.61803399) % 1
         const u = clamp((age - stagger * 0.19) / (1 - stagger * 0.19), 0, 1)
         const dz = z - sz,
@@ -134,10 +136,10 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
         const wing = tier === 1 && leader ? 1 : 0
         const barrels = tier === 2 && leader ? 2 : 1
         for (let i = -wing; i <= wing + barrels - 1; i++) {
-          const port = tier === 2 && leader ? (i ? 0.28 : -0.28) : 0
-          const sx = source + port
+          const port = tier === 2 && leader ? (i ? Math.abs(mx) || 0.28 : -(Math.abs(mx) || 0.28)) : 0
+          const sx = (tier === 2 && leader ? shot.lane * 2.19 : source) + port
           const fan = i * Math.min(1.62, -dz * 0.151)
-          const dx = end - source + (tier === 1 ? fan : 0)
+          const dx = end - sx + (tier === 1 ? fan : 0)
           const length = tier === 0 ? 1.42 : tier === 1 ? 1.86 : 2.96
           const rail = tier === 3
           const v = rail ? Math.min(1.28, u * 2.8) : u
@@ -160,11 +162,7 @@ export function barrage(field: T.Group, vision: VisibilityMask) {
         }
       }
     }
-    mesh.visible = mesh.count > 0
-    if (mesh.visible) {
-      mesh.instanceMatrix.needsUpdate = true
-      mesh.instanceColor!.needsUpdate = true
-    }
+    commitInstances(mesh)
   }
 }
 
@@ -232,6 +230,8 @@ export function crystal(vision: VisibilityMask) {
 // Encode the per-instance impact bit separately from shading. Apply white
 // after lighting and grading so a dim red flank also reaches full white.
 export function hitTint(material: T.Material) {
+  if (material.userData.hitTint) return
+  material.userData.hitTint = true
   const prior = material.onBeforeCompile,
     key = material.customProgramCacheKey()
   material.customProgramCacheKey = () => key + '-impact'

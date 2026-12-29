@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type { ContactShadows } from '../core/types'
 import type { Kit } from './kit'
+import { commitInstances } from './instances'
 
 function shadowMaterial(map: T.Texture | null) {
   const m = new T.MeshBasicMaterial({
@@ -79,10 +80,7 @@ export function contactShadows(k: Kit, limit: number): ContactShadows {
       opacity.array[i] = Math.min(alpha, 1)
     },
     commit() {
-      mesh.visible = mesh.count > 0
-      if (!mesh.visible) return
-      mesh.instanceMatrix.needsUpdate = true
-      opacity.needsUpdate = true
+      commitInstances(mesh, opacity)
     },
   }
 }

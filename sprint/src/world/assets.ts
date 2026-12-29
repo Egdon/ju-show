@@ -12,6 +12,7 @@ import type { ModeId, Bucket, Quality } from '../core/types'
 
 export type Platform = 'web' | 'wx' | 'tt'
 export type Catalog = Record<string, string>
+const anisotropyFor: Record<Quality, number> = { low: 1, med: 2, high: 4 }
 export const matcaps = [
   '',
   '01_24k_gold',
@@ -108,7 +109,10 @@ export async function registerImperialFont(url: string, api: any) {
 export function readBytes(api: any, url: string): Promise<ArrayBuffer> {
   if (!url) return Promise.reject(Error('Resource unavailable'))
   if (url.startsWith('data:')) {
-    const raw = atob(url.slice(url.indexOf(',') + 1))
+    const payload = url.slice(url.indexOf(',') + 1)
+    const bytes = Uint8Array as typeof Uint8Array & { fromBase64?(s: string): Uint8Array<ArrayBuffer> }
+    if (bytes.fromBase64) return Promise.resolve(bytes.fromBase64(payload).buffer)
+    const raw = atob(payload)
     const out = new Uint8Array(raw.length)
     for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i)
     return Promise.resolve(out.buffer)
@@ -202,6 +206,7 @@ export class AnimatedActor {
 }
 type AnimationSource = Pick<GLTF, 'scene' | 'animations'>
 type ModelData = { model: AnimationSource; geo: T.BufferGeometry; low: T.BufferGeometry }
+type Requirement = { id: string; compact: boolean; detail?: string }
 export class AssetBank {
   readonly materials = new Materials()
   // The slots are semantic (not per seed/level). A geometry is replaced on
@@ -327,7 +332,7 @@ export class AssetBank {
   }
   private readonly decodedImages = new Set<string>()
   private readonly loadingImages = new Map<string, Promise<void>>()
-  private heroReady?: Promise<void>
+  private mascotLoad?: Promise<void>
   readonly cache = new Map<string, ModelData>()
   private reduced = new Map<string, T.BufferGeometry>()
   private obsolete = false
@@ -335,6 +340,7 @@ export class AssetBank {
   readonly globalPool = new Map<number, T.Texture>()
   private readonly surfaceImages = new Map<string, HTMLImageElement>()
   private readonly textures = new Map<string, T.Texture>()
+  private qualityTier: Quality = 'high'
   readonly url: (id: string) => string
   constructor(
     readonly catalog: Catalog,
@@ -343,7 +349,19 @@ export class AssetBank {
   ) {
     this.url = (id: string) => catalog[id] || ''
   }
-  texture(id: string, repeatX = 1, repeatY = 1): T.Texture | null {
+  setQuality(quality: Quality) {
+    if (this.qualityTier === quality) return
+    this.qualityTier = quality
+    const level = anisotropyFor[quality]
+    for (const [key, tx] of this.textures) {
+      if (key.startsWith('tex_contact_shadow/')) continue
+      if (tx.anisotropy !== level) {
+        tx.anisotropy = level
+        tx.needsUpdate = true
+      }
+    }
+  }
+  texture(id: string, repeatX = 1, repeatY = 1, quality = this.qualityTier): T.Texture | null {
     const image = this.surfaceImages.get(id)
     if (!image) return null
     const key = id + '/' + repeatX + '/' + repeatY
@@ -352,16 +370,17 @@ export class AssetBank {
     // Three r160 deduplicates GL uploads by Source. Clones share the pixels
     // but keep independent UV transforms for e.g. long planks and short rails.
     const base = repeatX === 1 && repeatY === 1
-    const tx = base ? new T.Texture(image) : this.texture(id)!.clone()
+    const tx = base ? new T.Texture(image) : this.texture(id, 1, 1, quality)!.clone()
+    const level = anisotropyFor[quality]
     tx.name = id
     tx.colorSpace = id.endsWith('_albedo') ? T.SRGBColorSpace : T.NoColorSpace
     if (id === heroAtlas) {
       // glTF coordinates start at the top left and the charts never tile.
       tx.flipY = false
-      tx.anisotropy = 4
+      tx.anisotropy = level
     } else if (id !== 'tex_contact_shadow') {
       tx.wrapS = tx.wrapT = T.RepeatWrapping
-      tx.anisotropy = 4
+      tx.anisotropy = level
       tx.repeat.set(repeatX, repeatY)
     }
     tx.needsUpdate = true
@@ -468,15 +487,20 @@ export class AssetBank {
     })
     if (!this.obsolete) this.cache.set(id, { model: { scene, animations }, geo, low })
   }
-  private readonly requiredLists = new Map<string, string[]>()
-  private ids(mode: ModeId | 'home', quality: Quality) {
+  private readonly requiredLists = new Map<string, Requirement[]>()
+  private requirements(mode: ModeId | 'home', quality: Quality) {
     const key = mode + quality
     const cached = this.requiredLists.get(key)
     if (cached) return cached
     const list = [...core, ...groups[mode]]
     const included = quality === 'low' ? list.filter((id) => !id.startsWith('char_')) : list
-    this.requiredLists.set(key, included)
-    return included
+    const plan = included.map((id) => ({
+      id,
+      compact: this.compact(id, quality, mode),
+      detail: this.detail(id, mode) ? id + '.detail' : undefined,
+    }))
+    this.requiredLists.set(key, plan)
+    return plan
   }
   private compact(id: string, quality: Quality, mode: ModeId | 'home') {
     if (id === 'enemy_serpent_boss_rigged' && quality === 'low' && this.url(id + '.detail')) return true
@@ -530,20 +554,22 @@ export class AssetBank {
   ready(mode: ModeId | 'home', quality: Quality) {
     if (this.url('mochi') && !this.mascot) return false
     if (this.wantsHero(mode) && !this.hero) return false
-    return this.ids(mode, quality).every(
-      (id) =>
-        (this.cache.has(id) && !(this.compact(id, quality, mode) && this.detail(id, mode))) ||
-        (this.compact(id, quality, mode) &&
-          (this.reduced.has(id) ||
-            (id === 'enemy_serpent_boss_rigged' && this.reduced.has(id + '.detail'))) &&
-          (!this.detail(id, mode) || this.reduced.has(id + '.detail'))),
-    )
+    // The catalog and LOD choices are fixed for the lifetime of this bank.
+    // Only residency changes while drawing, including after a memory warning.
+    for (const { id, compact, detail } of this.requirements(mode, quality)) {
+      if (this.cache.has(id) && !(compact && detail)) continue
+      if (!compact || (detail && !this.reduced.has(detail))) return false
+      if (!this.reduced.has(id) && !(detail && id === 'enemy_serpent_boss_rigged')) return false
+    }
+    return true
   }
   async ensure(mode: ModeId | 'home', quality: Quality = 'high') {
     if (this.obsolete) throw Error('Inactive asset bank')
-    if (mode === 'tower' && quality === 'low') await this.loadTower()
+    this.setQuality(quality)
+    const pending: (Promise<void> | undefined)[] = []
+    if (mode === 'tower' && quality === 'low') pending.push(this.loadTower())
     if (!this.mascot && this.url('mochi')) {
-      this.heroReady ??= this.read(this.api, this.url('mochi'))
+      this.mascotLoad ??= this.read(this.api, this.url('mochi'))
         .then((data) => {
           if (!this.obsolete) {
             this.mascot = readMascot(data)
@@ -553,34 +579,24 @@ export class AssetBank {
           }
         })
         .finally(() => {
-          this.heroReady = undefined
+          this.mascotLoad = undefined
         })
-      await this.heroReady
+      pending.push(this.mascotLoad)
     }
-    const captain = this.wantsHero(mode) && !this.hero ? this.loadHero() : undefined
-    await Promise.all(
-      this.ids(mode, quality).map(async (id) => {
-        const compact = this.compact(id, quality, mode)
-        // Keep the 20 KiB close silhouette ready for an immediate demotion.
-        // Loading it after an OS warning would leave the old tier on screen.
-        if (!compact && this.detail(id, mode)) await this.compactLoad(id + '.detail', id + '.detail', mode)
-        if (this.cache.has(id) && !(compact && this.detail(id, mode))) return
-        if (compact) {
-          const light =
-            id === 'enemy_serpent_boss_rigged' ? undefined : this.compactLoad(id, id + '.lod', mode)
-          if (this.detail(id, mode))
-            return Promise.all([light, this.compactLoad(id + '.detail', id + '.detail', mode)])
-          return light
-        }
-        if (!this.queue.has(id))
-          this.queue.set(
-            id,
-            this.load(id).finally(() => this.queue.delete(id)),
-          )
-        return this.queue.get(id)
-      }),
-    )
-    await captain
+    if (this.wantsHero(mode) && !this.hero) pending.push(this.loadHero())
+    for (const { id, compact, detail } of this.requirements(mode, quality)) {
+      // The close silhouette needed for memory-pressure demotion can load
+      // alongside its GLB, the mascot, and the level's independent props.
+      if (detail) pending.push(this.compactLoad(detail, detail, mode))
+      if (this.cache.has(id) && !(compact && detail)) continue
+      if (compact) {
+        if (id !== 'enemy_serpent_boss_rigged') pending.push(this.compactLoad(id, id + '.lod', mode))
+        continue
+      }
+      if (!this.queue.has(id)) this.queue.set(id, this.load(id).finally(() => this.queue.delete(id)))
+      pending.push(this.queue.get(id))
+    }
+    await Promise.all(pending)
   }
   geometry(id: string, lod = false, quality?: Quality) {
     if (!lod && quality && (quality === 'low' || (quality === 'med' && id === 'enemy_rat_minion_rigged'))) {
@@ -599,6 +615,7 @@ export class AssetBank {
     return new AnimatedActor(item.model, item.geo.userData.anchor, height, tint)
   }
   transition(mode: ModeId | 'home', quality: Quality) {
+    this.setQuality(quality)
     this.releaseExcept(mode, quality, true)
   }
   releaseExcept(mode?: ModeId | 'home', quality?: Quality, warm = false) {

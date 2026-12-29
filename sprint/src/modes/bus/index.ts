@@ -292,7 +292,8 @@ export class Bus implements Mode {
     this.streak = this.clock - this.lastSeat < 0.33 ? this.streak + 1 : 1
     this.lastSeat = this.clock
     this.ctx.fx.sound('combo_chime_c5', this.streak, pan(bayX[r.slot]))
-    this.ctx.fx.combo?.(this.streak, bayX[r.slot], dockY - 47)
+    // Start floating feedback below the docking bays so the 157px rise clears the conductor bubble at (360, 273).
+    this.ctx.fx.combo?.(this.streak, bayX[r.slot], dockY + 92)
     if (r.seats || r.inAir) return
     this.slots[r.slot] = -1
     r.phase = 'leaving'
@@ -305,7 +306,7 @@ export class Bus implements Mode {
       this.ctx.fx.sound('bus_full_drift', 0, pan(bayX[r.slot]))
     }
     if (this.streak >= 8 || this.free === 1)
-      this.ctx.fx.pop(bayX[r.slot], dockY - 29, this.ctx.copy.milestonePops.busFull, '#ffe457')
+      this.ctx.fx.pop(bayX[r.slot], dockY + 114, this.ctx.copy.milestonePops.busFull, '#ffe457')
   }
   private updateOnce(dt: number) {
     this.clock += dt
@@ -372,7 +373,7 @@ export class Bus implements Mode {
     if (danger !== this.danger) {
       if (danger > this.danger && this.warning < 0) {
         this.warning = this.clock
-        f.pop(360, 405, this.ctx.copy.crisisShouts[jam ? 2 : 0], '#ffce61')
+        f.pop(360, dockY + 96, this.ctx.copy.crisisShouts[jam ? 2 : 0], '#ffce61')
       }
       f.danger(danger)
       this.danger = danger

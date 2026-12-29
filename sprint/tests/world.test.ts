@@ -493,3 +493,104 @@ test('studio / all kitten tiers retain the moving tail, inner ears, eye glints a
   }
   k.dispose()
 })
+
+test('studio / RGB8 vinyl normal maps are continuous unit vectors and MEO2 dual-weight mascots decode cleanly', async () => {
+  const { createCanvas, loadImage } = await import('@napi-rs/canvas')
+  const { MeshoptEncoder } = await import('meshoptimizer/encoder')
+  const { readMascot } = await import('../src/world/mascot')
+  await MeshoptEncoder.ready
+
+  // Verify RGB8 normal maps are not quantized to <=256 palette entries and stay unit-length
+  for (const [name, size] of [
+    ['tex_vinyl_tile_normal.png', 256],
+    ['tex_detail_micro_normal.png', 128],
+  ] as const) {
+    const img = await loadImage(readFileSync('assets/textures/' + name))
+    assert.equal(img.width, size)
+    assert.equal(img.height, size)
+    const c = createCanvas(size, size).getContext('2d')
+    c.drawImage(img, 0, 0)
+    const px = c.getImageData(0, 0, size, size).data
+    const unique = new Set<number>()
+    let maxLenErr = 0
+    for (let i = 0; i < px.length; i += 4) {
+      unique.add((px[i] << 16) | (px[i + 1] << 8) | px[i + 2])
+      const nx = (px[i] / 255) * 2 - 1,
+        ny = (px[i + 1] / 255) * 2 - 1,
+        nz = (px[i + 2] / 255) * 2 - 1
+      maxLenErr = Math.max(maxLenErr, Math.abs(Math.hypot(nx, ny, nz) - 1))
+    }
+    assert.ok(unique.size > 512, name + ' appears palette-banded: ' + unique.size)
+    assert.ok(maxLenErr < 0.08, name + ' non-unit normal err ' + maxLenErr.toFixed(4))
+  }
+
+  // Verify MEO2 v2 dual-weight seam mascot format round-trips cleanly
+  const count = 3
+  const rawV = Buffer.alloc(count * 16)
+  for (let i = 0; i < count; i++) {
+    const o = i * 16
+    rawV.writeInt16LE(i * 1024, o)
+    rawV.writeInt8(127, o + 8)
+    rawV[o + 9] = 0 // material
+    rawV[o + 10] = 240 // ao
+    rawV[o + 11] = 13 // primary joint (sleeve)
+    rawV[o + 12] = 0 // secondary joint (torso)
+    rawV[o + 13] = 128 // 50% seam blend
+  }
+  const encV = MeshoptEncoder.encodeVertexBufferLevel(rawV, count, 16, 2, 0)
+  const encI = MeshoptEncoder.encodeIndexBuffer(new Uint8Array(new Uint16Array([0, 1, 2]).buffer), 3, 2)
+  const hdr = Buffer.alloc(32)
+  hdr.write('MEO2')
+  ;[count, encV.length, 3, encI.length, 3, encI.length, 24].forEach((v, idx) => hdr.writeUInt32LE(v, 4 + idx * 4))
+  const blob = Buffer.concat([hdr, encV, encI, encI])
+  const kit = readMascot(blob.buffer.slice(blob.byteOffset, blob.byteOffset + blob.byteLength))
+  const seam = kit.high.getAttribute('seam')
+  assert.ok(seam)
+  assert.equal(seam.getX(0), 0)
+  assert.equal(seam.getY(0), 128)
+  kit.high.dispose()
+  kit.low.dispose()
+})
+
+test('studio / remounting any mode on the same AssetBank never double-wraps leased shaders', async () => {
+  const { all } = await import('../src/core/all')
+  const { modes } = await import('../src/core/types')
+  const { mockCtx } = await import('../src/core/config')
+  const bank = await make()
+  try {
+    for (const id of modes) {
+      await bank.ensure(id, 'high')
+      for (let pass = 0; pass < 2; pass++) {
+        const k = new Kit(720, 1280, 1, 'high', bank)
+        lights(k, id)
+        const mode = all[id].create({ ...mockCtx(id, 1), quality: 'high' })
+        const board = mode.mount(k)
+        board.sync(0, 0)
+        k.group.traverse((o) => {
+          if (!(o instanceof T.Mesh)) return
+          const mats = Array.isArray(o.material) ? o.material : [o.material]
+          for (const m of mats) {
+            if (!m || m.onBeforeCompile === T.Material.prototype.onBeforeCompile) continue
+            const shader = {
+              uniforms: {},
+              vertexShader: '#include <begin_vertex>\n#include <project_vertex>\n',
+              fragmentShader: '#include <fog_fragment>\n#include <dithering_fragment>\n',
+            }
+            m.onBeforeCompile(shader as any, null as any)
+            for (const sym of ['varying float hitBit', 'uniform float uClock', 'uniform float uTime', 'varying vec2 vBoltXZ']) {
+              const vc = shader.vertexShader.split(sym).length - 1
+              const fc = shader.fragmentShader.split(sym).length - 1
+              assert.ok(vc <= 1 && fc <= 1, `${id} pass ${pass} duplicate ${sym} (v=${vc}, f=${fc})`)
+            }
+          }
+        })
+        board.dispose?.()
+        if ('dispose' in mode) mode.dispose?.()
+        k.dispose()
+      }
+      bank.releaseExcept()
+    }
+  } finally {
+    bank.dispose()
+  }
+})

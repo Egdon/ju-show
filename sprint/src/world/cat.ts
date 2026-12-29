@@ -7,6 +7,7 @@ import { plush } from './mascot'
 const { sin, cos, PI, abs, min, max } = Math
 const up = new T.Vector3(0, 1, 0)
 const side = [-1, 1] as const
+const restLift = 0.059
 function joint(name: string, p?: T.Group, x = 0, y = 0, z = 0) {
   const node = new T.Group()
   node.name = name
@@ -65,7 +66,7 @@ function trimGeometry(look: Look) {
         const u = (2 * j) / 7 - 1
         const x = s * (0.01 + 0.206 * u),
           y = 0.08 + 0.014 * u - 0.114 * u * u,
-          z = 0.154 - 0.022 * u * u - 0.009 * u
+          z = 0.064 - 0.022 * u * u - 0.009 * u
         const a = Math.atan((0.014 - 0.228 * u) / 0.206)
         for (let n = 0; n < 5; n++) {
           const t = (n * 2 * PI) / 5,
@@ -78,7 +79,7 @@ function trimGeometry(look: Look) {
           positions.push(
             0.409 * s + px * cos(tilt) + pz * sin(tilt),
             0.047 + py,
-            0.696 + pz * cos(tilt) - px * sin(tilt),
+            0.684 + pz * cos(tilt) - px * sin(tilt),
           )
           normals.push(nx * cos(tilt) + nz * sin(tilt), ny, nz * cos(tilt) - nx * sin(tilt))
           colors.push(ink.r, ink.g, ink.b)
@@ -204,6 +205,7 @@ function trimGeometry(look: Look) {
   out.setAttribute('normal', new T.Float32BufferAttribute(normals, 3))
   out.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
   out.setAttribute('plush', new T.Uint8BufferAttribute(tags, 3))
+  out.setAttribute('seam', new T.BufferAttribute(new Uint8Array((positions.length / 3) * 2), 2))
   out.setIndex(indices)
   out.name = 'Royal trim ' + look
   return out
@@ -237,12 +239,12 @@ function waterGeometry(low: boolean) {
         } else {
           const x = 0.221 * u,
             y = -0.153 + 0.111 * u * u - 0.068 * a
-          const depth = 0.187 - 0.047 * u * u + 0.069 * z
+          const depth = 0.105 - 0.047 * u * u + 0.052 * z
           const angle = s * 0.367
           positions.push(
             0.409 * s + x * cos(angle) + depth * sin(angle),
             0.047 + y,
-            0.696 + depth * cos(angle) - x * sin(angle),
+            0.684 + depth * cos(angle) - x * sin(angle),
           )
           n.set(0.31 * u + u * (a + 0.425 * z), -a, z)
           n.applyAxisAngle(up, angle)
@@ -282,7 +284,7 @@ function waterMaterial() {
           float swell=smoothstep(0.,.14,t)*(1.-smoothstep(.74,1.,t));
           float stretch=.86+.51*t+.12*sin(13.*t);
           p*=vec3(1./sqrt(stretch),stretch,1.)*(.25+.75*swell);
-          p+=vec3(drop.x*(.632+.45*t),-.126+.41*t-.96*t*t,.861+.134*sin(t*3.14));
+          p+=vec3(drop.x*(.632+.45*t),-.126+.41*t-.96*t*t,.81+.12*sin(t*3.14));
           fade=swell;
         }else{
           p.y+=.007*sin(9.8*tick+12.*p.x);
@@ -320,7 +322,7 @@ function getJointData(array: Float32Array, i: number, matrix: T.Matrix4, show: b
 }
 // World transforms are written into a uniform palette in local cat space.
 // Never multiply the external scene scale into an animated hand or eye.
-export function createCat(kit: Kit, portrait = true): CatRig {
+export function createCat(kit: Kit, portrait = true): CatRig & { standingHeight(): number } {
   const bundle = kit.bank?.mascot
   if (!bundle) throw Error('The emperor requires assets/models/mochi.bin')
   const root = joint('Royal Cat')
@@ -349,9 +351,9 @@ export function createCat(kit: Kit, portrait = true): CatRig {
   let water: T.Mesh<T.BufferGeometry, T.ShaderMaterial> | undefined
   const limbs = side.map((s) => {
     const ear = joint('Ear', head, s * 0.652, 0.522, -0.001)
-    const eye = joint('Eye', head, 0.409 * s, 0.047, 0.696)
-    const pupil = joint('Pupil', eye, -s * 0.04, 0.005, 0.101)
-    const brow = joint('Brow', head, s * 0.464, 0.31, 0.837)
+    const eye = joint('Eye', head, 0.409 * s, 0.047, 0.684)
+    const pupil = joint('Pupil', eye, -s * 0.04, 0.005, 0.097)
+    const brow = joint('Brow', head, s * 0.464, 0.31, 0.618)
     const paw = joint('Paw', body),
       arm = joint('Sleeve', body),
       foot = joint('Snow boot', body),
@@ -379,7 +381,15 @@ export function createCat(kit: Kit, portrait = true): CatRig {
     cheek,
   ]
   const relation = joints.map((o) => joints.indexOf(o.parent as T.Group))
+  // pose() composes these local matrices once for both the palette and scene.
+  for (const bone of joints) bone.matrixAutoUpdate = false
   const frames = joints.map(() => new T.Matrix4())
+  const stitches = (bundle.stitches ?? []).map(([child, parent]) => ({
+    child: frames[child],
+    parent: frames[parent],
+    bind: new T.Matrix4(),
+  }))
+  const stitched = new T.Matrix4()
   const crownTilt = new Spring(-0.158),
     tailLag = new Spring(),
     glide = new Spring(),
@@ -431,7 +441,8 @@ export function createCat(kit: Kit, portrait = true): CatRig {
     const t = Number.isFinite(time) ? time : 0,
       amp = Number.isFinite(amount) ? min(1, max(0, amount)) : 1
     const still = last === 0 && t > 0.5
-    const dt = last < 0 ? 1 / 60 : max(0, min(0.083, t - last))
+    const binding = last < 0
+    const dt = binding ? 1 / 60 : max(0, min(0.083, t - last))
     last = t
     const happy = expression === 'throne_rain',
       panic = expression === 'panic_roll',
@@ -481,7 +492,7 @@ export function createCat(kit: Kit, portrait = true): CatRig {
     body.scale.set(1 / sqrt(s1), s1, 1 / sqrt(s1))
     body.position.set(
       0.04 * stride + 0.017 * worried * sin(t * 22) + 0.012 * shiver,
-      0.059 + 0.12 * bob + 0.066 * gesture + 0.208 * spring + loft,
+      restLift + 0.12 * bob + 0.066 * gesture + 0.208 * spring + loft,
       -0.09 * kick,
     )
     body.rotation.y = 0.13 * stride + 0.092 * sin(t * 1.97)
@@ -615,16 +626,16 @@ export function createCat(kit: Kit, portrait = true): CatRig {
       ear.scale.set(1.001, 1.044, 1.06)
       const close = look === 'collar' ? max(bothClosed, s < 0 ? 0.96 * wave : 0) : 0
       eye.visible = !(look === 'lids' || (look === 'wink' && s < 0))
-      eye.rotation.set(0.01, s * 0.367, 0)
-      eye.scale.set(1.057, 1.034 * (1 - 0.92 * close) + worried * 0.09, 1)
-      if (panic) eye.scale.set(1.185, 1.185, 1)
-      if (sad) eye.scale.set(1.1, 1.075, 1)
+      eye.rotation.set(-0.14, s * 0.367, 0)
+      eye.scale.set(1.057, 1.034 * (1 - 0.92 * close) + worried * 0.09, 0.5)
+      if (panic) eye.scale.set(1.185, 1.185, 0.5)
+      if (sad) eye.scale.set(1.1, 1.075, 0.5)
       pupil.name = angry ? 'Hot eyes' : 'Pupil'
       pupil.visible = eye.visible
       pupil.position.set(
         -s * 0.03 + 0.024 * sin(t * 2.15 + 0.27) - 0.026 * wave - 0.006,
         0.002 + 0.012 * cos(t * 3.5) + (panic ? 0.112 + 0.016 * pulse : sad ? 0.05 : worried * 0.034),
-        0.102 + 0.022 * worried,
+        panic ? 0.118 : 0.097,
       )
       pupil.scale.setScalar(panic ? 0.31 : sad ? 1.012 : angry ? 1.07 : 1.044)
       brow.visible = true
@@ -635,15 +646,15 @@ export function createCat(kit: Kit, portrait = true): CatRig {
           0.046 * worried +
           0.027 * gesture +
           (s > 0 ? 0.013 : 0),
-        0.743 - 0.029 * worried,
+        (angry ? 0.654 : panic ? 0.562 : 0.618) - (panic || angry ? 0 : 0.018 * worried) - 0.014 * gesture,
       )
       brow.rotation.set(
-        0,
+        -0.22,
         s * 0.367,
         angry ? s * 0.56 : -s * (0.284 + worried * 0.355 + wave * 0.14 + laugh * 0.13),
       )
       // Eyebrows have their own rest offset; keep them outside the blink.
-      brow.scale.set(angry ? 0.96 : 0.816, angry ? 1.03 : 0.82, 1)
+      brow.scale.set(angry ? 0.96 : 0.816, angry ? 1.03 : 0.82, 0.82)
       const step = -s * stride,
         blend = min(1, max(0, run + laugh + wave + spring + worried)),
         lifted = s > 0 ? wave : 0
@@ -710,8 +721,33 @@ export function createCat(kit: Kit, portrait = true): CatRig {
       else frames[i].multiplyMatrices(frames[parent], bone.matrix)
       getJointData(palette, i, frames[i], bone.visible)
     }
+    // Positions are child-local, not model-local. At rest both influences
+    // must land on the same point, including the rotated, stretched sleeves.
+    for (let i = 0; i < stitches.length; i++) {
+      const { child, parent, bind } = stitches[i]
+      if (binding) bind.copy(parent).invert().multiply(child)
+      stitched.multiplyMatrices(parent, bind)
+      getJointData(coat.uniforms.stitchRig.value, i, stitched, true)
+    }
+  }
+  // Project just the two boot soles onto the turntable's vertical axis.
+  // Exclude intentional jumps so grounding follows tilt and breathing only.
+  const orientation = new T.Matrix4()
+  const { soles } = bundle
+  function standingHeight() {
+    orientation.makeRotationFromQuaternion(root.quaternion).scale(root.scale)
+    const points = mesh.geometry.attributes.position.array
+    let lowest = Infinity
+    for (let foot = 0; foot < 2; foot++) {
+      const m = stitched.multiplyMatrices(orientation, frames[15 + foot]).elements
+      for (const i of soles[foot]) {
+        const y = m[1] * points[i] + m[5] * points[i + 1] + m[9] * points[i + 2] + m[13]
+        lowest = min(lowest, y)
+      }
+    }
+    return lowest - (body.position.y - restLift) * orientation.elements[5]
   }
   pose(0)
-  return { root, pose, face, impulse }
+  return { root, pose, face, impulse, standingHeight }
 }
 const sqrt = Math.sqrt

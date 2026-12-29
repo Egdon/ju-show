@@ -40,7 +40,7 @@ npm test
 |---|---|
 | `sprint/src/` | 游戏源码。`game.ts` 管流程，`host.ts` 管平台适配，`sound.ts` 管声音 |
 | `sprint/src/modes/` | 六个玩法：`gate` 百猫狂飙、`screw` 3D 拆猫屋、`harvest` 猫王大丰收、`bus` 疯狂大堵车、`rescue` 密室救猫、`tower` 战力吞噬塔 |
-| `sprint/src/world/` | 3D 渲染、角色和素材加载。`hero.ts` 是新橘猫，`cat.ts` 是旧橘猫 |
+| `sprint/src/world/` | 3D 渲染、角色和素材加载。`hero.ts` 是百猫狂飙的 41 骨骼主角，`cat.ts` 是大厅及其他玩法的 24 关节橘猫 |
 | `sprint/assets/` | 游戏实际使用的模型、贴图、音乐、音效和文案 |
 | `sprint/tools/` | 构建、验收和素材制作脚本。`hero_*.py` 用来生成新橘猫 |
 | `sprint/tests/` | 单元测试 |
@@ -50,7 +50,7 @@ npm test
 | `concept/` | 早期美术和音乐设计稿，含橘猫源文件 `design/mascot.blend` |
 | `research/` | 调研文档。`research/redesign/00` 到 `10` 是玩法、美术、音频和变现方案。文中引用的参考视频、情绪板和行业报告 PDF 不在仓库里，需要时找仓库所有者要 |
 
-玩法说明和全部验收命令见 [sprint/README.md](sprint/README.md)。那份文档写于 3.0 M1，还没有写入新橘猫；里面指向录像、试玩包和旧版目录的链接在仓库里打不开，因为这些文件没有上传。
+玩法说明和验收命令见 [sprint/README.md](sprint/README.md)。其中 3.0 M1 的录像、试玩包和旧版目录是历史资料，未随仓库上传。
 
 ## 协作流程
 
@@ -84,7 +84,7 @@ npm test
 | 高画质 | 60,000 面，35 次绘制 |
 | 反复进出关卡后的内存增长 | 10% |
 
-百猫狂飙高画质抽样最高 57,103 面，内存增长约 9.5%，都快到上限了。加模型前先腾出空间。
+早期版本的百猫狂飙高画质曾抽样到 57,103 面，内存增长约 9.5%。当前整场开销需要在新模型与玩法一起挂载后测量，不能用单只角色的面数代替。
 
 改动画面后，在 `sprint/` 里另外运行：
 
@@ -97,18 +97,16 @@ npm run test:retained
 
 按下面的顺序做。每一项都已建成 [Issue](https://github.com/Egdon/ju-show/issues)，开工前把它指派给自己。
 
-### 1. 新橘猫收尾
+### 1. 新橘猫收尾（已实现）
 
-- 受击时歪得太厉害，像要摔倒，要收小。改 `sprint/tools/hero_anim.py` 的 `hit()` 后重新生成模型，或在 `sprint/src/world/hero.ts` 调低受击动作的权重。
-- 胜利时眉毛偏凶，要改得开心。改 `sprint/tools/hero_model.py` 的 `shades_jackpot` 后重新生成模型。
-- 签到皮肤在百猫狂飙里不生效，要接上。`sprint/src/world/hero.ts` 目前没有读取 `k.skin`。
+百猫狂飙主角已重新建模并烘焙 60 Hz 动作。眼白、瞳孔、虹膜和眼线共用曲面；受击收小侧倾，庆祝时抬眉，抬臂时按脸颊曲面修正前臂和爪子的位置。签到皮肤分别控制墨镜、玉牌、披风和皇冠。WebGL 1 设备继续使用大厅猫。
 
 ### 2. 四种花色的小猫
 
 - 替换百猫狂飙里的旧小猫，同时重做那排像金球的头盔。
 - 身材比例和新橘猫保持一致。
 - 模型素材用 `meow-town-cats.glb`，必须在 `sprint/tools/credits.mjs` 里加上署名。
-- 高画质总面数不能超过 60,000，现在最高已有 57,103，新小猫的单只面数基本不能比旧的多。
+- 高画质整场上限为 60,000 面；新小猫的预算要按整队满编计算。
 
 ### 3. Boss
 
@@ -139,11 +137,20 @@ npm run test:retained
 
 ## 重新生成橘猫
 
-只有改橘猫模型或动作时才需要。准备 Blender 4.5.18，先在 `sprint/` 里跑过 `npm ci`，再回到仓库根目录运行：
+只在修改模型、动作或贴图时执行。先在 `sprint/` 安装当前系统的 Node 依赖（`npm ci`），再回仓库根目录。主角使用 Blender 4.5 或 5.1，Blender 自带的 Python 需要 Pillow；Windows 本轮使用 Blender 5.1.2。以下是 PowerShell 示例，依赖放在项目的 `outputs/` 内。
 
-```sh
-blender -b --factory-startup --python sprint/tools/hero_bake.py
+```powershell
+$blender = 'E:\Programs\blender\blender.exe'
+uv pip install --target .\outputs\blender-python --python 'E:\Programs\blender\5.1\python\bin\python.exe' pillow==12.3.0
+$env:PYTHONPATH = (Resolve-Path .\outputs\blender-python).Path
+& $blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python sprint/tools/hero_bake.py -- --blend outputs/hero_emperor_cat.blend
+& $blender -b --factory-startup --python-exit-code 1 --python sprint/tools/mascot_bake.py
+npm --prefix sprint run build:fast
 ```
+
+- **百猫狂飙**：`hero_bake.py` 读取原画模型和 CatPilot 动作，输出三档网格、墨镜和独立 4:4:4 贴图。`--blend` 可选，生成内嵌无损贴图的可编辑场景，默认显示高模和待机动作。空格播放，F12 用内置棚灯和相机出图。在 NLA 编辑器里单独启用相应动作轨道；在大纲视图里切换网格或显示墨镜。原始 GLB 和图集在 `research/redesign/real-assets/3d-models/cats-v31/`。
+- **只重新压缩**：`python sprint/tools/hero_repack.py` 直接打包原生 60 Hz 母版。需要把旧 30 Hz 动作插值到 60 Hz 时才用到 NumPy 和 SciPy。两条路径都调用 `hero_pack.py` 和项目内的 gltfpack。
+- **大厅和其他玩法**：`mascot_bake.py` 从 `concept/design/mascot.blend` 生成 `sprint/assets/models/mochi.meo2` 和 `sprint/assets/mascot-v2.json`。披风和接缝权重已离线生成。原版 `mochi.bin` / `mascot.json` 留作 MEOW 格式的兼容素材，三端只打包 MEO2，客户端资源名仍为 `mochi`，小游戏内路径仍为 `assets/models/mochi.bin`。
 
 ## 素材授权
 

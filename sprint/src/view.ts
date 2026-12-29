@@ -59,18 +59,19 @@ import type { WorldRenderer, Measure } from './world/render'
 import { Spring } from './core/spring'
 export { resultButtons } from './result'
 
+const warnParts = ui.warn.match(/.{1,16}?(?:。|$)/gu) ?? []
+const warnLineOne = warnParts.slice(0, 2).join('')
+const warnLineTwo = warnParts.slice(2).join('')
+
 function health(c: Ctx) {
-  const s = ui.warn
   rect(c, -2500, 1184, 5810, 376, 0, 'rgba(15, 23, 42, 0.84)')
   line(c, -2500, 1184, 3310, 1184, 'rgba(255, 255, 255, 0.14)', 2)
-  const parts = s.match(/.{1,16}?(?:。|$)/gu) ?? []
   rect(c, 36, 1197, 86, 70, 14, '#16b368', '#bbf7d0', 2)
   text(c, '8+', 79, 1220, 36, white)
   text(c, ui.health, 79, 1250, 17, white, undefined, 0, 80)
-  text(c, ui.warningTitle, 225, 1210, 21, '#fde047', undefined, 0, 156)
-  text(c, parts[0] || '', 495, 1210, 20, '#f1f5f9', undefined, 0, 332)
-  text(c, (parts[1] || '') + ' ' + (parts[2] || ''), 409, 1236, 19, '#cbd5e1', undefined, 0, 526)
-  text(c, parts.slice(3).join(''), 409, 1262, 19, '#cbd5e1', undefined, 0, 526)
+  text(c, ui.warningTitle, 142, 1207, 21, '#fde047', undefined, 0, 220, 'left')
+  text(c, warnLineOne, 142, 1234, 19, '#e2e8f0', undefined, 0, 544, 'left')
+  text(c, warnLineTwo, 142, 1260, 19, '#cbd5e1', undefined, 0, 544, 'left')
 }
 
 const skyTags = [ui.springPort, ui.lotusBay, ui.mapleFair, ui.snowPalace]
@@ -161,14 +162,14 @@ function home(controls: Interface, width: number, spatial: boolean) {
     disc(c, w * 0.5 - 24, 0, 18, '#ffb800')
     icon(c, 'arrow', w * 0.5 - 24, 0, 26)
   })
-  if (!wide && spatial) controls.spot('tour', 652, 397, 112, 70)
   c.save()
   c.translate(layout.right, 0)
   meter(u)
-  // Sculpted 3D transparent title logo
+  // The portrait title sits between the wallet row and the tour badge.
   c.save()
-  c.translate(360, wide ? 278 : 204)
-  c.scale(wide ? 1.06 : 0.94, wide ? 1.06 : 0.94)
+  const titleScale = wide ? 1.06 : 0.79
+  c.translate(360, wide ? 278 : 210)
+  c.scale(titleScale, titleScale)
   c.translate(-360, -212)
   brand(c, t)
   c.restore()
@@ -200,13 +201,6 @@ function home(controls: Interface, width: number, spatial: boolean) {
   const playY = wide ? 607 : 888
   image(c, 'vfx_light_radial_soft', 360, playY, 640, 196, 0, 0.16)
   u.button('go', cta, 360, playY, 542, 119, 'gold', '', true, pulse)
-  for (const d of [-1, 1]) {
-    c.save()
-    c.translate(360 + d * (222 + sin(5.5 * t) * 4), playY - 2)
-    c.scale(-d, 1)
-    polygon(c, [-11, -18, 10, 0, -11, 18, -19, 14, -4, 0, -19, -14], 'rgba(255,255,255,0.92)', '#964700', 2.4)
-    c.restore()
-  }
   // Clean frosted porcelain stage pill right above primary CTA
   const y = playY - 82
   const campaign = g.campaign
@@ -617,6 +611,7 @@ export function paintLoading(c: Ctx, t: number) {
 }
 
 const uiSpring = new Spring(1)
+export type BlitRect = { dx: number; dy: number; dw: number; dh: number }
 export function renderView(
   c: Ctx,
   g: Game,
@@ -625,6 +620,7 @@ export function renderView(
   engine?: WorldRenderer,
   skip = false,
   layered = false,
+  blit?: BlitRect,
 ) {
   const { width, height, stretch } = view
   if (!g.ready) {
@@ -649,45 +645,80 @@ export function renderView(
       },
       g.options.theme,
     )
-    board = engine.frame(g.age, g.frameDelta, pixels, g.fx.offset, skip, g.page === 'play' && !!g.overlay)
+    board = engine.frame(
+      g.age,
+      g.frameDelta,
+      pixels,
+      g.fx.offset,
+      skip,
+      g.page === 'play' && (!!g.overlay || !!g.mode?.draft || g.adActive),
+      layered,
+    )
   }
   if (skip) return
   if (board) {
-    if (!layered) c.drawImage(engine!.surface, 360 - width * 0.5, 640 - height * 0.5, width, height)
+    if (!layered) {
+      if (blit) {
+        c.save()
+        c.setTransform(1, 0, 0, 1, 0, 0)
+        c.drawImage(
+          engine!.surface,
+          0,
+          0,
+          engine!.surface.width,
+          engine!.surface.height,
+          blit.dx,
+          blit.dy,
+          blit.dw,
+          blit.dh,
+        )
+        c.restore()
+      } else {
+        c.drawImage(engine!.surface, 360 - width * 0.5, 640 - height * 0.5, width, height)
+      }
+    }
   } else if (g.page !== 'play') flatHero(c, g)
   else cover(c, '#1e293b')
   g.refreshOffers()
   g.hotspots.length = 0
   const controls = new Interface(c, g)
   if (g.page === 'play' && g.mode) {
-    const worldLayer = (projected: boolean, draw: () => void) => {
-      c.save()
-      // Gate HUD anchors already project through the latched camera. Other
-      // modes draw directly from board coordinates, as does the FX layer.
-      worldTransform(c, stretch, projected ? undefined : g.fx.offset)
-      setLabelStretch(stretch)
-      try {
-        draw()
-      } finally {
-        setLabelStretch(1)
-        c.restore()
-      }
-    }
+    const drafting = !!g.mode.draft
     try {
-      worldLayer(!!board && g.level.mode === 'gate', () => {
-        if (board) board.hud?.(c, g.age)
-        else g.mode!.lite(c, g.age)
-      })
-      startHUD()
-      try {
-        worldLayer(false, () => g.fx.draw(c, width / stretch, height, board?.guard))
-      } finally {
-        g.hudCount = finishHUD()
+      if (!drafting) {
+        // Gate HUD anchors already project through the latched camera. Other
+        // modes draw directly from board coordinates, as does the FX layer.
+        c.save()
+        worldTransform(c, stretch, board && g.level.mode === 'gate' ? undefined : g.fx.offset)
+        setLabelStretch(stretch)
+        try {
+          if (board) board.hud?.(c, g.age)
+          else g.mode.lite(c, g.age)
+        } finally {
+          setLabelStretch(1)
+          c.restore()
+        }
+        startHUD()
+        try {
+          c.save()
+          worldTransform(c, stretch, g.fx.offset)
+          setLabelStretch(stretch)
+          try {
+            g.fx.draw(c, width / stretch, height, board?.guard)
+          } finally {
+            setLabelStretch(1)
+            c.restore()
+          }
+        } finally {
+          g.hudCount = finishHUD()
+        }
+      } else {
+        g.hudCount = 0
       }
     } finally {
       engine?.finishHUD?.()
     }
-    if (g.mode.draft) breakthrough(controls, g.mode.draft, g.mode.wave!)
+    if (drafting) breakthrough(controls, g.mode.draft!, g.mode.wave!)
     else progress(controls)
   } else {
     try {

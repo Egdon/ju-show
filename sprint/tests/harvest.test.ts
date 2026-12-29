@@ -931,3 +931,22 @@ test('harvest • rain appears in the fallback, stays clear of text and awards d
   assert.equal(s.kills, kills)
   assert.ok(s.boss!.health <= hp)
 })
+
+test('harvest • sparks pool dynamically expands when quality upgrades from low and shrinks back on low', () => {
+  const ctx = mockCtx('harvest', 1)
+  ctx.quality = 'low'
+  const s = new Valley(ctx)
+  assert.equal(s.sparks.length, 48)
+  ctx.quality = 'high'
+  s.update(1 / 60)
+  assert.equal(s.sparks.length, 120)
+  play(s, 6, 30)
+  assert.equal(s.sparks.length, 120)
+  assert.ok(s.sparks.some((m) => m.life > 0))
+  ctx.quality = 'low'
+  s.update(1 / 60)
+  assert.equal(s.sparks.length, 48)
+  ctx.quality = 'med'
+  s.update(1 / 60)
+  assert.equal(s.sparks.length, 120)
+})

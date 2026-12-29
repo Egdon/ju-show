@@ -183,6 +183,35 @@ def surface_nets(fn, lo, hi, h, project=2):
     return verts, tris
 
 
+def refine_joint_seams(fn, verts, tris, zones, passes=2):
+    """Relax the actual LOD edges along the skin, restoring volume after collapse.
+
+    Work on shared vertices before UV splitting. The falloff keeps the boundary
+    continuous and the shortest incident edge limits motion at a tight crease.
+    """
+    verts = verts.copy()
+    distance = np.minimum.reduce([norm(verts - c) / r for c, r in zones])
+    idx = np.flatnonzero(distance < 1)
+    t = np.clip((1 - distance[idx]) / .38, 0, 1)
+    falloff = (t * t * (3 - 2 * t))[:, None]
+    edges = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
+    edges = np.concatenate([edges, edges[:, ::-1]])
+    src, dst = edges.T
+    deg = np.bincount(src, minlength=len(verts))[idx, None]
+    shortest = np.full(len(verts), np.inf)
+    np.minimum.at(shortest, src, norm(verts[dst] - verts[src]))
+    limit = .18 * shortest[idx]
+    for _ in range(passes):
+        avg = np.zeros_like(verts)
+        np.add.at(avg, src, verts[dst])
+        sub = .76 * verts[idx] + .24 * avg[idx] / deg
+        g = gradient(fn, sub)
+        sub -= g * (fn(sub) / np.maximum(np.einsum('ij,ij->i', g, g), 1e-6))[:, None]
+        delta = sub - verts[idx]
+        verts[idx] += delta * falloff * np.minimum(1, limit / np.maximum(norm(delta), 1e-9))[:, None]
+    return verts
+
+
 def gradient(fn, p, e=2e-3):
     g = np.empty_like(p)
     for a in range(3):

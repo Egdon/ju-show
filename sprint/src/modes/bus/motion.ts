@@ -163,23 +163,26 @@ export function drivePose(path: DrivePath, t: number, to: Knot & { angle: number
   return to
 }
 
-export function vehicle(bus: Bus, r: Ride): Pose {
+export function blankPose(): Pose {
+  return { x: 0, y: 0, width: 0, length: 0, angle: 0, pitch: 0, roll: 0, air: 0, squeeze: 1, color: '', size: 1 }
+}
+
+export function vehicle(bus: Bus, r: Ride, target?: Pose): Pose {
   const time = bus.clock,
     p = r.pad,
     freeze = bus.ctx.reduce
-  const a: Pose = {
-    x: p.x,
-    y: p.y,
-    width: p.width,
-    length: p.length,
-    angle: p.angle,
-    pitch: 0,
-    roll: 0,
-    air: 0,
-    squeeze: 1,
-    color: r.car.mystery && r.phase === 'lot' ? sealedColor : colors[r.car.color],
-    size: 1,
-  }
+  const a: Pose = target ?? blankPose()
+  a.x = p.x
+  a.y = p.y
+  a.width = p.width
+  a.length = p.length
+  a.angle = p.angle
+  a.pitch = 0
+  a.roll = 0
+  a.air = 0
+  a.squeeze = 1
+  a.color = r.car.mystery && r.phase === 'lot' ? sealedColor : colors[r.car.color]
+  a.size = 1
   const u = time - r.launched
   if (r.phase === 'lot') {
     if (freeze) return a

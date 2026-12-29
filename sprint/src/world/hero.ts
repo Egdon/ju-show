@@ -52,12 +52,21 @@ function moves(track: T.KeyframeTrack, reference: ArrayLike<number>) {
   return false
 }
 
+const limbSlide = /^(shoulder_|upper_arm_|forearm_)/
+
 // Additive layers are deltas against their own first frame. The legs stay with
 // the run cycle underneath, so a recoil or a flinch never makes a paw skate.
-// makeClipAdditive writes in place, hence the copies.
+// makeClipAdditive writes in place, hence the copies. Dampen limb translation
+// deltas so stacked additive clips (fire + hit + evolve) never tear the neck/shoulder seam.
 function additive(clip: T.AnimationClip, name: string, keep: (track: T.KeyframeTrack) => boolean) {
   const tracks = clip.tracks.filter((t) => keep(t) && moves(t, t.values)).map((t) => t.clone())
-  return T.AnimationUtils.makeClipAdditive(new T.AnimationClip(name, clip.duration, tracks), 0)
+  const out = T.AnimationUtils.makeClipAdditive(new T.AnimationClip(name, clip.duration, tracks), 0)
+  for (const track of out.tracks) {
+    if (!track.name.endsWith('.position') || !limbSlide.test(boneOf(track))) continue
+    const v = track.values
+    for (let i = 0; i < v.length; i++) v[i] *= 0.7
+  }
+  return out
 }
 
 // The victory clips are authored around a front facing model. In the game the
@@ -83,7 +92,9 @@ function turned(clip: T.AnimationClip) {
 
 export function prepareHero(gltf: Pick<GLTF, 'scene' | 'animations'>, atlas: T.Texture): HeroAsset {
   let runSpeed = 0
+  const nodes = new Map<string, T.Object3D>()
   gltf.scene.traverse((o) => {
+    if (o.name) nodes.set(o.name, o)
     if (!(o instanceof T.Mesh)) return
     runSpeed ||= Number((o.material as T.Material).userData.runSpeed) || 0
     shared(o.geometry)
@@ -93,9 +104,9 @@ export function prepareHero(gltf: Pick<GLTF, 'scene' | 'animations'>, atlas: T.T
     if (!source[name]) throw Error('Hero clip missing: ' + name)
   if (!(runSpeed > 0)) throw Error('Hero run speed missing')
   for (const name of ['hero_high', 'hero_med', 'hero_low', 'hero_shades'])
-    if (!(gltf.scene.getObjectByName(name) instanceof T.SkinnedMesh)) throw Error('Hero mesh missing: ' + name)
+    if (!(nodes.get(name) instanceof T.SkinnedMesh)) throw Error('Hero mesh missing: ' + name)
   const rest = (t: T.KeyframeTrack) => {
-    const node = gltf.scene.getObjectByName(boneOf(t))!
+    const node = nodes.get(boneOf(t))!
     const key = t.name.slice(t.name.lastIndexOf('.') + 1) as 'position' | 'quaternion' | 'scale'
     return node[key].toArray() as number[]
   }
@@ -127,7 +138,7 @@ export function prepareHero(gltf: Pick<GLTF, 'scene' | 'animations'>, atlas: T.T
     evolve_calm: new T.AnimationClip(
       'evolve_calm',
       evolve.duration,
-      evolve.tracks.filter((t) => boneOf(t) !== 'root'),
+      evolve.tracks.filter((t) => boneOf(t) !== 'root' && t.name !== 'crown.quaternion'),
       evolve.blendMode,
     ),
   }
@@ -170,13 +181,21 @@ function velvet() {
       coord=uv;
       #include <beginnormal_vertex>
       #include <morphnormal_vertex>
-      #include <skinbase_vertex>
-      #include <skinnormal_vertex>
-      #include <defaultnormal_vertex>
-      facing=transformedNormal;
       #include <begin_vertex>
       #include <morphtarget_vertex>
-      #include <skinning_vertex>
+      #ifdef USE_SKINNING
+        // The head, crown and trim are mostly rigid. Share one weighted
+        // transform for position and normal, fetching only contributing bones.
+        mat4 pose = getBoneMatrix(skinIndex.x) * skinWeight.x;
+        if (skinWeight.y > 0.) pose += getBoneMatrix(skinIndex.y) * skinWeight.y;
+        if (skinWeight.z > 0.) pose += getBoneMatrix(skinIndex.z) * skinWeight.z;
+        if (skinWeight.w > 0.) pose += getBoneMatrix(skinIndex.w) * skinWeight.w;
+        pose = bindMatrixInverse * pose * bindMatrix;
+        transformed = (pose * vec4(transformed, 1.)).xyz;
+        objectNormal = mat3(pose) * objectNormal;
+      #endif
+      #include <defaultnormal_vertex>
+      facing=transformedNormal;
       #include <project_vertex>
       seen=-mvPosition.xyz;
     }`,
@@ -208,8 +227,6 @@ function velvet() {
   })
 }
 
-const damp = (from: number, to: number, rate: number, dt: number) =>
-  from + (to - from) * (1 - Math.exp(-rate * dt))
 const approach = (from: number, to: number, step: number) =>
   from < to ? min(to, from + step) : max(to, from - step)
 
@@ -235,6 +252,7 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
   const shades = meshes.find((m) => m.name === 'hero_shades')!
   const material = kit.lease('hero-velvet', velvet)
   material.uniforms.map.value = asset.atlas
+  material.uniforms.dusk.value = kit.dusk
   for (const mesh of meshes) {
     if (mesh !== body && mesh !== shades) {
       mesh.removeFromParent()
@@ -308,22 +326,41 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
     const bone = bones.get(name)
     return bone ? [{ bone, share, cape: name[0] === 'c', rest: bone.quaternion.clone() }] : []
   })
-  const frame = new T.Quaternion(),
-    parent = new T.Quaternion(),
+  const parent = new T.Quaternion(),
+    invParent = new T.Quaternion(),
     offset = new T.Quaternion(),
     swing = new T.Euler()
+  const leanL = actions.get('lean_left')!,
+    leanR = actions.get('lean_right')!,
+    fireA = actions.get('fire_a')!,
+    fireB = actions.get('fire_b')!,
+    hitAct = actions.get('hit')!,
+    evolveAct = actions.get('evolve')!
+  const leanLLen = asset.clips.lean_left.duration,
+    leanRLen = asset.clips.lean_right.duration,
+    fireLen = asset.clips.fire.duration,
+    hitLen = asset.clips.hit.duration,
+    evolveLen = asset.clips.evolve.duration
 
   const rootScale = () => max(0.05, root.scale.y)
+  const duration = (name: Base) => asset.clips[name].duration
 
   // the way the chest faces, measured against the bind pose
   const chest = bones.get('chest')!
   const crown = bones.get('crown')
   const medal = bones.get('medal')
   // Only the three cape roots — scaling every link would compound.
-  const capeRoots = ['cape_L_1', 'cape_C_1', 'cape_R_1']
-    .map((n) => bones.get(n))
-    .filter((b): b is T.Object3D => !!b)
-  model.updateWorldMatrix(true, true)
+  const capeRoots = ['cape_L_1', 'cape_C_1', 'cape_R_1'].map((n) => bones.get(n)!)
+  const capeRest = capeRoots.map((b) => b.position.clone())
+  const spine = bones.get('spine')!,
+    tailRoot = bones.get('tail_1')!,
+    tailElbow = bones.get('tail_2')!,
+    centerLink = bones.get('cape_C_2')!,
+    rightLink = bones.get('cape_R_2')!
+  const tailPoint = new T.Vector3(),
+    edge = new T.Vector3(),
+    along = new T.Vector3(),
+    outward = new T.Vector3()
   const unbound = chest.getWorldQuaternion(new T.Quaternion()).invert()
   const facing = new T.Quaternion(),
     ahead = new T.Vector3()
@@ -341,6 +378,32 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
     for (const bone of capeRoots) bone.scale.set(wide, 1, long)
   }
 
+  // Recoil and steering rotate the chest above the running hips. Correct the
+  // blended pose in chest space, where the three cape anchors live. The sewn
+  // collar is weighted to the chest and stays put as the cloth lifts clear.
+  function clearTail() {
+    const [left, center, right] = capeRoots
+    left.position.copy(capeRest[0])
+    center.position.copy(capeRest[1])
+    right.position.copy(capeRest[2])
+    // Sample the thick part of the first tail link underneath the side pleat.
+    tailPoint.copy(tailElbow.position).multiplyScalar(0.73).applyQuaternion(tailRoot.quaternion)
+    tailPoint.add(tailRoot.position).sub(spine.position).applyQuaternion(invParent.copy(spine.quaternion).invert())
+    tailPoint.sub(chest.position).applyQuaternion(invParent.copy(chest.quaternion).invert())
+    edge.copy(rightLink.position).multiply(right.scale).applyQuaternion(right.quaternion).add(right.position)
+    outward.copy(centerLink.position).multiply(center.scale).applyQuaternion(center.quaternion)
+    outward.add(center.position).sub(edge)
+    along.set(0, 1, 0).applyQuaternion(rightLink.quaternion).multiply(right.scale).applyQuaternion(right.quaternion)
+    outward.cross(along).normalize()
+    // Tail radius + half fabric thickness + the authored pleat amplitude.
+    const clearance = 0.152 + 0.012 + 0.04
+    const lift = min(clearance, clearance - outward.dot(edge.sub(tailPoint)))
+    if (lift <= 0) return
+    right.position.addScaledVector(outward, lift)
+    center.position.addScaledVector(outward, lift)
+    left.position.addScaledVector(outward, lift * 0.5)
+  }
+
   function update(dt: number, want: Base) {
     if (want !== state) {
       if (want === 'run' && (state === 'run' || state === 'run_start')) want = state
@@ -355,7 +418,6 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
       }
       state = want
     }
-    const duration = (name: Base) => asset!.clips[name].duration
     clock.idle = (clock.idle + dt) % duration('idle')
     if (state === 'run_start') {
       clock.run_start = min(duration('run_start'), clock.run_start + dt * startRate)
@@ -385,60 +447,55 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
 
     // lean: smoothed steering, one additive pose per side
     const bank = lean.step(max(-1, min(1, steer)), dt, 'camFollow') * (calm ? 0.4 : 1)
-    for (const [key, w] of [
-      ['lean_left', max(0, -bank)],
-      ['lean_right', max(0, bank)],
-    ] as const) {
-      const a = actions.get(key)!
-      a.time = asset!.clips[key].duration
-      a.weight = min(1, w)
-    }
+    leanL.time = leanLLen
+    leanL.weight = min(1, max(0, -bank))
+    leanR.time = leanRLen
+    leanR.weight = min(1, max(0, bank))
 
     // fire: two copies take turns, the older one fades out as the newer one
     // kicks, so that a stream of shots never snaps back to the start pose.
     kickA += dt
     kickB += dt
     const force = calm ? 0.25 : 0.62
-    for (const [key, age] of [
-      ['fire_a', kickA],
-      ['fire_b', kickB],
-    ] as const) {
-      const a = actions.get(key)!
-      const length = a.getClip().duration
-      const goal = age < length && key === newest ? force : 0
-      a.weight = approach(a.weight, goal, (dt * force) / (goal ? 0.035 : 0.09))
-      a.time = min(length - 1e-3, age)
-    }
+    const goalA = kickA < fireLen && newest === 'fire_a' ? force : 0
+    fireA.weight = approach(fireA.weight, goalA, (dt * force) / (goalA ? 0.035 : 0.09))
+    fireA.time = min(fireLen - 1e-3, kickA)
+    const goalB = kickB < fireLen && newest === 'fire_b' ? force : 0
+    fireB.weight = approach(fireB.weight, goalB, (dt * force) / (goalB ? 0.035 : 0.09))
+    fireB.time = min(fireLen - 1e-3, kickB)
 
     flinch += dt
     bloom += dt
-    for (const [a, age, strength] of [
-      [actions.get('hit')!, flinch, calm ? 0.45 : 1],
-      [actions.get('evolve')!, bloom, grand && !calm ? 1 : 0],
-      [calmEvolve, bloom, calm ? 0.5 : grand ? 0 : 1],
-    ] as const) {
-      const length = a.getClip().duration
-      a.time = min(length - 1e-3, age)
-      a.weight = age < length ? strength * min(1, (age + 1e-3) / 0.05, (length - age) / 0.12) : 0
-    }
+    hitAct.time = min(hitLen - 1e-3, flinch)
+    hitAct.weight =
+      flinch < hitLen ? (calm ? 0.45 : 1) * min(1, (flinch + 1e-3) / 0.05, (hitLen - flinch) / 0.12) : 0
+    const evEnv = bloom < evolveLen ? min(1, (bloom + 1e-3) / 0.05, (evolveLen - bloom) / 0.12) : 0
+    evolveAct.time = calmEvolve.time = min(evolveLen - 1e-3, bloom)
+    evolveAct.weight = grand && !calm ? evEnv : 0
+    calmEvolve.weight = (calm ? 0.5 : grand ? 0 : 1) * evEnv
 
     for (const t of trailing) t.bone.quaternion.copy(t.rest)
     mixer.update(0)
     costume()
     // cape and tail trail behind a slide and swing through when it stops
     const drag = sway.step(max(-1, min(1, steer)), dt, 'capeTailLag') * (calm ? 0.3 : 1)
-    root.updateWorldMatrix(true, true)
-    root.getWorldQuaternion(frame).invert()
+    const moving = abs(drag) >= 1e-4
     for (const t of trailing) {
       t.rest.copy(t.bone.quaternion)
-      if (abs(drag) < 1e-4) continue
+      if (!moving) continue
       // Screen right is the cat's right, so the cloth trails to its left.
       swing.set(0, -0.26 * drag * t.share, (t.cape ? 0.2 : 0.08) * drag * t.share)
       offset.setFromEuler(swing)
-      t.bone.parent!.getWorldQuaternion(parent).premultiply(frame)
-      offset.premultiply(parent.clone().invert()).multiply(parent)
+      // Only the orientation relative to the captain matters. Accumulate
+      // local rotations so the camera, landscape stretch and cape scale stay
+      // out of the swing, without updating the entire skeleton per link.
+      parent.identity()
+      for (let b = t.bone.parent; b && b !== root; b = b.parent) parent.premultiply(b.quaternion)
+      invParent.copy(parent).invert()
+      offset.premultiply(invParent).multiply(parent)
       t.bone.quaternion.premultiply(offset)
     }
+    clearTail()
   }
 
   function express(dt: number, time: number) {
@@ -455,13 +512,14 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
     if (shades!.visible) shades!.morphTargetInfluences![0] = (1 - glasses) ** 2
     const slots = body!.morphTargetDictionary!,
       out = body!.morphTargetInfluences!
+    const look = shaded ? 'shades_jackpot' : expression
     for (let i = 0; i < faces.length; i++) {
-      mix[i] = approach(mix[i], +(faces[i] === expression), dt * 9)
+      mix[i] = approach(mix[i], +(faces[i] === look), dt * 9)
       out[slots[faces[i]]] = mix[i]
     }
     // a quick blink whenever the eyes are open and visible
     const phase = (time + 1.1) % 3.2
-    const open = expression !== 'throne_rain' && !shaded
+    const open = expression !== 'throne_rain' && expression !== 'berserk_redeye' && !shaded
     out[slots.blink] = open && phase < 0.15 ? sin((PI * phase) / 0.15) : 0
   }
 
@@ -514,7 +572,6 @@ export function createHero(kit: Kit, spare = false): HeroRig | undefined {
       return out.setFromMatrixPosition(bone.matrixWorld)
     },
     heading() {
-      chest.updateWorldMatrix(true, false)
       ahead.set(0, 0, 1).applyQuaternion(chest.getWorldQuaternion(facing).multiply(unbound))
       return Math.atan2(ahead.x, ahead.z)
     },

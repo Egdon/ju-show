@@ -309,18 +309,7 @@ export class Interface {
         const offset = graphic ? min(h * 0.54, w * 0.22) : 0
         if (graphic) icon(c, graphic, -w * 0.5 + offset * 0.72 + 12, 0, offset * 1.12)
         const tint = palette[style][3]
-        text(
-          c,
-          label,
-          offset * 0.44,
-          primary ? 2 : 1,
-          size,
-          '#ffffff',
-          tint,
-          primary ? 4.4 : 3.2,
-          w - offset - 28,
-        )
-        text(c, label, offset * 0.44, primary ? -1 : -1, size, '#ffffff', tint, primary ? 3 : 2.2, w - offset - 28)
+        text(c, label, offset * 0.44, -1, size, '#ffffff', tint, primary ? 3.6 : 2.6, w - offset - 28)
         if (primary) star(c, w * 0.41, -h * 0.34, 8 + 3 * cos(this.g.now * 6), '#fffdf2', 4)
       },
       zoom,
@@ -354,18 +343,18 @@ export class Interface {
 }
 export function brand(c: Ctx, t: number) {
   c.save()
-  const bob = sin(t * 2.3) * 4.5
-  const breath = 1 + 0.012 * sin(t * 2.3)
+  // Pure gentle float without continuous scale breathing so logo edges stay razor-crisp.
+  const bob = sin(t * 2.3) * 3.5
   c.translate(360, 212 + bob)
-  c.scale(breath, breath)
   if (images.ui_logo_title) {
-    // Render our real sculpted 3D vinyl title logo with subtle breathing & glint
+    // Zero-blur soft base behind the sculpted 3D vinyl title logo
     c.save()
-    c.shadowColor = 'rgba(15, 28, 54, 0.24)'
-    c.shadowBlur = 18
-    c.shadowOffsetY = 8
-    image(c, 'ui_logo_title', 0, 0, 560, 297)
+    c.translate(0, 16)
+    c.scale(246, 86)
+    disc(c, 0, 0, 1, 'rgba(15, 28, 54, 0.08)')
+    disc(c, 0, -0.04, 0.78, 'rgba(15, 28, 54, 0.10)')
     c.restore()
+    image(c, 'ui_logo_title', 0, 0, 560, 297)
     star(c, 188, -68, 12 + 4 * sin(t * 4.5), '#ffffff', 4, t * 0.45)
     star(c, -162, -74, 9 + 3 * cos(t * 3.8), '#fff9d6', 4, -t * 0.35)
   } else {

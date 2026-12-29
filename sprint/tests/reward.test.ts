@@ -364,3 +364,89 @@ test('reward tolerates failed listener setup and sync or async teardown failure'
   await Promise.resolve()
   assert.equal(interrupted.available, false)
 })
+
+test('reward WX prefers getAppBaseInfo SDKVersion, retries with backoff on error/show failure, and cleans up on dispose', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const h = host('2.0.1')
+  const api = {
+    ...h.api,
+    getAppBaseInfo: () => ({ SDKVersion: '3.7.7' }),
+  }
+  const gate = new RewardGate(api, 'wx', 'mock')
+  assert.deepEqual(h.options, [{ adUnitId: 'mock', disableFallbackSharePage: true }])
+
+  let shouldFail = true
+  const baseLoad = h.ad.load
+  h.ad.load = () => {
+    baseLoad()
+    if (shouldFail) return Promise.reject(Error('1004'))
+    h.load({ useFallbackSharePage: false })
+    return Promise.resolve()
+  }
+  h.error()
+  assert.equal(gate.available, false)
+  t.mock.timers.tick(2_999)
+  assert.equal(h.pulls, 0)
+  t.mock.timers.tick(1)
+  await Promise.resolve()
+  await Promise.resolve()
+  assert.equal(h.pulls, 1)
+  assert.equal(gate.available, false)
+
+  // Second retry backs off to 10s and recovers availability once fill returns.
+  shouldFail = false
+  t.mock.timers.tick(9_999)
+  assert.equal(h.pulls, 1)
+  t.mock.timers.tick(1)
+  await Promise.resolve()
+  await Promise.resolve()
+  assert.equal(h.pulls, 2)
+  assert.equal(gate.available, true)
+
+  // A transient show() rejection reloads on the spot and awards only on confirmed completion.
+  let failedOnce = false
+  const baseShow = h.ad.show
+  h.ad.show = () => {
+    if (!failedOnce) {
+      failedOnce = true
+      return Promise.reject(Error('expired'))
+    }
+    return baseShow()
+  }
+  const p = gate.play()
+  await Promise.resolve()
+  await Promise.resolve()
+  await Promise.resolve()
+  assert.equal(h.pulls, 3)
+  assert.equal(h.shows, 1)
+  h.close({ isEnded: true })
+  assert.equal(await p, 'earned')
+
+  // On-demand play() while !ready loads and shows only when non-fallback onLoad confirms.
+  h.error()
+  const onDemand = gate.play()
+  await Promise.resolve()
+  await Promise.resolve()
+  await Promise.resolve()
+  assert.equal(h.shows, 2)
+  h.close({ isEnded: true })
+  assert.equal(await onDemand, 'earned')
+
+  // Fallback share page during on-demand load must never show.
+  h.ad.load = () => {
+    baseLoad()
+    h.load({ useFallbackSharePage: true })
+    return Promise.resolve()
+  }
+  h.error()
+  const blocked = gate.play()
+  await Promise.resolve()
+  assert.equal(await blocked, 'unavailable')
+  assert.equal(h.shows, 2)
+
+  // dispose() clears pending backoff retry timers.
+  const pullsBeforeDispose = h.pulls
+  gate.dispose()
+  t.mock.timers.tick(120_000)
+  assert.equal(h.pulls, pullsBeforeDispose)
+})

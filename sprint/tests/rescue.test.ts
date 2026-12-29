@@ -31,7 +31,7 @@ import {
   X,
   Y,
 } from '../src/modes/rescue/grid'
-import { StoneField, shelf } from '../src/modes/rescue/flow'
+import { clearStonePile, StoneField, shelf } from '../src/modes/rescue/flow'
 import { distance, gardenColor, optics } from '../src/modes/rescue/atmosphere'
 import { exhibit, flyingCarp, island } from '../src/modes/rescue/treasury'
 import { paintHUD } from '../src/modes/rescue/paint'
@@ -966,4 +966,20 @@ test('rescue • 60% pressure alarm, an earned heart absorbs contact, and revive
   assert.equal(restored.urgency, 0)
   tick(restored, 22 * 30, 30, true)
   assert.equal(restored.status, 'won')
+})
+
+test('rescue • clearStonePile and StoneField.clearCache release the cached pile cleanly', () => {
+  const a = new StoneField(140, 77)
+  const expectedX = a.x.slice(),
+    expectedY = a.y.slice()
+  a.x.fill(0)
+  clearStonePile()
+  const b = new StoneField(140, 77)
+  assert.deepEqual(b.x, expectedX)
+  assert.deepEqual(b.y, expectedY)
+  StoneField.clearCache()
+  const c = new StoneField(140, 77)
+  assert.deepEqual(c.x, expectedX)
+  assert.deepEqual(c.y, expectedY)
+  clearStonePile()
 })

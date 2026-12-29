@@ -7,18 +7,15 @@ meshes. Body, limbs, ears, cape and mouth are rebuilt so they can bend.
 """
 import bpy
 import numpy as np
-from mathutils import Vector
-from mathutils.bvhtree import BVHTree
 
 import hero_rig as R
-from hero_sdf import (Radial, radial_table, surface_nets, gradient, smin, smax, sphere,
+from hero_sdf import (Radial, radial_table, surface_nets, refine_joint_seams, gradient, smin, smax, sphere,
                       ellipsoid, round_cone, unit)
 
 EXPRESSIONS = ['panic_roll', 'smirk_scheming', 'shades_jackpot', 'berserk_redeye',
                'wronged_tears', 'throne_rain']
 MORPHS = EXPRESSIONS + ['blink']
 DZ = .085            # head raised so the legs read
-CROWN_DZ = .035      # the crown sits on the rounded skull
 LODS = ('high', 'med', 'low')
 V = R.v
 MX = np.array([-1.0, 1.0, 1.0])
@@ -375,15 +372,14 @@ class Head:
         o = np.atleast_2d(origins)
         d = np.broadcast_to(direction, o.shape)
         n = int(length / step) + 1
-        lo = np.zeros(len(o))
-        hi = np.full(len(o), length)
-        done = np.zeros(len(o), bool)
-        for i in range(1, n):
-            t = i * step
-            inside = fn(o + d * t) < 0
-            new = inside & ~done
-            lo[new], hi[new] = t - step, t
-            done |= new
+        # Query the whole row of samples together. Most eyelid, whisker and
+        # fang rays are short groups of just one to thirteen surface points.
+        depths = np.arange(1, n) * step
+        samples = o[:, None] + d[:, None] * depths[None, :, None]
+        inside = fn(samples.reshape(-1, 3)).reshape(len(o), -1) < 0
+        done = inside.any(1)
+        hi = depths[inside.argmax(1)]
+        lo = hi - step
         for _ in range(12):
             mid = (lo + hi) / 2
             inside = fn(o + d * mid[:, None]) < 0
@@ -494,15 +490,13 @@ def orient(verts, tris, direction):
 
 
 # --------------------------------------------------------------------- face
-EYES = {'R': ['Eye white', 'Eye liner', 'Amber iris', 'Pupil.001', 'Eye sparkle', 'Eye sparkle.001'],
-        'L': ['Eye white.001', 'Eye liner.001', 'Amber iris.001', 'Pupil.003', 'Eye sparkle.002',
-              'Eye sparkle.003']}
-EYE_KIND = ['white', 'liner', 'iris', 'pupil', 'spark', 'spark']
-EYE_TRIS = {'high': [190, 170, 130, 110, 36, 20], 'med': [96, 80, 64, 56, 20, 12],
-            'low': [48, 40, 32, 28, 12, 8]}
+EYES = {'R': ('Eye white', 'Pupil.001'), 'L': ('Eye white.001', 'Pupil.003')}
 
 
 class EyeFrame:
+    """Use the original eye centres, gaze and size to build one convex eye
+    surface. The pigment boundaries share rings in every expression and LOD.
+    """
     def __init__(self, src, names):
         def center(n):
             p = src[n][0]
@@ -511,176 +505,140 @@ class EyeFrame:
         self.n = unit((self.c - R.HEAD_C) * (1, 1, .35))
         self.u = unit(V(0, 0, 1) - self.n * self.n[2])
         self.r = np.cross(self.u, self.n)
-        self.pupil = self.local(center(names[3])[None])[0]
+        white = src[names[0]][0] + V(0, 0, DZ) - self.c
+        self.span = np.array([(white @ axis).max() for axis in (self.r, self.u)]) * (1.07, 1.06)
+        pupil = center(names[1]) - self.c
+        # Counter the two outward-facing corneal normals in the front view.
+        self.gaze = np.array([pupil @ self.r, pupil @ self.u]) * (.28, .22)
+        self.gaze[0] -= .045 * self.n[0]
 
-    def local(self, p):
-        q = p - self.c
-        return np.stack([q @ self.r, q @ self.u, q @ self.n], 1)
+    def surface(self, head, xy, height):
+        base = self.c + xy[:, :1] * self.r + xy[:, 1:2] * self.u
+        face = head.ray(base + self.n * .5, -self.n, .95)
+        return face + np.asarray(height).reshape(-1, 1) * self.n
 
-    def world(self, q):
-        return self.c + q[:, :1] * self.r + q[:, 1:2] * self.u + q[:, 2:3] * self.n
-
-    def hidden(self, count):
-        return np.tile(self.c - self.n * .3, (count, 1))
+    def hidden(self, shape):
+        # A small buried copy keeps meaningful normals for morph-only parts.
+        return self.c - self.n * .30 + .05 * (shape - shape.mean(0))
 
 
-def eye_morph(frame, kind):
-    def fn(name, verts):
-        q = frame.local(verts)
-        if name in ('blink', 'throne_rain'):
-            q[:, 1] *= .05
-            q[:, 2] -= .24
+def eye_parts(head, frame, side, lod):
+    seg = {'high': 32, 'med': 22, 'low': 14}[lod]
+    angle = np.arange(seg) * (2 * np.pi / seg)
+    ring = np.stack([np.cos(angle), np.sin(angle)], 1)
+    # The dark outer ring thickens gently over the upper eyelid.
+    edge = ring * frame.span
+    white = edge * (1 - .064 - .029 * ring[:, 1:2])
+    iris_size = frame.span * (.733, .765)
+    pupil_size = iris_size * (.875, .885)
+
+    def gaze(name):
+        if name == 'panic_roll':
+            return frame.gaze * .85 + (0, .068), .49
+        if name == 'wronged_tears':
+            return frame.gaze * .58, 1.105
+        return frame.gaze, 1.
+
+    def cap(xy, name, lift=0):
+        r2 = np.sum((xy / frame.span) ** 2, axis=1)
+        depth = .012 + .095 * (1 - r2) + lift
+        xy = xy.copy()
+        if name == 'smirk_scheming':
+            xy[:, 1] -= .049 * R.sstep(.065, .285, xy[:, 1])
         elif name == 'panic_roll':
-            if kind in ('white', 'liner'):
-                q[:, :2] *= (1.1, 1.13)
-            else:
-                px, py = frame.pupil[:2]
-                q[:, 0] = (q[:, 0] - px) * .46
-                q[:, 1] = (q[:, 1] - py) * .46 + py + .085
-                q[:, 2] += .012
+            xy *= (1.085, 1.09)
         elif name == 'wronged_tears':
-            if kind in ('white', 'liner'):
-                q[:, :2] *= (1.07, 1.09)
-            elif kind == 'spark':
-                c = q.mean(0)
-                q = c + (q - c) * 1.45
-                q[:, 2] += .012
-            else:
-                px, py = frame.pupil[:2]
-                q[:, 0] = (q[:, 0] - px) * 1.13 + px * .4
-                q[:, 1] = (q[:, 1] - py) * 1.13 + py * .5
-                q[:, 2] += .006
-        elif name == 'berserk_redeye':
-            if kind in ('iris', 'pupil'):
-                q[:, 2] -= .035
+            xy *= (1.036, 1.04)
         elif name == 'shades_jackpot':
-            # half closed behind the lenses, so that no white shows above a frame
-            q[:, 1] *= .5
-            q[:, 1] -= .02
-            q[:, 2] -= .05
-        elif name == 'smirk_scheming':
-            top = .15
-            over = np.maximum(q[:, 1] - top, 0)
-            q[:, 1] -= over * .45
+            xy[:, 1] = xy[:, 1] * .46 - .02
+            depth -= .043
+        return frame.surface(head, xy, depth)
+
+    def eye(name):
+        center, scale = gaze(name)
+        pupil = ring * pupil_size * scale
+        iris = center + ring * iris_size * scale
+        xy = np.concatenate([center[None], center + pupil * .5, center + pupil, iris,
+                             (iris + white) * .5, white, edge])
+        return cap(xy, name)
+
+    # Per-corner UVs let adjacent bands use different swatches without
+    # overlapping spheres, visible white cracks or extra materials.
+    neutral = eye(None)
+    tris, uv = [], []
+    for k, paint in enumerate(('pupil', 'pupil', 'iris', 'eyewhite', 'eyewhite', 'ink')):
+        start = 1 + k * seg
+        for j in range(seg):
+            a, b = start + j, start + (j + 1) % seg
+            if k:
+                tris.extend([[a - seg, a, b], [a - seg, b, b - seg]])
+            else:
+                tris.append([0, a, b])
+        idx = np.asarray(tris[-(2 if k else 1) * seg:])
+        if paint == 'pupil':
+            coords = np.concatenate([np.zeros((1, 2)), .5 * ring, ring])[idx]
         else:
-            return None
-        return frame.world(q)
-    return fn
+            q = (idx - 1) % seg
+            radial = np.where(idx < start, .77, 1.) if paint == 'iris' else .76
+            coords = ring[q] * np.asarray(radial)[..., None]
+        uv.append(swatch_uv(paint, coords[..., 0], coords[..., 1]))
+
+    def open_shape(name, verts):
+        if name in ('blink', 'throne_rain'):
+            return frame.hidden(verts)
+        if name in ('smirk_scheming', 'panic_roll', 'wronged_tears', 'shades_jackpot'):
+            return eye(name)
+
+    parts = [Part('eye_' + side, neutral, orient(neutral, np.array(tris), frame.n), 'eyewhite',
+                  uv=np.concatenate(uv), bone='head', morph=open_shape, smooth_angle=180)]
+
+    def glint(offset, radii):
+        n = seg // 2
+        circle = ring[::2] * radii
+        xy = np.vstack([np.zeros((1, 2)), circle])
+        bump = np.full(n + 1, .013)
+        bump[0] += .009
+
+        def points(name):
+            center, scale = gaze(name)
+            size = 1.32 if name == 'wronged_tears' else 1.
+            return cap(center + (xy * size + offset) * scale, name, bump)
+
+        def morph(name, verts):
+            if name in ('blink', 'throne_rain', 'berserk_redeye'):
+                return frame.hidden(verts)
+            return points(name)
+
+        t = np.array([[0, j + 1, (j + 1) % n + 1] for j in range(n)])
+        p = points(None)
+        return flat_uv(Part('spark_' + side, p, orient(p, t, frame.n), 'white',
+                            bone='head', morph=morph, smooth_angle=180), 'white')
+
+    parts += [glint((-.054, .071), (.048, .056)), glint((.068, -.034), (.022, .023))]
+    # The red lens shares the iris contour and sits just above the cornea.
+    ab = np.vstack([np.zeros((1, 2)), ring * .55, ring])
+    red = cap(frame.gaze + ab * iris_size * 1.03, None, .019)
+    part = Part('redeye_' + side, frame.hidden(red), np.asarray(tris[:3 * seg]), 'redeye', bone='head',
+                morph=lambda name, verts: red if name == 'berserk_redeye' else None, smooth_angle=180)
+    parts.append(part.vert_uv(swatch_uv('redeye', ab[:, 0], ab[:, 1])))
+    return parts
 
 
-def eye_parts(src, lod):
-    parts = []
-    frames = {}
-    for side, names in EYES.items():
-        frame = frames[side] = EyeFrame(src, names)
-        for name, kind, target in zip(names, EYE_KIND, EYE_TRIS[lod]):
-            p, t = src[name]
-            p = p + V(0, 0, DZ)
-            p, t, _ = decimate(p, t, target)
-            part = Part('eye_%s_%s' % (side, name), p, t, {'white': 'eyewhite', 'liner': 'ink', 'iris': 'iris',
-                                                         'pupil': 'pupil', 'spark': 'white'}[kind],
-                        bone='head', morph=eye_morph(frame, kind), smooth_angle=80)
-            sw = {'white': 'eyewhite', 'liner': 'ink', 'iris': 'iris', 'pupil': 'pupil', 'spark': 'white'}[kind]
-            q = frame.local(p)
-            c = (q.max(0) + q.min(0)) / 2
-            rr = np.maximum((q.max(0) - q.min(0)) / 2, 1e-5)
-            part.vert_uv(swatch_uv(sw, (q[:, 0] - c[0]) / rr[0], (q[:, 1] - c[1]) / rr[1]))
-            parts.append(part)
-    return parts, frames
-
-
-def red_eye(frame, side, seg, rings):
-    px, py = frame.pupil[:2]
-    ang = np.linspace(0, 2 * np.pi, seg, endpoint=False)
-    uvab = [[0, 0]]
-    for k in range(1, rings + 1):
-        r = k / rings
-        uvab += [[r * np.cos(a), r * np.sin(a)] for a in ang]
-    ab = np.array(uvab)
-    rad = np.linalg.norm(ab, axis=1)
-    q = np.stack([px * .9 + ab[:, 0] * .158, py * .9 + ab[:, 1] * .2, .212 - .062 * rad ** 2], 1)
-    shape = frame.world(q)
-    tris = [[0, 1 + i, 1 + (i + 1) % seg] for i in range(seg)]
-    for k in range(rings - 1):
-        for i in range(seg):
-            a, b = 1 + k * seg + i, 1 + k * seg + (i + 1) % seg
-            tris += [[a, a + seg, b], [b, a + seg, b + seg]]
-    tris = orient(shape, np.array(tris), frame.n)
-    base = frame.hidden(len(shape))
-    part = Part('redeye_' + side, base, tris, 'redeye', bone='head',
-                morph=lambda name, verts, s=shape: s.copy() if name == 'berserk_redeye' else None)
-    part.vert_uv(swatch_uv('redeye', ab[:, 0], ab[:, 1]))
-    return part
-
-
-def eye_surface(src, head, frame, side):
-    """Depth of the eye (or of the face around it) along the eye's own axis."""
-    trees = []
-    for name in EYES[side]:
-        p, t = src[name]
-        trees.append(BVHTree.FromPolygons([Vector(v) for v in p + V(0, 0, DZ)], t.tolist()))
-
-    def depth(x, y):
-        base = frame.c + x[:, None] * frame.r + y[:, None] * frame.u
-        face = (head.ray(base + frame.n * .5, -frame.n, .8) - frame.c) @ frame.n
-        out = face.copy()
-        for i, q in enumerate(base + frame.n * .6):
-            for tree in trees:
-                hit = tree.ray_cast(Vector(q), Vector(-frame.n), 1.0)
-                if hit[0] is not None:
-                    out[i] = max(out[i], (np.array(hit[0]) - frame.c) @ frame.n)
-        return out
-    return depth
-
-
-def lids(head, frame, side, ns, nt, depth):
-    """Orange half lid for the sly look and the dark line of closed eyes."""
-    s = np.linspace(-1, 1, ns)
-    top = .30 * np.sqrt(np.maximum(1 - (s * .92) ** 2, 0)) + .015
-    slope = -.012 if side == 'L' else .012  # inner corners open: sly, not cross
-    bot = .178 + slope * s - .03 * s * s
-    grid = []
-    for j in range(nt):
-        t = j / (nt - 1)
-        x = s * .262
-        y = top + (bot - top) * t
-        z = depth(x, y) + .016
-        grid.append(np.stack([x, y, z], 1))
-    lid_q = np.concatenate(grid)
-    lid_shape = frame.world(lid_q)
-    lid_tris = orient(lid_shape, grid_tris(ns, nt), frame.n)
-    lid = Part('lid_' + side, frame.hidden(len(lid_shape)), lid_tris, 'lid', bone='head',
-               morph=lambda name, verts, sh=lid_shape: sh.copy() if name == 'smirk_scheming' else None)
-    lid.vert_uv(swatch_uv('lid', np.tile(s, nt), np.repeat(np.linspace(1, -1, nt), ns)))
-
-    s2 = np.linspace(-1, 1, ns + 2)
-    width = .024 * (1 - .65 * s2 ** 4)
+def lashes(head, frame, side, lod):
+    n = {'high': 15, 'med': 11, 'low': 8}[lod]
+    x = np.linspace(-1, 1, n)
+    width = .026 * (1 - .76 * x ** 4)
 
     def closed(curve):
-        rows = []
-        for w in (1.0, -1.0):
-            x = s2 * .225
-            y = curve + w * width
-            base = frame.c + x[:, None] * frame.r + y[:, None] * frame.u
-            pts = head.ray(base + frame.n * .5, -frame.n, .8)
-            rows.append(pts + frame.n * .024)
-        return np.concatenate(rows)
+        xy = np.stack([np.tile(x * .223, 2), np.concatenate([curve + width, curve - width])], 1)
+        return frame.surface(head, xy, .024)
 
-    blink = closed(-.035 - .06 * (1 - s2 ** 2))
-    happy = closed(-.055 + .12 * (1 - s2 ** 2))
-    rows = []
-    for w in (1.0, -1.0):
-        x = s2 * .255
-        y = .178 + slope * s2 - .03 * s2 * s2 + w * width * .75
-        z = depth(x, y) + .032
-        rows.append(frame.world(np.stack([x, y, z], 1)))
-    sly = np.concatenate(rows)
-    shapes = {'blink': blink, 'throne_rain': happy, 'smirk_scheming': sly}
-    tris = orient(blink, grid_tris(ns + 2, 2), frame.n)
-    lash = Part('lash_' + side, frame.hidden(len(blink)), tris, 'ink', bone='head',
-                morph=lambda name, verts, sh=shapes: sh[name].copy() if name in sh else None)
-    lash.vert_uv(swatch_uv('ink', np.tile(s2, 2) * .3, np.repeat([.2, -.2], ns + 2)))
-    return [lid, lash]
+    blink = closed(-.035 - .06 * (1 - x ** 2))
+    happy = closed(-.055 + .12 * (1 - x ** 2))
+    shapes = {'blink': blink, 'throne_rain': happy}
+    part = Part('lash_' + side, frame.hidden(blink), orient(blink, grid_tris(n, 2), frame.n), 'ink',
+                bone='head', morph=lambda name, verts: shapes.get(name), smooth_angle=180)
+    return flat_uv(part, 'ink')
 
 
 def tears(head, frame, side, seg):
@@ -701,7 +659,7 @@ def tears(head, frame, side, seg):
     dt = orient_closed(dv, dt)
     shape = np.concatenate([sv, dv])
     tris = np.concatenate([st, dt + len(sv)])
-    part = Part('tear_' + side, frame.hidden(len(shape)), tris, 'tear', bone='head',
+    part = Part('tear_' + side, frame.hidden(shape), tris, 'tear', bone='head',
                 morph=lambda name, verts, sh=shape: sh.copy() if name == 'wronged_tears' else None,
                 smooth_angle=80)
     ab = shape - drop_c
@@ -715,57 +673,38 @@ def orient_closed(verts, tris):
     return tris if vol > 0 else tris[:, ::-1]
 
 
-# (turn in degrees, inner end up; lift; thickness) against the mascot's brows,
-# which slope down to the nose by 18 (R) and 28 (L) degrees: too cross for a
-# resting face. The rest shape levels them and the everyday smirk cocks one.
-BROW_REST = {'L': (28, .045, .86), 'R': (18, .048, .86)}
+# Brow poses in the tangent frame of each eye: height, inner lift, arch and
+# thickness. Rounded spindle ends stay soft at the size of a phone display.
+BROW_REST = (.328, .008, .047, .048)
 BROW_POSE = {
-    'panic_roll': {'L': (19, .095, 1.0), 'R': (19, .095, 1.0)},
-    'smirk_scheming': {'L': (24, .112, .86), 'R': (19, .046, .86)},
-    # Strongly leveled + lifted: inner ends up, whole brow raised — festive, not fierce.
-    'shades_jackpot': {'L': (34, .155, .88), 'R': (32, .16, .88)},
-    'berserk_redeye': {'L': (-13, -.035, 1.28), 'R': (-13, -.035, 1.28)},
-    'wronged_tears': {'L': (36, .06, .92), 'R': (36, .06, .92)},
-    'throne_rain': {'L': (16, .11, .9), 'R': (16, .11, .9)},
+    'panic_roll': (.374, .026, .064, .048),
+    'shades_jackpot': (.341, .019, .071, .046),
+    'berserk_redeye': (.270, -.110, .026, .061),
+    'wronged_tears': (.363, .080, .029, .046),
+    'throne_rain': (.318, .010, .068, .049),
 }
 
 
-def brow_parts(src, head, lod):
-    parts = []
-    target = {'high': 200, 'med': 100, 'low': 48}[lod]
-    for side, name in (('R', 'Brows'), ('L', 'Brows.001')):
-        p, t = src[name]
-        p, t, _ = decimate(p + V(0, 0, DZ), t, target)
-        c = (p.max(0) + p.min(0)) / 2
-        n = unit((c - R.HEAD_C) * (1, 1, .4))
-        u = unit(V(0, 0, 1) - n * n[2])
-        r = np.cross(u, n)
-        height = head(p)
-        # the thick mascot brows hug the round forehead instead of jutting out
-        p = head.stick(p, np.clip((height - height.min()) * .6 - .008, -.008, .05))
-        height = head(p)
-        inward = 1.0 if side == 'R' else -1.0
+def brow(head, frame, side, lod):
+    sides, rows = {'high': (8, 12), 'med': (6, 8), 'low': (5, 5)}[lod]
+    shell, tris = ellipsoid_mesh((0, 0, 0), (1, 1, 1), sides, rows)
+    depth, profile, u = shell.T
+    inward = 1 if side == 'R' else -1
 
-        def pose(angle, dy, thick, p=p, c=c, n=n, u=u, r=r, inward=inward, height=height):
-            a = np.radians(angle) * inward
-            q = p - c
-            x, y, z = q @ r, q @ u, q @ n
-            # thickness around the brow's own centre line
-            slope = np.polyfit(x, y, 1)[0]
-            off = y - slope * x
-            y = slope * x + off * thick
-            x2 = x * np.cos(a) - y * np.sin(a)
-            y2 = x * np.sin(a) + y * np.cos(a) + dy
-            moved = c + x2[:, None] * r + y2[:, None] * u + z[:, None] * n
-            return head.stick(moved, height)
+    def pose(height, tilt, arch, radius):
+        x = u * .205
+        y = height + inward * tilt * u + arch * (1 - u * u) + profile * radius
+        return frame.surface(head, np.stack([x, y], 1), .014 + .037 * depth)
 
-        def morph(name, verts, pose=pose, side=side):
-            return pose(*BROW_POSE[name][side]) if name in BROW_POSE else None
+    def morph(name, verts):
+        if name == 'smirk_scheming':
+            return pose(.354, .022, .049, .047) if side == 'L' else pose(.293, -.010, .040, .047)
+        if name in BROW_POSE:
+            return pose(*BROW_POSE[name])
 
-        part = Part('brow_' + side, pose(*BROW_REST[side]), t, 'brow', bone='head', morph=morph, smooth_angle=80)
-        matcap_uv(part, 'brow')
-        parts.append(part)
-    return parts
+    p = pose(*BROW_REST)
+    part = Part('brow_' + side, p, orient_closed(p, tris), 'brow', bone='head', morph=morph, smooth_angle=180)
+    return part.vert_uv(swatch_uv('brow', u, profile))
 
 
 MOUTH_C = (.085, 1.456 + DZ)
@@ -883,8 +822,24 @@ def crown_parts(src, lod):
     parts = []
     for name, targets, paint in CROWN:
         p, t = src[name]
-        p, t, _ = decimate(p + V(0, 0, CROWN_DZ), t, targets[k])
-        part = Part(name, p, t, paint, bone='crown', smooth_angle=38 if paint in ('jewel', 'bronze') else 58)
+        if name == 'Royal lining':
+            # The source lining is a hollow ring. The runner's elevated rear
+            # camera sees straight into it, so fit a velvet dome to its plane.
+            center = p.mean(0)
+            normal = np.linalg.eigh(np.cov(p.T))[1][:, 0]
+            if normal[2] < 0:
+                normal = -normal
+            right = unit(np.cross(V(0, 1, 0), normal))
+            frame = np.stack([right, np.cross(normal, right), normal])
+            seg, rows = ((20, 4), (10, 4), (8, 3))[k]
+            p, t = ellipsoid_mesh((0, 0, 0), (.374, .374, .104), seg, rows)
+            p = p @ frame + center + normal * .044
+        else:
+            p, t, _ = decimate(p, t, targets[k])
+        p = p + V(0, 0, R.CROWN_LIFT)
+        # Keep gemstone facets, but use continuous normals on the round finials.
+        smooth = 180 if name.startswith(('Crown tip', 'Royal lining')) else 38 if paint in ('jewel', 'bronze') else 58
+        part = Part(name, p, t, paint, bone='crown', smooth_angle=smooth)
         matcap_uv(part, paint)
         parts.append(part)
     return parts
@@ -918,7 +873,7 @@ def chain_path():
 
 def chain_parts(lod):
     """Chunky curb chain: flattened links twisted alternately."""
-    seg, sides, pitch = {'high': (9, 5, .094), 'med': (7, 4, .102), 'low': (6, 3, .125)}[lod]
+    seg, sides, pitch = {'high': (9, 5, .094), 'med': (7, 4, .11), 'low': (6, 3, .134)}[lod]
     path = chain_path()
     arc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
     count = int(arc[-1] / pitch)
@@ -937,7 +892,8 @@ def chain_parts(lod):
         a = np.linspace(0, 2 * np.pi, seg, endpoint=False)
         ring = c + np.cos(a)[:, None] * t * .067 + np.sin(a)[:, None] * across * .050
         v, tri, _ = tube(ring, .0245, sides, closed=True)
-        link = Part('link', v, tri, 'gold', bone='chest', smooth_angle=80)
+        # Smooth wire keeps a shared ring of vertices even at three sides.
+        link = Part('link', v, tri, 'gold', bone='chest', smooth_angle=180)
         link.meta['region'] = ('rigid', float(c[2]))
         matcap_uv(link, 'gold')
         parts.append(link)
@@ -965,7 +921,8 @@ def jade_parts(lod):
     parts = []
 
     def add(name, verts, tris, paint, planar=None):
-        part = Part(name, verts, tris, paint, bone='medal', smooth_angle=45)
+        smooth = 180 if name in ('bezel', 'bail') else 45
+        part = Part(name, verts, tris, paint, bone='medal', smooth_angle=smooth)
         part.meta['region'] = ('rigid', TABLET_Z)
         if planar is None:
             matcap_uv(part, paint)
@@ -1044,7 +1001,7 @@ def cape_parts(lod):
     st = np.concatenate([np.linspace(.04, 1, nside, endpoint=False), np.ones(ns), np.linspace(1, .04, nside + 1)[1:]])
     path, _ = cape_surface(su, st)
     pv, pt, param = tube(path, .021, sides)
-    part = Part('cape_trim', pv, pt, 'gold', smooth_angle=80)
+    part = Part('cape_trim', pv, pt, 'gold', smooth_angle=180)
     part.weights = R.cape_weights(su[param], st[param])
     part.meta['cape'] = (su[param], st[param])
     part.meta['region'] = 'final'
@@ -1155,6 +1112,8 @@ def largest_component(n, tris):
 
 def shell_part(name, verts, tris, target, uv=None):
     verts, tris, uv = decimate(verts, tris, target, uv)
+    if name == 'body':
+        verts = refine_joint_seams(body_sdf, verts, tris, R.JOINT_ZONES)
     part = Part(name, verts, tris, name, uv=uv, smooth_angle=180)
     return part
 
@@ -1165,21 +1124,20 @@ def head_part_weights(part):
 
 def body_part_weights(part):
     w = R.body_weights(part.verts, body_groups(part.verts))
-    part.weights = R.limit4(R.smooth_weights(w, part.tris, 8))
+    # Diffusion distance scales with edge length * sqrt(iterations). A fixed
+    # eight passes at low LOD would spread hip weights all the way to the feet.
+    passes = round(8 * len(part.tris) / SHELL_TRIS['body']['high'])
+    part.weights = R.limit4(R.smooth_weights(w, part.tris, passes))
 
 
 def accessories(src, head, lod):
-    surfaces = {}
-    eyes, frames = eye_parts(src, lod)
-    parts = list(eyes)
-    seg, rings = {'high': (16, 3), 'med': (12, 2), 'low': (8, 1)}[lod]
-    ns, nt = {'high': (11, 5), 'med': (9, 4), 'low': (7, 3)}[lod]
+    frames = {s: EyeFrame(src, names) for s, names in EYES.items()}
+    parts = []
     for side, frame in frames.items():
-        parts.append(red_eye(frame, side, seg, rings))
-        surfaces[side] = eye_surface(src, head, frame, side)
-        parts += lids(head, frame, side, ns, nt, surfaces[side])
+        parts += eye_parts(head, frame, side, lod)
+        parts.append(lashes(head, frame, side, lod))
         parts.append(tears(head, frame, side, {'high': 10, 'med': 8, 'low': 6}[lod]))
-    parts += brow_parts(src, head, lod)
+        parts.append(brow(head, frame, side, lod))
     parts += small_face(src, head, lod)
     parts += mouth_parts(head, lod)
     parts += crown_parts(src, lod)

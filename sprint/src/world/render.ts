@@ -51,9 +51,12 @@ type LiveScene = { pausedAt?: number; id: unknown; k: Kit; board: Board; scene: 
 export class WorldRenderer {
   readonly gl: T.WebGLRenderer
   resolutionFactor = 1
+  faulted = false
+  awaitingHUD = false
   private readonly programs = new ProgramLibrary()
   private readonly lens = new ProjectionLatch()
   finishHUD() {
+    this.awaitingHUD = false
     this.lens.restore()
   }
   private unsupported = false
@@ -109,14 +112,26 @@ export class WorldRenderer {
         throw Error('WebGL shader: ' + description)
       }
     bank.skinning = r.capabilities.isWebGL2
+    bank.setQuality(quality)
     r.outputColorSpace = T.SRGBColorSpace
-    r.toneMapping = T.ACESFilmicToneMapping
-    r.toneMappingExposure = 1.12
+    r.toneMapping = quality === 'low' ? T.NoToneMapping : T.ACESFilmicToneMapping
+    r.toneMappingExposure = quality === 'low' ? 1 : 1.12
     surface.addEventListener('webglcontextlost', this.onLost)
     surface.addEventListener('webglcontextrestored', this.onRestored)
   }
   get kit() {
     return this.active?.k
+  }
+  get activeScene(): SceneKey | undefined {
+    return this.active?.scene
+  }
+  private syncQuality(quality: Quality) {
+    this.bank.setQuality(quality)
+    const mapping = quality === 'low' ? T.NoToneMapping : T.ACESFilmicToneMapping
+    if (this.gl.toneMapping !== mapping) {
+      this.gl.toneMapping = mapping
+      this.gl.toneMappingExposure = quality === 'low' ? 1 : 1.12
+    }
   }
   ready(
     id: unknown,
@@ -126,52 +141,59 @@ export class WorldRenderer {
     make: (k: Kit) => Board,
     theme: VisualTheme = 'vinyl',
   ) {
+    this.faulted = false
     if (this.unsupported) return
-    let active = this.active
-    if (
-      !active ||
-      active.id !== id ||
-      active.scene !== scene ||
-      active.theme !== theme ||
-      active.k.width !== view.width ||
-      active.k.height !== view.height ||
-      active.k.quality !== quality
-    ) {
-      this.retire()
-      const home = this.home
-      if (home) {
-        if (
-          home.k.width !== view.width ||
-          home.k.height !== view.height ||
-          home.k.quality !== quality ||
-          home.theme !== theme ||
-          (scene === 'home' && home.id !== id)
-        ) {
-          this.discard(home)
-          this.home = undefined
-        } else if (scene === 'home' && home.id === id) {
-          this.active = home
-          this.home = undefined
-          return home.board
+    try {
+      let active = this.active
+      if (
+        !active ||
+        active.id !== id ||
+        active.scene !== scene ||
+        active.theme !== theme ||
+        active.k.width !== view.width ||
+        active.k.height !== view.height ||
+        active.k.quality !== quality
+      ) {
+        this.syncQuality(quality)
+        this.retire()
+        const home = this.home
+        if (home) {
+          if (
+            home.k.width !== view.width ||
+            home.k.height !== view.height ||
+            home.k.quality !== quality ||
+            home.theme !== theme ||
+            (scene === 'home' && home.id !== id)
+          ) {
+            this.discard(home)
+            this.home = undefined
+          } else if (scene === 'home' && home.id === id) {
+            this.active = home
+            this.home = undefined
+            return home.board
+          }
+        }
+        const k = new Kit(view.width, view.height, view.stretch, quality, this.bank, theme)
+        const lamps = lights(k, scene)
+        try {
+          const board = make(k)
+          // The lantern tour temporarily selects seasonal artwork. Its local
+          // override must not invalidate the requested theme on every frame.
+          if (k.theme !== theme) {
+            k.scene.remove(...lamps)
+            lights(k, scene)
+          }
+          this.active = active = { k, board, id, scene, theme }
+        } catch (error) {
+          k.dispose()
+          throw error
         }
       }
-      const k = new Kit(view.width, view.height, view.stretch, quality, this.bank, theme)
-      const lamps = lights(k, scene)
-      try {
-        const board = make(k)
-        // The lantern tour temporarily selects seasonal artwork. Its local
-        // override must not invalidate the requested theme on every frame.
-        if (k.theme !== theme) {
-          k.scene.remove(...lamps)
-          lights(k, scene)
-        }
-        this.active = active = { k, board, id, scene, theme }
-      } catch (error) {
-        k.dispose()
-        throw error
-      }
+      return active.board
+    } catch (error) {
+      this.faulted = true
+      throw error
     }
-    return active.board
   }
   frame(
     t: number,
@@ -180,33 +202,47 @@ export class WorldRenderer {
     shake: readonly number[] = [0, 0, 0],
     skipRender = false,
     paused = false,
+    layered = false,
   ) {
+    this.faulted = false
     this.finishHUD()
     const active = this.active
     if (!active || this.unsupported) return
-    const { k, board } = active
-    const scale = pixelScale(k.width, k.height, pixels, k.quality) * this.resolutionFactor,
-      w = Math.max(1, Math.round(k.width * scale)),
-      h = Math.max(1, Math.round(k.height * scale))
-    if (this.surface.width !== w || this.surface.height !== h) this.gl.setSize(w, h, false)
-    // A paused board under a modal has stable transforms. Continue to
-    // submit it for non-preserved contexts, but do not animate a zero delta.
-    if (!paused || active.pausedAt !== t) {
-      board.sync(t, dt)
-      k.tick(dt)
-    }
-    active.pausedAt = paused ? t : undefined
-    if (!skipRender) {
-      this.lens.apply(k.camera, k.width, k.height, shake)
-      try {
-        board.afterProjection?.(w, h)
-        this.gl.render(k.scene, k.camera)
-      } catch (e) {
-        this.lens.restore()
-        throw e
+    try {
+      const { k, board } = active
+      const scale = pixelScale(k.width, k.height, pixels, k.quality) * this.resolutionFactor,
+        w = Math.max(1, Math.round(k.width * scale)),
+        h = Math.max(1, Math.round(k.height * scale))
+      const resized = this.surface.width !== w || this.surface.height !== h
+      if (resized) this.gl.setSize(w, h, false)
+      // Advance skeletal mixers before board.sync so bone-reading proxies (e.g.
+      // Screw panda) consume current-frame matrices with zero 1-frame lag.
+      const frozen = paused && active.pausedAt === t
+      if (!frozen) {
+        k.tick(dt)
+        board.sync(t, dt)
       }
+      active.pausedAt = paused && !skipRender ? t : undefined
+      if (!skipRender) {
+        this.lens.apply(k.camera, k.width, k.height, shake)
+        try {
+          // A separate H5 canvas retains the presented frame. Native hosts
+          // still blit from a transient GL buffer and need a fresh render.
+          if (!layered || !frozen || resized) {
+            board.afterProjection?.(w, h)
+            this.gl.render(k.scene, k.camera)
+          }
+          this.awaitingHUD = true
+        } catch (e) {
+          this.finishHUD()
+          throw e
+        }
+      }
+      return board
+    } catch (error) {
+      this.faulted = true
+      throw error
     }
-    return board
   }
   stats() {
     const { render, memory } = this.gl.info

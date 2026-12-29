@@ -24,6 +24,7 @@ import { Spring } from '../../core/spring'
 import { rng } from '../../core/config'
 import { kitten } from '../../world/kittens'
 import { market } from '../../world/market'
+import { commitInstances, stampYXZ } from '../../world/instances'
 import { ink, image, text, rect, line, disc, star, arrow, viralText, hanCount } from '../../paint'
 
 const { PI, sin, cos, sqrt, abs, min, max } = Math
@@ -37,7 +38,6 @@ const smooth = (n: number) => {
 const heroAt = (g: Stampede) => g.x * lane
 class Instances {
   readonly mesh: T.InstancedMesh
-  readonly cursor = new T.Object3D()
   readonly tint = new T.Color()
   constructor(
     k: Stage,
@@ -52,6 +52,7 @@ class Instances {
     mesh.frustumCulled = false
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
     mesh.setColorAt(0, this.tint)
+    mesh.instanceColor!.setUsage(T.DynamicDrawUsage)
     k.group.add(mesh)
   }
   put(
@@ -66,21 +67,13 @@ class Instances {
     rz = 0,
     rx = 0,
   ) {
-    const m = this.mesh,
-      t = this.cursor
+    const m = this.mesh
     if (m.count >= this.limit) return
-    t.position.set(x, y, z)
-    t.rotation.set(rx, ry, rz, 'YXZ')
-    t.scale.set(sx, sy, sz)
-    t.updateMatrix()
-    m.setMatrixAt(m.count, t.matrix)
+    stampYXZ(m, x, y, z, sx, sy, sz, rx, ry, rz)
     m.setColorAt(m.count++, typeof c === 'number' ? this.tint.setHex(c) : c)
   }
   commit() {
-    const m = this.mesh
-    m.visible = m.count !== 0
-    m.instanceMatrix.needsUpdate = true
-    if (m.instanceColor) m.instanceColor.needsUpdate = true
+    commitInstances(this.mesh)
   }
 }
 function bridge(k: Stage, g: Stampede) {
@@ -259,6 +252,49 @@ function bracket(c: Canvas, x: number, y: number, t: number, color: string) {
   }
 }
 
+function makeSquadSkin() {
+  const uniforms = { uClock: { value: 0 }, uMotion: { value: 1 } }
+  const mat = new T.MeshPhongMaterial({ vertexColors: true, shininess: 16, specular: 0x1e1911 })
+  mat.userData.squadUniforms = uniforms
+  mat.customProgramCacheKey = () => 'gate-squad-kitten-v1'
+  mat.onBeforeCompile = (shader) => {
+    if (shader.uniforms) {
+      shader.uniforms.uClock = uniforms.uClock
+      shader.uniforms.uMotion = uniforms.uMotion
+    }
+    shader.vertexShader =
+      'attribute float bodyPart;uniform float uClock,uMotion;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nfloat kP=instanceMatrix[3].x*2.1+instanceMatrix[3].z*1.7,kE=smoothstep(.82,.97,transformed.y)*uMotion,kF=(1.-smoothstep(.03,.24,transformed.y))*uMotion;transformed.x+=transformed.x*.095*kE*sin(kP+uClock*11.5);transformed.y+=.022*kE*sin(kP+uClock*11.5);transformed.z+=kF*.085*sign(transformed.x)*sin(uClock*15.+kP);if(bodyPart>5.5){float kT=smoothstep(.14,.39,transformed.x)*uMotion;transformed.z+=kT*.13*sin(kP+uClock*10.5);transformed.y+=kT*.045*cos(kP+uClock*10.5);}else if(bodyPart>3.5){float kS=sin(kP+uClock*15.)*sign(transformed.x)*uMotion;transformed.y+=kS*.042;transformed.z+=kS*.085;}',
+      )
+  }
+  foregroundFog(mat)
+  return mat
+}
+
+function makeEnemySkin() {
+  const uniforms = { uClock: { value: 0 }, uMotion: { value: 1 } }
+  const mat = new T.MeshPhongMaterial({ vertexColors: true, shininess: 43, specular: 0x392c30 })
+  mat.userData.enemyUniforms = uniforms
+  mat.customProgramCacheKey = () => 'gate-enemy-skin-v1'
+  mat.onBeforeCompile = (shader) => {
+    if (shader.uniforms) {
+      shader.uniforms.uClock = uniforms.uClock
+      shader.uniforms.uMotion = uniforms.uMotion
+    }
+    shader.vertexShader =
+      'uniform float uClock,uMotion;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nfloat eP=instanceMatrix[3].x*1.9+instanceMatrix[3].z*1.3;float eLeg=(1.-smoothstep(.08,.36,transformed.y))*uMotion;float eTop=smoothstep(.58,.92,transformed.y)*uMotion;float eStr=sin(uClock*14.+eP);transformed.z+=eLeg*.11*sign(transformed.x)*eStr;transformed.y+=abs(eStr)*.035*eLeg;transformed.x+=eTop*.055*sin(uClock*7.+eP);transformed.z+=eTop*.048*cos(uClock*14.+eP);',
+      )
+  }
+  foregroundFog(mat)
+  hitTint(mat)
+  return mat
+}
+
 export function mount(g: Stampede, k: Stage): Board {
   const vinyl = (k.theme ?? g.ctx.theme ?? 'vinyl') === 'vinyl'
   const low = k.quality === 'low',
@@ -278,24 +314,40 @@ export function mount(g: Stampede, k: Stage): Board {
   const fast = new Spring(),
     turn = new Spring(),
     zoom = new Spring()
+  let steered = false
   const skin = new T.MeshPhongMaterial({ vertexColors: true, shininess: 16, specular: 0x1e1911 })
   const lit = new T.MeshBasicMaterial({ toneMapped: false })
   const vision = new VisibilityMask()
   vision.apply(lit)
   foregroundFog(skin)
+  const squadSkin = low ? skin : (k.lease?.('gate:squad-kitten', makeSquadSkin) ?? makeSquadSkin())
+  const squadUniforms = low
+    ? undefined
+    : (squadSkin.userData.squadUniforms as {
+        uClock: { value: number }
+        uMotion: { value: number }
+      })
   const troops = new Instances(
     k,
     'gate:gold squad',
     k.cub?.(low ? 'tiny' : 'far') ?? kitten(low ? 'tiny' : 'far'),
-    skin,
+    squadSkin,
     maxCats,
   )
   const vanguard = hi
-    ? new Instances(k, 'gate:front kittens', k.cub?.('near') ?? kitten('near'), skin, 9)
+    ? new Instances(k, 'gate:front kittens', k.cub?.('near') ?? kitten('near'), squadSkin, 9)
     : undefined
-  const red = new T.MeshPhongMaterial({ vertexColors: true, shininess: 43, specular: 0x392c30 })
-  foregroundFog(red)
-  hitTint(red)
+  const red = low
+    ? (() => {
+        const r = new T.MeshPhongMaterial({ vertexColors: true, shininess: 43, specular: 0x392c30 })
+        foregroundFog(r)
+        hitTint(r)
+        return r
+      })()
+    : (k.lease?.('gate:enemy-skin', makeEnemySkin) ?? makeEnemySkin())
+  const enemyUniforms = low
+    ? undefined
+    : (red.userData.enemyUniforms as { uClock: { value: number }; uMotion: { value: number } })
   const glass = new Instances(
     k,
     'gate:cut crystal',
@@ -349,25 +401,32 @@ export function mount(g: Stampede, k: Stage): Board {
     new T.MeshPhongMaterial({ vertexColors: true, emissive: 0x3b1a00, shininess: 70 }),
     3,
   )
-  // The skinned captain when it loaded, the plush cat otherwise.
   const rig = k.hero?.(!vinyl)
   const actor = rig ?? k.cat(),
     hero = actor.root
   hero.rotation.y = PI
-  field.add(hero)
+  const heroPivot: T.Object3D = k.stretch !== 1 ? new T.Group() : hero
+  if (heroPivot !== hero) {
+    heroPivot.scale.x = 1 / k.stretch
+    heroPivot.add(hero)
+  }
+  field.add(heroPivot)
   const paw = new T.Vector3()
+  const toField = new T.Matrix4()
   const tips = [new T.Vector3(), new T.Vector3()]
   let armed = false,
     seenLoss = g.lastLoss,
     seenTier = g.tier,
-    road = 0
+    road = 0,
+    lastClock = g.clock
   const flashes: T.MeshPhongMaterial[][] = [[], []]
   const ember: T.Color[][] = [[], []]
+  let lionUniforms: { uClock: { value: number }; uRoar: { value: number } } | undefined
   const bosses = ['enemy_mecha_elite_rigged', 'enemy_demon_boss_rigged'].map((id) => {
     const mech = vinyl && id.includes('demon')
-    const compact = low || !id.includes('demon') || mech
+    const compact = low || !id.includes('demon') || mech || k.skinning === false
     const m = compact ? new T.Group() : k.model(id)
-    if (mech) warLion(k, m)
+    if (mech) lionUniforms = warLion(k, m)
     else if (compact) m.add(new T.Mesh(k.geometry(id, true), skin))
     if (!mech && id.includes('demon')) {
       paradeLion(k, m)
@@ -505,6 +564,7 @@ export function mount(g: Stampede, k: Stage): Board {
   const follow = new Float32Array(3).fill(heroAt(g))
   const counts = new Float32Array(maxCats + 1).fill(-9)
   const v = new T.Vector3()
+  const kittenPose = new T.Matrix4()
   const sockets = [new T.Vector3(), new T.Vector3()]
   function proj(x: number, y: number, z: number): Point {
     return k.project(v.set(x * k.stretch, y, z))
@@ -517,10 +577,20 @@ export function mount(g: Stampede, k: Stage): Board {
   const draw: Target[] = []
   let rate = g.ctx.reduce ? 0.32 : 1
   const seen = [-9, -9, -9, -9]
+  const marks = new Float64Array(4)
+  const cues = ['jump', 'fire', 'evolve', 'core'] as const
   function crowd(dt: number) {
     const clock = g.clock,
       center = heroAt(g),
       count = min(maxCats, max(0, g.cats - 1))
+    if (squadUniforms) {
+      squadUniforms.uClock.value = clock
+      squadUniforms.uMotion.value = g.started && !g.ctx.reduce ? 1 : 0
+    }
+    if (enemyUniforms) {
+      enemyUniforms.uClock.value = clock
+      enemyUniforms.uMotion.value = g.started && !g.ctx.reduce ? 1 : 0
+    }
     const gain = Math.exp(-max(0, clock - g.lastUp) * 6)
     if (count > previous)
       for (let i = previous; i < count; i++) counts[i] = clock + ((i - previous) % 5) * 0.014
@@ -542,7 +612,8 @@ export function mount(g: Stampede, k: Stage): Board {
         spring = Math.exp(-age * 6.3) * sin(age * 25)
       const x = slot.x + 0.039 * sin(tick * 0.55)
       const z = slot.z + 0.049 * sin(tick * 0.29) + 0.09 * spring
-      const bound = sin(tick) ** 2
+      const cycle = sin(tick)
+      const bound = cycle * cycle
       const y = 0.016 + rate * (bound * 0.136 + 0.47 * sin(PI * smooth(age / 0.35)))
       const s = size * (0.942 + 0.133 * random[1]) * max(0.09, smooth(age / 0.152))
       const squeeze = 1 + rate * (spring * 0.52 + 0.082 * (bound - 0.55))
@@ -550,25 +621,27 @@ export function mount(g: Stampede, k: Stage): Board {
         const r = 0.13 + age * 0.89
         rings.put(x, 0.036, z, r, r, 1, age < 0.18 ? 0xffefab : 0x9a9675, 0, 0, -PI / 2)
       }
-      const lean = 0.081 * sin(tick),
+      const lean = 0.081 * cycle,
+        pitch = 0.12 + 0.087 * cycle,
         yaw = PI + clamp((trail - center) * 0.28, -0.45, 0.45) + 0.068 * cos(tick * 0.5)
       const layer = vanguard && i < 9 ? vanguard : troops
       layer.put(
         x,
         y,
         z,
-        s / sqrt(squeeze),
+        s / (sqrt(squeeze) * k.stretch),
         s * squeeze,
         s * 0.92,
         i % 9 === 0 ? 0xffdb8e : 0xffffff,
         yaw,
         lean,
-        0.12 + 0.087 * sin(tick),
+        pitch,
       )
       if (i < hats) {
         // Resolve the crown point through the exact kitten transform. The
         // rim rides the nape, below the ear tips, through every landing.
-        v.set(0, 0.71, 0.047).applyMatrix4(layer.cursor.matrix)
+        layer.mesh.getMatrixAt(layer.mesh.count - 1, kittenPose)
+        v.set(0, 0.71, 0.047).applyMatrix4(kittenPose)
         helmets.put(
           v.x,
           v.y,
@@ -579,7 +652,7 @@ export function mount(g: Stampede, k: Stage): Board {
           g.rank >= 12 ? 0xffc219 : 0xff9a09,
           yaw,
           lean,
-          layer.cursor.rotation.x,
+          pitch,
         )
       }
       slots[i * 3] = x
@@ -587,8 +660,10 @@ export function mount(g: Stampede, k: Stage): Board {
       slots[i * 3 + 2] = z
       shade.put(x, 0.02, z, size * 0.97, size * 0.78, 0.86 - 0.53 * y)
     }
-    const marks = [g.lastUp, g.lastFire, g.lastTier, g.lastCore]
-    const cues = ['jump', 'fire', 'evolve', 'core'] as const
+    marks[0] = g.lastUp
+    marks[1] = g.lastFire
+    marks[2] = g.lastTier
+    marks[3] = g.lastCore
     for (let i = 0; i < 4; i++)
       if (marks[i] > seen[i]) {
         seen[i] = marks[i]
@@ -621,16 +696,20 @@ export function mount(g: Stampede, k: Stage): Board {
     armed = false
     let lift = 0
     if (rig) {
-      // Motion lives in the clips. The stage keeps the collision position, the
-      // growth on a pick up or tier, a touch of yaw into turns and the lean
-      // back that shows the face to the camera at the victory turn.
       hero.scale.setScalar(bulk)
-      hero.position.set(center, 0.018, 0)
+      heroPivot.position.x = center
+      hero.position.y = 0.018
+      hero.position.z = 0
       hero.rotation.set(0.46 * reveal, PI - steerVel * 0.1, 0, 'YXZ')
       if (g.lastLoss > seenLoss && clock - g.lastLoss < 0.1) rig.hit()
       seenLoss = g.lastLoss
       rig.drive(clamp(steerVel / 0.9, -1, 1), road, g.ctx.reduce)
       rig.pose(clock, !g.started ? 'idle' : reveal > 0 ? 'happy' : road > 0.5 ? 'run' : 'idle')
+      if (!low) {
+        const fl = rig.anchor('foot_L', paw).y,
+          fr = rig.anchor('foot_R', paw).y
+        lift = clamp((min(fl, fr) - 0.14 * bulk) * 1.4, 0, 0.35)
+      }
     } else {
       actor.pose(clock, !g.started ? 'idle' : reveal > 0 ? 'happy' : 'run', 0.98)
       hero.rotation.set(
@@ -640,13 +719,16 @@ export function mount(g: Stampede, k: Stage): Board {
         'YXZ',
       )
       lift = 0.046 * stride ** 2 * running + 0.32 * sin(PI * reveal)
-      hero.position.set(center, 0.018 + rate * lift, 0.077 * recoil)
+      heroPivot.position.x = center
+      hero.position.y = 0.018 + rate * lift
+      hero.position.z = 0.077 * recoil
       hero.scale.setScalar(bulk)
     }
-    shade.put(center, 0.02, hero.position.z, 1.08, 0.86, 0.94 - lift * 0.52)
+    shade.put(center, 0.02, hero.position.z, 1.08 - lift * 0.28, 0.86 - lift * 0.22, 0.94 - lift * 0.65)
     if (armedNow && rig) {
       // Both barrels ride in the paws, so they follow every stride and recoil.
       field.updateWorldMatrix(true, false)
+      toField.copy(field.matrixWorld).invert()
       const tier = g.tier
       const paint = [0xffbe21, 0x46e8ff, 0xff9a19, 0xec3ab4][tier]
       const w = tier === 3 ? 0.29 : tier === 2 ? 0.22 : 0.17
@@ -657,7 +739,7 @@ export function mount(g: Stampede, k: Stage): Board {
       for (const s of [-1, 1]) {
         // Screen left is the cat's left paw, seen from behind. The barrel sits
         // on the outer side of the paw, clear of the head.
-        field.worldToLocal(rig.anchor(s < 0 ? 'hand_L' : 'hand_R', paw))
+        rig.anchor(s < 0 ? 'hand_L' : 'hand_R', paw).applyMatrix4(toField)
         const out = s * (0.03 + w * 0.3)
         const x = paw.x - out * az + ax * 0.17,
           y = paw.y - 0.02,
@@ -677,7 +759,9 @@ export function mount(g: Stampede, k: Stage): Board {
         const z = -0.24 + recoil * 0.094
         metal.put(x, y, z, w, w, 0.81, 0x31435c, -steerVel * 0.18)
         metal.put(x, y, z - 0.25, w * 1.14, w * 1.14, 0.19, paint, -steerVel * 0.18)
+        tips[s < 0 ? 0 : 1].set(x, y, z - 0.42)
       }
+      armed = true
     }
     if (g.shield > 0 || gain > 0.04 || g.rapid > 0)
       for (let j = 0; j < (low ? 8 : 18); j++) {
@@ -969,6 +1053,10 @@ export function mount(g: Stampede, k: Stage): Board {
             )
           }
         }
+        if (mech && lionUniforms) {
+          lionUniforms.uClock.value = g.ctx.reduce ? 0 : g.clock
+          lionUniforms.uRoar.value = g.ctx.reduce ? 0 : clamp(wind + slam + (strike < 0.31 ? 1 - strike / 0.31 : 0), 0, 1)
+        }
         if (!low && !mech) k.action(m, epic && (g.warning || strike < 0.26) ? 'Attack' : 'Run', 0.08, true)
         shade.put(m.position.x, 0.02, m.position.z, size * 0.91, size * 0.52, 0.81 - 0.28 * landing)
         if (!vinyl)
@@ -991,7 +1079,10 @@ export function mount(g: Stampede, k: Stage): Board {
     }
   }
   function stream() {
-    rays(g, slots)
+    if (armed) {
+      const t = tips[1]
+      rays(g, slots, Math.abs(t.x - heroAt(g)), (tips[0].y + t.y) * 0.5, (tips[0].z + t.z) * 0.5)
+    } else rays(g, slots, 0, 0.91, -0.49)
     rain(g.clock - g.lastBlast)
     const fireAge = g.clock - g.lastFire
     if (fireAge < 0.054 && g.phase !== 'bonus') {
@@ -1273,13 +1364,15 @@ export function mount(g: Stampede, k: Stage): Board {
     cam.rotation.set(-0.64 + 0.047 * step + 0.079 * kick, -0.009 * bank, -0.009 * bank * rate, 'YXZ')
     cam.updateProjectionMatrix()
     cam.updateMatrixWorld()
+    const visDt = g.clock >= lastClock ? min(0.1, g.clock - lastClock) : dt
+    lastClock = g.clock
     if (rig) {
-      // The road eases in as the captain pushes off, and the stride follows
-      // the speed it actually scrolls at.
-      const pace = !g.started || g.draft ? 0 : b ? 10 : 5.9
-      road = pace > road ? min(pace, road + dt * 22) : pace
-      drift += dt * road
-    } else if (g.started && !g.draft) drift += dt * (b ? 10 : 5.9)
+      // The road eases in as the captain pushes off, matching wall travel (8.75)
+      // in bonus rush so full-squad stride never saturates the 3.2x clip cap.
+      const pace = !g.started || g.draft ? 0 : b ? 8.75 : 5.9
+      road = pace > road ? min(pace, road + visDt * 22) : pace
+      drift += visDt * road
+    } else if (g.started && !g.draft) drift += visDt * (b ? 8.75 : 5.9)
     vision.project(k, g, 1, 1, true)
     city(drift, b)
     crowd(dt)
@@ -1292,11 +1385,29 @@ export function mount(g: Stampede, k: Stage): Board {
   function hud(c: Canvas, time: number) {
     let gateWords = 0
     const now = g.clock,
-      clock = g.time
+      clock = g.time,
+      preview = g.preview
+    let laneOverlap = (g.dangerLane && g.warning) || preview !== undefined
+    let leftDoor = false,
+      rightDoor = false
     for (let i = draw.length - 1; i >= 0; i--) {
       const a = draw[i]
-      const x = laneAt(a, clock) * lane,
+      const trackX = laneAt(a, clock),
+        x = trackX * lane,
         z = worldZ(a, clock)
+      // Use this projection pass to find a clear side for the squad counter.
+      // A neighbouring red gate must remain legible while comparing choices.
+      const dt = a.at - clock,
+        gap = abs(trackX - g.x)
+      if (a.kind === 'gate') {
+        if (dt < 0.716 && gap < 0.55) laneOverlap = true
+        if (dt < 1.1 && gap >= 0.55) {
+          if (trackX > g.x) rightDoor = true
+          else leftDoor = true
+        }
+      } else if (a.kind === 'crowd' || a.kind === 'elite' || a.kind === 'box') {
+        if (dt > -0.15 && dt < 0.95 && gap < (a.kind === 'elite' ? 0.78 : 0.65)) laneOverlap = true
+      }
       const p = proj(x, 0, z),
         flash = clamp(1 - (now - a.hit) / 0.13, 0, 1)
       const delta = abs(p.x - proj(x + 1, 0, z).x)
@@ -1304,7 +1415,7 @@ export function mount(g: Stampede, k: Stage): Board {
       if (a.kind === 'wall' || a.kind === 'gate') {
         const gold = a.kind === 'wall'
         if (p.y < 151 || (!gold && p.y < 181)) continue
-        const close = abs(laneAt(a, clock) - g.x) < 0.74
+        const close = gap < 0.74
         const depth = gold ? 0.391 : 0.051
         const q = proj(x, gold ? 1.06 : vinyl ? 0.664 : 0.54, z + depth)
         const size = abs(q.x - proj(x + 1, gold ? 1.06 : 0.66, z + depth).x)
@@ -1333,7 +1444,8 @@ export function mount(g: Stampede, k: Stage): Board {
           )
           digits(c, '−' + a.tier, cost.x, cost.y, cw * 0.347, '#ffffea', '', 0, cw * 0.93)
         } else if (vinyl) {
-          const f = clamp(size * 0.77, 33, 81) * (1 + 0.075 * flash)
+          const far = smooth((p.y - 160) / 180)
+          const f = clamp(size * (0.48 + 0.29 * far), 18, 81) * (1 + 0.075 * flash)
           const lettering = a.door === 'cats' || a.door === 'energy' || a.hp > 0 ? digits : text
           lettering(
             c,
@@ -1558,33 +1670,33 @@ export function mount(g: Stampede, k: Stage): Board {
       c.restore()
     }
     const p = proj(heroAt(g), 1.58, 0)
-    const laneOverlap =
-      (g.dangerLane && g.warning) ||
-      g.preview !== undefined ||
-      draw.some((a) => a.kind === 'gate' && a.at - clock < 0.716 && abs(laneAt(a, clock) - g.x) < 0.55)
     const bonus = g.phase === 'bonus' || g.phase === 'draft'
-    const offset = g.x > 0 ? (g.preview !== undefined ? -329 : -176) : 176
+    let offset = g.x > 0 ? -176 : 176
+    if (rightDoor && !leftDoor && p.x >= 91 + 176) offset = -176
+    if (leftDoor && !rightDoor && p.x <= 629 - 176) offset = 176
     const cx = bonus ? (g.mult > 1 ? 283 : 360) : clamp(p.x + (laneOverlap ? offset : 0), 91, 629),
-      y = bonus ? 154 : clamp(p.y - 99, 538, 661)
+      y = bonus ? 154 : clamp(p.y - (rig ? 132 : 99), 505, 661)
     const expand = 1 + Math.exp(-max(0, now - g.lastUp) * 10) * 0.12 * rate
     const fill = g.shield > 0 ? '#ffc308' : now - g.lastLoss < 0.37 ? '#ff3342' : '#04cb8a'
     const w = (g.cats < 10 ? 82 : g.cats < 100 ? 114 : 151) * expand
     rect(c, cx - w * 0.5, y - 31, w, 66, 31, fill, '#093450', 5)
     line(c, cx - w * 0.29, y - 25, cx + w * 0.29, y - 25, '#eeffb894', 4)
     digits(c, g.cats, cx, y, 48 * expand, '#fffde9', '#064f53', 2.9, w * 0.87)
+    if (abs(g.x) >= 0.08 || abs(g.target) >= 0.08) steered = true
+    const showGuide = !g.started || (!steered && g.track.tutorial && g.elapsed < 3.2)
     if (!bonus) {
-      crest(c, g, cx, y + 31)
-      if (g.started && g.elapsed > 1.55) strength(c, g, gateWords)
+      crest(c, g, cx, y + 31, preview, true)
+      if (g.started && !showGuide) strength(c, g, gateWords)
     } else if (g.mult > 1) {
       digits(c, '×' + g.mult, 438, 154, 57, '#ffe357', '#78390c', 4, 141)
     }
-    if (!g.started || (g.elapsed < 1.55 && g.track.tutorial && abs(g.x) < 0.05)) {
+    if (showGuide) {
       const x = 360 + sin(now * 3) * 121
       arrow(c, 384, 959, 536, 959, '#fff', 10)
       arrow(c, 336, 959, 184, 959, '#fff', 10)
       disc(c, x, 959, 32, '#ffffff77', 'white', 4)
       disc(c, x, 959, 18, '#ffe675', ink, 3)
-      viralText(c, g.started ? g.ctx.ui.aim : g.ctx.ui.tapToStart, 360, 1017, 44)
+      viralText(c, g.started ? g.ctx.ui.aim : g.ctx.ui.tapToStart, 360, 1010, g.started ? 40 : 44)
     }
   }
   g.targetPoint = (a: Target) =>
@@ -1704,9 +1816,15 @@ export function lite(g: Stampede, c: Canvas, t: number) {
   const bonus = g.phase === 'bonus' || g.phase === 'draft'
   const labelX = clamp(
     x +
-      (g.track.rows.some(
-        (a) => !a.done && a.kind === 'gate' && a.at - g.time < 0.69 && abs(laneAt(a, g.time) - g.x) < 0.55,
-      )
+      (g.track.rows.some((a) => {
+        if (a.done) return false
+        const dt = a.at - g.time
+        const gap = abs(laneAt(a, g.time) - g.x)
+        if (a.kind === 'gate') return dt < 0.69 && gap < 0.55
+        if (a.kind === 'crowd' || a.kind === 'elite' || a.kind === 'box')
+          return dt > -0.15 && dt < 0.9 && gap < (a.kind === 'elite' ? 0.78 : 0.65)
+        return false
+      })
         ? x > 360
           ? -137
           : 137
@@ -1718,10 +1836,19 @@ export function lite(g: Stampede, c: Canvas, t: number) {
   rect(c, labelX - w / 2, bonus ? 117 : 650, w, 57, 27, g.shield > 0 ? '#e4a51a' : '#01b985', '#123b55', 4)
   digits(c, g.cats, labelX, bonus ? 144 : 676, 43, '#fff', '#064f53', 3, w * 0.9)
   if (g.phase === 'boss') duel(c, g, (px, py, pz) => ({ x: 360 + px * 97, y: 811 + pz * 36 - py * 61 }))
+  const showGuide =
+    !g.started || (g.track.tutorial && g.elapsed < 3.2 && abs(g.x) < 0.08 && abs(g.target) < 0.08)
   if (!bonus) {
-    crest(c, g, labelX, 707)
-    if (g.started) strength(c, g, gateWords)
+    crest(c, g, labelX, 707, g.preview)
+    if (g.started && !showGuide) strength(c, g, gateWords)
   }
-  if (!g.started) viralText(c, g.ctx.ui.tapToStart, 360, 1008, 44)
+  if (showGuide) {
+    const gx = 360 + sin(now * 3) * 121
+    arrow(c, 384, 952, 536, 952, '#fff', 10)
+    arrow(c, 336, 952, 184, 952, '#fff', 10)
+    disc(c, gx, 952, 28, '#ffffff77', 'white', 4)
+    disc(c, gx, 952, 16, '#ffe675', ink, 3)
+    viralText(c, g.started ? g.ctx.ui.aim : g.ctx.ui.tapToStart, 360, 1008, 44)
+  }
   c.restore()
 }

@@ -27,12 +27,20 @@ import { stampMotion } from './world/verdict'
 export const resultButtons = { left: 196, right: 524, y: 995, w: 292, h: 99 }
 
 // Button dimensions and tap zones are invariant across all entrance effects.
+const fittedCache = new Map<string, number>()
 function fitted(c: Ctx, label: string, base: number, width: number) {
+  const face = font(base)
+  const key = `${face}|${width}|${label}`
+  const cached = fittedCache.get(key)
+  if (cached !== undefined) return cached
   c.save()
-  c.font = font(base)
+  c.font = face
   const real = c.measureText(label).width
   c.restore()
-  return Math.min(base, Math.floor((base * width) / Math.max(1, real)))
+  const out = Math.min(base, Math.floor((base * width) / Math.max(1, real)))
+  if (fittedCache.size >= 128) fittedCache.clear()
+  fittedCache.set(key, out)
+  return out
 }
 
 function videoAmount(
@@ -51,8 +59,7 @@ function videoAmount(
     disc(c, -w / 2 + 41, 0, 24, '#964700', '#fff7cc', 2)
     icon(c, 'video', -w / 2 + 41, 0, 56)
     const size = fitted(c, label, 37, w - 82)
-    text(c, label, 24, 1, size, white, '#8c3f00', 3.4, w - 78)
-    text(c, label, 24, -1, size, white, '#8c3f00', 2.4, w - 78)
+    text(c, label, 24, -1, size, white, '#8c3f00', 3, w - 78)
   })
   if (g.simulated) text(c, ui.simulate, x, y + h / 2 + 34, 22, '#e2e8f0', ink, 2.5, w - 8)
 }
@@ -226,7 +233,7 @@ function loss(u: Interface) {
   })
   const elapsed = g.options.reduce ? 2 : g.age
   const stamp = stampMotion(g.age, g.options.reduce)
-  if (elapsed > 0.13 && elapsed < 0.51) {
+  if (near && elapsed > 0.13 && elapsed < 0.51) {
     const t = (elapsed - 0.13) / 0.38
     c.save()
     c.globalAlpha = 1 - t
@@ -248,19 +255,30 @@ function loss(u: Interface) {
   if (near) {
     labelCapsule(c, 450, 64, 224, 48, '#ffb800', '#fff8d6', 2.4)
     text(c, words.badgePrefix, 450, 63, 30, white, '#8c3f00', 2.4, 200)
+    c.save()
+    const scale = 1 + 0.14 * (stamp.scale - 1)
+    c.translate(451, 145)
+    c.rotate(-0.04)
+    c.scale(scale, scale)
+    viralText(c, words.stamp, 0, 0, 88, '#ffffff', '#ff6b7d', 372, '#1e293b', 7)
+    c.restore()
+  } else {
+    viralText(c, ui.reclaim, 451, 126, 62, '#ffffff', '#cbd5e1', 340, '#1e293b', 5)
   }
-  c.save()
-  const scale = 1 + 0.14 * (stamp.scale - 1)
-  c.translate(451, near ? 145 : 116)
-  c.rotate(-0.04)
-  c.scale(scale, scale)
-  viralText(c, words.stamp, 0, 0, 88, '#ffffff', '#ff6b7d', 372, '#1e293b', 7)
-  c.restore()
   if (meta?.reason) {
-    labelCapsule(c, 443, near ? 230 : 211, 344, 52, 'rgba(15, 28, 54, 0.84)', '#ff6b7d', 2.4)
-    text(c, meta.reason, 443, near ? 229 : 210, 32, '#ffe4e8', ink, 2, 310)
+    labelCapsule(
+      c,
+      443,
+      near ? 230 : 206,
+      344,
+      52,
+      'rgba(15, 28, 54, 0.84)',
+      near ? '#ff6b7d' : 'rgba(148, 163, 184, 0.72)',
+      2.4,
+    )
+    text(c, meta.reason, 443, near ? 229 : 205, 32, near ? '#ffe4e8' : '#f1f5f9', ink, 2, 310)
   }
-  bar(c, 298, 772, 473, 30, pct / 100, '#ff5268')
+  bar(c, 298, 772, 473, 30, pct / 100, near ? '#ff5268' : '#f59e0b')
   viralText(c, pct + '%', 606, 770, 44, '#ffffff', '#ffcf24', 115)
   text(c, summary, 360, 829, fitted(c, summary, 34, 635), white, ink, 3, 636)
   const pick = g.level.seed + g.save.wins

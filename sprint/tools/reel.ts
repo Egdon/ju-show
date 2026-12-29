@@ -549,7 +549,7 @@ async function cleanPlates() {
     g.age = 0
     steps(32, false)
     engine.frame(g.age, dt, bounds.scale)
-    await send('poster-home-' + n + '.jpg', jpeg(engine.surface, 0.76))
+    await send('poster-home-' + n + '.png', engine.surface.toDataURL('image/png'))
   }
   g.options.theme = 'vinyl'
   g.save.campaignStage = 1
@@ -558,7 +558,7 @@ async function cleanPlates() {
     g.age = 0
     steps(39, false)
     engine.frame(g.age, dt, bounds.scale)
-    await send('poster-' + page + '.jpg', jpeg(engine.surface, 0.76))
+    await send('poster-' + page + '.png', engine.surface.toDataURL('image/png'))
   }
   output.innerText = '背景已导出'
 }

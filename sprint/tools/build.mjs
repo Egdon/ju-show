@@ -1,5 +1,4 @@
 import { build } from 'esbuild'
-import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile, readdir, rename, rm, mkdtemp } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve, dirname } from 'node:path'
@@ -79,6 +78,7 @@ const sharedEntries = [
   'core/types',
   'core/shared-three',
   'world/market',
+  'world/instances',
   'paint',
 ]
 const api = await build({
@@ -100,7 +100,7 @@ const bridge = {
   name: 'cat-core',
   setup(b) {
     b.onResolve(
-      { filter: /^(three|\.\.\/\.\.\/(?:core\/(?:spring|config|types)|world\/market|paint))$/ },
+      { filter: /^(three|\.\.\/\.\.\/(?:core\/(?:spring|config|types)|world\/(?:market|instances)|paint))$/ },
       (args) => ({
         path: args.path.split('/').pop(),
         namespace: 'cat-core',
@@ -251,10 +251,17 @@ async function h5() {
   return bytes(page)
 }
 try {
-  const spec = JSON.parse(await readFile('assets/mascot.json', 'utf8'))
-  const model = await readFile('assets/models/mochi.bin')
-  if (model.length !== spec.bytes || createHash('sha256').update(model).digest('hex') !== spec.sha256)
-    throw Error('Unexpected cat model. Check assets/mascot.json or run tools/mascot_bake.py')
+  const spec = JSON.parse(await readFile('assets/mascot-v2.json', 'utf8'))
+  const model = await readFile('assets/models/mochi.meo2')
+  if (
+    model.length !== spec.bytes ||
+    model.toString('ascii', 0, 4) !== 'MEO2' ||
+    model.readUInt32LE(4) !== spec.vertices ||
+    model.readUInt32LE(12) !== spec.high * 3 ||
+    model.readUInt32LE(20) !== spec.low * 3 ||
+    model.readUInt32LE(28) !== spec.joints
+  )
+    throw Error('Unexpected cat model. Check assets/mascot-v2.json or run tools/mascot_bake.py')
   if (!process.argv.includes('--fast')) execFileSync('python', ['tools/prepare.py'], { stdio: 'inherit' })
   const features = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await feature(id)])))
   await write('LICENSES.txt', license)

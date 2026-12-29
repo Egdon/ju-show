@@ -94,7 +94,7 @@ function select<T extends string>(key: string, available: readonly T[]) {
 async function packedModels() {
   // Never scan assets/models directly. Its source GLBs include variants
   // stripped by the actual packager. The .mjs catalog is shared with build.
-  type Asset = { id: string; dir: string; path: string }
+  type Asset = { id: string; dir: string; source: string }
   const { resources }: { resources: (platform: string, audio: boolean) => Promise<Asset[]> } = await import(
     new URL('./catalog.mjs', import.meta.url).href
   )
@@ -102,7 +102,7 @@ async function packedModels() {
   const catalog: Catalog = {}
   // The captain of the gate run also needs its atlas decoded, or the bank
   // falls back to the plush cat and the budget would measure the wrong hero.
-  for (const r of rows) if (r.dir === 'models' || r.id === heroAtlas) catalog[r.id] = 'assets/' + r.path
+  for (const r of rows) if (r.dir === 'models' || r.id === heroAtlas) catalog[r.id] = 'assets/' + r.source
   if (!catalog.mochi) throw Error('Packaged mochi.bin not found')
   if (!catalog[heroAtlas]) throw Error('Packaged hero atlas not found')
   return new AssetBank(

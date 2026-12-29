@@ -292,7 +292,7 @@ export class Valley {
   private meterClock = 0
   private warnFull = false
   private movement: { x: number; z: number } = { x: 0, z: 0 }
-  private readonly maxMotes: number
+  private maxMotes = 0
   constructor(
     readonly ctx: Context,
     readonly simulate = false,
@@ -305,8 +305,7 @@ export class Valley {
     this.cash = this.plan.start
     this.capacity = this.plan.bag + this.pantry
     this.deadline = ctx.level.seconds > 0 ? ctx.level.seconds : Math.ceil(this.plan.time * 1.35)
-    this.maxMotes = simulate ? 0 : ctx.quality === 'low' ? 48 : 120
-    for (let i = 0; i < this.maxMotes; i++) this.sparks.push(makeMote())
+    this.syncMotePool()
     for (const g of this.plan.forest) {
       this.trees.push(0)
       this.marked.push(g.bark)
@@ -417,6 +416,19 @@ export class Valley {
   outstanding(i: number) {
     return this.plan.pads[i].cost - this.paid[i]
   }
+  private moteCap() {
+    return this.simulate ? 0 : this.ctx.quality === 'low' ? 48 : 120
+  }
+  private syncMotePool() {
+    const cap = this.moteCap()
+    if (cap === this.maxMotes) return
+    this.maxMotes = cap
+    while (this.sparks.length < cap) this.sparks.push(makeMote())
+    if (this.sparks.length > cap) {
+      this.sparks.length = cap
+      if (cap > 0) this.poolIndex %= cap
+    }
+  }
   private flight(
     path: Mote['path'],
     spot: Spot,
@@ -428,6 +440,8 @@ export class Valley {
     velocity = 0.34,
   ) {
     if (this.simulate || this.reduced) return
+    this.syncMotePool()
+    if (!this.maxMotes) return
     const f = this.sparks[this.poolIndex++ % this.maxMotes]
     const a = this.random() * tau
     f.path = path
@@ -1186,6 +1200,7 @@ export class Valley {
   }
   update(dt: number) {
     if (!Number.isFinite(dt) || dt <= 0 || this.status !== 'playing') return
+    if (!this.simulate) this.syncMotePool()
     if (!this.active) {
       this.spin = (this.spin + dt * 4.7) % tau
       return

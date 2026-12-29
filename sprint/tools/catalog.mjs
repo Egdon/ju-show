@@ -14,6 +14,7 @@ const mimes = {
 // The offline mesh pipeline and its provenance tests keep both products in
 // assets/models. Only export the exact variants the live scene code draws.
 const offlineOnly = new Set([
+  'mochi.bin',
   'veh_bus_delivery_12seat.glb',
   'veh_car_hatchback_4seat.glb',
   'veh_car_police_special.glb',
@@ -43,16 +44,20 @@ export async function resources(platform = 'web', audio = true) {
     'posters',
     ...(audio ? ['sfx', 'bgm'] : []),
   ]) {
-    for (const file of (await readdir('assets/' + dir)).sort()) {
+    for (const original of (await readdir('assets/' + dir)).sort()) {
+      if (dir === 'models' && offlineOnly.has(original)) continue
+      // The original MEOW mesh stays in the project. Export just MEO2 using
+      // the same asset id and file extension on all three targets.
+      const file = original === 'mochi.meo2' ? 'mochi.bin' : original
       const ext = extname(file)
       if (!mimes[ext] || ext === (platform === 'web' ? '.ttf' : '.woff2')) continue
-      if (dir === 'models' && offlineOnly.has(file)) continue
       const id = dir === 'fonts' ? 'font' : ext === '.lod' ? file : basename(file, ext)
       const path = dir + '/' + file
-      const data = await readFile('assets/' + path)
+      const source = dir + '/' + original
+      const data = await readFile('assets/' + source)
       if (!data.length || ids.has(id)) throw Error('Empty or colliding asset: ' + path)
       ids.add(id)
-      assets.push({ id, file, path, dir, ext, data, mime: mimes[ext] })
+      assets.push({ id, file, path, source, dir, ext, data, mime: mimes[ext] })
     }
   }
   return assets

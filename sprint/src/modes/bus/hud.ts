@@ -2,7 +2,7 @@ import type { Canvas } from '../../core/types'
 import { disc, image, line, rect, star, text } from '../../paint'
 import type { Bus, Ride } from './index'
 import { colors } from './level'
-import { vehicle, type Pose } from './motion'
+import { blankPose, vehicle, type Pose } from './motion'
 import { festival } from './festival'
 import { bayX, clamp, dockAngle, dockY, PI, smooth, driveTime } from './space'
 
@@ -78,13 +78,14 @@ function conductor(c: Canvas, bus: Bus, t: number, stretch: number) {
   c.restore()
 }
 
+const _carPose = blankPose()
 // Bay paint belongs on the road. Suppress only the markings directly
 // under a moving car, so they never print through its roof or seat count.
 export function coveredBayLabels(bus: Bus) {
   let mask = 0
   for (const r of bus.rides) {
     if (r.phase !== 'moving' && r.phase !== 'leaving') continue
-    const p = vehicle(bus, r),
+    const p = vehicle(bus, r, _carPose),
       dy = dockY - p.y
     if (Math.abs(dy) > p.length * 0.6 + 49) continue
     const cos = Math.cos(p.angle),
@@ -414,7 +415,7 @@ export function headsUp(bus: Bus, c: Canvas, stretch = 1) {
   }
   for (const r of bus.rides) {
     if ((r.phase === 'lot' && !bus.visible(r)) || (r.phase === 'gone' && bus.clock - r.exit >= 0.63)) continue
-    const p = vehicle(bus, r)
+    const p = vehicle(bus, r, _carPose)
     impact(c, bus, r, p)
     if (r.phase !== 'gone') tag(c, bus, r, p)
   }

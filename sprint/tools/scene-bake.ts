@@ -51,7 +51,7 @@ async function main() {
   const { resources } = await import(new URL('./catalog.mjs', import.meta.url).href)
   const catalog: Record<string, string> = {}
   for (const r of await resources('wx', false)) {
-    if (r.dir === 'models' && !r.id.endsWith('_fixtures')) catalog[r.id] = 'assets/' + r.path
+    if (r.dir === 'models' && !r.id.endsWith('_fixtures')) catalog[r.id] = 'assets/' + r.source
   }
   const bank = new AssetBank(catalog, null, async (_, p) => new Uint8Array(readFileSync(p)).buffer)
   const geometry = new Map<string, T.BufferGeometry>()

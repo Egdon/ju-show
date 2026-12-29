@@ -58,6 +58,7 @@ export interface Context {
   copy: any // copy-zh.json .modes[thisMode]
   ui: Record<string, string> // extra local labels
   quality: Quality
+  readonly skinning?: boolean
   theme?: VisualTheme
   reduce: boolean
   skin: number // checkin skin stage, 0..7
@@ -82,7 +83,7 @@ export interface CatRig {
 export interface HeroRig extends CatRig {
   drive(lateral: number, groundSpeed: number, reduce: boolean): void // lateral -1..1, screen right positive
   hit(): void
-  anchor(bone: 'hand_L' | 'hand_R' | 'chest', out: T.Vector3): T.Vector3 // world space
+  anchor(bone: 'hand_L' | 'hand_R' | 'chest' | 'foot_L' | 'foot_R', out: T.Vector3): T.Vector3 // world space
   heading(): number // world yaw the body faces, for props held in the paws
 }
 export type Bucket = 'matte' | 'gloss' | 'gold' | 'jewel' | 'acrylic'
@@ -96,6 +97,7 @@ export interface Stage {
   height: number
   stretch: number
   quality: Quality
+  readonly skinning?: boolean
   theme?: VisualTheme
   pbr?(
     kind: SurfaceKind,
@@ -113,7 +115,7 @@ export interface Stage {
   shadows?(limit?: number): ContactShadows
   angle(yaw: number, pitch: number, distance?: number): void // degrees, initial 0,0,1330
   point(x: number, y: number, z?: number): T.Vector3 // design x and y, world z
-  project(p: T.Vector3): Point // world to design x,y
+  project(p: T.Vector3, out?: Point): Point // world to design x,y
   box(w: number, h: number, d: number, color: T.ColorRepresentation, r?: number): T.Mesh
   ball(x: number, y: number, z: number, color: T.ColorRepresentation): T.Mesh
   disc(radius: number, depth: number, color: T.ColorRepresentation): T.Mesh // facing +Z

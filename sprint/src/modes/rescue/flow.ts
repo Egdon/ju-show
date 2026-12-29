@@ -1,5 +1,5 @@
-import { rng } from '../../core/config'
-import type { Quality } from '../../core/types'
+import { retryLayout, rng } from '../../core/config'
+import type { Level, Quality } from '../../core/types'
 import { BASE, CHUTE, COLS, COUNT, EDGE, STEP, TOP, pinY } from './grid'
 
 const RIGHT = 720 - EDGE,
@@ -16,8 +16,32 @@ export type StonesSave = { size: number; reserve: number; tick: number; data: nu
 // colliding bodies. Count only rocks actually crossing the bottom grate.
 // The rest pile has no velocity. A retry copies its settled positions,
 // never aliases mutable particles, velocities or floor contacts.
-let pile: { key: string; x: Float32Array; y: Float32Array } | undefined
 export class StoneField {
+  private static building: StoneField | undefined
+  private static built = false
+  private static readonly spec: Level = {
+    mode: 'rescue',
+    index: 0,
+    stage: 0,
+    seed: 0,
+    channel: 'endless',
+    difficulty: 0,
+    seconds: 0,
+    beat: 'standard',
+  }
+  private static readonly pile = retryLayout((spec: Level): { x: Float32Array; y: Float32Array } | undefined => {
+    if (spec.index <= 0 || !StoneField.building) return undefined
+    StoneField.built = true
+    return StoneField.building.settle(spec.seed, spec.seconds)
+  })
+  static clearCache() {
+    const s = StoneField.spec
+    s.index = 0
+    s.stage = 0
+    s.seed = 0
+    s.seconds = 0
+    StoneField.pile(s)
+  }
   readonly n: number
   readonly r: number
   readonly x: Float32Array
@@ -63,16 +87,34 @@ export class StoneField {
       this.stride,
       this.stride + 1,
     ])
-    const key = [count, seed, restY, this.batches].join('/')
     this.floor.fill(restY)
-    if (pile?.key === key) {
-      this.x.set(pile.x)
-      this.y.set(pile.y)
-      this.px.set(pile.x)
-      this.py.set(pile.y)
-      this.reserve = this.n * (this.batches - 1)
-      return
+    const s = StoneField.spec
+    s.index = count
+    s.stage = this.batches
+    s.seed = seed
+    s.seconds = restY
+    StoneField.building = this
+    StoneField.built = false
+    let cached: { x: Float32Array; y: Float32Array } | undefined
+    try {
+      cached = StoneField.pile(s)
+    } finally {
+      StoneField.building = undefined
     }
+    if (!StoneField.built) {
+      if (cached) {
+        this.x.set(cached.x)
+        this.y.set(cached.y)
+        this.px.set(cached.x)
+        this.py.set(cached.y)
+      } else {
+        this.settle(seed, restY)
+      }
+    }
+    this.reserve = this.n * (this.batches - 1)
+  }
+  private settle(seed: number, restY: number) {
+    const { n: count, r } = this
     const random = rng(seed + 419)
     let i = 0
     for (let row = 0; i < count; row++) {
@@ -89,13 +131,12 @@ export class StoneField {
     }
     // Seat the irregular crest on the gate instead of freezing pieces in
     // mid-air when the player has not yet touched the room.
-    for (let i = 0; i < 15; i++) this.step()
+    for (let j = 0; j < 15; j++) this.step()
     this.px.set(this.x)
     this.py.set(this.y)
-    pile = { key, x: this.x.slice(), y: this.y.slice() }
     this.tick = 0
     this.falling = 0
-    this.reserve = this.n * (this.batches - 1)
+    return { x: this.x.slice(), y: this.y.slice() }
   }
   get total() {
     return this.n * this.batches
@@ -308,4 +349,8 @@ export class StoneField {
     }
     return true
   }
+}
+
+export function clearStonePile() {
+  StoneField.clearCache()
 }

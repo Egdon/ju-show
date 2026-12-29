@@ -1,8 +1,6 @@
 """One 1024 atlas: hand painted fur, tabby stripes, satin cape, glossy swatches
 and Cycles ambient occlusion."""
 import math
-import struct
-import zlib
 
 import bpy
 import numpy as np
@@ -125,20 +123,20 @@ def pack(parts, uvs, islands, weight, gap=5):
     x0, y0, x1, y1 = M.MAIN_RECT
     width = int((x1 - x0) * ATLAS)
     height = int((y1 - y0) * ATLAS)
+    order = sorted(range(len(boxes)), key=lambda i: -np.prod(boxes[i][2].max(0)))
 
     def attempt(density):
         occ = np.zeros((height, width), bool)
         placed = []
-        order = sorted(range(len(boxes)), key=lambda i: -np.prod(boxes[i][2].max(0)))
         for i in order:
             k, idx, q = boxes[i]
             px = q * density
             w, h = np.ceil(px.max(0)).astype(int) + 1
-            mask = raster_mask(px.reshape(-1, 3, 2), w + gap, h + gap, gap)
-            mh, mw = mask.shape
+            mh, mw = h + gap, w + gap
             if mw > width or mh > height:
                 return None
-            spot = find_spot(occ, mask)
+            mask = raster_mask(px.reshape(-1, 3, 2), mw, mh, gap)
+            spot = find_spot(occ, mask) if placed else (0, 0)
             if spot is None:
                 return None
             yy, xx = spot
@@ -177,19 +175,18 @@ def raster_mask(tris, w, h, gap):
     return out
 
 
-def find_spot(occ, mask, step=4):
+def find_spot(occ, mask):
     H, W = occ.shape
     mh, mw = mask.shape
-    # cheap coarse test by FFT free convolution
-    fh, fw = H + mh, W + mw
-    overlap = np.fft.irfft2(np.fft.rfft2(occ.astype(np.float32), (fh, fw))
-                            * np.fft.rfft2(mask[::-1, ::-1].astype(np.float32), (fh, fw)), (fh, fw))
-    valid = overlap[mh - 1:H, mw - 1:W]
-    free = np.argwhere(valid < .5)
-    if len(free) == 0:
-        return None
-    best = np.lexsort((free[:, 1], free[:, 0]))[0]
-    return free[best]
+    # Only full-overlap locations are used, so a circular correlation with
+    # atlas-sized transforms has exactly the same valid region as linear FFT.
+    size = ((H + 15) // 16 * 16, W)
+    surface = np.fft.rfft2(occ.astype(np.float32), s=size, axes=(0, 1))
+    stamp = np.fft.rfft2(mask.astype(np.float32), s=size, axes=(0, 1))
+    overlap = np.fft.irfft2(surface * stamp.conj(), s=size, axes=(0, 1))
+    free = overlap[:H - mh + 1, :W - mw + 1] < .5
+    first = int(free.argmax())
+    return divmod(first, free.shape[1]) if free.flat[first] else None
 
 
 def inside_tri(t, lo, hi, slack):
@@ -649,7 +646,10 @@ def swatch(name, w, h):
     if name == 'lid':
         return mix(flat(rgb(232, 112, 26)), rgb(255, 156, 52), sstep(-.6, .8, b))
     if name == 'brow':
-        return glossy(a, b, rgb(70, 20, 30), rgb(146, 76, 82), rgb(36, 6, 18), size=.2)
+        # Soft plum fur catches a broad warm highlight rather than the white
+        # specular spot reserved for enamel and jewels.
+        c = mix(flat(rgb(52, 13, 30)), rgb(99, 37, 41), sstep(-.8, .7, b))
+        return mix(c, rgb(146, 65, 50), .32 * sstep(.82, .04, r))
     if name == 'nose':
         return glossy(a, b, rgb(84, 24, 40), rgb(188, 100, 118), rgb(44, 8, 24), size=.26)
     if name == 'pink':
@@ -749,7 +749,8 @@ def bake_ao(targets, occluders, samples, distance):
     image = bpy.data.images.new('ao', ATLAS, ATLAS, alpha=False, float_buffer=True)
     image.pixels.foreach_set(np.ones(ATLAS * ATLAS * 4, np.float32))
     mat = bpy.data.materials.new('ao')
-    mat.use_nodes = True
+    if not mat.node_tree:
+        mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()
     ao = nt.nodes.new('ShaderNodeAmbientOcclusion')
@@ -811,21 +812,6 @@ def apply_ao(img, ao, strength):
     return img * (1 - shade * np.array([.50, .80, .86]))
 
 
-def write_png(path, rgb8):
-    """Plain lossless 8 bit RGB PNG, rows given from top to bottom."""
-    h, w, _ = rgb8.shape
-    rows = rgb8.reshape(h, w * 3).astype(np.int16)
-    out = np.empty((h, w * 3 + 1), np.uint8)
-    out[:, 0] = 2  # 'up' filter
-    out[:, 1:] = (rows - np.vstack([np.zeros((1, w * 3), np.int16), rows[:-1]])) & 255
-
-    def chunk(tag, data):
-        return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data))
-
-    path.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
-                     + chunk(b'IDAT', zlib.compress(out.tobytes(), 9)) + chunk(b'IEND', b''))
-
-
 def atlas(src, head, shells, parts, path, quality):
     """Paint the atlas and save it twice: JPEG at path (the size to ship) and
     the lossless PNG beside it. shells = [head_part, body_part]."""
@@ -862,13 +848,17 @@ def atlas(src, head, shells, parts, path, quality):
 
     img = np.clip(img, 0, 1)
     # Blender counts rows from the bottom, files from the top
-    write_png(path.with_suffix('.png'), np.round(img[::-1] * 255).astype(np.uint8))
-    out = bpy.data.images.new('hero_atlas', ATLAS, ATLAS, alpha=False)
-    rgba = np.ones((ATLAS, ATLAS, 4), np.float32)
-    rgba[..., :3] = img
-    out.pixels.foreach_set(rgba.ravel())
-    out.filepath_raw = str(path)
-    out.file_format = 'JPEG'
-    out.save(filepath=str(path), quality=quality)
-    bpy.data.images.remove(out)
+    rgb8 = np.round(img[::-1] * 255).astype(np.uint8)
+    lossless = path.with_suffix('.png')
+    # Encode both files directly from the same pixels. Blender's JPEG writer
+    # subsamples chroma, washing the gold edges into the orange fur.
+    from PIL import Image
+    im = Image.fromarray(rgb8)
+    im.save(lossless, compress_level=9)
+    im.save(path, format='JPEG', quality=quality, subsampling=0, optimize=True)
+    with Image.open(path) as encoded:
+        delta = rgb8.astype(np.float32) - np.asarray(encoded)
+    psnr = 10.0 * np.log10(255.0 ** 2 / max(float(np.mean(delta * delta)), 1e-9))
+    print(f'Hero atlas Q{quality} 4:4:4: {psnr:.2f} dB', flush=True)
+    assert psnr >= 35.0, f'hero atlas PSNR too low: {psnr:.2f} dB'
     return path

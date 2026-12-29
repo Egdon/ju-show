@@ -630,3 +630,43 @@ test('screw / off-center last-released screw creates realistic multi-axis pivot 
   assert.ok(rightLast.drop.pos.y < y0)
   assert.ok(q0.angleTo(rightLast.drop.q) > 0.5)
 })
+
+test('screw / hud caches gradients across frames and stage uses a single smooth radial platter shadow', async () => {
+  const bank = assetBank()
+  const canvas = createCanvas(720, 1280)
+  const c = canvas.getContext('2d') as unknown as Canvas
+  let gradients = 0
+  const origLin = c.createLinearGradient.bind(c)
+  const origRad = c.createRadialGradient.bind(c)
+  c.createLinearGradient = (x0: number, y0: number, x1: number, y1: number) => {
+    gradients++
+    return origLin(x0, y0, x1, y1)
+  }
+  c.createRadialGradient = (x0: number, y0: number, r0: number, x1: number, y1: number, r1: number) => {
+    gradients++
+    return origRad(x0, y0, r0, x1, y1, r1)
+  }
+  try {
+    await bank.ensure('screw', 'high')
+    const game = create({ ...mockCtx('screw', 2), quality: 'high', theme: 'vinyl' })
+    const k = new Kit(720, 1280, 1, 'high', bank)
+    k.theme = 'vinyl'
+    lights(k, 'screw')
+    const board = game.mount(k)
+    board.sync(0, 0)
+    const shade = k.group.getObjectByName('screw.shade') as T.InstancedMesh
+    assert.ok(shade instanceof T.InstancedMesh)
+    assert.equal(shade.count, 1)
+    assert.equal((shade.geometry.index?.count ?? 0) / 3, 2)
+    gradients = 0
+    board.hud?.(c, 0.1)
+    assert.ok(gradients > 0)
+    gradients = 0
+    board.hud?.(c, 0.2)
+    assert.equal(gradients, 0)
+    board.dispose?.()
+    k.dispose()
+  } finally {
+    bank.dispose()
+  }
+})

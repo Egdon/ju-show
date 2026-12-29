@@ -333,9 +333,6 @@ function whirl(c: Canvas, s: Valley, time: number) {
       const u = angle - 0.075
       star(c, (d - 9) * Math.cos(u), (d - 9) * Math.sin(u), charge ? 13 : 10, '#fff98f', 4, angle)
     }
-    if (i < 2 && !s.reduced) {
-      image(c, 'vfx_slash_whirl_wide', 0, 0, 2.25 * d * stretch, 2.24 * d * stretch, angle - 1.97, striking ? 0.48 : 0.3)
-    }
   }
   c.restore()
   if (!s.reduced && s.clock - s.magnetAt < 0.51) {
@@ -520,8 +517,9 @@ function particles(c: Canvas, s: Valley, time: number, lite: boolean) {
       shade.addColorStop(1, 'rgba(255,129,0,0)')
       disc(c, x, y, r * 1.37, shade)
       image(c, 'vfx_light_radial_soft', x, y, r * 2, r * 2, 0, 0.35)
-      image(c, 'vfx_flame_furnace', x, y - r * 0.31, r * 1.13, r * 1.21, cool * 0.16, 0.57)
-      if (!overlap) flame(c, x, y - r * 0.12, r * 0.68, time)
+      const flatFlame = lite || s.ctx.quality === 'low'
+      if (flatFlame) image(c, 'vfx_flame_furnace', x, y - r * 0.31, r * 1.13, r * 1.21, cool * 0.16, 0.57)
+      if (flatFlame && !overlap) flame(c, x, y - r * 0.12, r * 0.68, time)
       if (!s.reduced)
         for (let j = 0; j < 7; j++) {
           const t = (time * 0.81 + j * 0.374) % 1

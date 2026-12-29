@@ -1,11 +1,21 @@
 import * as T from 'three'
 import type { Board, Quality, Stage } from '../../core/types'
+import { commitInstances } from '../../world/instances'
 import { bellKeeper } from './panda'
 import { market } from '../../world/market'
 import { paths, plateArt, type Shape } from './art'
 import type { Game } from './index'
 import { candy, clamp, exposed } from './level'
-import { eye, flightDuration, flightPose, headRotation, platePose, pressDepth } from './motion'
+import {
+  eye,
+  flightDuration,
+  flightPose,
+  headRotation,
+  platePose,
+  pressDepth,
+  type FlightPose,
+  type PlatePose,
+} from './motion'
 import { hud } from './hud'
 
 // Calm luxurious deep slate-teal studio cyclorama sweep for vinyl blind-box mode.
@@ -34,7 +44,7 @@ void main() {
   vec3 col = mix(botCol, topCol, smoothstep(-0.85, 0.85, p.y));
   col = mix(col, midCol, glow * (0.68 + 0.14 * progress));
   // Subtle studio tabletop horizon transition
-  float horizon = smoothstep(-0.22, -0.58, p.y);
+  float horizon = 1.0 - smoothstep(-0.58, -0.22, p.y);
   col = mix(col, vec3(0.078, 0.150, 0.198), horizon * 0.55);
   col += vec3(0.11, 0.17, 0.19) * warmRim * 0.34;
   // Gentle edge vignette keeps focus locked on the collectible toy
@@ -47,10 +57,16 @@ void main() {
 // The outer contour carries the silhouette. Planar UVs wrap PBR wood, tile,
 // metal, acrylic and vinyl micro-grain maps cleanly across every plate with zero stretching.
 function extrusion(kind: Shape | 'rail', quality: Quality) {
+  if (kind === 'shade') {
+    const geo = new T.PlaneGeometry(1, 1)
+    geo.translate(0, 0, 1)
+    geo.name = 'screw.shade'
+    return geo
+  }
   const low = quality === 'low',
     high = quality === 'high'
   const face = kind === 'pane' || kind === 'glass'
-  const circle = kind === 'seal' || kind === 'socket' || kind === 'shade' || kind === 'deck'
+  const circle = kind === 'seal' || kind === 'socket' || kind === 'deck'
   const sides =
     kind === 'deck'
       ? low
@@ -58,13 +74,9 @@ function extrusion(kind: Shape | 'rail', quality: Quality) {
         : high
           ? 36
           : 28
-      : kind === 'shade'
-        ? low
-          ? 12
-          : 16
-        : low || kind === 'socket'
-          ? 8
-          : 10
+      : low || kind === 'socket'
+        ? 8
+        : 10
   const path =
     kind === 'rail'
       ? [
@@ -117,27 +129,25 @@ function extrusion(kind: Shape | 'rail', quality: Quality) {
         [0.26, 0.6, 0.28],
       ]
   const levels =
-    kind === 'shade'
-      ? [[1, 1, 1]]
-      : kind === 'socket'
-        ? socketLevels
-        : kind === 'glass'
+    kind === 'socket'
+      ? socketLevels
+      : kind === 'glass'
+        ? high
+          ? frosted
+          : [
+              [0, 0.978, 0.72],
+              [0.84, 1, 1.36],
+              [1, 0.955, 1.08],
+            ]
+        : face || kind === 'deck'
           ? high
-            ? frosted
-            : [
-                [0, 0.978, 0.72],
-                [0.84, 1, 1.36],
-                [1, 0.955, 1.08],
-              ]
-          : face || kind === 'deck'
-            ? high
-              ? enamel
-              : bevel
-            : high
-              ? kind === 'seal' || kind === 'trim' || kind === 'rail'
-                ? trim
-                : enamel
-              : trim
+            ? enamel
+            : bevel
+          : high
+            ? kind === 'seal' || kind === 'trim' || kind === 'rail'
+              ? trim
+              : enamel
+            : trim
   for (let j = 0; j < levels.length; j++) {
     const [z, scale, light] = levels[j]
     for (let i = 0; i < n; i++) {
@@ -158,7 +168,7 @@ function extrusion(kind: Shape | 'rail', quality: Quality) {
   const k = n * (levels.length - 1)
   for (let i = 1; i < n - 1; i++) {
     indices.push(k, k + i, k + i + 1)
-    if (kind !== 'deck' && kind !== 'shade' && kind !== 'socket') indices.push(0, i + 1, i)
+    if (kind !== 'deck' && kind !== 'socket') indices.push(0, i + 1, i)
   }
   const geo = new T.BufferGeometry()
   geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
@@ -176,7 +186,58 @@ const detailsFor = (g: Game['g'], low: boolean) =>
       d.kind === 'trim' && Math.min(d.w, d.h) < (low ? 32 : 24) ? { ...d, kind: 'rail' as const } : d,
     ),
   )
-let decorative: { layout: Game['g']; low: boolean; pieces: ReturnType<typeof detailsFor> } | undefined
+function layoutSig(g: Game['g'], low: boolean) {
+  let s = g.name + ':' + g.plates.length + ':' + g.pins.length + ':' + (low ? 1 : 0)
+  for (let i = 0; i < g.plates.length; i++) {
+    const p = g.plates[i]
+    s += '|' + p.w + ',' + p.h + ',' + p.face + ',' + p.layer + ',' + (p.strip ?? 0) + ',' + p.pins.length
+  }
+  for (let i = 0; i < g.pins.length; i++) {
+    const pin = g.pins[i]
+    s += ';' + Math.round(pin.x) + ',' + Math.round(pin.y)
+  }
+  return s
+}
+let decorative: { key: string; pieces: ReturnType<typeof detailsFor> } | undefined
+
+function makeBoltSlotMat(k: Stage, color: string) {
+  const base = k.mat(color, 'gloss')
+  const mat = base.clone()
+  mat.userData = {}
+  const prevCompile = base.onBeforeCompile
+  const prevKey = base.customProgramCacheKey?.() ?? 'bolt'
+  mat.customProgramCacheKey = () => prevKey + ':screw-slot-v1'
+  mat.onBeforeCompile = (shader, renderer) => {
+    prevCompile?.(shader, renderer)
+    shader.vertexShader =
+      'varying vec2 vBoltXZ;varying float vBoltCap;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvBoltXZ=position.xz;vBoltCap=step(0.65,-normal.y)*step(position.y,0.08);',
+      )
+    shader.fragmentShader =
+      'varying vec2 vBoltXZ;varying float vBoltCap;\n' +
+      shader.fragmentShader.replace(
+        '#include <dithering_fragment>',
+        `if(vBoltCap>0.5){
+          vec2 bp=abs(vBoltXZ);
+          float r=length(vBoltXZ);
+          float armA=max(bp.x-0.215,bp.y-0.056);
+          float armB=max(bp.y-0.215,bp.x-0.056);
+          float crossD=min(armA,armB);
+          float slot=1.-smoothstep(-0.014,0.012,crossD);
+          float grooveBevel=smoothstep(-0.008,0.018,crossD)*(1.-smoothstep(0.018,0.052,crossD));
+          float outerRim=smoothstep(0.245,0.295,r)*(1.-smoothstep(0.315,0.365,r));
+          float dome=clamp(1.-r*1.85,0.,1.);
+          gl_FragColor.rgb=mix(gl_FragColor.rgb*(0.96+0.14*dome),gl_FragColor.rgb*0.20+vec3(0.015),slot);
+          gl_FragColor.rgb+=vec3(0.24,0.26,0.30)*grooveBevel*clamp(0.45-vBoltXZ.x*1.8+vBoltXZ.y*1.8,0.15,1.);
+          gl_FragColor.rgb+=vec3(0.18,0.19,0.22)*outerRim;
+        }
+        #include <dithering_fragment>`,
+      )
+  }
+  return mat
+}
 
 export function mount(game: Game, k: Stage): Board {
   const { g, m } = game,
@@ -273,12 +334,34 @@ export function mount(game: Game, k: Stage): Board {
     glass.side = T.FrontSide
   }
 
-  const shade = new T.MeshBasicMaterial({
-    color: vinyl ? '#0c1824' : '#0b1235',
-    transparent: true,
-    opacity: vinyl ? 0.22 : 0.29,
-    depthWrite: false,
-  })
+  const makeShade = () =>
+    new T.ShaderMaterial({
+      uniforms: {
+        color: { value: new T.Color(vinyl ? '#0c1824' : '#0b1235') },
+        opacity: { value: vinyl ? 0.56 : 0.66 },
+      },
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv * 2.0 - 1.0;
+          gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform vec3 color;
+        uniform float opacity;
+        void main() {
+          float r2 = dot(vUv, vUv);
+          float a = exp(-3.4 * r2) * max(0.0, 1.0 - r2);
+          gl_FragColor = vec4(color, opacity * a);
+          #include <colorspace_fragment>
+        }
+      `,
+    })
+  const shade = k.lease ? k.lease('screw:shade:' + (vinyl ? 'v' : 's'), makeShade) : makeShade()
 
   // Soft studio contact shadow flush underneath turntable pedestal & bouncing plates
   const contactShadows = vinyl ? k.shadows?.(16) : undefined
@@ -289,14 +372,14 @@ export function mount(game: Game, k: Stage): Board {
     contactShadows.mesh.renderOrder = -2
   }
 
-  if (decorative?.layout !== g || decorative.low !== low)
-    decorative = { layout: g, low, pieces: detailsFor(g, low) }
+  const dKey = layoutSig(g, low)
+  if (decorative?.key !== dKey) decorative = { key: dKey, pieces: detailsFor(g, low) }
   const detail = decorative.pieces
   const pools = new Map<string, T.InstancedMesh>()
   const counts = new Map<string, number>()
   for (const shapes of detail) for (const d of shapes) counts.set(d.kind, (counts.get(d.kind) ?? 0) + 1)
   counts.set('deck', vinyl ? 7 : 6)
-  counts.set('shade', 7 + g.plates.length)
+  counts.set('shade', 2 + g.plates.length)
   const tickCount = low ? 12 : 24
   if (vinyl) counts.set('rail', (counts.get('rail') ?? 0) + tickCount)
 
@@ -348,14 +431,35 @@ export function mount(game: Game, k: Stage): Board {
       new T.MeshPhongMaterial({ color: 0xffffff, shininess: 96, specular: 0x8f8274 }),
       g.pins.length,
     )
-  } else for (const i of new Set(g.queue)) add('bolt' + i, bolt, k.mat(candy[i], 'gloss'), g.pins.length)
+  } else
+    for (const i of new Set(g.queue))
+      add(
+        'bolt' + i,
+        bolt,
+        k.lease ? k.lease('screw:bolt-3d:' + i, () => makeBoltSlotMat(k, candy[i])) : makeBoltSlotMat(k, candy[i]),
+        g.pins.length,
+      )
 
-  const dummy = new T.Object3D(),
+  const local = new T.Matrix4(),
     base = new T.Matrix4(),
     temp = new T.Matrix4()
   const scl = new T.Vector3(),
     q = new T.Quaternion(),
-    v = new T.Vector3()
+    v = new T.Vector3(),
+    foot = new T.Vector3()
+  const plateOut: PlatePose = { pos: new T.Vector3(), q: new T.Quaternion(), s: 1 }
+  const flightOut: FlightPose = {
+    t: 0,
+    phase: 'unscrew',
+    glint: 0,
+    spinAngle: 0,
+    x: 0,
+    y: 0,
+    r: 0,
+    q: new T.Quaternion(),
+    at: new T.Vector3(),
+    size: 0,
+  }
   const paints = new Map<string, T.Color>()
   const deckQ = new T.Quaternion(),
     deckSpinQ = new T.Quaternion(),
@@ -376,12 +480,10 @@ export function mount(game: Game, k: Stage): Board {
     rot?: T.Quaternion,
   ) {
     const obj = pools.get(key)!
-    dummy.position.set(x, y, z)
-    dummy.scale.set(w, h, d)
-    if (rot) dummy.quaternion.copy(rot)
-    else dummy.rotation.set(0, 0, a)
-    dummy.updateMatrix()
-    temp.multiplyMatrices(base, dummy.matrix)
+    if (rot) local.makeRotationFromQuaternion(rot).scale(scl.set(w, h, d))
+    else if (a) local.makeRotationZ(a).scale(scl.set(w, h, d))
+    else local.makeScale(w, h, d)
+    temp.multiplyMatrices(base, local.setPosition(x, y, z))
     obj.setMatrixAt(obj.count, temp)
     if (color) {
       let tint = paints.get(color)
@@ -413,7 +515,7 @@ export function mount(game: Game, k: Stage): Board {
       const ground = Math.max(0.001, clamp((m.pitch + 0.08) * 9, 0, 1))
       deckQ.setFromAxisAngle(axis, m.pitch - Math.PI / 2)
       deckSpinQ.copy(m.rotation).multiply(flatQ)
-      const foot = m.world(v.set(0, g.floor - 10, 0))
+      m.world(v.set(0, g.floor - 10, 0), foot)
 
       if (vinyl) {
         // Tier 1: Stationary weighted brushed-metal turntable base
@@ -442,12 +544,10 @@ export function mount(game: Game, k: Stage): Board {
             a,
           )
         }
-        // Soft platter contact shadows on the ivory turntable surface
+        // Single smooth radial platter contact shadow on the ivory turntable surface
         base.compose(foot, deckQ, scl.setScalar(m.scale * ground))
-        for (let i = 0; i < 4; i++) {
-          const factor = 0.46 + 0.54 * (1 - game.progress)
-          put('shade', 0, 0, 10.2 + i * 0.2, (486 - i * 42) * factor, (472 - i * 42) * factor, 1)
-        }
+        const factor = 0.46 + 0.54 * (1 - game.progress)
+        put('shade', 0, 0, 10.2, 516 * factor, 500 * factor, 1)
         for (const d of m.drops) {
           const s = 0.82 - clamp((d.pos.y - d.floor) / 540, 0, 1) * 0.58
           put('shade', d.pos.x, 0, 11, Math.max(0.1, (1 - d.t) * 224 * s), 126 * s, 1)
@@ -474,10 +574,8 @@ export function mount(game: Game, k: Stage): Board {
         put('deck', 0, 0, -8, 576, 576, 11, '#6499d3')
         put('deck', 0, 0, 2, 558, 558, 4, '#4269b1')
         put('deck', 0, 0, 6, 521, 521, 2, '#375ea6')
-        for (let i = 0; i < 4; i++) {
-          const factor = 0.48 + 0.52 * (1 - game.progress)
-          put('shade', 0, 0, 9 + i * 0.2, (505 - i * 38) * factor, (491 - i * 38) * factor, 1)
-        }
+        const factor = 0.48 + 0.52 * (1 - game.progress)
+        put('shade', 0, 0, 9.2, 532 * factor, 516 * factor, 1)
         for (const d of m.drops) {
           const s = 0.82 - clamp((d.pos.y - d.floor) / 540, 0, 1) * 0.58
           put('shade', d.pos.x, 0, 10, Math.max(0.1, (1 - d.t) * 234 * s), 132 * s, 1)
@@ -486,7 +584,16 @@ export function mount(game: Game, k: Stage): Board {
 
       for (const p of g.plates) {
         const detached = !game.state.remain[p.id]
-        if (detached && !m.drops.some((d) => d.id === p.id)) continue
+        if (detached) {
+          let dropping = false
+          for (let di = 0; di < m.drops.length; di++) {
+            if (m.drops[di].id === p.id) {
+              dropping = true
+              break
+            }
+          }
+          if (!dropping) continue
+        }
         if (
           low &&
           p.layer > 0 &&
@@ -494,7 +601,7 @@ export function mount(game: Game, k: Stage): Board {
           p.pins.every((i) => g.pins[i].blockers.some((k) => game.state.remain[k] && g.plates[k].layer > 0))
         )
           continue
-        const pose = platePose(m, p.id)
+        const pose = platePose(m, p.id, plateOut)
         base.compose(pose.pos, pose.q, scl.setScalar(pose.s))
         const flash = m.flash === p.id && m.flashTime > 0
         for (const d of detail[p.id]) {
@@ -548,7 +655,7 @@ export function mount(game: Game, k: Stage): Board {
       base.identity()
       for (const f of m.flights) {
         if (f.time < 0 || f.time >= flightDuration(f) || f.from !== -1) continue
-        const pose = flightPose(f)
+        const pose = flightPose(f, flightOut)
         const size = pose.size * 2.6
         q.copy(pose.q)
           .multiply(spin.setFromAxisAngle(v.set(0, 0, 1), f.pin * 1.71 + pose.spinAngle))
@@ -566,20 +673,18 @@ export function mount(game: Game, k: Stage): Board {
           q,
         )
       }
-      for (const obj of pools.values()) {
-        obj.visible = obj.count > 0
-        obj.instanceMatrix.needsUpdate = true
-        if (obj.instanceColor) obj.instanceColor.needsUpdate = true
-      }
+      for (const obj of pools.values()) commitInstances(obj)
 
       // Inside collectible surprise: always visible peeking softly through the
       // frosted acrylic outer shell, then leaps out in celebration on final panel release!
       const trapped = game.progress < 1
       const recent = m.drops[m.drops.length - 1]
+      let freeSlots = 0
+      for (let bi = 0; bi < game.state.buffer.length; bi++) if (game.state.buffer[bi] < 0) freeSlots++
       const action =
         game.progress === 1
           ? 'Jump'
-          : game.state.buffer.filter((b) => b < 0).length <= 1
+          : freeSlots <= 1
             ? 'No'
             : recent && recent.t < 0.72
               ? 'Wave'
@@ -588,7 +693,7 @@ export function mount(game: Game, k: Stage): Board {
       friendSocket.visible = true
       friend.pose(time, action, game.ctx.reduce, reveal, trapped)
       const height = g.tutorial ? 214 : 142
-      friendSocket.position.copy(m.world(v.set(0, g.tutorial ? g.floor + 6 : -height * 0.65, 0)))
+      m.world(v.set(0, g.tutorial ? g.floor + 6 : -height * 0.65, 0), friendSocket.position)
       friendSocket.position.lerp(v.set(148, foot.y + 4, foot.z + 12), reveal)
       friendSocket.rotation.set(m.pitch * 0.42 * (1 - reveal), m.yaw * 0.18 * (1 - reveal) - 0.14, 0)
       friendSocket.scale.setScalar(height * m.scale * (1 + 0.25 * reveal))
@@ -613,6 +718,10 @@ export function mount(game: Game, k: Stage): Board {
     },
     hud(c, t) {
       hud(game, c, t)
+    },
+    dispose() {
+      // Single-entry `decorative` holds only plain shape data keyed by layoutSig
+      // (no reference to `g`), so retries and revisits reuse it without leaks.
     },
   }
 }

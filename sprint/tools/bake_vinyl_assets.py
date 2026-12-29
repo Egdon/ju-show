@@ -36,12 +36,20 @@ def palette(indices, colours):
     return image
 
 
-def normal(relief, strength):
+def normal(relief, strength, rgb8=False):
     # Differentiate the filtered height on a torus. V points up in Three's
-    # flipped PNGs. Spend more codes on small slopes than on bevel highlights.
+    # flipped PNGs. Spend more codes on small slopes than on bevel highlights,
+    # or write continuous RGB8 for high-curvature surfaces (tile, micro grain).
     h = filter_pixels(relief)
     dx = (np.roll(h, 1, axis=1) - np.roll(h, -1, axis=1)) * .5
     dy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * .5
+    if rgb8:
+        sx = np.clip(dx, -strength, strength)
+        sy = np.clip(dy, -strength, strength)
+        vectors = np.stack([sx, sy, np.ones_like(sx)], axis=-1)
+        vectors /= np.linalg.norm(vectors, axis=-1, keepdims=True)
+        rgb = np.clip(np.rint(127.5 * (vectors + 1)), 0, 255).astype(np.uint8)
+        return Image.fromarray(rgb, mode='RGB')
 
     def encode(d):
         t = np.clip(d / strength, -1, 1)
@@ -134,11 +142,11 @@ def make(dest):
         indices = np.clip(np.rint(filter_pixels(light)) + 128, 0, 255)
         name = 'vinyl_' + surface.__name__
         save(name + '_albedo', palette(indices, ramp))
-        save(name + '_normal', normal(relief, strength))
+        save(name + '_normal', normal(relief, strength, rgb8=(surface is tile)))
 
     x, y = grid(128)
     pebble = .24 * noise(x, y, 91, 91, 11) + .19 * noise(x, y, 146, 146, 12)
-    save('detail_micro_normal', normal(pebble, .51))
+    save('detail_micro_normal', normal(pebble, .51, rgb8=True))
 
     x, y = grid(64)
     r2 = (2 * x - 1) ** 2 + (2 * y - 1) ** 2

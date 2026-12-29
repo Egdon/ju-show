@@ -171,6 +171,7 @@ test('home / narrow and wide spatial layouts use matching touch regions and neve
       test('hero', 360 - layout.shift, layout.wide ? 593 : 548)
       test('go', 360 + layout.right, layout.wide ? 604 : 888)
       test('tour', layout.wide ? 360 - layout.shift : 96, layout.wide ? 1011 : 368)
+      if (!layout.wide) assert.notEqual(g.zone({ x: 652, y: 397 })?.id, 'tour')
       test('menu', 145 + layout.right, layout.wide ? 833 : 1064)
       test('settings', 657 + layout.right, 47)
       const pt = { x: layout.wide ? 360 - layout.shift : 96, y: layout.wide ? 1011 : 368 }

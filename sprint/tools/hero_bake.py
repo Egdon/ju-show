@@ -1,7 +1,9 @@
 """Build the skinned emperor cat from the two project .blend files.
 
-    ~/.local/opt/blender-4.5.18-linux-x64/blender -b --factory-startup \
+    blender -b --factory-startup --python-use-system-env --python-exit-code 1 \
         --python sprint/tools/hero_bake.py
+
+Pillow must be importable from Blender's Python for the 4:4:4 atlas.
 
 Reads concept/design/mascot.blend (geometry) and CatPilot.blend (CC0 motion)
 from temporary copies and writes the two files the game ships
@@ -14,15 +16,12 @@ plus, in research/redesign/real-assets/3d-models/cats-v31/
     hero_atlas.png             the same atlas, lossless
     hero_emperor_cat.glb, hero_atlas.jpg
         byte copies of the two shipped files, refreshed by a default run only
-Helpers: hero_sdf.py, hero_model.py, hero_rig.py, hero_paint.py, hero_anim.py.
-Options after "--": --raw PATH --out PATH --atlas PATH.jpg --lossless PATH.png --jpeg N
+Helpers: hero_sdf.py, hero_model.py, hero_rig.py, hero_paint.py, hero_anim.py, hero_pack.py.
+Options after "--": --raw PATH --out PATH --atlas PATH.jpg --lossless PATH.png --jpeg N --blend PATH.blend
 """
 import argparse
-import hashlib
 import json
 import shutil
-import struct
-import subprocess
 import sys
 import tempfile
 import time
@@ -34,11 +33,13 @@ sys.path.insert(0, str(HERE))
 
 import bpy
 import numpy as np
+from mathutils import Matrix, Vector
 
 import hero_anim as A
 import hero_model as M
 import hero_paint as P
 import hero_rig as R
+from hero_pack import glb_json, pack_hero
 
 home = HERE.parent
 SOURCE = home.parent / 'concept/design/mascot.blend'
@@ -58,6 +59,7 @@ def options():
     ap.add_argument('--atlas', default=str(ATLAS))
     ap.add_argument('--lossless', default=str(OUTPUT / 'hero_atlas.png'))
     ap.add_argument('--jpeg', type=int, default=86)
+    ap.add_argument('--blend', help='editable rig with packed lossless texture, all LODs and NLA clips')
     ap.add_argument('--poses', help='write the solved bone positions of every key to this JSON file')
     return ap.parse_args(argv)
 
@@ -146,7 +148,7 @@ def make_mesh(name, parts, material, rig, morphs=True, drop=None):
         group = ob.vertex_groups.new(name=bone)
         for i in used.tolist():
             group.add([i], float(weights[i, j]), 'REPLACE')
-    assert np.all(np.abs(weights.sum(1) - 1) < 1e-5), 'unweighted vertex in ' + name
+    R.check_rig_limits(weights)
     targets = {m: np.concatenate(shapes[m]) for m in shapes}
     if drop is not None:
         targets['drop'] = verts + drop
@@ -166,11 +168,13 @@ def make_material(atlas_path):
     image = bpy.data.images.load(str(atlas_path))
     image.name = 'hero_atlas'
     mat = bpy.data.materials.new('hero')
-    mat.use_nodes = True
+    if not mat.node_tree:
+        mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes['Principled BSDF']
     tex = nt.nodes.new('ShaderNodeTexImage')
     tex.image = image
+    nt.nodes.active = tex
     nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
     bsdf.inputs['Roughness'].default_value = .62
     bsdf.inputs['Metallic'].default_value = 0.0
@@ -178,8 +182,8 @@ def make_material(atlas_path):
     return mat
 
 
-# frame: eyelid weight, one blink late in the idle loop (30 fps, 72 frames)
-BLINK = {0: 0, 51: 0, 52: .5, 53: 1, 55: 1, 56: .55, 57: .12, 58: 0, 72: 0}
+# frame: eyelid weight, one blink late in the idle loop (60 fps, 144 frames)
+BLINK = {0: 0, 102: 0, 104: .5, 106: 1, 110: 1, 112: .55, 114: .12, 116: 0, 144: 0}
 
 
 def key_blink(meshes):
@@ -217,89 +221,93 @@ def export(path):
         export_apply=False, export_cameras=False, export_lights=False, export_vertex_color='NONE')
 
 
-def glb_json(path):
-    b = Path(path).read_bytes()
-    size = struct.unpack_from('<I', b, 12)[0]
-    return json.loads(b[20:20 + size])
+def studio_lights(scene):
+    """An optional portrait set, created after both glTF exports."""
+    studio = bpy.data.collections.new('Studio')
+    scene.collection.children.link(studio)
+    focus = Vector((0, 0, 1.65))
+
+    def aim(data, position):
+        ob = bpy.data.objects.new(data.name, data)
+        studio.objects.link(ob)
+        ob.location = position
+        ob.rotation_mode = 'QUATERNION'
+        ob.rotation_quaternion = (focus - ob.location).to_track_quat('-Z', 'Y')
+        return ob
+
+    camera = bpy.data.cameras.new('Portrait')
+    camera.type = 'ORTHO'
+    camera.ortho_scale = 4.24
+    scene.camera = aim(camera, (1.25, -9.5, 3.10))
+    scene.render.resolution_x = scene.render.resolution_y = 1200
+    scene.render.resolution_percentage = 100
+    scene.cycles.samples = 32
+    scene.cycles.use_denoising = True
+    scene.world = bpy.data.worlds.new('Soft sky')
+    scene.world.color = (.44, .51, .66)
+    for name, position, energy, size, color in (
+        ('Key', (-3.1, -4.4, 6.1), 540, 4.2, (1, .85, .68)),
+        ('Fill', (3.6, -3, 4.8), 340, 4.5, (.86, .94, 1)),
+        ('Rim', (1.2, 2.4, 5.6), 660, 3, (1, .76, .46)),
+    ):
+        lamp = bpy.data.lights.new(name, 'AREA')
+        lamp.energy, lamp.size, lamp.color = energy, size, color
+        lamp.shape = 'DISK'
+        aim(lamp, position)
+    floor = bpy.data.meshes.new('Ground')
+    floor.from_pydata([(-80, -80, 0), (80, -80, 0), (80, 80, 0), (-80, 80, 0)], [], [(0, 1, 2, 3)])
+    material = bpy.data.materials.new('Powder blue')
+    material.diffuse_color = (.52, .68, .88, 1)
+    if material.node_tree:
+        material.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = material.diffuse_color
+    floor.materials.append(material)
+    studio.objects.link(bpy.data.objects.new('Ground', floor))
+    studio.hide_viewport = True
 
 
-def finish_glb(path, atlas_path, extras):
-    """Post process the gltfpack output for the game runtime.
-
-    - gltfpack hangs each skinned mesh on an unnamed child of hero_*. Move it
-      (with its dequantisation transform) onto the named node, so that
-      getObjectByName('hero_high') returns the SkinnedMesh.
-    - Mini-game runtimes cannot decode an image inside a GLB. Take the atlas
-      out into its own file. UVs are floats in 0..1, so no transform remains."""
-    b = Path(path).read_bytes()
-    size = struct.unpack_from('<I', b, 12)[0]
-    info = json.loads(b[20:20 + size])
-    data = bytearray(b[20 + size + 8:])
-    nodes = info['nodes']
-    moved = {}
-    for i, node in enumerate(nodes):
-        if not node.get('name', '').startswith('hero_') or len(node.get('children', [])) != 1:
-            continue
-        index = node['children'][0]
-        child = nodes[index]
-        if 'mesh' not in child or set(node) != {'name', 'children'}:
-            continue
-        node.pop('children')
-        node.update(child)
-        nodes[index] = {}
-        moved[index] = i
-        info['meshes'][node['mesh']]['name'] = node['name']
-    for clip in info.get('animations', []):
-        for channel in clip['channels']:
-            target = channel['target']
-            target['node'] = moved.get(target['node'], target['node'])
-
-    [image] = info.pop('images')
-    info.pop('textures')
-    info.pop('samplers', None)
-    view_index = image['bufferView']
-    view = info['bufferViews'][view_index]
-    assert view['buffer'] == 0
-    start, length = view.get('byteOffset', 0), view['byteLength']
-    Path(atlas_path).parent.mkdir(parents=True, exist_ok=True)
-    Path(atlas_path).write_bytes(bytes(data[start:start + length]))
-
-    def places():
-        for v in info['bufferViews']:
-            if v['buffer'] == 0:
-                yield v
-            packed = v.get('extensions', {}).get('EXT_meshopt_compression')
-            if packed and packed['buffer'] == 0:
-                yield packed
-
-    later = [p.get('byteOffset', 0) for p in places() if p.get('byteOffset', 0) > start]
-    cut = (min(later) if later else len(data)) - start
-    for p in places():
-        if p.get('byteOffset', 0) > start:
-            p['byteOffset'] -= cut
-    del data[start:start + cut]
-    info['bufferViews'].pop(view_index)
-    for accessor in info['accessors']:
-        assert accessor.get('bufferView') != view_index
-        if accessor.get('bufferView', -1) > view_index:
-            accessor['bufferView'] -= 1
-    info['buffers'][0]['byteLength'] = len(data)
-
-    [material] = info['materials']
-    texture = material['pbrMetallicRoughness'].pop('baseColorTexture')
-    assert 'extensions' not in texture and 'KHR_texture_transform' not in info['extensionsUsed']
-    material['extras'] = extras
-
-    text = json.dumps(info, separators=(',', ':')).encode()
-    text += b' ' * (-len(text) % 4)
-    data += b'\0' * (-len(data) % 4)
-    Path(path).write_bytes(struct.pack('<4sIII4s', b'glTF', 2, 28 + len(text) + len(data), len(text), b'JSON')
-                           + text + struct.pack('<I4s', len(data), b'BIN\0') + bytes(data))
+def save_studio(path, rig, lossless):
+    """Open on a single textured hero with the idle track ready to play."""
+    scene = bpy.context.scene
+    image = bpy.data.images['hero_atlas']
+    image.filepath = str(lossless.resolve())
+    image.reload()
+    image.pack()
+    for track in rig.animation_data.nla_tracks:
+        track.mute = track.name != 'idle'
+    # Exporting the last NLA strip can leave turn_cheer's half-turn on
+    # channels that are constant in idle. Start the editable file at bind.
+    for bone in rig.pose.bones:
+        bone.matrix_basis = Matrix.Identity(4)
+    for name in ('hero_med', 'hero_low', 'hero_shades'):
+        mesh = scene.objects[name]
+        mesh.hide_set(True)
+        mesh.hide_render = True
+    hero = scene.objects['hero_high']
+    hero.data.shape_keys.key_blocks['smirk_scheming'].value = 1
+    bpy.context.view_layer.objects.active = hero
+    rig.data.display_type = 'STICK'
+    scene.frame_start = 0
+    scene.frame_end = max(BLINK) - 1
+    studio_lights(scene)
+    scene.frame_set(0)
+    for area in bpy.data.screens['Layout'].areas:
+        if area.type == 'VIEW_3D':
+            space = area.spaces.active
+            space.shading.type = 'SOLID'
+            space.shading.color_type = 'TEXTURE'
+            space.overlay.show_overlays = False
+            space.region_3d.view_location = (0, 0, 1.65)
+            space.region_3d.view_rotation = scene.camera.rotation_quaternion
+            space.region_3d.view_distance = 6.2
+    path = Path(path).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
+    log('editable scene', path, path.stat().st_size)
 
 
 def main():
     opt = options()
-    digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory(prefix='hero-') as tmp:
         tmp = Path(tmp)
         shutil.copyfile(SOURCE, tmp / 'mascot.blend')
@@ -310,7 +318,7 @@ def main():
         log('mascot loaded')
         bpy.ops.wm.read_factory_settings(use_empty=True)
         scene = bpy.context.scene
-        scene.render.fps = 30
+        scene.render.fps = A.FPS
         head = M.Head(src)
         log('head distance field ready')
         (hv, ht), (bv, bt) = M.shells(head)
@@ -348,31 +356,30 @@ def main():
         _, t, v = make_mesh('hero_shades', shade_parts, material, rig, morphs=False, drop=R.v(0, -.22, .5))
         stats['hero_shades'] = {'triangles': t, 'vertices': v}
         log('meshes', stats)
-        report = A.build(rig, motion, head)
+        report = A.build(rig, motion, head, poses=bool(opt.poses))
         key_blink([scene.objects['hero_' + lod] for lod in M.LODS])
         log('clips keyed')
-        poses = report.pop('poses')
         if opt.poses:
-            Path(opt.poses).write_text(json.dumps(poses, separators=(',', ':')))
+            Path(opt.poses).write_text(json.dumps(report.pop('poses'), separators=(',', ':')))
         Path(opt.raw).parent.mkdir(parents=True, exist_ok=True)
         export(opt.raw)
         log('raw glb', Path(opt.raw).stat().st_size)
-        pack = home / 'node_modules/.bin/gltfpack'
         Path(opt.out).parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([str(pack), '-i', opt.raw, '-o', opt.out, '-cc', '-ce', 'ext', '-kn', '-km',
-                        '-af', '30', '-vp', '14', '-vtf', '-vn', '8', '-at', '14', '-ar', '11'], check=True)
-        # the name of the texture in the game, so that a trial bake writes the same bytes
-        finish_glb(opt.out, opt.atlas, {'atlas': ATLAS.stem, 'runSpeed': report['groundSpeed']})
+        pack_hero(opt.raw, opt.out, A.FPS, report['groundSpeed'], opt.atlas)
+        if opt.blend:
+            save_studio(opt.blend, rig, lossless)
     if (Path(opt.out).resolve(), Path(opt.atlas).resolve()) == (MODEL, ATLAS):
         for shipped, copy in MIRROR.items():
             shutil.copyfile(shipped, copy)
     info = glb_json(opt.out)
-    assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == digest, 'source mascot changed'
+    assert len(R.BONE_NAMES) == 41, 'unexpected bone count'
+    assert len(info.get('images', [])) == 0, 'embedded image must be stripped'
+    assert len(info.get('animations', [])) == 10, 'unexpected clip count'
     report.update(meshes=stats, bones=len(R.BONE_NAMES), rawBytes=Path(opt.raw).stat().st_size,
                   bytes=Path(opt.out).stat().st_size, atlasBytes=Path(opt.atlas).stat().st_size,
                   losslessBytes=Path(opt.lossless).stat().st_size,
                   extensions=info.get('extensionsUsed'), clips=[c['name'] for c in info.get('animations', [])],
-                  images=len(info.get('images', [])), sourceSHA256=digest)
+                  images=len(info.get('images', [])))
     log('report ' + json.dumps(report))
 
 

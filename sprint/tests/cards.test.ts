@@ -245,6 +245,7 @@ test('draft / full card targets, free cashout and explicit opt-in video labels o
     assert.equal(run.mode?.draft?.cards.length, 3)
     assert.equal(run.mode?.wave, wave)
     f.draw()
+    assert.equal(run.hudCount, 0)
     assert.deepEqual(
       run.hotspots.map((p) => p.id),
       ['draft:0', 'draft:1', 'draft:2', 'draft:bank'],
