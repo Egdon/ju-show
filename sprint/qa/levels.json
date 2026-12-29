@@ -8,7 +8,7 @@
       "ratio": 3.204,
       "minSteps": 281,
       "maxSteps": 468,
-      "meanMs": 0.706
+      "meanMs": 0.642
     },
     {
       "id": "screw",
@@ -18,7 +18,7 @@
       "ratio": 3,
       "minSteps": 18,
       "maxSteps": 108,
-      "meanMs": 0.523
+      "meanMs": 0.548
     },
     {
       "id": "harvest",
@@ -28,7 +28,7 @@
       "ratio": 3.421,
       "minSteps": 1479,
       "maxSteps": 3165,
-      "meanMs": 2.392
+      "meanMs": 2.336
     },
     {
       "id": "bus",
@@ -38,7 +38,7 @@
       "ratio": 4,
       "minSteps": 8,
       "maxSteps": 52,
-      "meanMs": 0.233
+      "meanMs": 0.234
     },
     {
       "id": "rescue",
@@ -48,7 +48,7 @@
       "ratio": 3.445,
       "minSteps": 18,
       "maxSteps": 28,
-      "meanMs": 0.332
+      "meanMs": 0.343
     },
     {
       "id": "tower",
@@ -58,7 +58,7 @@
       "ratio": 3.25,
       "minSteps": 4,
       "maxSteps": 20,
-      "meanMs": 0.046
+      "meanMs": 0.051
     }
   ],
   "checks": {
