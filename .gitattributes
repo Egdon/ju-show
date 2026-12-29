@@ -4,6 +4,7 @@
 *.glb   binary
 *.blend binary
 *.bin   binary
+*.meo2  binary
 *.ttf   binary
 *.woff2 binary
 *.zip   binary

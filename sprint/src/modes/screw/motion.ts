@@ -52,6 +52,8 @@ export interface Drop {
   floor: number
   bounced: boolean
   pivot?: Vector3
+  pivotWorld?: Vector3
+  released?: boolean
 }
 export interface Seal {
   slot: number
@@ -346,6 +348,8 @@ export class Motion {
       floor: 640 - center + this.g.floor * this.scale - 12,
       bounced: false,
       pivot: lever,
+      pivotWorld: pos.clone().add(lever),
+      released: smashed,
     })
     for (const pin of this.g.pins)
       if (pin.blockers.includes(id) && exposed(this.g, s, pin.id)) this.reveal[pin.plate] = 0.31
@@ -370,12 +374,24 @@ export class Motion {
     for (let i = 0; i < this.drops.length; i++) {
       const d = this.drops[i]
       d.t += dt
-      // Brief corner-pivot hesitation (0..0.075s) ramps into full multi-axis gravity tumble
-      const gravRamp = d.smashed ? 1 : clamp(0.45 + (d.t / 0.075) * 0.55, 0.45, 1)
-      d.velocity.y -= 4540 * gravRamp * dt
-      d.pos.addScaledVector(d.velocity, dt)
       _stepQ.setFromEuler(_euler.set(d.spin.x * dt, d.spin.y * dt, d.spin.z * dt, 'XYZ'))
       d.q.premultiply(_stepQ)
+      if (!d.released && d.pivot && d.pivotWorld && d.t <= 0.075) {
+        // Hold the last-released corner pinned during the 75ms hinge phase so
+        // the plate genuinely swings off its final bolt before detaching.
+        d.pivot.applyQuaternion(_stepQ)
+        d.pos.copy(d.pivotWorld).sub(d.pivot)
+      } else {
+        if (!d.released && d.pivot) {
+          // Inherit tangential release velocity (omega x r_cm_from_pivot) on detach.
+          _v1.copy(d.pivot).negate()
+          _v2.crossVectors(d.spin, _v1)
+          d.velocity.addScaledVector(_v2, 0.55)
+          d.released = true
+        }
+        d.velocity.y -= 4540 * dt
+        d.pos.addScaledVector(d.velocity, dt)
+      }
       const p = this.g.plates[d.id]
       _invQ.copy(d.q).invert()
       const vertical = _v0.set(0, 1, 0).applyQuaternion(_invQ)

@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Board, Quality, Stage } from '../../core/types'
+import { commitInstances } from '../../world/instances'
 import { bellKeeper } from './panda'
 import { market } from '../../world/market'
 import { paths, plateArt, type Shape } from './art'
@@ -43,7 +44,7 @@ void main() {
   vec3 col = mix(botCol, topCol, smoothstep(-0.85, 0.85, p.y));
   col = mix(col, midCol, glow * (0.68 + 0.14 * progress));
   // Subtle studio tabletop horizon transition
-  float horizon = smoothstep(-0.22, -0.58, p.y);
+  float horizon = 1.0 - smoothstep(-0.58, -0.22, p.y);
   col = mix(col, vec3(0.078, 0.150, 0.198), horizon * 0.55);
   col += vec3(0.11, 0.17, 0.19) * warmRim * 0.34;
   // Gentle edge vignette keeps focus locked on the collectible toy
@@ -185,7 +186,58 @@ const detailsFor = (g: Game['g'], low: boolean) =>
       d.kind === 'trim' && Math.min(d.w, d.h) < (low ? 32 : 24) ? { ...d, kind: 'rail' as const } : d,
     ),
   )
-let decorative: { layout: Game['g']; low: boolean; pieces: ReturnType<typeof detailsFor> } | undefined
+function layoutSig(g: Game['g'], low: boolean) {
+  let s = g.name + ':' + g.plates.length + ':' + g.pins.length + ':' + (low ? 1 : 0)
+  for (let i = 0; i < g.plates.length; i++) {
+    const p = g.plates[i]
+    s += '|' + p.w + ',' + p.h + ',' + p.face + ',' + p.layer + ',' + (p.strip ?? 0) + ',' + p.pins.length
+  }
+  for (let i = 0; i < g.pins.length; i++) {
+    const pin = g.pins[i]
+    s += ';' + Math.round(pin.x) + ',' + Math.round(pin.y)
+  }
+  return s
+}
+let decorative: { key: string; pieces: ReturnType<typeof detailsFor> } | undefined
+
+function makeBoltSlotMat(k: Stage, color: string) {
+  const base = k.mat(color, 'gloss')
+  const mat = base.clone()
+  mat.userData = {}
+  const prevCompile = base.onBeforeCompile
+  const prevKey = base.customProgramCacheKey?.() ?? 'bolt'
+  mat.customProgramCacheKey = () => prevKey + ':screw-slot-v1'
+  mat.onBeforeCompile = (shader, renderer) => {
+    prevCompile?.(shader, renderer)
+    shader.vertexShader =
+      'varying vec2 vBoltXZ;varying float vBoltCap;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvBoltXZ=position.xz;vBoltCap=step(0.65,-normal.y)*step(position.y,0.08);',
+      )
+    shader.fragmentShader =
+      'varying vec2 vBoltXZ;varying float vBoltCap;\n' +
+      shader.fragmentShader.replace(
+        '#include <dithering_fragment>',
+        `if(vBoltCap>0.5){
+          vec2 bp=abs(vBoltXZ);
+          float r=length(vBoltXZ);
+          float armA=max(bp.x-0.215,bp.y-0.056);
+          float armB=max(bp.y-0.215,bp.x-0.056);
+          float crossD=min(armA,armB);
+          float slot=1.-smoothstep(-0.014,0.012,crossD);
+          float grooveBevel=smoothstep(-0.008,0.018,crossD)*(1.-smoothstep(0.018,0.052,crossD));
+          float outerRim=smoothstep(0.245,0.295,r)*(1.-smoothstep(0.315,0.365,r));
+          float dome=clamp(1.-r*1.85,0.,1.);
+          gl_FragColor.rgb=mix(gl_FragColor.rgb*(0.96+0.14*dome),gl_FragColor.rgb*0.20+vec3(0.015),slot);
+          gl_FragColor.rgb+=vec3(0.24,0.26,0.30)*grooveBevel*clamp(0.45-vBoltXZ.x*1.8+vBoltXZ.y*1.8,0.15,1.);
+          gl_FragColor.rgb+=vec3(0.18,0.19,0.22)*outerRim;
+        }
+        #include <dithering_fragment>`,
+      )
+  }
+  return mat
+}
 
 export function mount(game: Game, k: Stage): Board {
   const { g, m } = game,
@@ -320,8 +372,8 @@ export function mount(game: Game, k: Stage): Board {
     contactShadows.mesh.renderOrder = -2
   }
 
-  if (decorative?.layout !== g || decorative.low !== low)
-    decorative = { layout: g, low, pieces: detailsFor(g, low) }
+  const dKey = layoutSig(g, low)
+  if (decorative?.key !== dKey) decorative = { key: dKey, pieces: detailsFor(g, low) }
   const detail = decorative.pieces
   const pools = new Map<string, T.InstancedMesh>()
   const counts = new Map<string, number>()
@@ -379,9 +431,16 @@ export function mount(game: Game, k: Stage): Board {
       new T.MeshPhongMaterial({ color: 0xffffff, shininess: 96, specular: 0x8f8274 }),
       g.pins.length,
     )
-  } else for (const i of new Set(g.queue)) add('bolt' + i, bolt, k.mat(candy[i], 'gloss'), g.pins.length)
+  } else
+    for (const i of new Set(g.queue))
+      add(
+        'bolt' + i,
+        bolt,
+        k.lease ? k.lease('screw:bolt-3d:' + i, () => makeBoltSlotMat(k, candy[i])) : makeBoltSlotMat(k, candy[i]),
+        g.pins.length,
+      )
 
-  const dummy = new T.Object3D(),
+  const local = new T.Matrix4(),
     base = new T.Matrix4(),
     temp = new T.Matrix4()
   const scl = new T.Vector3(),
@@ -421,12 +480,10 @@ export function mount(game: Game, k: Stage): Board {
     rot?: T.Quaternion,
   ) {
     const obj = pools.get(key)!
-    dummy.position.set(x, y, z)
-    dummy.scale.set(w, h, d)
-    if (rot) dummy.quaternion.copy(rot)
-    else dummy.rotation.set(0, 0, a)
-    dummy.updateMatrix()
-    temp.multiplyMatrices(base, dummy.matrix)
+    if (rot) local.makeRotationFromQuaternion(rot).scale(scl.set(w, h, d))
+    else if (a) local.makeRotationZ(a).scale(scl.set(w, h, d))
+    else local.makeScale(w, h, d)
+    temp.multiplyMatrices(base, local.setPosition(x, y, z))
     obj.setMatrixAt(obj.count, temp)
     if (color) {
       let tint = paints.get(color)
@@ -616,11 +673,7 @@ export function mount(game: Game, k: Stage): Board {
           q,
         )
       }
-      for (const obj of pools.values()) {
-        obj.visible = obj.count > 0
-        obj.instanceMatrix.needsUpdate = true
-        if (obj.instanceColor) obj.instanceColor.needsUpdate = true
-      }
+      for (const obj of pools.values()) commitInstances(obj)
 
       // Inside collectible surprise: always visible peeking softly through the
       // frosted acrylic outer shell, then leaps out in celebration on final panel release!
@@ -667,7 +720,8 @@ export function mount(game: Game, k: Stage): Board {
       hud(game, c, t)
     },
     dispose() {
-      if (decorative?.layout === g) decorative = undefined
+      // Single-entry `decorative` holds only plain shape data keyed by layoutSig
+      // (no reference to `g`), so retries and revisits reuse it without leaks.
     },
   }
 }

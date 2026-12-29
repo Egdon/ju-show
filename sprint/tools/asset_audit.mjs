@@ -80,7 +80,7 @@ async function literals() {
 // Tag the product of each geometry lookup, not the files opened by ensure().
 // In particular a .detail binary and a distant .lod need independent uses.
 async function runtime(rows) {
-  const catalog = Object.fromEntries(rows.map((r) => [r.id, 'assets/' + r.path]))
+  const catalog = Object.fromEntries(rows.map((r) => [r.id, 'assets/' + r.source]))
   const bank = new AssetBank(
     catalog,
     {

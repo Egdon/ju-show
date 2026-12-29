@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { rng, seasonFor, type Season } from '../../core/config'
 import type { Level, Stage } from '../../core/types'
+import { commitInstances } from '../../world/instances'
 import type { MapSpec } from './levels'
 
 const { cos, sin, PI } = Math,
@@ -647,6 +648,7 @@ function carp(k: Stage, art: Season) {
   mesh.frustumCulled = false
   let lastTime = -1,
     lastCharge = -1
+  const moving = { start: tassel * 3, count: (pos.count - tassel) * 3 }
   function swim(time: number, charge: number) {
     if (time === lastTime && charge === lastCharge) return
     lastTime = time
@@ -669,8 +671,7 @@ function carp(k: Stage, art: Season) {
     }
     // Only tassel and tail vertices move. Do not re-upload the scales,
     // eye, metal crown or body every frame.
-    pos.clearUpdateRanges()
-    pos.addUpdateRange(tassel * 3, (pos.count - tassel) * 3)
+    pos.updateRanges[0] = moving
     pos.needsUpdate = true
   }
   return { mesh, swim }
@@ -809,7 +810,6 @@ export function cloudMarket(k: Stage, spec: MapSpec, level: Level) {
       color.setRGB(1 + progress * 0.37, 0.83 + progress * 0.28, i % 2 ? 1 : 0.68)
       beads.setColorAt(beads.count++, color)
     }
-    beads.instanceMatrix.needsUpdate = true
-    if (beads.instanceColor) beads.instanceColor.needsUpdate = true
+    commitInstances(beads)
   }
 }

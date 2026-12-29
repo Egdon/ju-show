@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Board, Stage } from '../../core/types'
+import { commitInstances, stampYXZ } from '../../world/instances'
 import {
   clamp,
   COUNT,
@@ -118,10 +119,11 @@ function spawns(k: Stage, g: Rescue, room: T.Group) {
       : null
   if (pistonArm) room.add(pistonArm)
   const snake = g.cfg.hazard === 'serpent' ? group(room) : null
+  const riggedSnake = !g.low && k.skinning !== false
   const monster = snake
-    ? g.low
-      ? new T.Mesh(k.geometry('enemy_serpent_boss_rigged'), emissive)
-      : k.model('enemy_serpent_boss_rigged', 1)
+    ? riggedSnake
+      ? k.model('enemy_serpent_boss_rigged', 1)
+      : new T.Mesh(k.geometry('enemy_serpent_boss_rigged'), emissive)
     : null
   if (snake && monster) {
     snake.add(monster)
@@ -192,7 +194,7 @@ function spawns(k: Stage, g: Rescue, room: T.Group) {
     }
     if (snake && monster) {
       const name = g.frozen ? 'Snake_Idle' : g.urgency > 0.37 || r.lost ? 'Snake_Attack' : 'Snake_Walk'
-      if (!g.low && name !== playing) {
+      if (riggedSnake && name !== playing) {
         playing = name
         k.action(monster as T.Group, 'SnakeArmature|' + name, 0.16, true)
       }
@@ -221,8 +223,36 @@ function spawns(k: Stage, g: Rescue, room: T.Group) {
   }
 }
 
-// Keep all three moving pieces of the miniature in one unlit draw. Only
-// positions move. Pigments, topology and the three pivot frames are stable.
+// Keep all three moving pieces in one draw. The island and lanterns are
+// rigid translations, so only the bending carp needs a vertex upload.
+function harborMaterial() {
+  return new T.ShaderMaterial({
+    vertexColors: true,
+    toneMapped: false,
+    uniforms: {
+      islandAt: { value: new T.Vector3() },
+      lampsAt: { value: new T.Vector3() },
+    },
+    vertexShader: `
+      attribute float sceneryPart;
+      uniform vec3 islandAt, lampsAt;
+      varying vec3 pigment;
+      void main() {
+        vec3 p = position;
+        if (sceneryPart < .5) p += islandAt;
+        if (sceneryPart > 1.5) p += lampsAt;
+        pigment = color;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
+      }`,
+    fragmentShader: `
+      varying vec3 pigment;
+      void main() {
+        gl_FragColor = vec4(pigment, 1.);
+        #include <colorspace_fragment>
+      }`,
+  })
+}
+
 function harbor(k: Stage, game: Rescue, room: T.Group) {
   const low = game.low
   const parts = [island, flyingCarp, lanterns].map((build, i) =>
@@ -234,26 +264,33 @@ function harbor(k: Stage, game: Rescue, room: T.Group) {
   fish.name = 'rescue.carp'
   lamps.name = 'rescue.lights'
   const size = parts.reduce((sum, p) => sum + p.getAttribute('position').count * 3, 0)
-  const local = new Float32Array(size),
-    xyz = new Float32Array(size)
+  const xyz = new Float32Array(size),
+    labels = new Uint8Array(size / 3)
+  const local = parts[1].getAttribute('position').array
   const colors = new Float32Array(size),
     normals = new Float32Array(size)
   const starts = [0]
-  for (const part of parts) {
+  for (const [i, part] of parts.entries()) {
     const off = starts[starts.length - 1]
     const attr = part.getAttribute('position')
-    local.set(attr.array, off)
+    labels.fill(i, off / 3, off / 3 + attr.count)
+    if (i !== 1) {
+      const scale = perspective(i === 0 ? -106 : -54)
+      for (let j = 0; j < attr.count * 3; j++) xyz[off + j] = attr.array[j] * scale
+    }
     colors.set(part.getAttribute('color').array, off)
     normals.set(part.getAttribute('normal').array, off)
     starts.push(off + attr.count * 3)
     if (!part.userData.shared) part.dispose()
   }
   const coords = new T.BufferAttribute(xyz, 3).setUsage(T.DynamicDrawUsage)
+  const moving = { start: starts[1], count: starts[2] - starts[1] }
   const geo = new T.BufferGeometry()
   geo.setAttribute('position', coords)
+  geo.setAttribute('sceneryPart', new T.BufferAttribute(labels, 1))
   geo.setAttribute('color', new T.BufferAttribute(colors, 3))
   geo.setAttribute('normal', new T.BufferAttribute(normals, 3))
-  const sky = reuse(k, 'sky', () => new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false }))
+  const sky = reuse(k, 'sky', harborMaterial)
   const scenery = new T.Mesh(geo, sky)
   scenery.name = 'rescue.harbor'
   scenery.frustumCulled = false
@@ -273,25 +310,25 @@ function harbor(k: Stage, game: Rescue, room: T.Group) {
     fish.scale.x /= aspect
     fish.rotation.set(view.roll * 0.22, view.roll * 0.8, view.roll)
     set(lamps, view.lampX, view.lampY, -54)
-    for (let j = 0; j < pivots.length; j++) {
-      const pivot = pivots[j]
-      pivot.updateMatrix()
-      const m = pivot.matrix.elements
-      for (let n = starts[j], end = starts[j + 1]; n < end; n += 3) {
-        const x = local[n]
-        let y = local[n + 1],
-          z = local[n + 2]
-        if (pivot === fish && !game.ctx.reduce && x < -46) {
-          const bend = (-x - 46) / 50,
-            phase = a * 4.2 - 1.7 * bend
-          y += bend * 7 * Math.sin(phase)
-          z += bend * 14 * Math.cos(phase)
-        }
-        xyz[n] = m[0] * x + m[4] * y + m[8] * z + m[12]
-        xyz[n + 1] = m[1] * x + m[5] * y + m[9] * z + m[13]
-        xyz[n + 2] = m[2] * x + m[6] * y + m[10] * z + m[14]
+    sky.uniforms.islandAt.value.copy(market.position)
+    sky.uniforms.lampsAt.value.copy(lamps.position)
+    fish.updateMatrix()
+    const m = fish.matrix.elements
+    for (let j = 0, n = moving.start; j < moving.count; j += 3, n += 3) {
+      const x = local[j]
+      let y = local[j + 1],
+        z = local[j + 2]
+      if (!game.ctx.reduce && x < -46) {
+        const bend = (-x - 46) / 50,
+          phase = a * 4.2 - 1.7 * bend
+        y += bend * 7 * Math.sin(phase)
+        z += bend * 14 * Math.cos(phase)
       }
+      xyz[n] = m[0] * x + m[4] * y + m[8] * z + m[12]
+      xyz[n + 1] = m[1] * x + m[5] * y + m[9] * z + m[13]
+      xyz[n + 2] = m[2] * x + m[6] * y + m[10] * z + m[14]
     }
+    coords.updateRanges[0] = moving
     coords.needsUpdate = true
   }
 }
@@ -391,10 +428,19 @@ export function mountRoom(game: Rescue, k: Stage): Board {
     layer(k.geometry('prop_bomb_super', low || medium), wood),
   ]
   layers.forEach((mesh, i) => (mesh.name = 'rescue.tile.' + i))
-  const proxy = new T.Object3D()
-  const submit = (mesh: T.InstancedMesh) => {
-    proxy.updateMatrix()
-    mesh.setMatrixAt(mesh.count++, proxy.matrix)
+  const submit = (
+    mesh: T.InstancedMesh,
+    x: number,
+    y: number,
+    z: number,
+    scale: number,
+    roll = 0,
+    stretch = 1,
+  ) => {
+    const p = perspective(z),
+      s = p * scale
+    stampYXZ(mesh, (x - 360) * p, (640 - y) * p, z, s, s * stretch, s, 0, 0, roll)
+    mesh.count++
   }
   const draw = () => {
     actor()
@@ -404,15 +450,17 @@ export function mountRoom(game: Rescue, k: Stage): Board {
       const age = game.pullAge[i]
       if (!(game.pins & (1 << i)) && (age < 0 || age >= 0.23)) continue
       const kick = game.ctx.reduce ? 0 : game.ringKick[i].x
-      set(proxy, pinPosition(game, i), game.pinHeight(i), 60)
-      proxy.rotation.set(0, 0, 0.024 * kick)
-      proxy.scale.y *= 1 + 0.18 * kick
-      submit(rails[game.longPin(i) ? 0 : 1])
+      submit(
+        rails[game.longPin(i) ? 0 : 1],
+        pinPosition(game, i),
+        game.pinHeight(i),
+        60,
+        1,
+        0.024 * kick,
+        1 + 0.18 * kick,
+      )
     }
-    for (const bar of rails) {
-      bar.visible = bar.count > 0
-      if (bar.visible) bar.instanceMatrix.needsUpdate = true
-    }
+    for (const bar of rails) commitInstances(bar)
     for (const mesh of layers) mesh.count = 0
     for (let i = 0; i < COUNT; i++) {
       const code = game.cells[i]
@@ -421,25 +469,15 @@ export function mountRoom(game: Rescue, k: Stage): Board {
         y = Y(i) + game.fall[i]
       const q = tileScale(game, i)
       const layerId = code === REINFORCED ? 5 : code === WALL ? 4 : pigment(code)
-      set(proxy, x, y, 10, q)
-      proxy.rotation.set(0, 0, 0)
-      submit(layers[layerId])
+      submit(layers[layerId], x, y, 10, q)
       if (isRocket(code)) {
-        set(proxy, x, y, 32, q)
-        proxy.rotation.z = Math.sin(game.ambient * 6 + i) * 0.065
-        submit(layers[6])
+        submit(layers[6], x, y, 32, q, Math.sin(game.ambient * 6 + i) * 0.065)
       } else if (isBomb(code)) {
-        set(proxy, x, y + 37, 58, q * 85)
-        proxy.rotation.z = -0.19 + Math.sin(game.ambient * 5 + i) * 0.07
-        submit(layers[7])
+        submit(layers[7], x, y + 37, 58, q * 85, -0.19 + Math.sin(game.ambient * 5 + i) * 0.07)
       }
     }
-    for (const mesh of layers) {
-      mesh.visible = mesh.count > 0
-      if (mesh.visible) mesh.instanceMatrix.needsUpdate = true
-    }
+    for (const mesh of layers) commitInstances(mesh)
     rocks.count = f.live
-    rocks.visible = f.live > 0
     const matrix = rocks.instanceMatrix.array
     const p = perspective(22),
       r = f.r * p
@@ -447,8 +485,8 @@ export function mountRoom(game: Rescue, k: Stage): Board {
     for (let i = 0; i < f.live; i++) {
       const t = i * 16,
         a = i * 1.761 + (f.x[i] - f.y[i] * 0.33) / f.r
-      // Stretch falling stones into a pour (Y up, X inverse) — 0 extra draws.
-      const fall = Math.max(0, (f.py[i] - f.y[i]) / Math.max(1e-3, f.r))
+      // Screen Y increases downward, so positive downward velocity is f.y - f.py.
+      const fall = Math.max(0, (f.y[i] - f.py[i]) / Math.max(1e-3, f.r))
       const stretch = 1 + 0.35 * Math.min(1.4, fall)
       const rx = r / stretch,
         ry = r * stretch
@@ -463,7 +501,7 @@ export function mountRoom(game: Rescue, k: Stage): Board {
       matrix[t + 13] = (640 - f.y[i]) * p
       matrix[t + 14] = 22 + (i % 5) * 0.31
     }
-    rocks.instanceMatrix.needsUpdate = true
+    commitInstances(rocks, null)
   }
   draw()
   return {

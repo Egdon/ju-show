@@ -202,6 +202,7 @@ export class WorldRenderer {
     shake: readonly number[] = [0, 0, 0],
     skipRender = false,
     paused = false,
+    layered = false,
   ) {
     this.faulted = false
     this.finishHUD()
@@ -212,19 +213,25 @@ export class WorldRenderer {
       const scale = pixelScale(k.width, k.height, pixels, k.quality) * this.resolutionFactor,
         w = Math.max(1, Math.round(k.width * scale)),
         h = Math.max(1, Math.round(k.height * scale))
-      if (this.surface.width !== w || this.surface.height !== h) this.gl.setSize(w, h, false)
-      // A paused board under a modal has stable transforms. Continue to
-      // submit it for non-preserved contexts, but do not animate a zero delta.
-      if (!paused || active.pausedAt !== t) {
-        board.sync(t, dt)
+      const resized = this.surface.width !== w || this.surface.height !== h
+      if (resized) this.gl.setSize(w, h, false)
+      // Advance skeletal mixers before board.sync so bone-reading proxies (e.g.
+      // Screw panda) consume current-frame matrices with zero 1-frame lag.
+      const frozen = paused && active.pausedAt === t
+      if (!frozen) {
         k.tick(dt)
+        board.sync(t, dt)
       }
-      active.pausedAt = paused ? t : undefined
+      active.pausedAt = paused && !skipRender ? t : undefined
       if (!skipRender) {
         this.lens.apply(k.camera, k.width, k.height, shake)
         try {
-          board.afterProjection?.(w, h)
-          this.gl.render(k.scene, k.camera)
+          // A separate H5 canvas retains the presented frame. Native hosts
+          // still blit from a transient GL buffer and need a fresh render.
+          if (!layered || !frozen || resized) {
+            board.afterProjection?.(w, h)
+            this.gl.render(k.scene, k.camera)
+          }
           this.awaitingHUD = true
         } catch (e) {
           this.finishHUD()

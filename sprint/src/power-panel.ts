@@ -23,7 +23,7 @@ function recommendation(c: Ctx, x: number, y: number, badge: string, pulse: numb
   const r = (compact ? 60 : 68) + 3.5 * pulse
   rect(c, x - r, y + 6 - r, 2 * r, 2 * r, compact ? 28 : 32, 'rgba(255, 230, 102, 0.16)', '#ffb800', 7)
   rect(c, x - r, y + 6 - r, 2 * r, 2 * r, compact ? 28 : 32, 'rgba(255, 255, 255, 0.06)', '#fff9d6', 3)
-  const top = y - 122 - 3 * pulse
+  const top = y - (compact ? 105 : 122) - 3 * pulse
   const width = Math.min(190, Math.max(118, 27 + Array.from(badge).length * 24))
   polygon(c, [x - 11, top + 14, x + 11, top + 14, x, top + 27], '#ffb800', '#964700', 3.5)
   labelCapsule(c, x, top, width, 40, '#ffb800', '#fff9d6', 2.4)
@@ -31,7 +31,7 @@ function recommendation(c: Ctx, x: number, y: number, badge: string, pulse: numb
   for (const side of [-1, 1]) star(c, x + side * (r + 6), y + side * 16, 8 + 3.5 * pulse, '#fff9cc', 4)
 }
 
-function ultimate(u: Interface, pulse: number, hot: boolean, can: boolean) {
+function ultimate(u: Interface, pulse: number, hot: boolean, can: boolean, hint?: string) {
   const { c, g } = u,
     m = g.mode!,
     tag = dict.powerUpBadges
@@ -43,7 +43,6 @@ function ultimate(u: Interface, pulse: number, hot: boolean, can: boolean) {
     y = 1152
   if (hot) {
     image(c, 'vfx_light_radial_soft', x, y, 296, 290, 0, 0.58 + pulse * 0.28)
-    const hint = m.suggestPowerUp()?.badge
     if (hint) {
       labelCapsule(c, x, 1025, 168, 40, '#ffb800', '#fff9d6', 2.2)
       text(c, hint, x, 1025, 24, white, '#8c3f00', 2, 154)
@@ -162,6 +161,7 @@ export function progress(u: Interface) {
   fade(c, 1060, 1276, 'rgba(15, 23, 42, 0)', 'rgba(15, 23, 42, 0.70)')
   rect(c, -3000, 1276, 6800, 1200, 0, 'rgba(15, 23, 42, 0.70)')
   const tileFills = ['#ff5268', '#1ea1ff', '#ffb400']
+  const pulse = g.options.reduce ? 0.5 : 0.5 + 0.5 * sin(t * 7)
   for (let i = 0; i < 3; i++) {
     const which = powers[i],
       stock = g.save.powerUps[which]
@@ -171,9 +171,8 @@ export function progress(u: Interface) {
     const offer = g.offer('power:' + which)
     const can = (m.canUse?.(which) ?? true) && offer !== 'wait' && m.status === 'playing'
     const hot = powerPulse(p, advice, which, can)
-    const pulse = g.options.reduce ? 0.5 : 0.5 + 0.5 * sin(t * 7)
     if (freeSwipe && i === 2) {
-      ultimate(u, pulse, hot, can)
+      ultimate(u, pulse, hot, can, advice?.badge)
       continue
     }
     if (hot && advice) recommendation(c, x, y, advice.badge, pulse, freeSwipe)

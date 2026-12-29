@@ -76,63 +76,115 @@ export function plush() {
   })
 }
 
-// Each kitten in the rear of a long low-spec queue can be only 8px wide.
-// Compute the curved ears, eyelights, cheeks and feet on a camera-facing
-// surface. This makes the silhouette independent of mesh simplification.
+// True 3D low-poly convex kitten impostor (10 triangles) for distant low-spec
+// queues: sculpted forehead ridge, twin 3D ear peaks, and convex chest volume
+// with real 3D normals and vertex ear animation instead of a flat billboard.
+function convexKittenImpostor() {
+  const pos = new Float32Array([
+    0.0, 0.56, 0.27, // 0: 3D muzzle/cheek crown
+    0.0, 0.85, 0.14, // 1: forehead crest
+    -0.46, 0.62, -0.06, // 2: left cheek
+    0.46, 0.62, -0.06, // 3: right cheek
+    -0.36, 0.04, -0.07, // 4: left paw base
+    0.36, 0.04, -0.07, // 5: right paw base
+    0.0, 0.03, 0.17, // 6: chest/belly front base
+    -0.33, 1.0, 0.03, // 7: left ear peak
+    0.33, 1.0, 0.03, // 8: right ear peak
+    0.0, 0.29, 0.23, // 9: chin/upper chest ridge
+  ])
+  const uv = new Float32Array([
+    0.5, 0.56,
+    0.5, 0.85,
+    0.04, 0.62,
+    0.96, 0.62,
+    0.14, 0.04,
+    0.86, 0.04,
+    0.5, 0.03,
+    0.17, 1.0,
+    0.83, 1.0,
+    0.5, 0.29,
+  ])
+  const idx = new Uint16Array([
+    2, 1, 7, // left 3D ear
+    1, 3, 8, // right 3D ear
+    2, 0, 1, // left forehead
+    1, 0, 3, // right forehead
+    2, 9, 0, // left cheek
+    0, 9, 3, // right cheek
+    2, 4, 9, // left torso side
+    9, 5, 3, // right torso side
+    4, 6, 9, // left lower belly
+    9, 6, 5, // right lower belly
+  ])
+  const geo = new T.BufferGeometry()
+  geo.setAttribute('position', new T.BufferAttribute(pos, 3))
+  geo.setAttribute('uv', new T.BufferAttribute(uv, 2))
+  geo.setIndex(new T.BufferAttribute(idx, 1))
+  geo.computeVertexNormals()
+  return geo
+}
+
 export function distantPlush() {
   const material = new T.ShaderMaterial({
     side: T.DoubleSide,
     uniforms: { seconds: { value: 0 } },
     vertexShader: `
+      uniform float seconds;
       varying vec2 local;
       varying vec3 tint;
+      varying vec3 vNorm;
       varying float phase;
       void main(){
         local=uv*2.-1.;
         tint=instanceColor;
         phase=instanceMatrix[3].x*.025+instanceMatrix[3].z*.033;
-        gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+        vec3 pos=position;
+        float ear=smoothstep(.82,.98,pos.y);
+        pos.x+=pos.x*.09*ear*sin(phase+seconds*6.5);
+        pos.y+=.022*ear*sin(phase+seconds*6.5);
+        mat3 axes=mat3(instanceMatrix);
+        vNorm=normalize(normalMatrix*axes*(normal/max(vec3(1e-5),vec3(dot(axes[0],axes[0]),dot(axes[1],axes[1]),dot(axes[2],axes[2])))));
+        gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(pos,1.);
       }`,
     fragmentShader: `
       uniform float seconds;
       varying vec2 local;
       varying vec3 tint;
+      varying vec3 vNorm;
       varying float phase;
       float blob(vec2 p,vec2 center,vec2 r){
         vec2 q=(p-center)/r;
-        return 1.-smoothstep(.80,1.14,dot(q,q));
+        return 1.-smoothstep(.76,1.12,dot(q,q));
       }
       void main(){
         vec2 p=local;
         vec2 q=vec2(abs(p.x),p.y);
-        float earAngle=.37+.08*sin(phase+seconds*6.);
-        vec2 earPos=q-vec2(.56,.636);
-        vec2 u=mat2(1.,earAngle,-earAngle,1.)*earPos;
-        float ear=blob(u,vec2(0.),vec2(.295-.24*u.y,.37));
-        vec2 face=(p-vec2(0.,.085))/vec2(.91,.696);
-        float sphere=dot(face,face);
-        float head=1.-smoothstep(.94,1.05,sphere);
-        float chest=blob(p,vec2(.0,-.453),vec2(.634,.45));
-        float paws=blob(q,vec2(.337,-.76),vec2(.216,.154));
-        if(max(max(ear,head),max(chest,paws))<.43)discard;
+        vec3 N=normalize(vNorm);
+        if(!gl_FrontFacing)N=-N;
+        float lit=dot(N,normalize(vec3(-.48,.76,.68)));
+        float soft=.50+.62*max(0.,lit)+.16*max(0.,N.z);
+        float rim=pow(1.-max(0.,N.z),1.8)*.15;
         vec3 milk=vec3(1.,.888,.693),ink=vec3(.037,.009,.045);
-        vec3 base=tint*(.74+.26*p.y);
-        base=mix(base,milk,blob(p,vec2(0.,-.44),vec2(.305,.363)));
-        base=mix(base,milk,paws);
-        base=mix(base,vec3(1.,.21,.22),blob(u,vec2(0.),vec2(.137,.22)));
-        float light=.67+.42*sqrt(max(.0,1.-sphere))-.19*p.x+.26*p.y;
-        vec3 fur=tint*light;
-        fur=mix(fur,tint*.64,blob(q,vec2(.19,.657),vec2(.067,.156)));
-        fur=mix(fur,milk,blob(q,vec2(.137,-.127),vec2(.224,.158)));
-        fur=mix(fur,vec3(1.,.27,.24),blob(q,vec2(.50,-.127),vec2(.126,.076))*.67);
+        vec3 col=tint;
+        // Inner pink ear blush on the 3D ear peaks
+        col=mix(col,vec3(1.,.42,.44),blob(q,vec2(.54,.76),vec2(.16,.18)));
+        // Cream belly bib & paws
+        col=mix(col,milk,blob(p,vec2(0.,-.54),vec2(.38,.42)));
+        col=mix(col,milk,blob(q,vec2(.42,-.82),vec2(.22,.16)));
+        // Tabby forehead stripes, cream muzzle, rosy cheeks
+        col=mix(col,tint*.62,blob(q,vec2(.16,.58),vec2(.07,.16)));
+        col=mix(col,milk,blob(q,vec2(.14,-.04),vec2(.24,.17)));
+        col=mix(col,vec3(1.,.32,.28),blob(q,vec2(.48,-.04),vec2(.14,.09))*.62);
+        // Glossy blinking eyes + nose
         float blink=smoothstep(.981,.999,sin(phase+seconds*1.77));
         float ey=1.-blink*.78;
-        fur=mix(fur,ink,blob(q,vec2(.346,.122),vec2(.117,.152*ey)));
-        fur=mix(fur,vec3(1.),blob(q,vec2(.312,.164),vec2(.046,.052))*ey);
-        fur=mix(fur,ink,blob(q,vec2(.0,-.034),vec2(.075,.048)));
-        gl_FragColor=vec4(mix(base,fur,head),1.);
+        col=mix(col,ink,blob(q,vec2(.34,.18),vec2(.115,.145*ey)));
+        col=mix(col,vec3(1.),blob(q,vec2(.305,.22),vec2(.045,.05))*ey);
+        col=mix(col,ink,blob(q,vec2(0.,.03),vec2(.075,.046)));
+        vec3 shade=col*mix(vec3(.96,.88,.94),vec3(1.),N.y*.5+.5)*soft+vec3(.16,.12,.08)*rim;
+        gl_FragColor=vec4(shade,1.);
         #include <colorspace_fragment>
       }`,
   })
-  return { geometry: new T.PlaneGeometry(1, 1).translate(0, 0.5, 0), material }
+  return { geometry: convexKittenImpostor(), material }
 }

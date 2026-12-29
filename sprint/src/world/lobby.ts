@@ -60,7 +60,8 @@ function vinylTurntable(k: Kit, end: boolean, won: boolean, lost: boolean) {
     porcelain = new T.Group(),
     champagne = new T.Group(),
     wings = new T.Group()
-  const floorY = end ? -104 : -160
+  const floorY = end ? -104 : -114
+  let surfaceY = -Infinity
   const accent = won ? 0xffcc29 : lost ? 0xff5268 : 0x38bdf8
   const plinth: readonly [number, number, number, number, boolean][] = [
     [438, -134, 62, 0xdbe6f3, false],
@@ -71,6 +72,7 @@ function vinylTurntable(k: Kit, end: boolean, won: boolean, lost: boolean) {
     [304, -18, 22, 0xffffff, false],
   ]
   for (const [r, y, d, col, metallic] of plinth) {
+    surfaceY = max(surfaceY, floorY + y + d / 2)
     const geo = new T.CylinderGeometry(r, r + 9, d, sides)
     put(metallic ? champagne : porcelain, new T.Mesh(geo, k.mat(col)), 0, floorY + y, -46)
   }
@@ -111,7 +113,7 @@ function vinylTurntable(k: Kit, end: boolean, won: boolean, lost: boolean) {
   }
   hall.position.z = -58
   k.group.add(hall)
-  return { hall, wings }
+  return { hall, wings, surfaceY }
 }
 
 function throne(k: Kit, end: boolean, s: Season) {
@@ -132,7 +134,8 @@ function throne(k: Kit, end: boolean, s: Season) {
     r = 0,
   ) => put(parent, k.box(w, h, d, c, low || k.quality === 'med' || w < 45 ? 0 : r), x, y, z)
   const cx = 0
-  const floorY = end ? -104 : -160
+  const floorY = end ? -104 : -114
+  let surfaceY = -Infinity
   const theme = [0xe2144c, 0x04978b, 0xcb2732, 0x334aa4][s.index]
   const trim = [0xff6288, 0x1cdec4, 0xff4814, 0x7796ff][s.index]
   for (const [r, y, d, col] of [
@@ -143,6 +146,7 @@ function throne(k: Kit, end: boolean, s: Season) {
     [312, -26, 18, gold],
     [301, -17, 22, theme],
   ]) {
+    surfaceY = max(surfaceY, floorY + y + d / 2)
     const layer = new T.CylinderGeometry(r, r + 11, d, low ? 19 : 52)
     put(
       col === amber || col === gold || col === ivory ? metal : cushion,
@@ -236,7 +240,20 @@ function throne(k: Kit, end: boolean, s: Season) {
   }
   hall.position.z = -89
   k.group.add(hall)
-  return { hall, wings }
+  return { hall, wings, surfaceY }
+}
+function makeShadeMat(vinyl: boolean) {
+  return new T.ShaderMaterial({
+    uniforms: { fade: { value: 1 } },
+    vertexShader:
+      'varying vec2 q;void main(){q=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: vinyl
+      ? 'uniform float fade;varying vec2 q;void main(){float a=1.-smoothstep(.04,.50,length(q));gl_FragColor=vec4(.06,.11,.21,a*.42*fade);}'
+      : 'uniform float fade;varying vec2 q;void main(){float a=1.-smoothstep(.012,.51,length(q));gl_FragColor=vec4(.12,.06,.16,a*.52*fade);}',
+    transparent: true,
+    depthWrite: false,
+    side: T.DoubleSide,
+  })
 }
 export const tones = { home: 0, won: 1, lost: 2, city: 3 }
 export function lobby(k: Kit, g: Game): Board {
@@ -254,7 +271,7 @@ export function lobby(k: Kit, g: Game): Board {
   const tier = () => Object.values(g.save.city.levels).reduce((sum, v) => sum + v, 0)
   const districtLights = () => Math.min(1, 0.08 + ((route.stage - 1) % 5) * 0.205 + tier() / 168)
   const rain = coins(k, low ? (won ? 26 : 5) : won ? 67 : vinyl ? 8 : 11)
-  const { hall, wings } = vinyl ? vinylTurntable(k, end, won, lost) : throne(k, end, sky.art)
+  const { hall, wings, surfaceY } = vinyl ? vinylTurntable(k, end, won, lost) : throne(k, end, sky.art)
   const showcase = g.overlay === 'signin' && !end
   const layout = lobbyLayout(!end && !inTour && !showcase ? k.width : 720)
   if (layout.wide) k.camera.setViewOffset(k.width, k.height, layout.shift, 0, k.width, k.height)
@@ -266,21 +283,11 @@ export function lobby(k: Kit, g: Game): Board {
   seat.scale.setScalar(stageScale)
   seat.position.y = showcase ? 298 : layout.wide ? -86 : inTour ? -19 : 0
   // Crisp grounded soft slate contact shadow under the mascot
-  const shade = new T.Mesh(
-    new T.PlaneGeometry(390, 290),
-    new T.ShaderMaterial({
-      vertexShader:
-        'varying vec2 q;void main(){q=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: vinyl
-        ? 'varying vec2 q;void main(){float a=1.-smoothstep(.04,.50,length(q));gl_FragColor=vec4(.06,.11,.21,a*.42);}'
-        : 'varying vec2 q;void main(){float a=1.-smoothstep(.012,.51,length(q));gl_FragColor=vec4(.12,.06,.16,a*.52);}',
-      transparent: true,
-      depthWrite: false,
-      side: T.DoubleSide,
-    }),
-  )
+  const shadeMat = k.lease('lobby:shade:' + (vinyl ? 1 : 0), () => makeShadeMat(vinyl))
+  const shadeUniforms = shadeMat.uniforms
+  const shade = new T.Mesh(k.fixture('lobby:shade-plane', '1', () => new T.PlaneGeometry(390, 290)), shadeMat)
   shade.rotation.x = -PI / 2
-  shade.position.set(0, end ? -109 : -156, 9)
+  shade.position.set(0, surfaceY + 0.5, 9)
   seat.add(shade)
   let last: Face = 'smirk_scheming'
   const gear = new Spring()
@@ -347,7 +354,9 @@ export function lobby(k: Kit, g: Game): Board {
         last = face
       }
       const s = gear.step(gesture || won ? 1 : 0, dt, 'charSquash')
-      const bounce = reduce ? 0 : sin(t * 3.3) * 6 + g.wink.x * 84 + max(0, s - 1) * 115
+      // Only lift the mascot on real interaction/celebration impulses; avoid
+      // constant idle sine hover so feet stay planted flush on the turntable.
+      const bounce = reduce ? 0 : g.wink.x * 68 + max(0, s - 1) * 92
       const active = rubbing
         ? 'wave'
         : won
@@ -360,15 +369,17 @@ export function lobby(k: Kit, g: Game): Board {
                 ? 'wave'
                 : 'idle'
       cat.pose(t, active, active === 'wave' ? 0.96 : active === 'happy' ? 0.86 : 0.9)
-      cat.root.position.set(3 + 3 * sin(t * 1.7), end ? -109 + bounce : -155 + bounce, 12)
       cat.root.rotation.set(
         -0.028 + (end ? 0 : g.toy.nod),
         (end ? 0 : g.toy.angle) + (reduce ? 0 : -0.091 + 0.113 * sin(1.95 * t)),
-        sin(2.2 * t) * 0.044 + (lost ? 0.096 : 0),
+        (reduce ? 0 : sin(2.2 * t) * 0.036) + (lost ? 0.096 : 0),
       )
-      const base = (won ? 119 : lost ? 123 : inTour ? 141 : 135) * (end ? entry(g.stamp.x) : 1)
+      const base = (won ? 119 : lost ? 123 : inTour ? 138 : vinyl ? 114 : 128) * (end ? entry(g.stamp.x) : 1)
       cat.root.scale.set(base * (1 + (1 - press) * 0.42), base * press, base)
-      shade.scale.setScalar(Math.max(0.64, 1 - bounce * 0.003))
+      cat.root.position.set(3 + (reduce ? 0 : 2 * sin(t * 1.7)), surfaceY - cat.standingHeight() + bounce, 12)
+      const shadowTight = Math.max(0.58, 1 - bounce * 0.0042)
+      shade.scale.setScalar(shadowTight)
+      shadeUniforms.fade.value = Math.max(0.35, shadowTight)
       hall.rotation.y = sin(t * 1.5) * (vinyl ? 0.04 : 0.061) + (rubbing ? 0.05 * sin(g.toy.angle) : 0)
       wings.scale.x = 1 + sin(2.1 * t) * (vinyl ? 0.012 : 0.023) + (extra && !vinyl ? 0.066 : 0)
       if (chest) chest.rotation.z = 0.007 * sin(3 * t)

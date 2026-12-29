@@ -31,6 +31,8 @@ HEAD_C = v(0, 0, 1.92)
 EAR_BASE = v(.585, .035, 2.50)
 EAR_TIP = v(.80, .06, 2.95)
 MEDAL_PIVOT = v(0, -.56, .93)
+CROWN_LIFT = .19
+CROWN_PIVOT = v(-.105, .026, 2.558 + CROWN_LIFT)
 
 
 # Round and chubby on purpose: the head keeps the mascot's full size over a short
@@ -132,7 +134,7 @@ def skeleton():
              ('jaw', 'head', v(.06, -.42, 1.66), v(.08, -.82, 1.48)),
              ('ear_L', 'head', EAR_BASE, EAR_TIP),
              ('ear_R', 'head', mirror(EAR_BASE), mirror(EAR_TIP)),
-             ('crown', 'head', v(-.11, .03, 2.60), v(-.11, .03, 3.05))]
+             ('crown', 'head', CROWN_PIVOT, CROWN_PIVOT + v(0, 0, .45))]
     for s, f in (('L', lambda p: p), ('R', mirror)):
         bones += [('shoulder_' + s, 'chest', f(CLAV), f(SHOULDER)),
                   ('upper_arm_' + s, 'shoulder_' + s, f(SHOULDER), f(ELBOW)),
@@ -250,16 +252,17 @@ def body_weights(p, parts):
     names = list(parts)
     d = np.stack([parts[n] for n in names], 1)
     d0 = d.min(1, keepdims=True)
-    m = np.clip(1 - (d - d0) / .085, 0, 1) ** 2
+    # Wider 0.115 transition band distributes neck-shoulder and hip folds smoothly
+    m = np.clip(1 - (d - d0) / .115, 0, 1) ** 2
     m /= m.sum(1, keepdims=True)
     w = empty(len(p))
     for k, name in enumerate(names):
         mk = m[:, k]
         if name == 'torso':
             z = p[:, 2]
-            a = sstep(.78, .94, z)
-            b = sstep(.95, 1.11, z)
-            c = sstep(1.24, 1.40, z)
+            a = sstep(.76, .95, z)
+            b = sstep(.94, 1.13, z)
+            c = sstep(1.22, 1.42, z)
             w[:, BI['hips']] += mk * (1 - a)
             w[:, BI['spine']] += mk * a * (1 - b)
             w[:, BI['chest']] += mk * b * (1 - c)
@@ -268,14 +271,14 @@ def body_weights(p, parts):
             s = name[-1]
             f = (lambda q: q) if s == 'L' else mirror
             bones = ['shoulder_' + s, 'upper_arm_' + s, 'forearm_' + s, 'hand_' + s]
-            cw = chain_weights(p, [f(CLAV), f(SHOULDER), f(ELBOW), f(WRIST), f(HAND_END)], bones, .075)
+            cw = chain_weights(p, [f(CLAV), f(SHOULDER), f(ELBOW), f(WRIST), f(HAND_END)], bones, .095)
             for j, bn in enumerate(bones):
                 w[:, BI[bn]] += mk * cw[:, j]
         elif name.startswith('leg'):
             s = name[-1]
             f = (lambda q: q) if s == 'L' else mirror
             bones = ['hips', 'thigh_' + s, 'shin_' + s, 'foot_' + s]
-            cw = chain_weights(p, [f(HIP) + v(0, 0, .12), f(HIP), f(KNEE), f(ANKLE), f(TOE)], bones, .07)
+            cw = chain_weights(p, [f(HIP) + v(0, 0, .12), f(HIP), f(KNEE), f(ANKLE), f(TOE)], bones, .085)
             for j, bn in enumerate(bones):
                 w[:, BI[bn]] += mk * cw[:, j]
         elif name == 'tail':
@@ -326,3 +329,22 @@ def limit4(w):
     big = out.argmax(1)
     out[np.arange(len(out)), big] += 1 - out.sum(1)
     return out
+
+
+# Radii include the limb thickness: even the elbow skin is .165 from its axis.
+JOINT_ZONES = [(NECK, .33)] + [
+    (center, radius)
+    for point, radius in ((SHOULDER, .34), (ELBOW, .27), (HIP, .36))
+    for center in (point, mirror(point))
+]
+
+
+def check_rig_limits(weights):
+    """Validate 41-bone interface, <= 4 influences per vertex, and exact normalization."""
+    assert len(BONE_NAMES) == 41, f'Expected 41 bones, got {len(BONE_NAMES)}'
+    assert weights.shape[1] == 41
+    nz = (weights > 0).sum(axis=1)
+    assert int(nz.max()) <= 4, f'Vertex has {int(nz.max())} influences (>4)'
+    err = float(np.abs(weights.sum(axis=1) - 1.0).max())
+    assert err < 1e-5, f'Weight normalization error {err}'
+    return {'bones': 41, 'maxInfluences': int(nz.max()), 'maxSumErr': err}

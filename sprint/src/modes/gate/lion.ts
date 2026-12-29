@@ -129,29 +129,31 @@ function armor(low: boolean) {
   const gold = 0xffb51d,
     shadow = 0x831f38,
     violet = 0x333652
-  b.part('plate', ink, 0, 1.16, -0.15, 2.34, 1.87, 1.38)
-  b.part('plate', steel, 0, 0.94, 0.37, 2.04, 1.05, 0.85)
-  b.part('plate', shadow, 0, 2.01, -0.08, 2.66, 1.94, 1.49)
-  b.part('plate', red, 0, 2.19, 0.13, 2.4, 1.74, 1.43)
-  b.part('plate', ink, 0, 2.17, 0.77, 2.12, 0.83, 0.52)
-  b.part('plate', 0x131a34, 0, 1.39, 0.85, 1.65, 0.75, 0.62)
-  b.part('plate', steel, 0, 1.13, 1.12, 1.41, 0.38, 0.42)
-  b.part('plate', white, 0, 1.06, 1.33, 0.82, 0.17, 0.11)
+  // Part IDs for zero-extra-drawcall vertex articulation:
+  // 0 = torso/legs, 1 = head/mane/visor, 2 = lower jaw/fangs, 3 = gauntlets, 4 = shoulder cannons
+  b.part('plate', ink, 0, 1.16, -0.15, 2.34, 1.87, 1.38, 0, 0, 1, 0)
+  b.part('plate', steel, 0, 0.94, 0.37, 2.04, 1.05, 0.85, 0, 0, 1, 0)
+  b.part('plate', shadow, 0, 2.01, -0.08, 2.66, 1.94, 1.49, 0, 0, 1, 1)
+  b.part('plate', red, 0, 2.19, 0.13, 2.4, 1.74, 1.43, 0, 0, 1, 1)
+  b.part('plate', ink, 0, 2.17, 0.77, 2.12, 0.83, 0.52, 0, 0, 1, 1)
+  b.part('plate', 0x131a34, 0, 1.39, 0.85, 1.65, 0.75, 0.62, 0, 0, 1, 2)
+  b.part('plate', steel, 0, 1.13, 1.12, 1.41, 0.38, 0.42, 0, 0, 1, 2)
+  b.part('plate', white, 0, 1.06, 1.33, 0.82, 0.17, 0.11, 0, 0, 1, 2)
   for (const s of [-1, 1]) {
     const shoulder = 1.795 * s
     // Rear actuators, heavy gauntlets and paired split-toed sabatons.
-    b.part('plate', ink, 1.56 * s, 1.1, -0.23, 0.83, 1.42, 0.96, s * 0.33)
-    b.part('plate', red, 1.83 * s, 0.85, 0.065, 0.99, 0.94, 1.18, s * 0.18)
-    b.part('plate', violet, 1.94 * s, 0.51, 0.41, 0.77, 0.72, 0.88, s * 0.17)
-    b.part('plate', ink, 0.69 * s, 0.34, 0.11, 1.06, 0.67, 1.47, -0.08 * s)
-    b.part('plate', 0xcc2230, 0.71 * s, 0.48, 0.48, 0.98, 0.51, 0.91)
+    b.part('plate', ink, 1.56 * s, 1.1, -0.23, 0.83, 1.42, 0.96, s * 0.33, 0, 1, 3)
+    b.part('plate', red, 1.83 * s, 0.85, 0.065, 0.99, 0.94, 1.18, s * 0.18, 0, 1, 3)
+    b.part('plate', violet, 1.94 * s, 0.51, 0.41, 0.77, 0.72, 0.88, s * 0.17, 0, 1, 3)
+    b.part('plate', ink, 0.69 * s, 0.34, 0.11, 1.06, 0.67, 1.47, -0.08 * s, 0, 1, 0)
+    b.part('plate', 0xcc2230, 0.71 * s, 0.48, 0.48, 0.98, 0.51, 0.91, 0, 0, 1, 0)
     for (const t of [-1, 1]) {
-      b.part('plate', steel, 0.71 * s + 0.202 * t, 0.215, 0.81, 0.375, 0.31, 0.45)
-      if (!low) b.part('plate', gold, 1.96 * s + 0.154 * t, 0.52, 0.8, 0.21, 0.42, 0.23, s * 0.17)
+      b.part('plate', steel, 0.71 * s + 0.202 * t, 0.215, 0.81, 0.375, 0.31, 0.45, 0, 0, 1, 0)
+      if (!low) b.part('plate', gold, 1.96 * s + 0.154 * t, 0.52, 0.8, 0.21, 0.42, 0.23, s * 0.17, 0, 1, 3)
     }
     // Swept mane blades and an ear with a recessed inner liner.
-    b.part('plate', gold, s * 1.045, 2.76, -0.03, 0.68, 1.08, 0.59, -s * 0.48)
-    b.part('plate', ink, s * 1.05, 2.8, 0.232, 0.39, 0.71, 0.22, -s * 0.48)
+    b.part('plate', gold, s * 1.045, 2.76, -0.03, 0.68, 1.08, 0.59, -s * 0.48, 0, 1, 1)
+    b.part('plate', ink, s * 1.05, 2.8, 0.232, 0.39, 0.71, 0.22, -s * 0.48, 0, 1, 1)
     for (let j = 0; j < 3; j++) {
       b.part(
         'plate',
@@ -163,13 +165,16 @@ function armor(low: boolean) {
         1.08,
         0.83,
         s * (0.93 - j * 0.25),
+        0,
+        1,
+        1,
       )
     }
-    b.part('plate', steel, shoulder, 1.91, -0.18, 1.49, 1.41, 1.03, -0.14 * s)
-    b.part('plate', red, shoulder, 2.39, -0.11, 1.44, 0.45, 1.16, -0.14 * s)
-    b.part('disc', gold, shoulder, 1.93, 0.34, 1.36, 1.36, 0.42)
-    b.part('disc', ink, shoulder, 1.93, 0.49, 1.18, 1.18, 0.23)
-    b.part('disc', steel, shoulder, 1.93, 0.61, 0.82, 0.82, 0.09)
+    b.part('plate', steel, shoulder, 1.91, -0.18, 1.49, 1.41, 1.03, -0.14 * s, 0, 1, 4)
+    b.part('plate', red, shoulder, 2.39, -0.11, 1.44, 0.45, 1.16, -0.14 * s, 0, 1, 4)
+    b.part('disc', gold, shoulder, 1.93, 0.34, 1.36, 1.36, 0.42, 0, 0, 1, 4)
+    b.part('disc', ink, shoulder, 1.93, 0.49, 1.18, 1.18, 0.23, 0, 0, 1, 4)
+    b.part('disc', steel, shoulder, 1.93, 0.61, 0.82, 0.82, 0.09, 0, 0, 1, 4)
     if (!low)
       for (let j = 0; j < 6; j++) {
         const a = (j * Math.PI) / 3
@@ -183,32 +188,80 @@ function armor(low: boolean) {
           0.08,
           0.09,
           -a,
+          0,
+          1,
+          4,
         )
       }
     // Continuous black visor and inset two-tone luminous eyes.
-    b.part('plate', 0x16cdfc, 0.511 * s, 2.2, 1.028, 0.763, 0.25, 0.14, 0.31 * s, 0, 2.2)
-    b.part('plate', 0xccffff, 0.47 * s, 2.215, 1.107, 0.53, 0.106, 0.046, 0.31 * s, 0, 2.8)
-    b.part('plate', 0xff8223, 0.588 * s, 2.558, 0.944, 1.25, 0.314, 0.53, 0.279 * s)
-    b.part('plate', gold, 0.62 * s, 2.64, 1.13, 1.13, 0.139, 0.19, 0.279 * s)
-    b.part('plate', white, 0.35 * s, 1.766, 1.088, 0.87, 0.475, 0.55, 0.12 * s)
-    b.part('fang', 0xfff3c9, 0.546 * s, 1.474, 1.273, 0.243, 0.57, 0.24, Math.PI - s * 0.136)
+    b.part('plate', 0x16cdfc, 0.511 * s, 2.2, 1.028, 0.763, 0.25, 0.14, 0.31 * s, 0, 2.2, 1)
+    b.part('plate', 0xccffff, 0.47 * s, 2.215, 1.107, 0.53, 0.106, 0.046, 0.31 * s, 0, 2.8, 1)
+    b.part('plate', 0xff8223, 0.588 * s, 2.558, 0.944, 1.25, 0.314, 0.53, 0.279 * s, 0, 1, 1)
+    b.part('plate', gold, 0.62 * s, 2.64, 1.13, 1.13, 0.139, 0.19, 0.279 * s, 0, 1, 1)
+    b.part('plate', white, 0.35 * s, 1.766, 1.088, 0.87, 0.475, 0.55, 0.12 * s, 0, 1, 1)
+    b.part('fang', 0xfff3c9, 0.546 * s, 1.474, 1.273, 0.243, 0.57, 0.24, Math.PI - s * 0.136, 0, 1, 1)
     if (!low)
       for (let j = 0; j < 3; j++)
-        b.part('box', ink, (0.153 + 0.162 * j) * s, 1.102, 1.34, 0.063, 0.226, 0.04, -0.18 * s)
+        b.part('box', ink, (0.153 + 0.162 * j) * s, 1.102, 1.34, 0.063, 0.226, 0.04, -0.18 * s, 0, 1, 2)
   }
-  b.part('plate', gold, 0, 2.826, 0.837, 0.47, 0.47, 0.16, Math.PI / 4)
-  b.part('plate', red, 0, 2.826, 0.927, 0.29, 0.29, 0.084, Math.PI / 4)
-  b.part('plate', ink, 0, 1.912, 1.294, 0.53, 0.28, 0.27)
+  b.part('plate', gold, 0, 2.826, 0.837, 0.47, 0.47, 0.16, Math.PI / 4, 0, 1, 1)
+  b.part('plate', red, 0, 2.826, 0.927, 0.29, 0.29, 0.084, Math.PI / 4, 0, 1, 1)
+  b.part('plate', ink, 0, 1.912, 1.294, 0.53, 0.28, 0.27, 0, 0, 1, 1)
   return b.finish().scale(1 / 3.05, 1 / 3.05, 1 / 3.05)
+}
+
+function makeWarLionMat() {
+  const uniforms = { uClock: { value: 0 }, uRoar: { value: 0 } }
+  const paint = new T.MeshPhongMaterial({ vertexColors: true, shininess: 65, specular: 0x464969 })
+  paint.userData.lionUniforms = uniforms
+  paint.customProgramCacheKey = () => 'gate-war-lion-v1'
+  paint.onBeforeCompile = (shader) => {
+    shader.uniforms.uClock = uniforms.uClock
+    shader.uniforms.uRoar = uniforms.uRoar
+    shader.vertexShader =
+      'attribute float partId;uniform float uClock,uRoar;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        if(partId>0.5&&partId<1.5){
+          float nod=-0.045*sin(uClock*4.2)-0.11*uRoar;
+          vec2 hp=transformed.yz-vec2(0.62,0.0);
+          float c=cos(nod),s=sin(nod);
+          transformed.yz=vec2(0.62,0.0)+vec2(hp.x*c-hp.y*s,hp.x*s+hp.y*c);
+        }else if(partId>1.5&&partId<2.5){
+          float jaw=0.055+0.045*sin(uClock*5.5)+0.24*uRoar;
+          vec2 jp=transformed.yz-vec2(0.45,0.22);
+          float c=cos(jaw),s=sin(jaw);
+          transformed.yz=vec2(0.45,0.22)+vec2(jp.x*c-jp.y*s,jp.x*s+jp.y*c);
+        }else if(partId>2.5&&partId<3.5){
+          float side=sign(transformed.x);
+          float swing=sin(uClock*4.8+side*1.57)*0.07+uRoar*0.09;
+          transformed.y+=swing;
+          transformed.z+=swing*1.2;
+        }else if(partId>3.5){
+          float side=sign(transformed.x);
+          transformed.z-=0.025*sin(uClock*8.+side)+0.09*uRoar;
+          transformed.y+=0.02*cos(uClock*4.2);
+        }`,
+      )
+  }
+  foregroundFog(paint)
+  return paint
 }
 
 export function warLion(k: Stage, model: T.Group) {
   const low = k.quality === 'low'
   const forge = () => armor(low)
-  const shape = k.fixture?.('gate:war-lion', low ? 'compact' : 'full', forge) ?? forge()
-  const paint = new T.MeshPhongMaterial({ vertexColors: true, shininess: 65, specular: 0x464969 })
-  foregroundFog(paint)
+  const shape = k.fixture?.('gate:war-lion', low ? 'compact' : 'full:v2', forge) ?? forge()
+  const paint = low
+    ? (() => {
+        const p = new T.MeshPhongMaterial({ vertexColors: true, shininess: 65, specular: 0x464969 })
+        foregroundFog(p)
+        return p
+      })()
+    : makeWarLionMat()
   const shell = new T.Mesh(shape, paint)
   shell.name = 'gate:war-lion'
   model.add(shell)
+  return paint.userData.lionUniforms as { uClock: { value: number }; uRoar: { value: number } } | undefined
 }

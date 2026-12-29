@@ -54,6 +54,8 @@ export class Die {
   private readonly position: number[] = []
   private readonly normal: number[] = []
   private readonly color: number[] = []
+  private readonly partIds: number[] = []
+  private hasParts = false
   private readonly indices: number[] = []
   private readonly tint = new T.Color()
   private readonly vector = new T.Vector3()
@@ -79,7 +81,9 @@ export class Die {
     roll = 0,
     pitch = 0,
     power = 1,
+    partId = 0,
   ) {
+    if (partId !== 0) this.hasParts = true
     const g = this.dies[kind]
     const base = this.position.length / 3
     const { position, normal } = g.attributes
@@ -97,6 +101,7 @@ export class Die {
       this.normal.push(v.x, v.y, v.z)
       const occlusion = 0.89 + 0.13 * v.y + 0.07 * v.z
       this.color.push(c.r * occlusion, c.g * occlusion, c.b * occlusion)
+      this.partIds.push(partId)
     }
     for (let i = 0; i < (g.index?.count ?? position.count); i++)
       this.indices.push(base + (g.index?.getX(i) ?? i))
@@ -108,6 +113,7 @@ export class Die {
     out.setAttribute('position', new T.Float32BufferAttribute(this.position, 3))
     out.setAttribute('normal', new T.Float32BufferAttribute(this.normal, 3))
     out.setAttribute('color', new T.Float32BufferAttribute(this.color, 3))
+    if (this.hasParts) out.setAttribute('partId', new T.Float32BufferAttribute(this.partIds, 1))
     out.setIndex(this.indices)
     return out
   }

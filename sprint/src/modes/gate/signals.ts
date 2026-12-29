@@ -39,7 +39,7 @@ export function digits(
   c.restore()
 }
 
-export function crest(c: Canvas, g: Stampede, x: number, y: number) {
+export function crest(c: Canvas, g: Stampede, x: number, y: number, preview: number | undefined, stack = false) {
   const p = g.captain.hpFraction
   const percent = g.captain.hp
   const paint = p < 0.36 ? '#ff3242' : '#38ffc5'
@@ -52,10 +52,9 @@ export function crest(c: Canvas, g: Stampede, x: number, y: number) {
     disc(c, b, y + 13, 22, '#174e9a', '#9dfcff', 3)
     text(c, g.ctx.copy.battle.ward + g.captain.armor, b, y + 12, 20, '#cbffff', ink, 2, 39)
   }
-  const preview = g.preview
   if (preview !== undefined) {
     const side = x + (g.cats > 99 ? 153 : 132)
-    const wrap = side < 73 || side > 647
+    const wrap = stack || side < 73 || side > 647
     const at = wrap ? x : side
     const y0 = wrap ? y + 55 : y - 31
     rect(c, at - 62, y0 - 22, 124, 44, 22, '#122244ee', '#78f6ff', 3)

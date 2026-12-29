@@ -54,6 +54,10 @@ test('hero / loads for the gate only and leaves with the gate assets', async (t)
   assert.ok(b.hero)
   assert.equal(b.ready('gate', 'high'), true)
   assert.equal(b.hero.runSpeed, 5.1)
+  // Phase 2: 60 Hz animation tracks preserve exact 0.5333s run cycle (33 keys / 32 intervals)
+  const runTrack = b.hero.clips.run.tracks.find((t) => t.times.length > 2)!
+  assert.ok(runTrack.times.length >= 33, 'expected 60 Hz run keys, got ' + runTrack.times.length)
+  assert.ok(Math.abs(b.hero.clips.run.duration - 16 / 30) < 0.002)
   let freed = 0
   for (const mesh of skinned(b.hero.scene)) mesh.geometry.addEventListener('dispose', () => freed++)
   b.transition('gate', 'high')
@@ -214,6 +218,7 @@ test('hero / a planted paw travels with the road at both road speeds and any sca
   for (const [speed, scale] of [
     [5.9, 0.57],
     [5.9, 0.7],
+    [8.75, 0.56],
     [10, 0.66],
   ]) {
     const k = new Kit(720, 1280, 1, 'high', b)
@@ -258,6 +263,27 @@ test('hero / only a new weapon spins, and reduced motion never does', async (t) 
   assert.ok(turn('evolve', false) > 2)
   assert.ok(turn('core', false) < 0.5)
   assert.ok(turn('evolve', true) < 0.5)
+  // Reduced-motion evolve must not flip the crown across a 180-degree SLERP branch cut.
+  {
+    const k = new Kit(720, 1280, 1, 'low', b)
+    const rig = k.hero()!
+    const crown = rig.root.getObjectByName('crown')!
+    let at = run(rig, 0.5, 5.9, 0)
+    rig.impulse!('evolve')
+    const prev = crown.quaternion.clone()
+    let maxDeg = 0
+    for (let i = 0; i < 80; i++) {
+      rig.drive(0, 5.9, true)
+      rig.pose((at += 1 / 60), 'run')
+      if (i > 0) {
+        const dot = Math.min(1, Math.abs(prev.dot(crown.quaternion)))
+        maxDeg = Math.max(maxDeg, (2 * Math.acos(dot) * 180) / Math.PI)
+      }
+      prev.copy(crown.quaternion)
+    }
+    assert.ok(maxDeg < 10, 'crown single-frame flip deg ' + maxDeg.toFixed(2))
+    k.dispose()
+  }
 })
 
 test('hero / check-in skins change shades, medal, cape, crown and gold', async (t) => {

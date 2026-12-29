@@ -27,6 +27,9 @@ export class Kit implements Stage {
   private readonly materials = new Map<string, T.MeshPhongMaterial>()
   private readonly geometries = new Map<string, T.BufferGeometry>()
   private readonly temp = new T.Vector3()
+  get skinning() {
+    return this.bank?.skinning !== false
+  }
   constructor(
     readonly width = 720,
     readonly height = 1280,
@@ -59,9 +62,16 @@ export class Kit implements Stage {
     v.unproject(this.camera).sub(eye)
     return v.multiplyScalar((z - eye.z) / v.z).add(eye)
   }
-  project(p: T.Vector3) {
+  project(p: T.Vector3, out?: { x: number; y: number }) {
     const v = this.temp.copy(p).project(this.camera)
-    return { x: 360 + (v.x * this.width) / (2 * this.stretch), y: 640 - v.y * this.height * 0.5 }
+    const x = 360 + (v.x * this.width) / (2 * this.stretch),
+      y = 640 - v.y * this.height * 0.5
+    if (out) {
+      out.x = x
+      out.y = y
+      return out
+    }
+    return { x, y }
   }
   private material(c: T.ColorRepresentation) {
     const k = c instanceof T.Color ? '#' + c.getHexString() : String(c)
@@ -142,7 +152,10 @@ export class Kit implements Stage {
     return actor.root
   }
   action(group: T.Group, name: string, fade = 0.16, loop = true) {
-    this.actors.get(group)?.action(name, fade, loop)
+    const a = this.actors.get(group)
+    if (!a) return
+    a.action(name, fade, loop)
+    a.tick(0)
   }
   tick(dt: number) {
     for (const a of this.actors.values()) a.tick(dt)

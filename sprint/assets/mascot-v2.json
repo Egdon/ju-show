@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "source": "concept/design/mascot.blend",
+  "seams": {
+    "Tiger tail": 44,
+    "Leg": 33,
+    "Leg.001": 30,
+    "Orange mochi": 222,
+    "Vanilla bib": 132,
+    "Sleeve": 31,
+    "Mitten": 57,
+    "Sleeve.001": 35,
+    "Mitten.001": 53
+  },
+  "bytes": 145794,
+  "vertices": 11336,
+  "high": 22026,
+  "low": 8576,
+  "joints": 24,
+  "palette": [
+    "marmalade",
+    "pale",
+    "rust",
+    "ruby",
+    "lemon",
+    "melon",
+    "pink",
+    "cherry",
+    "cocoa",
+    "ink",
+    "snow",
+    "iris",
+    "eye",
+    "glint",
+    "gold",
+    "bronze",
+    "mint",
+    "carmine",
+    "blue"
+  ]
+}

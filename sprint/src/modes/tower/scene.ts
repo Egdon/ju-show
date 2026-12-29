@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Board, Stage } from '../../core/types'
+import { commitInstances } from '../../world/instances'
 import type { Tower } from './index'
 import { canEat, foe } from './levels'
 import { paintHUD } from './paint'
@@ -36,6 +37,8 @@ class Copies {
     group.count = 0
     group.frustumCulled = false
     group.instanceMatrix.setUsage(T.DynamicDrawUsage)
+    group.setColorAt(0, this.tint)
+    group.instanceColor!.setUsage(T.DynamicDrawUsage)
     k.group.add(group)
     this.object = group
   }
@@ -47,16 +50,9 @@ class Copies {
     if (flare > 0) this.tint.addScalar(flare)
     if (marker) this.tint.r += marker * 2
     obj.setColorAt(obj.count++, this.tint)
-    if (obj.count === 1 && obj.instanceColor?.usage !== T.DynamicDrawUsage)
-      obj.instanceColor?.setUsage(T.DynamicDrawUsage)
   }
   done() {
-    const m = this.object
-    m.visible = m.count > 0
-    if (m.visible) {
-      m.instanceMatrix.needsUpdate = true
-      if (m.instanceColor) m.instanceColor.needsUpdate = true
-    }
+    commitInstances(this.object)
   }
 }
 
@@ -135,6 +131,98 @@ function softHalo(low: boolean) {
   return disk
 }
 
+function makeGuardianSkin() {
+  const uniforms = { uTime: { value: 0 }, uMotion: { value: 1 } }
+  const mat = new T.MeshPhongMaterial({
+    vertexColors: true,
+    shininess: 35,
+    specular: 0x44394b,
+    emissive: 0x50131f,
+  })
+  mat.userData.guardianUniforms = uniforms
+  mat.customProgramCacheKey = () => 'tower-guardian-v1'
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = uniforms.uTime
+    shader.uniforms.uMotion = uniforms.uMotion
+    shader.vertexShader =
+      'uniform float uTime,uMotion;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nfloat gP=instanceMatrix[3].x*.04+instanceMatrix[3].y*.03;float gTop=smoothstep(.45,.88,transformed.y)*uMotion;float gArm=smoothstep(.22,.65,abs(transformed.x))*uMotion;transformed.z+=gTop*.055*sin(uTime*5.2+gP);transformed.y+=gArm*.065*sin(uTime*6.8+gP+sign(transformed.x));',
+      )
+  }
+  return mat
+}
+
+function makeAuraGeo() {
+  return new T.RingGeometry(0.54, 1.0, 28, 1).rotateX(-PI / 2)
+}
+function makeAuraMat() {
+  return new T.ShaderMaterial({
+    uniforms: { uTime: { value: 0 } },
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+    toneMapped: false,
+    fog: false,
+    vertexShader: `
+      varying vec2 vP;
+      varying vec3 vCol;
+      void main(){
+        vP = position.xz;
+        vCol = instanceColor;
+        gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform float uTime;
+      varying vec2 vP;
+      varying vec3 vCol;
+      void main(){
+        float r = length(vP);
+        float a = atan(vP.y, vP.x);
+        float outer = smoothstep(0.84, 0.90, r) * (1.0 - smoothstep(0.95, 1.0, r));
+        float inner = smoothstep(0.56, 0.62, r) * (1.0 - smoothstep(0.68, 0.74, r));
+        float segOuter = smoothstep(0.05, 0.25, sin((a + uTime * 1.1) * 8.0));
+        float segInner = smoothstep(-0.15, 0.2, cos((a - uTime * 1.8) * 6.0));
+        float glow = outer * (0.45 + 0.55 * segOuter) + inner * (0.35 + 0.65 * segInner);
+        float alpha = glow * 0.78;
+        if (alpha < 0.01) discard;
+        gl_FragColor = vec4(vCol * 1.25 + vec3(0.18, 0.14, 0.08) * outer, alpha);
+      }`,
+  })
+}
+function makeTowerSlashGeo() {
+  return new T.RingGeometry(0.42, 1.06, 24, 1)
+}
+function makeTowerSlashMat() {
+  return new T.ShaderMaterial({
+    uniforms: { uSweep: { value: 0 }, uAlpha: { value: 0 }, uCol: { value: new T.Color(0xffd24a) } },
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+    toneMapped: false,
+    fog: false,
+    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform float uSweep, uAlpha;
+      uniform vec3 uCol;
+      varying vec2 vP;
+      void main(){
+        float r = length(vP);
+        float band = smoothstep(0.42, 0.66, r) * (1.0 - smoothstep(0.92, 1.06, r));
+        float ang = atan(vP.y, vP.x) - uSweep;
+        float arc = mod(ang + 6.2831853, 6.2831853);
+        float blade = smoothstep(0.0, 0.18, arc) * (1.0 - smoothstep(0.35, 2.05, arc));
+        float edge = smoothstep(0.76, 0.90, r) * (1.0 - smoothstep(0.92, 1.04, r)) * blade;
+        float a = band * blade * uAlpha;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(mix(uCol, vec3(1.0, 0.98, 0.88), edge * 0.85), a);
+      }`,
+  })
+}
+
 export function towerScene(k: Stage, g: Tower): Board {
   const { ground, portal, market, lightPath } = temple(k, g.map, g.ctx.level)
   for (const lamp of k.scene.children) {
@@ -151,19 +239,23 @@ export function towerScene(k: Stage, g: Tower): Board {
   const low = k.quality === 'low'
   const high = k.quality === 'high'
   const count = ground.length
-  // Keep the animated guardian for closeups. Small simultaneous enemies
-  // share one instanced draw per species instead of one skeleton per room.
-  const riggedBoss = !low
+  // Keep the animated guardian for closeups on WebGL2 skinning devices.
+  const riggedBoss = !low && k.skinning !== false
   const source = (id: string) => {
     const detailed = high && ((id === prop.relic && count <= 14) || id === prop.wood || id === prop.crown)
     return k.geometry(id, !detailed)
   }
-  const actorMat = new T.MeshPhongMaterial({
-    vertexColors: true,
-    shininess: 35,
-    specular: 0x44394b,
-    emissive: 0x50131f,
-  })
+  const actorMat = low
+    ? new T.MeshPhongMaterial({
+        vertexColors: true,
+        shininess: 35,
+        specular: 0x44394b,
+        emissive: 0x50131f,
+      })
+    : (k.lease?.('tower:guardian-skin', makeGuardianSkin) ?? makeGuardianSkin())
+  const guardianUniforms = low
+    ? undefined
+    : (actorMat.userData.guardianUniforms as { uTime: { value: number }; uMotion: { value: number } })
   const treasureMat = new T.MeshPhongMaterial({
     vertexColors: true,
     shininess: 78,
@@ -206,6 +298,20 @@ export function towerScene(k: Stage, g: Tower): Board {
   ]
   const crown = pool(prop.crown, 1)
   const coins = pool(prop.coin, low ? 16 : 42)
+  const auraMat = low ? undefined : (k.lease?.('tower:aura-3d', makeAuraMat) ?? makeAuraMat())
+  const auras = auraMat
+    ? pool('auras-3d', Math.max(4, count), auraMat, k.fixture?.('tower:aura-3d', '1', makeAuraGeo) ?? makeAuraGeo())
+    : undefined
+  const slashMat = low ? undefined : (k.lease?.('tower:slash-3d', makeTowerSlashMat) ?? makeTowerSlashMat())
+  const slashMesh = slashMat
+    ? new T.Mesh(k.fixture?.('tower:slash-3d', '1', makeTowerSlashGeo) ?? makeTowerSlashGeo(), slashMat)
+    : undefined
+  if (slashMesh) {
+    slashMesh.name = 'tower:slash-3d'
+    slashMesh.renderOrder = 4
+    slashMesh.visible = false
+    k.group.add(slashMesh)
+  }
   function makeGuardian() {
     const pose = new T.Group()
     pose.name = 'tower:rig:' + g.map.boss
@@ -323,6 +429,14 @@ export function towerScene(k: Stage, g: Tower): Board {
             chalk,
           )
       }
+      if (auras && !vanish && (boss || r.type === 'relic' || r.type === 'mist')) {
+        temp.position.copy(p)
+        temp.position.y += 4.2 * unit
+        const rad = span * (boss ? 0.56 : 0.46)
+        temp.scale.set(rad, 1, depth * (boss ? 0.56 : 0.46))
+        temp.rotation.set(0, yaw, 0, 'YXZ')
+        auras.stamp(temp, boss ? 0xff2950 : r.type === 'mist' ? 0xd255ff : 0xffcb3b)
+      }
       if ((vanish && !dying) || r.type === 'start' || r.type === 'mist') continue
       const rat = r.type === 'rat'
       const relic = r.type === 'relic'
@@ -432,8 +546,8 @@ export function towerScene(k: Stage, g: Tower): Board {
     const body = pt.size * peak * mix(1.025 + tier * 0.017 + tease * 0.085, 0.94, landing) * g.reveal
     const lean = dir * (1 - landing) * (0.24 + leap * 0.41 + tease * 0.14 * sin(time * 6))
     const squash = Math.min(0.4, Math.max(-0.31, g.squash.x))
-    const scaleX = 1 - squash * 0.37 + squish * 0.42
     const scaleY = Math.max(0.2, 1 + squash - squish * 0.73)
+    const invRootY = Math.min(1.65, 1 / Math.sqrt(scaleY))
     hero.position.copy(pos)
     hero.position.y += hop * 44 * unit + tease * unit * (4 + sin(8 * time) * 4)
     hero.rotation.set(
@@ -442,7 +556,7 @@ export function towerScene(k: Stage, g: Tower): Board {
       bounce * dir * 0.87 - leap * dir * 0.24 + tease * 0.063 * cos(7 * time),
       'YXZ',
     )
-    hero.scale.set((body * scaleX) / 3.2, (body * scaleY) / 3.2, body / 3.2)
+    hero.scale.set((body * invRootY) / 3.2, (body * scaleY) / 3.2, (body * invRootY) / 3.2)
     cat.face(
       upset
         ? 'wronged_tears'
@@ -568,6 +682,45 @@ export function towerScene(k: Stage, g: Tower): Board {
       }
       for (const pool of pools) pool.object.count = 0
       const t = g.timeScale
+      if (guardianUniforms) {
+        guardianUniforms.uTime.value = g.ctx.reduce ? 0 : t
+        guardianUniforms.uMotion.value = g.ctx.reduce ? 0 : 1
+      }
+      if (auraMat) auraMat.uniforms.uTime.value = g.ctx.reduce ? 0 : t
+      if (slashMesh && slashMat) {
+        slashMesh.visible = false
+        if (!g.ctx.reduce) {
+          if (g.shot && g.swat > 0) {
+            const to = g.map.rooms[g.shot.to]
+            const off = g.swatOffset(to)
+            slashMesh.visible = true
+            slashMesh.position.copy(k.point(to.x + off.x, to.y + off.y - to.size * 0.34, to.z + 45))
+            slashMesh.quaternion.copy(camera.quaternion)
+            const sc = to.size * 0.86
+            slashMesh.scale.set(sc, sc, 1)
+            slashMat.uniforms.uSweep.value = -1.2 + clamp((g.bounceTime + 0.067) / 0.184) * 2.2
+            slashMat.uniforms.uAlpha.value = g.swat * 0.92
+            slashMat.uniforms.uCol.value.setHex(0xff425c)
+          } else {
+            for (let i = g.trails.length - 1; i >= 0; i--) {
+              const strike = g.trails[i]
+              const st = g.time - strike.time - strike.impact
+              if (st < 0 || st > 0.215) continue
+              const shock = clamp(1 - st / 0.215)
+              const pt = g.map.rooms[strike.to]
+              slashMesh.visible = true
+              slashMesh.position.copy(k.point(pt.x, pt.y - pt.size * 0.44, pt.z + 55))
+              slashMesh.quaternion.copy(camera.quaternion)
+              const sc = pt.size * (strike.type === 'finish' ? 1.55 : 1.05)
+              slashMesh.scale.set(sc, sc, 1)
+              slashMat.uniforms.uSweep.value = st * 6.5 - 0.8
+              slashMat.uniforms.uAlpha.value = shock * 0.95
+              slashMat.uniforms.uCol.value.setHex(strike.type === 'fail' ? 0xff3b58 : 0xffdb58)
+              break
+            }
+          }
+        }
+      }
       market(t, g.progress, dt, g.ctx.reduce)
       lightPath(g.state.mask)
       const destruction = g.finishTime < 0 ? 0 : clamp(g.contactAge / 0.27)

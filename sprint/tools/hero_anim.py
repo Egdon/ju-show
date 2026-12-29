@@ -18,16 +18,17 @@ from mathutils import Matrix, Quaternion, Vector
 
 import hero_model as M
 import hero_rig as R
+from hero_sdf import gradient
 
-FPS = 30
+FPS = 60
 V = R.v
 SKEL = R.skeleton()
 HEADS = {n: h for n, _, h, _ in SKEL}
 TAILS = {n: t for n, _, _, t in SKEL}
 PARENT = {n: p for n, p, _, _ in SKEL}
-RUN_FRAMES = 16
+RUN_FRAMES = 32  # 32 / 60 = 0.5333s exact cycle match
 TRACK = .44  # half distance between the paws while running
-STANCE = 3 / 16  # short contact, long float: keys 0..3 and 8..11
+STANCE = 6 / 32  # short contact, long float: exact 3/16 ratio at 60 Hz
 # sole contact point under the toes, relative to the ankle
 BALL = V(0, -.32, -(R.ANKLE[2] - .004))
 CONTACT_FRONT, CONTACT_BACK = -.25, .26
@@ -105,7 +106,7 @@ def periodic(a, f):
     n = len(a)
     i = int(math.floor(f)) % n
     t = f - math.floor(f)
-    # Catmull-Rom keeps the curve smooth when resampled to 30 fps
+    # Catmull-Rom keeps the curve smooth at the target sample rate.
     p0, p1, p2, p3 = a[(i - 1) % n], a[i], a[(i + 1) % n], a[(i + 2) % n]
     return .5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
 
@@ -246,8 +247,15 @@ def solve(p):
     fk('crown')
 
     for s, x in (('L', 1), ('R', -1)):
-        L['shoulder_' + s] = ry(-x * p['shrug_' + s])
-        T['shoulder_' + s] = p['off_' + s] * (x, 1, 1)
+        # Carry arm reach primarily via scapular rotation instead of large shoulder
+        # translation, avoiding neck-shoulder skinning tears while keeping silhouettes.
+        off = p['off_' + s]
+        # Forward is -Y. For the left clavicle (+X), forward reach therefore
+        # needs negative yaw. Lift is shared between the clavicle and the wrist.
+        scap_yaw = float(np.clip(off[1] * 48.0, -18.0, 18.0))
+        scap_roll = float(np.clip(off[2] * 40.0 + p['shrug_' + s], -22.0, 18.0))
+        L['shoulder_' + s] = rz(x * scap_yaw) @ ry(-x * scap_roll)
+        T['shoulder_' + s] = np.clip(off * 0.35, -0.14, 0.14) * (x, 1, 1)
         fk('shoulder_' + s)
         rel = rz(p['reach_' + s][2]) @ rx(-p['fwd_' + s]) @ ry(x * (50.6 - p['abd_' + s]))
         aim('upper_arm_' + s, D['chest'] @ rel)
@@ -318,7 +326,7 @@ def solve(p):
 # --------------------------------------------------------------------- clips
 # out to the side first and then curled up: the raised tail crosses neither the
 # skull nor the cloth hanging behind
-TAIL_UP = np.array([(-.90, .36, .30), (-1.0, .16, .18), (-.84, .18, .56), (-.56, .24, .84)])
+TAIL_UP = np.array([(-1.0, .16, -.19), (-1.0, .18, .29), (-.78, .22, .68), (-.45, .27, .9)])
 
 
 def raised_tail(p, weight=1.0, sway=0.0, lag=0.0):
@@ -405,12 +413,12 @@ def cape_rest_angle(col, i):
 
 
 TOE_OFF = 26.0
-# where each tail segment points while running: out to the right of the cape,
-# then up and curled, well clear of the skull
-RUN_TAIL = ((-.93, .25, .24), (-.99, -.08, .17), (-.78, -.05, .62), (-.42, -.02, .91))
+# Route the tail under the cloth before curling upwards outside its hem.
+# Lifting at the root instead would send it through the cape on the right stride.
+RUN_TAIL = ((-1., .055, -.27), (-.99, .09, .27), (-.76, .04, .73), (-.33, .04, .95))
 # cape from collar to hem: angle away from the torso, size of the travelling
 # wave and of the side to side swing, in degrees
-CAPE_LIE = (19, 29, 39, 47)
+CAPE_LIE = (23, 32, 42, 50)
 CAPE_WAVE = (3, 8, 13, 17)
 CAPE_SWING = (6, 13, 20, 27)
 
@@ -560,14 +568,17 @@ def keyed(base, edits):
 
 
 def timeline(frames, table):
-    """table: [(frame, params)] -> params at every frame with eased blends."""
+    """table: [(frame_at_30fps, params)] -> params at every FPS frame with eased blends."""
+    scale = FPS / 30.0
+    total = int(round(frames * scale))
+    scaled = [(f * scale, v) for f, v in table]
     out = []
-    for f in range(frames + 1):
-        i = max(j for j in range(len(table)) if table[j][0] <= f)
-        if i == len(table) - 1:
-            out.append(table[i][1])
+    for f in range(total + 1):
+        i = max(j for j in range(len(scaled)) if scaled[j][0] <= f)
+        if i == len(scaled) - 1:
+            out.append(scaled[i][1])
             continue
-        (f0, a), (f1, b) = table[i], table[i + 1]
+        (f0, a), (f1, b) = scaled[i], scaled[i + 1]
         u = (f - f0) / (f1 - f0)
         out.append(blend(a, b, u * u * (3 - 2 * u)))
     return out
@@ -578,13 +589,13 @@ def fire():
     settle. The punch lives in the upper body, which is what the game layers."""
     base = idle(0)
     peak = keyed(base, dict(hips=(0, .17, -.15), hips_rot=(-7, 0, 0), spine_rot=(-11, 0, 0), chest_rot=(-17, 0, 0),
-                            head_rot=(-20, 0, 0), head_t=(0, .07, -.06), jaw=24, fwd_L=84, fwd_R=84, bend_L=0,
-                            bend_R=0, abd_L=44, abd_R=44, wrist_L=-45, wrist_R=-45, off_L=(.22, -.22, -.02),
-                            off_R=(.22, -.22, -.02), stretch_L=.17, stretch_R=.17, shrug_L=15, shrug_R=15,
+                            head_rot=(-20, 0, 0), head_t=(0, .07, .012), jaw=24, fwd_L=69, fwd_R=69, bend_L=0,
+                            bend_R=0, abd_L=52, abd_R=52, wrist_L=-45, wrist_R=-45, off_L=(.22, -.22, -.06),
+                            off_R=(.22, -.22, -.06), stretch_L=.14, stretch_R=.14, shrug_L=7, shrug_R=7,
                             ear_L=(52, 14, 0), ear_R=(52, 14, 0), crown_t=(0, 0, .085), crown_rot=(-19, 0, 0),
                             cape_L=(32, 46, 62), cape_C=(32, 46, 62), cape_R=(32, 46, 62), flare=12,
                             medal=(-10, 0, 0)))
-    hold = keyed(peak, dict(hips=(0, .19, -.16), chest_rot=(-15, 0, 0), head_rot=(-17, 0, 0), fwd_L=78, fwd_R=78,
+    hold = keyed(peak, dict(hips=(0, .19, -.16), chest_rot=(-15, 0, 0), head_rot=(-17, 0, 0), fwd_L=64, fwd_R=64,
                             crown_t=(0, 0, .10), crown_rot=(-14, 0, 0)))
     over = keyed(base, dict(hips=(0, -.09, -.02), hips_rot=(6, 0, 0), spine_rot=(12, 0, 0), chest_rot=(17, 0, 0),
                             head_rot=(17, 0, 0), head_t=(0, -.04, -.02), jaw=2, fwd_L=-14, fwd_R=-14, bend_L=74,
@@ -651,7 +662,7 @@ def tucked(p, lift, spread=0.0):
         p['ankle_' + s] = R.ANKLE * (x, 1, 1) + V(x * spread, -.04, lift)
 
 
-UP_OFF = (.40, -.12, .17)
+UP_OFF = (.40, -.20, .04)
 
 
 def evolve():
@@ -664,7 +675,8 @@ def evolve():
     crouch['ankle_R'] = R.ANKLE * (-1, 1, 1) + V(-.03, 0, 0)
     rise = keyed(base, dict(root_z=.30, root_yaw=70, hips=(0, 0, .03), hips_rot=(-4, 0, 0), chest_rot=(-8, 0, 0),
                             head_rot=(-12, 0, 0), jaw=14, abd_L=62, abd_R=62, fwd_L=100, fwd_R=100, bend_L=28,
-                            bend_R=28, shrug_L=16, shrug_R=16, off_L=UP_OFF, off_R=UP_OFF, stretch_L=.13, stretch_R=.13, ear_L=(12, -4, 0), ear_R=(12, -4, 0),
+                            bend_R=28, shrug_L=6, shrug_R=6, off_L=UP_OFF, off_R=UP_OFF, stretch_L=.13, stretch_R=.13,
+                            reach_L=(0, 0, -12), reach_R=(0, 0, 12), ear_L=(12, -4, 0), ear_R=(12, -4, 0),
                             tail_lift=(-10, -14, -14, -14), cape_L=(28, 42, 56), cape_C=(20, 32, 44),
                             cape_R=(28, 42, 56), flare=20, crown_t=(0, 0, .06), medal=(-14, 0, 0)))
     tucked(rise, .10, .02)
@@ -678,7 +690,7 @@ def evolve():
                             crown_rot=(0, 340, 0), cape_L=(44, 66, 88), cape_C=(40, 60, 80),
                             cape_R=(44, 66, 88), flare=22, tail_lift=(30, 14, 4, 0), medal=(-12, 0, 0)))
     show = keyed(base, dict(root_yaw=360, hips=(0, 0, .0), chest_rot=(-7, 0, 0), head_rot=(-8, 0, 9), jaw=18,
-                            abd_L=74, fwd_L=96, bend_L=28, off_L=(.46, -.14, .16), shrug_L=12, stretch_L=.13,
+                            abd_L=74, fwd_L=96, bend_L=28, off_L=UP_OFF, shrug_L=6, stretch_L=.13, reach_L=(0, 0, -12),
                             abd_R=56, fwd_R=4, bend_R=66, off_R=(.05, -.02, 0),
                             crown_t=(0, 0, 0), crown_rot=(0, 360, 0), ear_L=(-6, -8, 0), ear_R=(-6, -8, 0),
                             tail_lift=(30, 18, 10, 4), cape_L=(10, 16, 24), cape_C=(8, 12, 18),
@@ -711,13 +723,14 @@ def cheer(t):
     for s, x in (('L', 1), ('R', -1)):
         up = x * math.sin(w)
         # fists high and just outside the cheeks, the arms kept short
-        p['abd_' + s] = 92 + 5 * pump + 4 * up
+        p['abd_' + s] = 80 + 5 * pump + 4 * up
         p['fwd_' + s] = 108 - 6 * pump
         p['bend_' + s] = 30 + 12 * math.sin(4 * math.pi * (t - .22))
         p['wrist_' + s] = 14 * math.sin(4 * math.pi * (t - .3))
-        p['shrug_' + s] = 8 + 3 * pump
-        p['off_' + s] = V(.42, -.12, .15)
-        p['stretch_' + s] = .06
+        p['shrug_' + s] = 6 + 3 * pump
+        p['off_' + s] = V(*UP_OFF)
+        p['reach_' + s] = V(0, 0, -x * 14)
+        p['stretch_' + s] = .09
         p['ankle_' + s] = R.ANKLE * (x, 1, 1) + V(x * .035, 0, 0)
         p['ankle_' + s] = p['ankle_' + s] + V(x * .03 * air, -.02 * air, .09 * air * (1 + .5 * max(up, 0)))
         p['foot_' + s] = 22 * air
@@ -753,7 +766,8 @@ def turn_cheer():
     raised_tail(air, 1.0, -1.0)
     raised_tail(land, .8, 0.0)
     frames = timeline(24, [(0, base), (7, crouch), (14, air), (20, land), (24, keyed(cheer(0), dict(root_yaw=360)))])
-    frames += [keyed(cheer((f / 30) % 1.0), dict(root_yaw=360)) for f in range(1, 31)]
+    cheer_n = FPS
+    frames += [keyed(cheer((f / cheer_n) % 1.0), dict(root_yaw=360)) for f in range(1, cheer_n + 1)]
     return frames
 
 
@@ -777,16 +791,19 @@ def run_start(src):
 
 
 def clips(src):
+    idle_n = int(round(2.4 * FPS))
+    lean_n = int(round(0.2 * FPS))
+    cheer_n = FPS
     return {
-        'idle': ([idle((f / 72) % 1.0) for f in range(73)], True),
+        'idle': ([idle((f / idle_n) % 1.0) for f in range(idle_n + 1)], True),
         'run': ([run(f / RUN_FRAMES, src) for f in range(RUN_FRAMES + 1)], True),
         'run_start': (run_start(src), False),
-        'lean_left': ([lean('left', f / 6) for f in range(7)], False),
-        'lean_right': ([lean('right', f / 6) for f in range(7)], False),
+        'lean_left': ([lean('left', f / lean_n) for f in range(lean_n + 1)], False),
+        'lean_right': ([lean('right', f / lean_n) for f in range(lean_n + 1)], False),
         'fire': (fire(), False),
         'hit': (hit(), False),
         'evolve': (evolve(), False),
-        'cheer': ([cheer((f / 30) % 1.0) for f in range(31)], True),
+        'cheer': ([cheer((f / cheer_n) % 1.0) for f in range(cheer_n + 1)], True),
         'turn_cheer': (turn_cheer(), False),
     }
 
@@ -812,7 +829,7 @@ def bake_clip(frames):
 
 
 class Skin:
-    """CPU skinning of a mesh object for the numeric checks."""
+    """CPU skinning of the finished sculpt for pose fitting and bake metrics."""
 
     def __init__(self, ob):
         me = ob.data
@@ -849,8 +866,51 @@ def fk_quat(q, t):
     return D, P
 
 
+def fit_raised_arms(Q, T, skin, head, loop):
+    """Keep the short arms clear of the full cheeks, using the actual weighted
+    surface. Swing about the shoulder, allowing a little reach along the arm
+    when the contact normal points straight down its axis. All work is offline.
+    """
+    for s in 'LR':
+        upper, fore, hand = ('upper_arm_' + s, 'forearm_' + s, 'hand_' + s)
+        arm = np.flatnonzero(skin.w[:, R.BI[fore]] + skin.w[:, R.BI[hand]] > .5)
+        along_arm = unit(TAILS[upper] - HEADS[upper])
+        reach = .24  # metres of extension cost the same as one radian of swing
+        n = len(Q) - int(loop)
+        adjustments = np.zeros((n, 4))
+        for i in range(n):
+            q, t = dict(Q[i]), dict(T[i])
+            for _ in range(5):
+                surface, D, P = skin.pose(q, t, arm)
+                local = R.unplace_head((surface - P['head']) @ D['head'] + HEADS['head'])
+                distances = head(local)
+                j = distances.argmin()
+                gap = .026 - distances[j]
+                if gap <= .0001:
+                    break
+                normal = D['head'] @ gradient(head, local[j:j + 1])[0]
+                swing = D[PARENT[upper]].T @ np.cross(surface[j] - P[upper], normal)
+                extension = normal @ (D[upper] @ along_arm)
+                # Project onto the separating plane in shoulder-local coordinates.
+                jac = np.append(swing, reach * extension)
+                step = jac * (gap / max(jac @ jac, 1e-6))
+                adjustments[i] += step
+                angle = np.linalg.norm(adjustments[i, :3])
+                if angle > 0:
+                    q[upper] = Quaternion(adjustments[i, :3].tolist(), angle) @ Q[i][upper]
+                t[fore] = T[i][fore] + along_arm * (reach * adjustments[i, 3])
+        # Filter neighbouring corrections, not the original keyed performance.
+        pad = np.pad(adjustments, ((1, 1), (0, 0)), mode='wrap' if loop else 'edge')
+        smooth = .25 * (pad[:-2] + 2 * pad[1:-1] + pad[2:])
+        for i, change in enumerate(smooth):
+            angle = np.linalg.norm(change[:3])
+            if angle > 0:
+                Q[i][upper] = Quaternion(change[:3].tolist(), angle) @ Q[i][upper]
+            T[i][fore] = T[i][fore] + along_arm * (reach * change[3])
+
+
 def between(Q, T, f):
-    """What the runtime does between two 30 fps keys: slerp and lerp."""
+    """What the runtime does between keys: slerp and lerp."""
     i = min(int(f), len(Q) - 2)
     u = f - i
     q = {n: Q[i][n].slerp(Q[i + 1][n], u) for n in HEADS}
@@ -938,21 +998,38 @@ def checks(baked, skin, head):
             worst['minZ'] = min(worst['minZ'], v[:, 2].min())
         pen[name] = {k: round(float(v), 3) for k, v in worst.items()}
     report['clearance'] = pen
+    # Guard 60 Hz crown angular continuity (on non-spin clips) and shoulder slide cap
+    crown_max = {}
+    shoulder_max = 0.0
+    for cname, (Qc, Tc) in baked.items():
+        steps = [
+            math.degrees(2 * math.acos(min(1.0, abs(Qc[i]['crown'].dot(Qc[i + 1]['crown'])))))
+            for i in range(len(Qc) - 1)
+        ]
+        crown_max[cname] = round(max(steps) if steps else 0.0, 2)
+        for t in Tc:
+            for bn in ('shoulder_L', 'shoulder_R'):
+                shoulder_max = max(shoulder_max, float(np.linalg.norm(t[bn])))
+    report['crownMaxStepDeg'] = crown_max
+    report['shoulderMaxSlide'] = round(shoulder_max, 4)
     return report
 
 
 # ---------------------------------------------------------------------- keys
-def build(rig, src, head):
+def build(rig, src, head, poses=False):
     scene = bpy.context.scene
     ad = rig.animation_data_create()
     rest = {b.name: np.array(b.matrix_local.to_3x3()) for b in rig.data.bones}
     restq = {n: quat(m) for n, m in rest.items()}
     baked = {}
     info = {}
+    skin = Skin(scene.objects['hero_high'])
     for pb in rig.pose.bones:
         pb.rotation_mode = 'QUATERNION'
     for clip, (frames, loop) in clips(src).items():
         Q, T = bake_clip(frames)
+        if clip in ('hit', 'evolve', 'cheer', 'turn_cheer'):
+            fit_raised_arms(Q, T, skin, head, loop)
         if loop:
             Q[-1], T[-1] = Q[0], T[0]
         baked[clip] = (Q, T)
@@ -963,7 +1040,8 @@ def build(rig, src, head):
             pb = rig.pose.bones[name]
             inv = restq[name].inverted()
             prev = None
-            # key only what really moves: every channel costs package bytes
+            # Anchor static channels at frame zero so soloing a clip in the
+            # editor starts it independently. game_channels removes rest keys.
             turning = any(2 * math.acos(min(1, abs(Q[f][name].w))) > math.radians(.6) for f in range(len(Q)))
             moving = any(np.abs(t[name]).max() > .003 for t in T)
             for f in range(len(Q)):
@@ -971,11 +1049,11 @@ def build(rig, src, head):
                 if prev is not None and q.dot(prev) < 0:
                     q.negate()
                 prev = q
-                if turning:
-                    pb.rotation_quaternion = q
+                if turning or f == 0:
+                    pb.rotation_quaternion = q if turning else Quaternion()
                     pb.keyframe_insert('rotation_quaternion', frame=f)
-                if moving:
-                    pb.location = Vector((rest[name].T @ T[f][name]).tolist())
+                if moving or f == 0:
+                    pb.location = Vector((rest[name].T @ T[f][name]).tolist()) if moving else Vector()
                     pb.keyframe_insert('location', frame=f)
             pb.rotation_quaternion = Quaternion()
             pb.location = Vector()
@@ -989,8 +1067,10 @@ def build(rig, src, head):
         track.mute = False
     for pb in rig.pose.bones:
         pb.matrix_basis = Matrix()
-    skin = Skin(scene.objects['hero_high'])
     report = checks(baked, skin, head)
+    report['clipInfo'] = info
+    if not poses:
+        return report
     # where the solver put every bone, in glTF axes: the exported file must agree
     report['poses'] = {}
     for clip, (Q, T) in baked.items():
@@ -999,5 +1079,4 @@ def build(rig, src, head):
             P = fk_quat(q, t)[1]
             keys.append({n: [round(float(c), 4) for c in (P[n][0], P[n][2], -P[n][1])] for n in R.BONE_NAMES})
         report['poses'][clip] = keys
-    report['clipInfo'] = info
     return report

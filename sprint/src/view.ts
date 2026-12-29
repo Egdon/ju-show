@@ -165,10 +165,11 @@ function home(controls: Interface, width: number, spatial: boolean) {
   c.save()
   c.translate(layout.right, 0)
   meter(u)
-  // Sculpted 3D transparent title logo
+  // The portrait title sits between the wallet row and the tour badge.
   c.save()
-  c.translate(360, wide ? 278 : 204)
-  c.scale(wide ? 1.06 : 0.94, wide ? 1.06 : 0.94)
+  const titleScale = wide ? 1.06 : 0.79
+  c.translate(360, wide ? 278 : 210)
+  c.scale(titleScale, titleScale)
   c.translate(-360, -212)
   brand(c, t)
   c.restore()
@@ -610,6 +611,7 @@ export function paintLoading(c: Ctx, t: number) {
 }
 
 const uiSpring = new Spring(1)
+export type BlitRect = { dx: number; dy: number; dw: number; dh: number }
 export function renderView(
   c: Ctx,
   g: Game,
@@ -618,6 +620,7 @@ export function renderView(
   engine?: WorldRenderer,
   skip = false,
   layered = false,
+  blit?: BlitRect,
 ) {
   const { width, height, stretch } = view
   if (!g.ready) {
@@ -649,11 +652,31 @@ export function renderView(
       g.fx.offset,
       skip,
       g.page === 'play' && (!!g.overlay || !!g.mode?.draft || g.adActive),
+      layered,
     )
   }
   if (skip) return
   if (board) {
-    if (!layered) c.drawImage(engine!.surface, 360 - width * 0.5, 640 - height * 0.5, width, height)
+    if (!layered) {
+      if (blit) {
+        c.save()
+        c.setTransform(1, 0, 0, 1, 0, 0)
+        c.drawImage(
+          engine!.surface,
+          0,
+          0,
+          engine!.surface.width,
+          engine!.surface.height,
+          blit.dx,
+          blit.dy,
+          blit.dw,
+          blit.dh,
+        )
+        c.restore()
+      } else {
+        c.drawImage(engine!.surface, 360 - width * 0.5, 640 - height * 0.5, width, height)
+      }
+    }
   } else if (g.page !== 'play') flatHero(c, g)
   else cover(c, '#1e293b')
   g.refreshOffers()

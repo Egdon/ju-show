@@ -1,4 +1,5 @@
 import * as market from '../world/market'
+import * as instances from '../world/instances'
 import * as three from './shared-three'
 import * as config from './config'
 import * as spring from './spring'
@@ -9,6 +10,7 @@ export function expose(packs: Packs) {
   const bridge = Object.freeze({
     three,
     market,
+    instances,
     paint,
     config,
     spring,

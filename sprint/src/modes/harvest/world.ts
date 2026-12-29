@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Board, CatRig, Face, Stage } from '../../core/types'
+import { commitInstances, stampYXZ } from '../../world/instances'
 import {
   axe,
   grantColor,
@@ -193,12 +194,16 @@ function field(k: Stage, s: Valley) {
 
 const instVert = `
 varying vec3 at;
+#ifdef USE_INSTANCING_COLOR
 varying vec3 tint;
 varying float key;
+#endif
 void main(){
   at=position;
+  #ifdef USE_INSTANCING_COLOR
   tint=instanceColor;
   key=.79+.41*normal.y+.19*normal.z-.12*normal.x;
+  #endif
   gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
 }`
 // A single draw for the entire tower, loose pickups and flying deliveries.
@@ -243,7 +248,6 @@ void main(){
 
 class Batch {
   readonly mesh: T.InstancedMesh
-  private readonly obj = new T.Object3D()
   private readonly tint = new T.Color()
   constructor(
     k: Stage,
@@ -251,13 +255,17 @@ class Batch {
     g: T.BufferGeometry,
     m: T.Material,
     private readonly max: number,
+    tinted = true,
   ) {
     this.mesh = new T.InstancedMesh(g, m, max)
     this.mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
     this.mesh.frustumCulled = false
     this.mesh.name = 'harvest-' + name
     this.mesh.count = 0
-    this.mesh.setColorAt(0, this.tint)
+    if (tinted) {
+      this.mesh.setColorAt(0, this.tint)
+      this.mesh.instanceColor!.setUsage(T.DynamicDrawUsage)
+    }
     k.group.add(this.mesh)
   }
   add(
@@ -274,21 +282,12 @@ class Batch {
   ) {
     const m = this.mesh
     if (m.count >= this.max || sy <= 0.00001 || sx <= 0.00001) return
-    const obj = this.obj
-    obj.position.set(x, y, z)
-    obj.rotation.set(tilt, yaw, roll, 'YXZ')
-    obj.scale.set(sx, sy, sz)
-    obj.updateMatrix()
-    m.setMatrixAt(m.count, obj.matrix)
-    m.setColorAt(m.count, typeof color === 'number' ? this.tint.set(color) : color)
+    stampYXZ(m, x, y, z, sx, sy, sz, tilt, yaw, roll)
+    if (m.instanceColor) m.setColorAt(m.count, typeof color === 'number' ? this.tint.set(color) : color)
     m.count++
   }
   end() {
-    const mesh = this.mesh
-    mesh.visible = mesh.count > 0
-    if (!mesh.visible) return
-    mesh.instanceMatrix.needsUpdate = true
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+    commitInstances(this.mesh)
   }
 }
 
@@ -483,6 +482,128 @@ function workers(k: Stage, low: boolean, detail: boolean) {
   return new Batch(k, 'helpers', shape, shader, 14)
 }
 
+function makeSlashGeo() {
+  return new T.RingGeometry(0.64, 1.06, 36, 1).rotateX(-pi / 2)
+}
+function makeSlashMat() {
+  return new T.ShaderMaterial({
+    uniforms: {
+      uSpin: { value: 0 },
+      uCount: { value: 4 },
+      uCharge: { value: 0 },
+      uStrike: { value: 0 },
+    },
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+    toneMapped: false,
+    vertexShader: `varying vec2 p; void main(){ p = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform float uSpin, uCount, uCharge, uStrike;
+      varying vec2 p;
+      void main(){
+        float r = length(p);
+        float band = smoothstep(0.64, 0.80, r) * (1.0 - smoothstep(0.94, 1.06, r));
+        float ang = atan(p.y, p.x) - uSpin;
+        float sector = 6.2831853 / max(1.0, uCount);
+        float local = mod(-ang, sector) / sector;
+        float tail = smoothstep(0.0, 0.06, local) * (1.0 - smoothstep(0.10, 0.56 + 0.14 * uStrike, local));
+        float core = smoothstep(0.79, 0.89, r) * (1.0 - smoothstep(0.91, 1.0, r)) * tail;
+        vec3 col = mix(vec3(1.0, 0.62, 0.14), vec3(1.0, 0.96, 0.66), core + uCharge * 0.25);
+        float a = band * (tail * (0.48 + 0.28 * uStrike) + uCharge * 0.22);
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(col, a);
+      }`,
+  })
+}
+function makeFlameGeo() {
+  const flameSegs = 14,
+    flameRings = 4
+  const flamePos: number[] = [],
+    flameUv: number[] = [],
+    flameIdx: number[] = []
+  for (let r = 0; r <= flameRings; r++) {
+    const v = r / flameRings,
+      rad = 0.62 * (1 - v),
+      fy = v * 1.85
+    for (let j = 0; j <= flameSegs; j++) {
+      const u = j / flameSegs,
+        a = u * pi * 2
+      flamePos.push(Math.cos(a) * rad, fy, Math.sin(a) * rad)
+      flameUv.push(u, v)
+    }
+  }
+  const fStride = flameSegs + 1
+  for (let r = 0; r < flameRings; r++)
+    for (let j = 0; j < flameSegs; j++) {
+      const a = r * fStride + j,
+        b = a + fStride
+      flameIdx.push(a, b, a + 1, a + 1, b, b + 1)
+    }
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(flamePos, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(flameUv, 2))
+  g.setIndex(flameIdx)
+  return g
+}
+function makeFlameMat() {
+  return new T.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uAlpha: { value: 0 } },
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+    toneMapped: false,
+    vertexShader: `
+      uniform float uTime;
+      varying vec2 vUv;
+      void main(){
+        vUv = uv;
+        vec3 q = position;
+        float h = clamp(q.y / 1.85, 0.0, 1.0);
+        q.x += sin(uTime * 11.0 + h * 5.2 + q.z * 3.0) * 0.14 * h * h;
+        q.z += cos(uTime * 9.3 + h * 4.7 + q.x * 3.0) * 0.12 * h * h;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(q, 1.0);
+      }`,
+    fragmentShader: `
+      uniform float uTime, uAlpha;
+      varying vec2 vUv;
+      void main(){
+        float h = vUv.y;
+        float tongue = 0.5 + 0.5 * sin(vUv.x * 18.84955 + uTime * 7.5 - h * 6.0);
+        float mask = (1.0 - smoothstep(0.15, 0.98, h + tongue * 0.22)) * smoothstep(0.0, 0.16, h);
+        vec3 col = mix(vec3(1.0, 0.34, 0.05), vec3(1.0, 0.92, 0.38), (1.0 - h) * 0.78 + tongue * 0.22);
+        float a = mask * uAlpha * 0.85;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(col, a);
+      }`,
+  })
+}
+
+function makeRatSkin() {
+  const uniforms = { uTime: { value: 0 }, uMotion: { value: 1 } }
+  const mat = depthLayer(new T.MeshLambertMaterial({ vertexColors: true }), 'play')
+  mat.userData.ratUniforms = uniforms
+  const prevCompile = mat.onBeforeCompile
+  const prevKey = mat.customProgramCacheKey?.() ?? 'play'
+  mat.customProgramCacheKey = () => prevKey + ':harvest-rat-v1'
+  mat.onBeforeCompile = (shader, renderer) => {
+    prevCompile?.(shader, renderer)
+    if (shader.uniforms) {
+      shader.uniforms.uTime = uniforms.uTime
+      shader.uniforms.uMotion = uniforms.uMotion
+    }
+    shader.vertexShader =
+      'uniform float uTime,uMotion;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nfloat rP=instanceMatrix[3].x*1.3+instanceMatrix[3].z*1.7;float rFoot=(1.-smoothstep(.05,.32,transformed.y))*uMotion;float rHead=smoothstep(.52,.88,transformed.y)*uMotion;float rCrown=smoothstep(.88,1.15,transformed.y)*uMotion;transformed.z+=rFoot*.095*sign(transformed.x)*sin(uTime*15.+rP);transformed.y+=rHead*.042*sin(uTime*9.+rP);transformed.x+=rCrown*.055*cos(uTime*8.+rP);',
+      )
+  }
+  return mat
+}
+
 export function board(s: Valley, k: Stage): Board {
   s.view.stretch = k.stretch
   const lens = setLens(k, s)
@@ -546,7 +667,11 @@ export function board(s: Valley, k: Stage): Board {
     12,
   )
   all.push(citizens, lamps)
-  const rats = model('enemy_rat_minion_rigged', 70, sharedMat, true)
+  const ratMat = low ? sharedMat : (k.lease?.('harvest:rat-skin', makeRatSkin) ?? makeRatSkin())
+  const ratUniforms = low
+    ? undefined
+    : (ratMat.userData.ratUniforms as { uTime: { value: number }; uMotion: { value: number } })
+  const rats = model('enemy_rat_minion_rigged', 70, ratMat, true)
   // Mount the enamel eyes in the king's local coordinates. This keeps
   // squash, recoil, recoil flash and the brow in one instanced draw.
   const crownShape = fixture(
@@ -586,7 +711,7 @@ export function board(s: Valley, k: Stage): Board {
     },
     k.quality,
   )
-  const royalty = new Batch(k, 'rat-king', crownShape, sharedMat, 1)
+  const royalty = new Batch(k, 'rat-king', crownShape, ratMat, 1)
   all.push(royalty)
   const hearth = model('prop_bonfire_furnace', 1, sharedMat, !detail)
   const bases = new Batch(
@@ -625,6 +750,7 @@ export function board(s: Valley, k: Stage): Board {
       depthWrite: false,
     }),
     248,
+    false,
   )
   contact.mesh.renderOrder = 1
   all.push(cases, contact)
@@ -633,7 +759,7 @@ export function board(s: Valley, k: Stage): Board {
     sun.position.set(0, 2.5, 0.3)
     k.group.add(sun)
   }
-  const dog = detail ? k.model('char_shiba_inu_rigged', 1.15) : null
+  const dog = detail && k.skinning !== false ? k.model('char_shiba_inu_rigged', 1.15) : null
   const leash = new T.Group()
   let petAction = ''
   if (dog) {
@@ -646,6 +772,29 @@ export function board(s: Valley, k: Stage): Board {
   carrier.name = 'harvest-emperor'
   carrier.add(hero.root)
   k.group.add(carrier)
+  // Depth-tested 3D whirl slash ring & furnace flame on med/high tiers.
+  const slashMat = low ? undefined : (k.lease?.('harvest:whirl-3d', makeSlashMat) ?? makeSlashMat())
+  const slashUniforms = slashMat?.uniforms
+  const slashMesh = slashMat
+    ? new T.Mesh(k.fixture?.('harvest:whirl-3d:h', '1', makeSlashGeo) ?? makeSlashGeo(), slashMat)
+    : undefined
+  if (slashMesh) {
+    slashMesh.name = 'harvest:whirl-3d'
+    slashMesh.renderOrder = 3
+    k.group.add(slashMesh)
+  }
+  const flameMat = low ? undefined : (k.lease?.('harvest:furnace-flame-3d', makeFlameMat) ?? makeFlameMat())
+  const flameUniforms = flameMat?.uniforms
+  const flameMesh = flameMat
+    ? new T.Mesh(k.fixture?.('harvest:furnace-flame-3d:h', '1', makeFlameGeo) ?? makeFlameGeo(), flameMat)
+    : undefined
+  if (flameMesh) {
+    flameMesh.name = 'harvest:furnace-flame-3d'
+    flameMesh.position.set(0, 0.85, 0)
+    flameMesh.renderOrder = 3
+    flameMesh.visible = false
+    k.group.add(flameMesh)
+  }
   const pt = visual()
   const temp = { x: 0, y: 0 }
   const colors = grantColor.map((c) => new T.Color(c))
@@ -907,6 +1056,10 @@ export function board(s: Valley, k: Stage): Board {
     shade(x, z, 1.57, 1.16)
   }
   function swarm(time: number) {
+    if (ratUniforms) {
+      ratUniforms.uTime.value = s.reduced ? 0 : time
+      ratUniforms.uMotion.value = s.reduced ? 0 : 1
+    }
     for (const r of s.rats) {
       if (!visible(r.x, r.z, 1, r.boss ? 290 : 110)) continue
       const t = s.clock - r.hit
@@ -946,18 +1099,40 @@ export function board(s: Valley, k: Stage): Board {
   function lead(time: number, rig: CatRig) {
     const speed = running(s)
     const t = s.end === 'won' ? s.ending : 0
-    const hop =
-      s.lift +
-      0.083 * Math.abs(Math.sin(time * 13)) * speed +
-      Math.abs(Math.sin(t * pi * 2)) * Math.max(0, 1.12 - t * 0.4)
-    const w = 1 + 0.054 * Math.cos(time * 26) * speed + (s.reduced ? 0 : s.swell.x)
+    // Let Mochi's internal 12.8 rad/s stride handle running bounce so there is
+    // no conflicting outer 13 rad/s sine beat; keep real jump/win lift & swell.
+    const hop = s.lift + Math.abs(Math.sin(t * pi * 2)) * Math.max(0, 1.12 - t * 0.4)
+    const w = 1 + (s.reduced ? 0 : s.swell.x)
     const size = (low ? 2.72 : 2.79) + (s.axePower ? 0.18 : 0) + Math.min(0.42, t * 0.62)
     const heading = Math.sin(s.heading) * 0.92
-    const roll = (-0.052 * s.velocity.x + 0.07 * speed * Math.cos(time * 13)) * (s.reduced ? 0.34 : 1)
+    const roll = -0.052 * s.velocity.x * (s.reduced ? 0.34 : 1)
     const pitch = -0.49 + 0.023 * s.velocity.z
     carrier.position.set(s.pos.x, hop, s.pos.z)
     carrier.scale.set((size * w) / 3.2, size / (w * 3.2), size / 3.2)
     carrier.rotation.set(pitch, t > 0 ? 0 : heading, roll, 'ZXY')
+    if (slashMesh && slashUniforms) {
+      const striking = s.plan.forest.some((_, i) => s.clock - s.strikes[i] < 0.06)
+      slashMesh.visible = s.axeCount > 0 && !s.end
+      if (slashMesh.visible) {
+        slashMesh.position.set(s.pos.x, 0.84 + s.lift * 0.61, s.pos.z)
+        const rScale = Math.max(0.5, s.radius * (striking ? 1.12 : 1))
+        slashMesh.scale.set(rScale, 1, rScale)
+        slashUniforms.uSpin.value = s.spin
+        slashUniforms.uCount.value = s.axeCount
+        slashUniforms.uCharge.value = s.axePower > 0 || s.axeCount === 12 ? 1 : 0
+        slashUniforms.uStrike.value = striking ? 1 : 0
+      }
+    }
+    if (flameMesh && flameUniforms) {
+      flameMesh.visible = s.lit > 0
+      if (flameMesh.visible) {
+        const litAge = Math.min(1, (s.clock - s.lit) * 5)
+        const sc = s.expand ? 1.24 : 1.0
+        flameMesh.scale.set(sc, sc, sc)
+        flameUniforms.uTime.value = s.reduced ? 0 : time
+        flameUniforms.uAlpha.value = litAge
+      }
+    }
     const exp: Face =
       s.end === 'won'
         ? 'shades_jackpot'

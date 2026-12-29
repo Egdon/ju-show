@@ -446,12 +446,14 @@ function payoff(game: Game, c: Canvas, cache: HudCache, flat: boolean) {
       star(c, x - r * 0.9, y + r * 0.9, 9, '#fffce0', 4, 12 * f.time)
     }
     if (f.from === -1) {
-      const a = project(_v.set(size, 0, 0).applyQuaternion(q).add(at), _a)
-      const b = project(_v.set(0, -size, 0).applyQuaternion(q).add(at), _b)
-      c.save()
-      c.transform((a.x - x) / r, (a.y - y) / r, (b.x - x) / r, (b.y - y) / r, x, y)
-      head(c, cache, g.pins[f.pin].color, 0, 0, r, f.pin * 0.187 - spinAngle, flat)
-      c.restore()
+      if (flat || game.ctx.quality === 'low') {
+        const a = project(_v.set(size, 0, 0).applyQuaternion(q).add(at), _a)
+        const b = project(_v.set(0, -size, 0).applyQuaternion(q).add(at), _b)
+        c.save()
+        c.transform((a.x - x) / r, (a.y - y) / r, (b.x - x) / r, (b.y - y) / r, x, y)
+        head(c, cache, g.pins[f.pin].color, 0, 0, r, f.pin * 1.71 + spinAngle, flat)
+        c.restore()
+      }
     } else head(c, cache, g.pins[f.pin].color, x, y, r, spinAngle, true)
   }
   // Golden sparkle burst when a tray snaps shut and completes all 3 screws
@@ -540,15 +542,18 @@ export function hud(game: Game, c: Canvas, time: number, flat = false) {
       line(c, foot.x, foot.y, o.x, o.y, dark[p.color], t.r * 1.65)
       line(c, foot.x, foot.y - 3, o.x, o.y - 3, candy[p.color], t.r * 1.28)
     }
-    c.save()
-    c.transform((a.x - o.x) / t.r, (a.y - o.y) / t.r, (b.x - o.x) / t.r, (b.y - o.y) / t.r, o.x, o.y)
-    if (hop > 0) disc(c, 0, 0, t.r * (1.1 + hop * 0.2), '#fff3bb50', '#fff68e', 2.5)
-    if (pressed) {
-      disc(c, 0, 0, t.r * 1.22, '#fff3914d', '#fff686', 4)
-      disc(c, 0, 0, t.r * 1.05, '#ffffff21', '#ffffff', 2)
+    const draw2dHead = flat || game.ctx.quality === 'low'
+    if (draw2dHead || hop > 0 || pressed) {
+      c.save()
+      c.transform((a.x - o.x) / t.r, (a.y - o.y) / t.r, (b.x - o.x) / t.r, (b.y - o.y) / t.r, o.x, o.y)
+      if (hop > 0) disc(c, 0, 0, t.r * (1.1 + hop * 0.2), '#fff3bb50', '#fff68e', 2.5)
+      if (pressed) {
+        disc(c, 0, 0, t.r * 1.22, '#fff3914d', '#fff686', 4)
+        disc(c, 0, 0, t.r * 1.05, '#ffffff21', '#ffffff', 2)
+      }
+      if (draw2dHead) head(c, cache, p.color, 0, 0, t.r, p.id * 1.71 - (pressed ? 0.14 : 0), flat)
+      c.restore()
     }
-    head(c, cache, p.color, 0, 0, t.r, p.id * 0.187 + (pressed ? 0.14 : 0), flat)
-    c.restore()
   }
   if (m.pressed && m.pressed.cover >= 0) {
     const h = m.pressed

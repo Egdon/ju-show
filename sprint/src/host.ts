@@ -5,7 +5,7 @@ import { AssetBank, type Platform, type Catalog } from './world/assets'
 import { WorldRenderer, measures } from './world/render'
 import { Registry, type Packs } from './core/registry'
 import { clearRetryLayouts } from './core/config'
-import { chooseQuality, maxWidth, FramePacer, TimeBank, RenderDensity } from './core/quality'
+import { chooseQuality, maxWidth, FramePacer, TimeBank, RenderDensity, type DisplayRefresh } from './core/quality'
 import { key, legacyKey, loadSave } from './core/save'
 import { RewardGateV2, InterstitialGate } from './core/ad-manager'
 import { Telemetry } from './core/telemetry'
@@ -85,7 +85,7 @@ export function layout(v: Viewport) {
     k = Math.min((width - 2 * side) / 720, (height - top - bottom) / 1280)
     y = top + (height - top - bottom - 1280 * k) / 2
   }
-  const ratio = Math.min(2.5, Math.max(1, v.dpr), (width > height ? 1920 : 1152) / width, 2200 / height)
+  const ratio = Math.min(2.5, Math.max(1, v.dpr), (width > height ? 2880 : 1152) / width, 2400 / height)
   return {
     width,
     height,
@@ -124,6 +124,7 @@ type Options = {
   viewport?: () => Viewport
   inputCanvas?: any
   present?: (c: any) => void
+  refresh?: DisplayRefresh
   verification?: (placement: string, token: string) => string | undefined
 }
 export function mount(options: Options) {
@@ -140,15 +141,19 @@ export function mount(options: Options) {
   const telemetry = new Telemetry(api, options.sceneId)
   const startedAt = Date.now()
   const pace = new FramePacer(),
+    refresh = options.refresh,
     bank = new TimeBank(),
     density = new RenderDensity()
+  const blitRect = { dx: 0, dy: 0, dw: 0, dh: 0 }
   const measureTime =
     typeof performance !== 'undefined' && typeof performance.now === 'function'
       ? () => performance.now()
       : Date.now
   let gcTimer: ReturnType<typeof setTimeout> | undefined
+  let preferredFps = 0
   function interrupt() {
     pace.reset()
+    refresh?.reset()
     bank.reset()
     density.interrupt()
   }
@@ -166,6 +171,7 @@ export function mount(options: Options) {
     tried = false,
     tier: Quality = 'high'
   let size = layout({ width: 360, height: 640, dpr: 1, top: 0, bottom: 0 }),
+    worldRatio = size.ratio,
     view = measures(size)
   let x0 = 0,
     y0 = 0
@@ -336,14 +342,23 @@ export function mount(options: Options) {
     } else viewport = localViewport(api)
     if (!viewport.width || !viewport.height) return
     const nextSize = layout(viewport)
+    let nextWorldRatio = nextSize.ratio
     if (!web) {
-      if (game.quality === 'low') nextSize.ratio = Math.min(nextSize.ratio, maxWidth.low / nextSize.width)
-      else if (game.quality === 'med')
-        nextSize.ratio = Math.min(nextSize.ratio, 1.75, maxWidth.med / nextSize.width)
-      else
-        nextSize.ratio = Math.min(nextSize.ratio, 2, 1080 / nextSize.width, 1920 / nextSize.height)
+      if (game.quality === 'low') {
+        nextSize.ratio = Math.min(nextSize.ratio, maxWidth.low / nextSize.width)
+        nextWorldRatio = nextSize.ratio
+      } else if (game.quality === 'med') {
+        nextSize.ratio = Math.min(nextSize.ratio, 2, 780 / nextSize.width)
+        nextWorldRatio = Math.min(nextSize.ratio, 1.75, maxWidth.med / nextSize.width)
+      } else {
+        nextSize.ratio = Math.min(nextSize.ratio, 2.5, 1152 / nextSize.width, 2400 / nextSize.height)
+        nextWorldRatio = Math.min(nextSize.ratio, 2, 1080 / nextSize.width, 1920 / nextSize.height)
+      }
     } else if (game.quality === 'low') {
       nextSize.ratio = Math.min(nextSize.ratio, maxWidth.low / nextSize.width)
+      nextWorldRatio = nextSize.ratio
+    } else if (game.quality === 'high' && nextSize.width > nextSize.height) {
+      nextWorldRatio = Math.min(nextSize.ratio, 1920 / nextSize.width, 1080 / nextSize.height)
     }
     const w = Math.max(1, Math.round(nextSize.width * nextSize.ratio))
     const h = Math.max(1, Math.round(nextSize.height * nextSize.ratio))
@@ -362,7 +377,12 @@ export function mount(options: Options) {
     }
     pendingResize = false
     size = nextSize
+    worldRatio = nextWorldRatio
     view = measures(size)
+    blitRect.dx = Math.round(size.ratio * (size.x + (360 - view.width * 0.5) * size.scale))
+    blitRect.dy = Math.round(size.ratio * (size.y + (640 - view.height * 0.5) * size.scale))
+    blitRect.dw = Math.round(view.width * size.ratio * size.scale)
+    blitRect.dh = Math.round(view.height * size.ratio * size.scale)
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w
       canvas.height = h
@@ -424,7 +444,7 @@ export function mount(options: Options) {
     c.clearRect(0, 0, canvas.width, canvas.height)
     c.setTransform(ratio * scale, 0, 0, ratio * scale, ratio * x, ratio * y)
     try {
-      renderView(c, game, view, ratio * scale, engine, false, layered)
+      renderView(c, game, view, worldRatio * scale, engine, false, layered, layered ? undefined : blitRect)
     } catch (e) {
       if (!engine || !(engine.faulted || engine.awaitingHUD)) {
         c.restore()
@@ -680,10 +700,26 @@ export function mount(options: Options) {
       if (!hidden) {
         const current = Number.isFinite(timestamp) ? timestamp : Date.now()
         const throttled =
-          game.quality === 'low' || Boolean(game.overlay && active === undefined && !game.adActive)
-        const rawMs = pace.sample(current, throttled)
+          game.quality === 'low' ||
+          Boolean((game.overlay || game.mode?.draft) && active === undefined && !game.adActive)
+        let targetFps = throttled ? 30 : 60
+        if (refresh) {
+          const detected = refresh.observe(current)
+          // Keep native-rate input while playing or spinning the mascot. Use
+          // an even divisor for idle menus and a sustained heavy scene.
+          if (!throttled) {
+            const interactive = game.page === 'play' || active !== undefined
+            targetFps = density.factor === 1 && interactive ? detected : refresh.relaxed
+          }
+        } else if (preferredFps !== targetFps) {
+          preferredFps = targetFps
+          try {
+            api?.setPreferredFramesPerSecond?.(targetFps)
+          } catch {}
+        }
+        const rawMs = pace.sample(current, throttled, targetFps)
         if (rawMs !== undefined) {
-          const playable = game.ready && !pause && !game.adActive && !game.overlay
+          const playable = game.ready && !pause && !game.adActive && !game.overlay && !game.mode?.draft
           const begin = engine && playable ? measureTime() : undefined
           if (!playable || !rawMs) bank.reset()
           const elapsed = (playable ? bank.advance(rawMs) : Math.min(100, rawMs)) / 1000
@@ -708,7 +744,7 @@ export function mount(options: Options) {
               !game.overlay &&
               !upgrading
             ) {
-              density.observe(rawMs, measureTime() - begin, tier)
+              density.observe(rawMs, measureTime() - begin, tier, targetFps)
               engine.resolutionFactor = density.factor
             } else density.interrupt()
           }

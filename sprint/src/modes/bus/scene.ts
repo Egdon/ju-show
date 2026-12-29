@@ -1,10 +1,11 @@
 import { harborShader } from './grade'
 import * as T from 'three'
 import type { Stage } from '../../core/types'
+import { commitInstances, stampYXZ } from '../../world/instances'
 import type { Bus } from './index'
 import { colors, models } from './level'
 import { PI, clamp, type Seat } from './space'
-import { flyer, vehicle, type Pose } from './motion'
+import { blankPose, flyer, vehicle, type Pose } from './motion'
 import { roadbed } from './street'
 import { landscape } from './landscape'
 import { seasonFor } from '../../core/config'
@@ -190,8 +191,7 @@ export function createScene(bus: Bus, k: Stage) {
     anchor = new T.Vector3(),
     front = new T.Vector3(),
     side = new T.Vector3()
-  const obj = new T.Object3D(),
-    swatch = new T.Color()
+  const swatch = new T.Color()
   const pools: Pool[] = []
   // A semantic slot owns one immutable buffer. A different view, season
   // or city replaces that slot, so repeated runs cannot accumulate levels.
@@ -208,11 +208,13 @@ export function createScene(bus: Bus, k: Stage) {
     return value
   }
 
-  const pool = (geometry: T.BufferGeometry, material: T.Material, count: number): Pool => {
+  const pool = (geometry: T.BufferGeometry, material: T.Material, count: number, tinted = true): Pool => {
     const mesh = new T.InstancedMesh(geometry, material, Math.max(count, 1))
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
-    mesh.setColorAt(0, swatch.set(0xffffff))
-    mesh.instanceColor!.setUsage(T.DynamicDrawUsage)
+    if (tinted) {
+      mesh.setColorAt(0, swatch)
+      mesh.instanceColor!.setUsage(T.DynamicDrawUsage)
+    }
     mesh.frustumCulled = false
     mesh.count = 0
     k.group.add(mesh)
@@ -227,12 +229,17 @@ export function createScene(bus: Bus, k: Stage) {
     pools.push(group)
     return group
   }
-  function ground(x: number, y: number, z: number, to: T.Vector3) {
-    const c = k.camera.position
-    to.set(((x - 360) * 2 * k.stretch) / k.width, ((640 - y) * 2) / k.height, 0)
-      .unproject(k.camera)
-      .sub(c)
-    return to.multiplyScalar((z - c.y) / to.y).add(c)
+  // The lot camera is fixed until a resize remounts it. Rays at a common
+  // clip depth form an affine basis, so each passenger needs just a plane
+  // intersection instead of four pairs of inverse matrix products.
+  const eye = k.camera.position
+  const ray = (x: number, y: number) => new T.Vector3(x, y, 0).unproject(k.camera).sub(eye)
+  const centerRay = ray(0, 0)
+  const acrossRay = ray(1, 0).sub(centerRay).multiplyScalar((2 * k.stretch) / k.width)
+  const downRay = ray(0, -1).sub(centerRay).multiplyScalar(2 / k.height)
+  function ground(x: number, y: number, altitude: number, to: T.Vector3) {
+    to.copy(centerRay).addScaledVector(acrossRay, x - 360).addScaledVector(downRay, y - 640)
+    return to.multiplyScalar((altitude - eye.y) / to.y).add(eye)
   }
   const deck = fixture('road', viewport + '/' + bus.city.key, () => {
     const wide = k.width > 744 * k.stretch
@@ -389,7 +396,7 @@ export function createScene(bus: Bus, k: Stage) {
   const small = tier('tiny')
   const mid = tier('far')
   const close = low ? mid : tier('near')
-  // All tiers include the two-triangle silhouette as the last resort.
+  // All tiers include the convex pocket kitten as the last resort.
   // Costs below are upgrades relative to the previous level of detail.
   const stepSmall = small.triangles - distant.triangles
   const stepMid = mid.triangles - small.triangles
@@ -414,7 +421,7 @@ export function createScene(bus: Bus, k: Stage) {
         #include <colorspace_fragment>
       }`,
   })
-  const shadows = pool(shadeShape, shadeMaterial, bus.queue.length + bus.rides.length)
+  const shadows = pool(shadeShape, shadeMaterial, bus.queue.length + bus.rides.length, false)
   const scenery = new T.Mesh(
     fixture('shore', viewport + '/' + k.quality, () => landscape(low, ground, art, medium, k.stretch)),
     new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }),
@@ -478,13 +485,6 @@ export function createScene(bus: Bus, k: Stage) {
     const flowerUnit = ground(202, 246, 45, ferryUnit).distanceTo(flower.position)
     flower.scale.setScalar((flowerUnit * (0.92 + 0.08 * bloom)) / k.stretch)
   }
-  const put = (p: Pool, color?: string) => {
-    const mesh = p.mesh
-    obj.updateMatrix()
-    mesh.setMatrixAt(mesh.count, obj.matrix)
-    if (color) mesh.setColorAt(mesh.count, tint(color))
-    mesh.count++
-  }
   function pose(
     pool: Pool,
     x: number,
@@ -511,18 +511,30 @@ export function createScene(bus: Bus, k: Stage) {
       length = front.length()
     const height = Math.min(width, length) * ratio
     const air = (altitude * width) / Math.max(1, w)
-    obj.rotation.set(0, yaw, 0, 'YXZ')
-    obj.position.copy(anchor)
-    obj.position.x += width * 0.069
-    obj.position.z += length * 0.083 + height * 0.26
-    obj.scale.set(width * 1.24, 1, length * 1.12)
-    put(shadows)
-    obj.rotation.set(pitch, yaw, roll, 'YXZ')
-    const center = height * squeeze * 0.49
-    ground(x, y, air + center, anchor)
-    obj.position.copy(anchor).sub(scratch.set(0, center, 0).applyQuaternion(obj.quaternion))
-    obj.scale.set(width / pool.dx, height * squeeze, length / pool.dz)
-    put(pool, color)
+    stampYXZ(
+      shadows.mesh,
+      anchor.x + width * 0.069,
+      anchor.y,
+      anchor.z + length * 0.083 + height * 0.26,
+      width * 1.24,
+      1,
+      length * 1.12,
+      0,
+      yaw,
+      0,
+    )
+    shadows.mesh.count++
+    const mesh = pool.mesh,
+      sy = height * squeeze
+    ground(x, y, air + sy * 0.49, anchor)
+    stampYXZ(mesh, anchor.x, anchor.y, anchor.z, width / pool.dx, sy, length / pool.dz, pitch, yaw, roll)
+    // Offset along the already rotated, scaled local Y axis.
+    const a = mesh.instanceMatrix.array,
+      i = mesh.count * 16
+    a[i + 12] -= a[i + 4] * 0.49
+    a[i + 13] -= a[i + 5] * 0.49
+    a[i + 14] -= a[i + 6] * 0.49
+    mesh.setColorAt(mesh.count++, tint(color))
   }
   const portrait = 1 / Math.pow(k.stretch, 0.73)
   const position: Seat = { x: 0, y: 0, size: 0, heading: 0 }
@@ -546,6 +558,7 @@ export function createScene(bus: Bus, k: Stage) {
       p.squeeze,
     )
   }
+  const carPose = blankPose()
   return () => {
     shell.uniforms.seconds.value = bus.ctx.reduce ? 0 : bus.clock
     paving.uniforms.seconds.value = shell.uniforms.seconds.value
@@ -553,7 +566,7 @@ export function createScene(bus: Bus, k: Stage) {
     for (const p of pools) p.mesh.count = 0
     for (const r of bus.rides) {
       if (r.phase === 'gone' || (r.phase === 'lot' && !bus.visible(r))) continue
-      drawCar(r.car.type, vehicle(bus, r))
+      drawCar(r.car.type, vehicle(bus, r, carPose))
     }
     const t = bus.ctx.reduce ? 0 : bus.clock
     floatFerry(t)
@@ -605,11 +618,6 @@ export function createScene(bus: Bus, k: Stage) {
         -p.heading,
       )
     }
-    for (const p of pools) {
-      p.mesh.visible = p.mesh.count > 0
-      if (!p.mesh.visible) continue
-      p.mesh.instanceMatrix.needsUpdate = true
-      if (p !== shadows) p.mesh.instanceColor!.needsUpdate = true
-    }
+    for (const p of pools) commitInstances(p.mesh)
   }
 }

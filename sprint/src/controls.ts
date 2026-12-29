@@ -343,10 +343,9 @@ export class Interface {
 }
 export function brand(c: Ctx, t: number) {
   c.save()
-  const bob = sin(t * 2.3) * 4.5
-  const breath = 1 + 0.012 * sin(t * 2.3)
+  // Pure gentle float without continuous scale breathing so logo edges stay razor-crisp.
+  const bob = sin(t * 2.3) * 3.5
   c.translate(360, 212 + bob)
-  c.scale(breath, breath)
   if (images.ui_logo_title) {
     // Zero-blur soft base behind the sculpted 3D vinyl title logo
     c.save()

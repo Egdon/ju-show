@@ -7,6 +7,7 @@ import { plush } from './mascot'
 const { sin, cos, PI, abs, min, max } = Math
 const up = new T.Vector3(0, 1, 0)
 const side = [-1, 1] as const
+const restLift = 0.059
 function joint(name: string, p?: T.Group, x = 0, y = 0, z = 0) {
   const node = new T.Group()
   node.name = name
@@ -204,6 +205,7 @@ function trimGeometry(look: Look) {
   out.setAttribute('normal', new T.Float32BufferAttribute(normals, 3))
   out.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
   out.setAttribute('plush', new T.Uint8BufferAttribute(tags, 3))
+  out.setAttribute('seam', new T.BufferAttribute(new Uint8Array((positions.length / 3) * 2), 2))
   out.setIndex(indices)
   out.name = 'Royal trim ' + look
   return out
@@ -320,7 +322,7 @@ function getJointData(array: Float32Array, i: number, matrix: T.Matrix4, show: b
 }
 // World transforms are written into a uniform palette in local cat space.
 // Never multiply the external scene scale into an animated hand or eye.
-export function createCat(kit: Kit, portrait = true): CatRig {
+export function createCat(kit: Kit, portrait = true): CatRig & { standingHeight(): number } {
   const bundle = kit.bank?.mascot
   if (!bundle) throw Error('The emperor requires assets/models/mochi.bin')
   const root = joint('Royal Cat')
@@ -379,7 +381,15 @@ export function createCat(kit: Kit, portrait = true): CatRig {
     cheek,
   ]
   const relation = joints.map((o) => joints.indexOf(o.parent as T.Group))
+  // pose() composes these local matrices once for both the palette and scene.
+  for (const bone of joints) bone.matrixAutoUpdate = false
   const frames = joints.map(() => new T.Matrix4())
+  const stitches = (bundle.stitches ?? []).map(([child, parent]) => ({
+    child: frames[child],
+    parent: frames[parent],
+    bind: new T.Matrix4(),
+  }))
+  const stitched = new T.Matrix4()
   const crownTilt = new Spring(-0.158),
     tailLag = new Spring(),
     glide = new Spring(),
@@ -431,7 +441,8 @@ export function createCat(kit: Kit, portrait = true): CatRig {
     const t = Number.isFinite(time) ? time : 0,
       amp = Number.isFinite(amount) ? min(1, max(0, amount)) : 1
     const still = last === 0 && t > 0.5
-    const dt = last < 0 ? 1 / 60 : max(0, min(0.083, t - last))
+    const binding = last < 0
+    const dt = binding ? 1 / 60 : max(0, min(0.083, t - last))
     last = t
     const happy = expression === 'throne_rain',
       panic = expression === 'panic_roll',
@@ -481,7 +492,7 @@ export function createCat(kit: Kit, portrait = true): CatRig {
     body.scale.set(1 / sqrt(s1), s1, 1 / sqrt(s1))
     body.position.set(
       0.04 * stride + 0.017 * worried * sin(t * 22) + 0.012 * shiver,
-      0.059 + 0.12 * bob + 0.066 * gesture + 0.208 * spring + loft,
+      restLift + 0.12 * bob + 0.066 * gesture + 0.208 * spring + loft,
       -0.09 * kick,
     )
     body.rotation.y = 0.13 * stride + 0.092 * sin(t * 1.97)
@@ -710,8 +721,33 @@ export function createCat(kit: Kit, portrait = true): CatRig {
       else frames[i].multiplyMatrices(frames[parent], bone.matrix)
       getJointData(palette, i, frames[i], bone.visible)
     }
+    // Positions are child-local, not model-local. At rest both influences
+    // must land on the same point, including the rotated, stretched sleeves.
+    for (let i = 0; i < stitches.length; i++) {
+      const { child, parent, bind } = stitches[i]
+      if (binding) bind.copy(parent).invert().multiply(child)
+      stitched.multiplyMatrices(parent, bind)
+      getJointData(coat.uniforms.stitchRig.value, i, stitched, true)
+    }
+  }
+  // Project just the two boot soles onto the turntable's vertical axis.
+  // Exclude intentional jumps so grounding follows tilt and breathing only.
+  const orientation = new T.Matrix4()
+  const { soles } = bundle
+  function standingHeight() {
+    orientation.makeRotationFromQuaternion(root.quaternion).scale(root.scale)
+    const points = mesh.geometry.attributes.position.array
+    let lowest = Infinity
+    for (let foot = 0; foot < 2; foot++) {
+      const m = stitched.multiplyMatrices(orientation, frames[15 + foot]).elements
+      for (const i of soles[foot]) {
+        const y = m[1] * points[i] + m[5] * points[i + 1] + m[9] * points[i + 2] + m[13]
+        lowest = min(lowest, y)
+      }
+    }
+    return lowest - (body.position.y - restLift) * orientation.elements[5]
   }
   pose(0)
-  return { root, pose, face, impulse }
+  return { root, pose, face, impulse, standingHeight }
 }
 const sqrt = Math.sqrt

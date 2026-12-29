@@ -1,10 +1,10 @@
 """Read the project's original Blender mascot. Never save into the artist's file.
 
-With bpy 4.5 and numpy, run python tools/mascot_bake.py. meshoptimizer
+Run blender -b --factory-startup --python sprint/tools/mascot_bake.py. meshoptimizer
 runs offline; native clients only need to decode two compact index buffers.
 """
 from pathlib import Path
-import json,hashlib,subprocess,math,tempfile
+import json,subprocess,math,tempfile
 import bpy
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
@@ -208,17 +208,51 @@ for i in range(38):
     x=math.sqrt(1-y*y)
     rays.append(Vector((x*math.sin(a),y,x*math.cos(a))))
 ambient=np.array([shade(p,n) for p,n in zip(worldPos,worldNormals)])
+# The arm and leg origins sit midway along each limb. Measure from the
+# body-facing end, rather than a sphere inside the hollow middle of the mesh.
+def compute_seam_weights(pos,bone,word):
+    x,y,z=pos.T
+    parent=0
+    if bone==1 and word in ('Orange mochi','Vanilla bib'):
+        # Tuck the nape under the collar. Keep the cheeks free to emote.
+        f=(-y-.48)/.33 * np.clip((.72-np.hypot(x,z))/.32,0,1)
+        amount=.42
+    elif bone in (13,14,17,18):
+        axial=(y-y.min())/(y.max()-y.min())
+        f=1-axial/.42
+        amount=.46
+    elif bone in (11,12) and word=='Mitten':
+        parent=bone+2
+        f=(-y-.22)/.58
+        amount=.16
+    elif bone==19 and word=='Tiger tail':
+        f=1-np.linalg.norm(pos,axis=1)/.42
+        amount=.48
+    else:
+        return np.zeros((2,len(pos)),np.uint8)
+    t=np.clip(f,0,1)
+    w=np.rint(255*amount*t*t*(3-2*t)).astype(np.uint8)
+    return np.full(len(pos),parent,np.uint8),w
+
 data=[]
 with tempfile.TemporaryDirectory(prefix='mochi-source-') as d:
     temp=Path(d)
     with (temp/'source.bin').open('wb') as f:
         for item in meshes:
             pos=item.pop('pos');normal=item.pop('norm');indices=item.pop('indices');a=item.pop('start')
-            item.update({ 'at':f.tell(),'nv':len(pos),'ni':indices.size })
+            word=item['name'].split('.')[0]
+            # The shader paints blush and tail stripes. The packer weaves the cape.
+            if word in ('Blush','Blush stripe','Tail ring','Flying cape','Gold trim'):continue
+            j2,w2=compute_seam_weights(pos,item['group'],word)
+            item.update({'at':f.tell(),'nv':len(pos),'ni':indices.size})
             f.write(pos.astype('<f4').tobytes())
             f.write(normal.astype('<f4').tobytes())
             f.write(ambient[a:a+len(pos)].astype('<f4').tobytes())
+            f.write(j2.tobytes())
+            f.write(w2.tobytes())
+            # Two uint8 streams can leave an odd vertex count half a word short.
+            f.write(bytes(-f.tell()%4))
             f.write(indices.astype('<u4').tobytes())
             data.append(item)
-    (temp/'source.json').write_text(json.dumps(dict(meshes=data,hash=hashlib.sha256(source.read_bytes()).hexdigest(),palette=names)))
-    subprocess.run(['node',str(home/'tools/mascot_pack.mjs'),str(temp)],check=True,cwd=home)
+    (temp/'source.json').write_text(json.dumps(dict(meshes=data,palette=names)))
+    subprocess.run(['node','--import','tsx',str(home/'tools/mascot_pack.mjs'),str(temp)],check=True,cwd=home)

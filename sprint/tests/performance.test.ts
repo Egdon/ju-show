@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createCanvas } from '@napi-rs/canvas'
-import { TimeBank, FramePacer, RenderDensity } from '../src/core/quality'
+import { TimeBank, FramePacer, DisplayRefresh, RenderDensity } from '../src/core/quality'
 import { mount } from '../src/host'
 import type { Packs } from '../src/core/registry'
 import { SoundBoard } from '../src/sound'
@@ -81,6 +81,21 @@ test('frame pacing • timestamps starting at zero and quantized 60/90/120/144 H
       pace.reset()
       assert.equal(pace.sample(60000, capped), 0)
     }
+  // Explicit 90/120 Hz pacing eliminates alternating 22/11 ms intervals on high-refresh H5 displays.
+  for (const rate of [60, 90, 120] as const) {
+    const det = new DisplayRefresh()
+    const pace = new FramePacer()
+    const intervals: number[] = []
+    for (let i = 0; i <= rate * 2; i++) {
+      const ts = (1000 * i) / rate
+      det.observe(ts)
+      const frame = pace.sample(ts, false, rate)
+      if (frame !== undefined && frame > 0) intervals.push(frame)
+    }
+    assert.equal(det.target, rate)
+    assert.equal(intervals.length, rate * 2)
+    for (const dt of intervals) assert.ok(Math.abs(dt - 1000 / rate) < 0.25, rate + 'Hz dt=' + dt)
+  }
 })
 
 test('resolution • adapt to sustained missed deadlines, cool down and recover one step at a time in each tier', () => {
