@@ -1,8 +1,9 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import type { Point } from '../../core/types'
 import { Spring } from '../../core/spring'
-import { clamp, exposed, intersects, local, type Plan, type State, type Transit } from './level'
+import { clamp, exposed, intersects, type Plan, type State, type Transit } from './level'
 
+// Locked at 12px by the 4,650-rotation zero-mispull audit (play-audit.ts dist=[12.01,15,...], voices.test.ts +13).
 export const tapTolerance = 12
 export const pressDepth = 4
 export const eye = 1600
@@ -58,16 +59,43 @@ export interface Seal {
   color: number
   serial: number
 }
+export interface PlatePose {
+  pos: Vector3
+  q: Quaternion
+  s: number
+}
+export interface FlightPose {
+  t: number
+  phase: 'unscrew' | 'fly'
+  glint: number
+  spinAngle: number
+  x: number
+  y: number
+  r: number
+  q: Quaternion
+  at: Vector3
+  size: number
+}
 const neutral = new Quaternion()
 const defaultNormal = new Vector3(0, 0, 1)
+const _euler = new Euler(0, 0, 0, 'XYZ')
+const _invQ = new Quaternion()
+const _stepQ = new Quaternion()
+const _cam = new Vector3()
+const _ray = new Vector3()
+const _v0 = new Vector3()
+const _v1 = new Vector3()
+const _v2 = new Vector3()
+const _pt: Point = { x: 0, y: 0 }
 
-export function flightPose(f: Flight) {
+export function flightPose(f: Flight, out?: FlightPose): FlightPose {
   const fromModel = f.from === -1
   const dur = flightDuration(f)
   const unscrew = fromModel ? unscrewDuration : 0
   const worldNormal = f.normal ?? defaultNormal
   const origin =
-    f.origin ?? new Vector3((f.start.x - 360) * (1 - f.depth / eye), (640 - f.start.y) * (1 - f.depth / eye), f.depth)
+    f.origin ??
+    _v0.set((f.start.x - 360) * (1 - f.depth / eye), (640 - f.start.y) * (1 - f.depth / eye), f.depth)
   const pullDist = 48
 
   // Phase 1: Crisp 0.09s helical unscrewing — rapidly spins 2.75 full turns
@@ -76,16 +104,30 @@ export function flightPose(f: Flight) {
     const h = clamp(f.time / unscrew, 0, 1)
     const ease = 1 - (1 - h) * (1 - h)
     const lift = pullDist * ease
-    const at = origin.clone().addScaledVector(worldNormal, lift)
-    const p = project(at)
+    const at = out
+      ? out.at.copy(origin).addScaledVector(worldNormal, lift)
+      : origin.clone().addScaledVector(worldNormal, lift)
+    const p = project(at, _pt)
     const scale = 1 - at.z / eye
     // Brief bright specular pop right as the shank clears the threads
     const pop = Math.sin(clamp((h - 0.55) / 0.45, 0, 1) * Math.PI)
-    const r = (f.radius * (1 - f.depth / eye) / Math.max(0.15, scale)) * (1 + 0.16 * pop)
+    const r = ((f.radius * (1 - f.depth / eye)) / Math.max(0.15, scale)) * (1 + 0.16 * pop)
     const spinAngle = ease * Math.PI * 2 * 2.75
+    if (out) {
+      out.t = 0
+      out.phase = 'unscrew'
+      out.glint = pop
+      out.spinAngle = spinAngle
+      out.x = p.x
+      out.y = p.y
+      out.r = r
+      out.q.copy(f.attitude)
+      out.size = r * scale
+      return out
+    }
     return {
       t: 0,
-      phase: 'unscrew' as const,
+      phase: 'unscrew',
       glint: pop,
       spinAngle,
       x: p.x,
@@ -101,28 +143,41 @@ export function flightPose(f: Flight) {
   const arcLen = Math.max(0.05, dur - unscrew)
   const t = clamp((f.time - unscrew) / arcLen, 0, 1)
   const u = t * t * (3 - 2 * t)
-  const startAt = fromModel ? origin.clone().addScaledVector(worldNormal, pullDist) : origin
-  const startPt = fromModel ? project(startAt) : f.start
+  const startAt = fromModel ? _v1.copy(origin).addScaledVector(worldNormal, pullDist) : origin
+  const startPt = fromModel ? project(startAt, _pt) : f.start
   const startDepth = startAt.z
   const startScale = 1 - startDepth / eye
   const startR = fromModel ? (f.radius * (1 - f.depth / eye)) / Math.max(0.15, startScale) : f.radius
 
-  const q = f.attitude.clone().slerp(neutral, clamp(u * 1.45, 0, 1))
+  const q = (out ? out.q.copy(f.attitude) : f.attitude.clone()).slerp(neutral, clamp(u * 1.45, 0, 1))
   // C0-continuous spring arc: zero jump at t=0 (end of helical unscrew) and exact landing at t=1
   const arcEnv = Math.sin(t * Math.PI)
   const springKick = arcEnv * (f.torque.x * 26)
-  const push = new Vector3(0, 0, springKick).applyQuaternion(q)
+  const push = _v2.set(0, 0, springKick).applyQuaternion(q)
   const lateralArc = arcEnv * (startPt.x < 360 ? 44 : -44)
   const x = startPt.x + (f.end.x - startPt.x) * u + lateralArc + push.x
   const y = startPt.y + (f.end.y - startPt.y) * u - 4 * t * (1 - t) * (f.from >= 0 ? 42 : 112) - push.y
   const r = (startR + (20 - startR) * u) * (1 + 0.24 * arcEnv + 0.08 * (f.torque.x - 1) * arcEnv)
   const z = startDepth + push.z + (557 - startDepth) * clamp(u * 1.85, 0, 1)
   const scale = 1 - z / eye
-  const at = new Vector3((x - 360) * scale, (640 - y) * scale, z)
+  const at = out
+    ? out.at.set((x - 360) * scale, (640 - y) * scale, z)
+    : new Vector3((x - 360) * scale, (640 - y) * scale, z)
   const spinAngle = (fromModel ? Math.PI * 2 * 2.75 : 0) + t * Math.PI * 2 * 1.35
+  if (out) {
+    out.t = t
+    out.phase = 'fly'
+    out.glint = t < 0.22 ? 1 - t / 0.22 : 0
+    out.spinAngle = spinAngle
+    out.x = x
+    out.y = y
+    out.r = r
+    out.size = r * scale
+    return out
+  }
   return {
     t,
-    phase: 'fly' as const,
+    phase: 'fly',
     glint: t < 0.22 ? 1 - t / 0.22 : 0,
     spinAngle,
     x,
@@ -134,9 +189,16 @@ export function flightPose(f: Flight) {
   }
 }
 
-export function project(v: Vector3) {
+export function project(v: Vector3, out?: Point): Point {
   const z = eye / (eye - v.z)
-  return { x: 360 + v.x * z, y: 640 - v.y * z }
+  const x = 360 + v.x * z,
+    y = 640 - v.y * z
+  if (out) {
+    out.x = x
+    out.y = y
+    return out
+  }
+  return { x, y }
 }
 
 export class Motion {
@@ -168,44 +230,58 @@ export class Motion {
     this.orient()
   }
   orient() {
-    this.rotation.setFromEuler(new Euler(this.pitch, this.yaw, 0, 'XYZ'))
+    this.rotation.setFromEuler(_euler.set(this.pitch, this.yaw, 0, 'XYZ'))
     this.scale = this.g.scale * (1 - 0.1 * clamp((Math.abs(this.pitch) - 0.42) * 2, 0, 1))
   }
-  world(v: Vector3) {
-    return v.clone().multiplyScalar(this.scale).applyQuaternion(this.rotation).add(this.anchor)
+  world(v: Vector3, out?: Vector3) {
+    return (out ? out.copy(v) : v.clone()).multiplyScalar(this.scale).applyQuaternion(this.rotation).add(this.anchor)
   }
   heads(state: State, includeCovered = false) {
     const out: Target[] = []
-    const camera = new Vector3(0, 0, eye)
-      .sub(this.anchor)
-      .applyQuaternion(this.rotation.clone().invert())
-      .multiplyScalar(1 / this.scale)
-    const ray = new Vector3()
-    for (const pin of this.g.pins) {
-      if (state.gone[pin.id]) continue
-      const p = this.g.plates[pin.plate]
-      ray.subVectors(camera, pin.at).normalize()
-      const facing = ray.dot(p.normal)
+    _invQ.copy(this.rotation).invert()
+    _cam.set(0, 0, eye).sub(this.anchor).applyQuaternion(_invQ).multiplyScalar(1 / this.scale)
+    const pins = this.g.pins,
+      plates = this.g.plates,
+      gone = state.gone,
+      remain = state.remain
+    for (let i = 0; i < pins.length; i++) {
+      const pin = pins[i]
+      if (gone[pin.id]) continue
+      const p = plates[pin.plate]
+      _ray.subVectors(_cam, pin.at).normalize()
+      const facing = _ray.dot(p.normal)
       if (facing < 0.105) continue
-      let cover = pin.blockers.find((i) => state.remain[i]) ?? -1
+      let cover = -1
+      const blockers = pin.blockers
+      for (let b = 0; b < blockers.length; b++) {
+        const bid = blockers[b]
+        if (remain[bid]) {
+          cover = bid
+          break
+        }
+      }
       if (cover < 0) {
-        for (const other of this.g.plates) {
-          if (other === p || !state.remain[other.id]) continue
-          if (intersects(other, pin.at, ray, -1)) {
+        for (let j = 0; j < plates.length; j++) {
+          const other = plates[j]
+          if (other === p || !remain[other.id]) continue
+          if (intersects(other, pin.at, _ray, -1)) {
             cover = other.id
             break
           }
         }
       }
       if (cover >= 0 && !includeCovered) continue
-      const v = this.world(pin.at),
-        pos = project(v)
-      if (pos.x < 4 || pos.x > 716 || pos.y < 303 || pos.y > 1054) continue
+      this.world(pin.at, _v0)
+      const z = eye / (eye - _v0.z)
+      const x = 360 + _v0.x * z,
+        y = 640 - _v0.y * z
+      if (x < 4 || x > 716 || y < 303 || y > 1054) continue
       out.push({
-        ...pos,
+        x,
+        y,
         id: pin.id,
-        depth: v.z,
-        r: (pin.radius * this.scale * eye) / (eye - v.z),
+        depth: _v0.z,
+        r: (pin.radius * this.scale * eye) / (eye - _v0.z),
         facing,
         cover,
       })
@@ -230,20 +306,22 @@ export class Motion {
     const p = this.g.plates[id]
     const q = this.rotation.clone().multiply(p.q),
       pos = this.world(p.at)
-    const n = p.normal.clone().applyQuaternion(this.rotation).normalize()
+    const n = _v0.copy(p.normal).applyQuaternion(this.rotation).normalize()
     const lastPin = lastPinId !== undefined ? this.g.pins[lastPinId] : undefined
     // Compute real off-center pivot lever arm from plate centroid to last released screw
     const lx = lastPin && lastPin.plate === id ? lastPin.x : (id % 2 ? 1 : -1) * p.w * 0.28
     const ly = lastPin && lastPin.plate === id ? lastPin.y : p.h * 0.22
     const lever = new Vector3(lx, ly, 0).multiplyScalar(this.scale).applyQuaternion(q)
     const leverLen = Math.max(18, lever.length())
-    const unitLever = lever.clone().divideScalar(leverLen)
+    const unitLever = _v1.copy(lever).divideScalar(leverLen)
 
     // Gravity torque around the last-held corner (r_cm_from_pivot x g)
     // plus unscrew peel-out torque (lever x -normal) gives genuine multi-axis tumble!
-    const gravityAxis = new Vector3(0, -1, 0)
-    const gravTorque = new Vector3().crossVectors(unitLever.clone().negate(), gravityAxis)
-    const peelTorque = new Vector3().crossVectors(unitLever, n.clone().negate())
+    _ray.copy(unitLever).negate()
+    _cam.set(0, -1, 0)
+    const gravTorque = _v2.crossVectors(_ray, _cam)
+    _ray.copy(n).negate()
+    const peelTorque = _cam.crossVectors(unitLever, _ray)
     const sideBias = pos.x >= 0 ? 1 : -1
     const spin = new Vector3(
       gravTorque.x * 4.8 + peelTorque.x * 3.1 + sideBias * 1.35,
@@ -285,18 +363,22 @@ export class Motion {
       this.vp *= damp
       this.orient()
     }
-    this.reveal.forEach((v, i) => {
-      if (v > 0) this.reveal[i] = Math.max(0, v - dt)
-    })
-    for (const d of this.drops) {
+    for (let i = 0; i < this.reveal.length; i++) {
+      if (this.reveal[i] > 0) this.reveal[i] = Math.max(0, this.reveal[i] - dt)
+    }
+    let dw = 0
+    for (let i = 0; i < this.drops.length; i++) {
+      const d = this.drops[i]
       d.t += dt
       // Brief corner-pivot hesitation (0..0.075s) ramps into full multi-axis gravity tumble
       const gravRamp = d.smashed ? 1 : clamp(0.45 + (d.t / 0.075) * 0.55, 0.45, 1)
       d.velocity.y -= 4540 * gravRamp * dt
       d.pos.addScaledVector(d.velocity, dt)
-      d.q.premultiply(new Quaternion().setFromEuler(new Euler(d.spin.x * dt, d.spin.y * dt, d.spin.z * dt)))
+      _stepQ.setFromEuler(_euler.set(d.spin.x * dt, d.spin.y * dt, d.spin.z * dt, 'XYZ'))
+      d.q.premultiply(_stepQ)
       const p = this.g.plates[d.id]
-      const vertical = new Vector3(0, 1, 0).applyQuaternion(d.q.clone().invert())
+      _invQ.copy(d.q).invert()
+      const vertical = _v0.set(0, 1, 0).applyQuaternion(_invQ)
       const support =
         ((Math.abs(vertical.x) * p.w) / 2 + (Math.abs(vertical.y) * p.h) / 2 + Math.abs(vertical.z) * 10) *
         this.scale
@@ -310,29 +392,55 @@ export class Motion {
         d.spin.set(d.spin.x * 0.72 + 2.6, d.spin.y * 0.7 + outDir * 2.4, d.spin.z * 0.68 - outDir * 3.1)
         d.bounced = true
       }
+      if (d.t < (d.smashed ? 0.25 : 0.84)) this.drops[dw++] = d
     }
-    this.drops = this.drops.filter((d) => d.t < (d.smashed ? 0.25 : 0.84))
-    for (const f of this.flights) {
+    this.drops.length = dw
+    let fw = 0
+    for (let i = 0; i < this.flights.length; i++) {
+      const f = this.flights[i]
       f.time += dt
       if (f.time >= 0) f.torque.step(1, dt, 'screwPopFly')
+      if (f.time < 0.305) this.flights[fw++] = f
     }
-    this.flights = this.flights.filter((f) => f.time < 0.305)
-    for (const c of this.seals) c.time += dt
-    this.seals = this.seals.filter((c) => c.time < 0.48)
+    this.flights.length = fw
+    let sw = 0
+    for (let i = 0; i < this.seals.length; i++) {
+      const c = this.seals[i]
+      c.time += dt
+      if (c.time < 0.48) this.seals[sw++] = c
+    }
+    this.seals.length = sw
   }
 }
 
-export function platePose(m: Motion, id: number) {
-  const p = m.g.plates[id],
-    fall = m.drops.find((d) => d.id === id)
-  if (fall) {
-    const t = fall.t
-    return {
-      pos: fall.pos,
-      q: fall.q,
-      s: m.scale * (fall.smashed ? Math.max(0.001, 1 - t * 4) : Math.min(1, Math.max(0.001, (0.84 - t) * 4))),
+export function platePose(m: Motion, id: number, out?: PlatePose): PlatePose {
+  const p = m.g.plates[id]
+  let fall: Drop | undefined
+  for (let i = 0; i < m.drops.length; i++) {
+    if (m.drops[i].id === id) {
+      fall = m.drops[i]
+      break
     }
   }
+  if (fall) {
+    const t = fall.t
+    const s =
+      m.scale * (fall.smashed ? Math.max(0.001, 1 - t * 4) : Math.min(1, Math.max(0.001, (0.84 - t) * 4)))
+    if (out) {
+      out.pos.copy(fall.pos)
+      out.q.copy(fall.q)
+      out.s = s
+      return out
+    }
+    return { pos: fall.pos, q: fall.q, s }
+  }
   const f = m.flash === id && m.flashTime > 0 ? Math.sin(m.flashTime * 85) * 5 : 0
-  return { pos: m.world(local(p, f, 0, 0)), q: m.rotation.clone().multiply(p.q), s: m.scale }
+  _v0.set(f, 0, 0).applyQuaternion(p.q).add(p.at)
+  if (out) {
+    m.world(_v0, out.pos)
+    out.q.copy(m.rotation).multiply(p.q)
+    out.s = m.scale
+    return out
+  }
+  return { pos: m.world(_v0), q: m.rotation.clone().multiply(p.q), s: m.scale }
 }

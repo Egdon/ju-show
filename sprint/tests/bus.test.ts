@@ -770,3 +770,20 @@ test('bus • a moving car’s actual 3D steering and HUD pose agree in portrait
     assert.equal(bus.slots[r.slot], r.car.id)
   }
 })
+
+test('bus • combo and full-bus floating captions start clear of the conductor bubble and waiting queue', () => {
+  const ctx = mockCtx('bus', 1)
+  const comboYs: number[] = [],
+    popYs: number[] = []
+  ctx.fx.combo = (_n, _x, y = 0) => comboYs.push(y)
+  ctx.fx.pop = (_x, y) => popYs.push(y)
+  const bus = create(ctx)
+  pilot(bus)
+  assert.equal(bus.status, 'won')
+  assert.ok(comboYs.length > 0 && popYs.length > 0)
+  // Conductor bubble sits at (360, 273) (tail y=319); heart queue reaches y=341.
+  // JuiceController floats labels upward by 157px plus ~32px half-height (189px total).
+  for (const y of [...comboYs, ...popYs]) {
+    assert.ok(y - 189 > 341, 'caption start y=' + y + ' overlaps conductor/queue zone')
+  }
+})

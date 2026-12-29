@@ -20,7 +20,8 @@ import {
 } from '../src/modes/tower/levels'
 import { Kit } from '../src/world/kit'
 import { guardianSpot, fishDepth, marketGrade } from '../src/modes/tower/market'
-import { powerPlacement } from '../src/modes/tower/paint'
+import { paintHUD, powerPlacement } from '../src/modes/tower/paint'
+import { setFont } from '../src/paint'
 import { AssetBank } from '../src/world/assets'
 import { campaign, daily, dayKey } from '../src/campaign/director'
 import { JuiceController } from '../src/core/juice'
@@ -1138,4 +1139,30 @@ test('tower • real guard advances, contact compresses for 220 ms of motion, eq
     k.dispose()
   }
   bank.dispose()
+})
+
+test('tower • room power labels cache measureText across frames and invalidate on font change', () => {
+  const g = new Tower(mockCtx('tower', 2))
+  const canvas = createCanvas(720, 1280)
+  const c = canvas.getContext('2d') as unknown as Canvas
+  let calls = 0
+  const orig = c.measureText.bind(c)
+  c.measureText = (text: string) => {
+    calls++
+    return orig(text)
+  }
+  try {
+    paintHUD(c, g, 1)
+    const frame1 = calls
+    calls = 0
+    paintHUD(c, g, 1)
+    const frame2 = calls
+    assert.ok(frame1 > 0 && frame2 < frame1, 'expected cached widths on frame 2: ' + frame1 + ' -> ' + frame2)
+    setFont('TowerCacheTestFont')
+    calls = 0
+    paintHUD(c, g, 1)
+    assert.ok(calls > frame2, 'expected re-measure after font change: ' + calls + ' vs ' + frame2)
+  } finally {
+    setFont('')
+  }
 })

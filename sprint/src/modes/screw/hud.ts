@@ -1,6 +1,6 @@
 import { canal } from './canal'
-import { Vector3 } from 'three'
-import type { Canvas } from '../../core/types'
+import { Quaternion, Vector3 } from 'three'
+import type { Canvas, Point } from '../../core/types'
 import { arrow, disc, image, line, rect, star } from '../../paint'
 import { paths, plateArt, type Detail } from './art'
 import type { Game } from './index'
@@ -17,6 +17,8 @@ import {
   pressDepth,
   rowY,
   tray,
+  type FlightPose,
+  type PlatePose,
 } from './motion'
 
 const dark = ['#9a123f', '#0a4da8', '#c96f04', '#007b6c', '#6224bd', '#bc4112', '#b32876']
@@ -25,6 +27,25 @@ const deepMetal = '#141e2e'
 const silverTop = '#eef4fa'
 const silverRim = '#8a9cb0'
 
+const _v = new Vector3()
+const _o: Point = { x: 0, y: 0 }
+const _a: Point = { x: 0, y: 0 }
+const _b: Point = { x: 0, y: 0 }
+const _foot: Point = { x: 0, y: 0 }
+const _pose: PlatePose = { pos: new Vector3(), q: new Quaternion(), s: 1 }
+const _fpose: FlightPose = {
+  t: 0,
+  phase: 'unscrew',
+  glint: 0,
+  spinAngle: 0,
+  x: 0,
+  y: 0,
+  r: 0,
+  q: new Quaternion(),
+  at: new Vector3(),
+  size: 0,
+}
+
 function gradient(c: Canvas, y: number, h: number, a: string, b: string) {
   const g = c.createLinearGradient(0, y, 0, y + h)
   g.addColorStop(0, a)
@@ -32,44 +53,133 @@ function gradient(c: Canvas, y: number, h: number, a: string, b: string) {
   return g
 }
 
-function head(c: Canvas, color: number, x: number, y: number, r: number, spin = 0, flat = false) {
+interface HudCache {
+  headRadial: (CanvasGradient | undefined)[]
+  headBezel: (CanvasGradient | undefined)[]
+  handleFill: (CanvasGradient | undefined)[]
+  boxBody: (CanvasGradient | undefined)[]
+  boxFace: (CanvasGradient | undefined)[]
+  boxBasin: (CanvasGradient | undefined)[]
+  handleBezel: CanvasGradient
+  boxChassis: CanvasGradient
+  railNormal: CanvasGradient
+  railUrgent: CanvasGradient
+  railBody: CanvasGradient
+  socketBore: CanvasGradient
+  socketRim: Map<string, CanvasGradient>
+}
+
+const hudCaches = new WeakMap<Canvas, HudCache>()
+function getCache(c: Canvas): HudCache {
+  let cache = hudCaches.get(c)
+  if (cache) return cache
+  cache = {
+    headRadial: Array<CanvasGradient | undefined>(candy.length),
+    headBezel: Array<CanvasGradient | undefined>(candy.length),
+    handleFill: Array<CanvasGradient | undefined>(candy.length),
+    boxBody: Array<CanvasGradient | undefined>(candy.length),
+    boxFace: Array<CanvasGradient | undefined>(candy.length),
+    boxBasin: Array<CanvasGradient | undefined>(candy.length),
+    handleBezel: gradient(c, -59, 31, silverTop, silverRim),
+    boxChassis: gradient(c, -41, 90, silverTop, '#5e7084'),
+    railNormal: gradient(c, rowY - 33, 64, '#d5e0ea', '#506478'),
+    railUrgent: gradient(c, rowY - 33, 64, '#ff7c8e', '#9b2236'),
+    railBody: gradient(c, rowY - 30, 58, '#283d52', '#172636'),
+    socketBore: gradient(c, -100, 200, '#0a111f', '#24354e'),
+    socketRim: new Map(),
+  }
+  hudCaches.set(c, cache)
+  return cache
+}
+
+function headRadial(c: Canvas, cache: HudCache, color: number) {
+  let g = cache.headRadial[color]
+  if (!g) {
+    g = c.createRadialGradient(-30, -42, 0, 0, 0, 96)
+    g.addColorStop(0, '#ffffff')
+    g.addColorStop(0.22, glow[color])
+    g.addColorStop(0.62, candy[color])
+    g.addColorStop(1, dark[color])
+    cache.headRadial[color] = g
+  }
+  return g
+}
+
+function headBezel(c: Canvas, cache: HudCache, color: number) {
+  return (cache.headBezel[color] ??= gradient(c, -100, 200, glow[color], dark[color]))
+}
+
+function socketRim(c: Canvas, cache: HudCache, rimColor: string) {
+  let g = cache.socketRim.get(rimColor)
+  if (!g) {
+    g = gradient(c, -100, 200, rimColor, deepMetal)
+    cache.socketRim.set(rimColor, g)
+  }
+  return g
+}
+
+function boxFaceGrad(c: Canvas, cache: HudCache, color: number) {
+  let g = cache.boxFace[color]
+  if (!g) {
+    g = c.createLinearGradient(0, -37, 0, 39)
+    g.addColorStop(0, glow[color])
+    g.addColorStop(0.28, candy[color])
+    g.addColorStop(1, dark[color])
+    cache.boxFace[color] = g
+  }
+  return g
+}
+
+function head(
+  c: Canvas,
+  cache: HudCache,
+  color: number,
+  x: number,
+  y: number,
+  r: number,
+  spin = 0,
+  flat = false,
+) {
+  const s = r / 100
+  if (s <= 1e-4) return
   c.save()
   c.translate(x, y)
   c.rotate(spin)
   if (flat) {
     // Crisp metallic bezel collar + subtle drop shadow inside tray socket
     disc(c, 0, 2.2, r * 1.02, 'rgba(9,16,28,0.52)')
-    disc(c, 0, 0, r * 0.98, gradient(c, -r, 2 * r, glow[color], dark[color]), 'rgba(255,255,255,0.45)', 1.2)
   }
-  const paint = c.createRadialGradient(-r * 0.3, -r * 0.42, 0, 0, 0, r * 0.96)
-  paint.addColorStop(0, '#ffffff')
-  paint.addColorStop(0.22, glow[color])
-  paint.addColorStop(0.62, candy[color])
-  paint.addColorStop(1, dark[color])
-  disc(c, 0, 0, r * 0.82, paint, '#fff8e2', Math.max(1, r * 0.055))
+  c.scale(s, s)
+  if (flat) {
+    disc(c, 0, 0, 98, headBezel(c, cache, color), 'rgba(255,255,255,0.45)', 1.2 / s)
+  }
+  disc(c, 0, 0, 82, headRadial(c, cache, color), '#fff8e2', Math.max(1 / s, 5.5))
   c.lineCap = 'round'
-  for (let j = 0; j < 2; j++) {
-    const t = j === 0 ? 0 : Math.PI / 2
-    c.save()
-    c.rotate(t)
-    line(c, -r * 0.4, r * 0.05, r * 0.4, r * 0.05, glow[color], r * 0.22)
-    line(c, -r * 0.4, -r * 0.01, r * 0.4, -r * 0.01, '#201c3d', r * 0.19)
-    c.restore()
-  }
+  line(c, -40, 5, 40, 5, glow[color], 22)
+  line(c, -40, -1, 40, -1, '#201c3d', 19)
+  line(c, -5, -40, -5, 40, glow[color], 22)
+  line(c, 1, -40, 1, 40, '#201c3d', 19)
   // Curved glossy candy-lacquer specular arc
   c.beginPath()
-  c.arc(0, 0, r * 0.66, 3.72, 4.72)
+  c.arc(0, 0, 66, 3.72, 4.72)
   c.strokeStyle = 'rgba(255,255,255,0.9)'
-  c.lineWidth = Math.max(1.2, r * 0.09)
+  c.lineWidth = Math.max(1.2 / s, 9)
   c.stroke()
   c.restore()
 }
 
-function socket(c: Canvas, x: number, y: number, r: number, rimColor: string) {
+function socket(c: Canvas, cache: HudCache, x: number, y: number, r: number, rimColor: string) {
   // Brushed metallic bevel collar + deep dark recessed circular bore
   disc(c, x, y + 1.5, r + 2.5, 'rgba(255,255,255,0.28)')
-  disc(c, x, y, r + 2, gradient(c, y - r, r * 2, rimColor, deepMetal))
-  disc(c, x, y + 0.5, r - 1.5, gradient(c, y - r, r * 2, '#0a111f', '#24354e'))
+  const s = r / 100
+  if (s > 1e-4) {
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    disc(c, 0, 0, (r + 2) / s, socketRim(c, cache, rimColor))
+    disc(c, 0, 0.5 / s, (r - 1.5) / s, cache.socketBore)
+    c.restore()
+  }
   c.beginPath()
   c.arc(x, y + 0.5, r - 2.4, 0.35, Math.PI - 0.35)
   c.strokeStyle = 'rgba(255,255,255,0.2)'
@@ -77,7 +187,7 @@ function socket(c: Canvas, x: number, y: number, r: number, rimColor: string) {
   c.stroke()
 }
 
-function boxes(game: Game, c: Canvas, time: number) {
+function boxes(game: Game, c: Canvas, cache: HudCache, time: number) {
   const { g, m, state: s } = game
   for (let i = 0; i < g.slots; i++) {
     const box = s.boxes[i],
@@ -131,20 +241,42 @@ function boxes(game: Game, c: Canvas, time: number) {
     rect(c, -w * 0.49, -31, w * 0.98, 92, 24, 'rgba(7, 14, 22, 0.44)')
 
     // Sculpted glossy candy-lacquer carry handle on top with metallic grip bezel
-    rect(c, -w * 0.205, -59, w * 0.41, 31, 13, gradient(c, -59, 31, silverTop, silverRim), deepMetal, 2.2)
-    rect(c, -w * 0.185, -56.5, w * 0.37, 26, 11, gradient(c, -56, 26, glow[color], candy[color]))
+    rect(c, -w * 0.205, -59, w * 0.41, 31, 13, cache.handleBezel, deepMetal, 2.2)
+    rect(
+      c,
+      -w * 0.185,
+      -56.5,
+      w * 0.37,
+      26,
+      11,
+      (cache.handleFill[color] ??= gradient(c, -56, 26, glow[color], candy[color])),
+    )
     rect(c, -w * 0.115, -49, w * 0.23, 13, 6.5, '#122030', 'rgba(255,255,255,0.22)', 1)
 
     // Crisp metallic outer rim chassis + 3D molded glossy candy-lacquer body
-    rect(c, -w / 2, -41, w, 90, 23, gradient(c, -41, 90, silverTop, '#5e7084'), '#121d2b', 2.5)
-    rect(c, -w * 0.482, -39, w * 0.964, 83, 21, gradient(c, -39, 83, glow[color], dark[color]))
+    rect(c, -w / 2, -41, w, 90, 23, cache.boxChassis, '#121d2b', 2.5)
+    rect(
+      c,
+      -w * 0.482,
+      -39,
+      w * 0.964,
+      83,
+      21,
+      (cache.boxBody[color] ??= gradient(c, -39, 83, glow[color], dark[color])),
+    )
     // Molded glossy top face + recessed inner basin
-    const faceGrad = c.createLinearGradient(0, -37, 0, 39)
-    faceGrad.addColorStop(0, glow[color])
-    faceGrad.addColorStop(0.28, candy[color])
-    faceGrad.addColorStop(1, dark[color])
-    rect(c, -w * 0.466, -37, w * 0.932, 74, 19, faceGrad, 'rgba(255,255,255,0.58)', 1.8)
-    rect(c, -w * 0.435, -26, w * 0.87, 56, 15, gradient(c, -26, 56, dark[color], candy[color]), 'rgba(0,0,0,0.22)', 1.5)
+    rect(c, -w * 0.466, -37, w * 0.932, 74, 19, boxFaceGrad(c, cache, color), 'rgba(255,255,255,0.58)', 1.8)
+    rect(
+      c,
+      -w * 0.435,
+      -26,
+      w * 0.87,
+      56,
+      15,
+      (cache.boxBasin[color] ??= gradient(c, -26, 56, dark[color], candy[color])),
+      'rgba(0,0,0,0.22)',
+      1.5,
+    )
     // Sleek glossy curved highlight pill along the top lacquer edge
     line(c, -w * 0.34, -32.5, w * 0.34, -32.5, 'rgba(255,255,255,0.74)', 3.6)
 
@@ -152,7 +284,7 @@ function boxes(game: Game, c: Canvas, time: number) {
     for (let j = 0; j < 3; j++) {
       const at = tray(i, g.slots, j)
       const u = at.x - x
-      socket(c, u, 2, r, silverTop)
+      socket(c, cache, u, 2, r, silverTop)
       const coming = m.flights.find(
         (f) => f.box === i && f.serial === (old ? seal!.serial : box.serial) && f.hole === j,
       )
@@ -166,7 +298,7 @@ function boxes(game: Game, c: Canvas, time: number) {
         c.save()
         c.translate(u, 2)
         c.scale(1 + 0.2 * squash, 1 - 0.22 * squash)
-        head(c, color, 0, 0, r * 0.98, 0, true)
+        head(c, cache, color, 0, 0, r * 0.98, 0, true)
         c.restore()
       }
       if (count === 2 && j === 2) {
@@ -205,7 +337,8 @@ function boxes(game: Game, c: Canvas, time: number) {
   const n = s.buffer.length,
     sw = n * 71 + 18,
     y = rowY
-  const free = s.buffer.filter((v) => v < 0).length
+  let free = 0
+  for (let bi = 0; bi < n; bi++) if (s.buffer[bi] < 0) free++
   const urgent = free <= 1
   const warnPulse = urgent ? 0.5 + 0.5 * Math.sin(time * 11) : 0
 
@@ -233,7 +366,7 @@ function boxes(game: Game, c: Canvas, time: number) {
     sw,
     64,
     32,
-    gradient(c, y - 33, 64, urgent ? '#ff7c8e' : '#d5e0ea', urgent ? '#9b2236' : '#506478'),
+    urgent ? cache.railUrgent : cache.railNormal,
     '#101a26',
     2,
   )
@@ -244,7 +377,7 @@ function boxes(game: Game, c: Canvas, time: number) {
     sw - 6,
     58,
     29,
-    gradient(c, y - 30, 58, '#283d52', '#172636'),
+    cache.railBody,
     'rgba(255,255,255,0.24)',
     1.5,
   )
@@ -253,10 +386,10 @@ function boxes(game: Game, c: Canvas, time: number) {
   for (let i = 0; i < n; i++) {
     const { x } = pocket(i, n)
     const vip = i > 4
-    socket(c, x, y - 1, 23, vip ? '#ffdf78' : '#b8cadb')
+    socket(c, cache, x, y - 1, 23, vip ? '#ffdf78' : '#b8cadb')
     const id = s.buffer[i]
     const flying = id >= 0 && m.flights.some((f) => f.pin === id && f.time < flightDuration(f))
-    if (id >= 0 && !flying) head(c, g.pins[id].color, x, y, 22.5, 0, true)
+    if (id >= 0 && !flying) head(c, cache, g.pins[id].color, x, y, 22.5, 0, true)
     if (id < 0 && urgent) {
       disc(c, x, y - 1, 23.5, `rgba(255, 66, 92, ${0.14 + 0.16 * warnPulse})`, '#ff6578', 2.6 + warnPulse * 1.4)
       star(c, x + 16, y - 16, 7.5 + warnPulse * 2, '#ffd4c2', 4)
@@ -264,11 +397,11 @@ function boxes(game: Game, c: Canvas, time: number) {
   }
 }
 
-function payoff(game: Game, c: Canvas, flat: boolean) {
+function payoff(game: Game, c: Canvas, cache: HudCache, flat: boolean) {
   const { g, m } = game
   for (const d of m.drops) {
     if (d.t > 0.39) continue
-    const at = project(m.world(g.plates[d.id].at)),
+    const at = project(m.world(g.plates[d.id].at, _v), _o),
       u = d.t / 0.39
     c.save()
     c.globalAlpha *= 1 - u
@@ -285,12 +418,12 @@ function payoff(game: Game, c: Canvas, flat: boolean) {
   }
   for (const f of m.flights) {
     if (f.time < 0) {
-      if (f.from >= 0) head(c, g.pins[f.pin].color, f.start.x, f.start.y, 20, 0, true)
+      if (f.from >= 0) head(c, cache, g.pins[f.pin].color, f.start.x, f.start.y, 20, 0, true)
       continue
     }
     const dur = flightDuration(f)
     if (f.time >= dur) continue
-    const pose = flightPose(f)
+    const pose = flightPose(f, _fpose)
     const { t, x, y, r, at, size, q, glint, spinAngle, phase } = pose
     // Bright crisp specular pop glint right as the screw finishes helical unscrewing!
     if (glint > 0.05) {
@@ -313,13 +446,13 @@ function payoff(game: Game, c: Canvas, flat: boolean) {
       star(c, x - r * 0.9, y + r * 0.9, 9, '#fffce0', 4, 12 * f.time)
     }
     if (f.from === -1) {
-      const a = project(new Vector3(size, 0, 0).applyQuaternion(q).add(at))
-      const b = project(new Vector3(0, -size, 0).applyQuaternion(q).add(at))
+      const a = project(_v.set(size, 0, 0).applyQuaternion(q).add(at), _a)
+      const b = project(_v.set(0, -size, 0).applyQuaternion(q).add(at), _b)
       c.save()
       c.transform((a.x - x) / r, (a.y - y) / r, (b.x - x) / r, (b.y - y) / r, x, y)
-      head(c, g.pins[f.pin].color, 0, 0, r, f.pin * 0.187 - spinAngle, flat)
+      head(c, cache, g.pins[f.pin].color, 0, 0, r, f.pin * 0.187 - spinAngle, flat)
       c.restore()
-    } else head(c, g.pins[f.pin].color, x, y, r, spinAngle, true)
+    } else head(c, cache, g.pins[f.pin].color, x, y, r, spinAngle, true)
   }
   // Golden sparkle burst when a tray snaps shut and completes all 3 screws
   for (const seal of m.seals) {
@@ -372,6 +505,7 @@ function paw(c: Canvas, x: number, y: number, t: number) {
 
 export function hud(game: Game, c: Canvas, time: number, flat = false) {
   const { m, g } = game
+  const cache = getCache(c)
   const vinyl = (game.ctx.theme ?? 'vinyl') === 'vinyl'
   c.save()
   const now = game.ctx.reduce ? 0 : time
@@ -388,23 +522,21 @@ export function hud(game: Game, c: Canvas, time: number, flat = false) {
   for (let i = visible.length - 1; i >= 0; i--) {
     const t = visible[i],
       p = g.pins[t.id]
-    const pose = platePose(m, p.plate)
+    const pose = platePose(m, p.plate, _pose)
     const hop = Math.sin((m.reveal[p.plate] / 0.31) * Math.PI)
     const pressed = m.pressed?.id === p.id
-    const point = (x: number, y: number) =>
-      project(
-        new Vector3(p.x + x, p.y + y, p.radius + 10 + hop * 9 - (pressed ? pressDepth : 0))
-          .multiplyScalar(pose.s)
-          .applyQuaternion(pose.q)
-          .add(pose.pos),
-      )
-    const o = point(0, 0),
-      a = point(p.radius, 0),
-      b = point(0, -p.radius)
+    const pz = p.radius + 10 + hop * 9 - (pressed ? pressDepth : 0)
+    const o = project(_v.set(p.x, p.y, pz).multiplyScalar(pose.s).applyQuaternion(pose.q).add(pose.pos), _o)
+    const a = project(
+      _v.set(p.x + p.radius, p.y, pz).multiplyScalar(pose.s).applyQuaternion(pose.q).add(pose.pos),
+      _a,
+    )
+    const b = project(
+      _v.set(p.x, p.y - p.radius, pz).multiplyScalar(pose.s).applyQuaternion(pose.q).add(pose.pos),
+      _b,
+    )
     if (flat) {
-      const foot = project(
-        new Vector3(p.x, p.y, 13).multiplyScalar(pose.s).applyQuaternion(pose.q).add(pose.pos),
-      )
+      const foot = project(_v.set(p.x, p.y, 13).multiplyScalar(pose.s).applyQuaternion(pose.q).add(pose.pos), _foot)
       line(c, foot.x, foot.y, o.x, o.y, dark[p.color], t.r * 1.65)
       line(c, foot.x, foot.y - 3, o.x, o.y - 3, candy[p.color], t.r * 1.28)
     }
@@ -415,15 +547,15 @@ export function hud(game: Game, c: Canvas, time: number, flat = false) {
       disc(c, 0, 0, t.r * 1.22, '#fff3914d', '#fff686', 4)
       disc(c, 0, 0, t.r * 1.05, '#ffffff21', '#ffffff', 2)
     }
-    head(c, p.color, 0, 0, t.r, p.id * 0.187 + (pressed ? 0.14 : 0), flat)
+    head(c, cache, p.color, 0, 0, t.r, p.id * 0.187 + (pressed ? 0.14 : 0), flat)
     c.restore()
   }
   if (m.pressed && m.pressed.cover >= 0) {
     const h = m.pressed
     disc(c, h.x, h.y, h.r + 6, '#ffd85a30', '#ffe390', 3)
   }
-  boxes(game, c, now)
-  if (m.drops.length || m.flights.length || m.seals.length) payoff(game, c, flat)
+  boxes(game, c, cache, now)
+  if (m.drops.length || m.flights.length || m.seals.length) payoff(game, c, cache, flat)
   if (game.active && !m.drag) {
     if (g.tutorial && !game.state.closed && visible.length && (!m.touched || m.idle > 0.9)) {
       const h = game.hint()
@@ -450,23 +582,22 @@ export function lite(game: Game, c: Canvas, time: number) {
   const entries = g.plates.map((p) => ({ p, ...platePose(m, p.id) })).sort((a, b) => a.pos.z - b.pos.z)
   for (const { p, pos, q, s } of entries) {
     if (!state.remain[p.id] && !m.drops.some((d) => d.id === p.id)) continue
-    if (new Vector3(0, 0, 1).applyQuaternion(q).z < 0.012) continue
+    if (_v.set(0, 0, 1).applyQuaternion(q).z < 0.012) continue
     for (const d of details[p.id]) {
       c.save()
       c.beginPath()
+      const ca = Math.cos(d.a),
+        sa = Math.sin(d.a)
       for (const [u, v] of paths[d.kind]) {
         const x = u * d.w * 0.5,
-          y = v * d.h * 0.5,
-          a = d.a
+          y = v * d.h * 0.5
         const at = project(
-          new Vector3(
-            d.x + x * Math.cos(a) - y * Math.sin(a),
-            d.y + y * Math.cos(a) + x * Math.sin(a),
-            d.z + d.d,
-          )
+          _v
+            .set(d.x + x * ca - y * sa, d.y + y * ca + x * sa, d.z + d.d)
             .multiplyScalar(s)
             .applyQuaternion(q)
             .add(pos),
+          _o,
         )
         c.lineTo(at.x, at.y)
       }

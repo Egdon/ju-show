@@ -58,6 +58,27 @@ function polygon(c: Canvas, p: number[], fill: Paint, edge?: string, w = 2) {
     c.stroke()
   }
 }
+const WIDTH_CACHE_MAX = 256
+const widthCache = new WeakMap<Canvas, Map<string, number>>()
+function measureWidth(c: Canvas, face: string, v: string) {
+  let cache = widthCache.get(c)
+  if (!cache) {
+    cache = new Map()
+    widthCache.set(c, cache)
+  }
+  const key = face + '\n' + v
+  let w = cache.get(key)
+  if (w === undefined) {
+    c.font = face
+    w = Math.max(1, c.measureText(v).width)
+    if (cache.size >= WIDTH_CACHE_MAX) {
+      const oldest = cache.keys().next().value
+      if (oldest !== undefined) cache.delete(oldest)
+    }
+    cache.set(key, w)
+  }
+  return w
+}
 // Use the actual font metrics. Very long values shrink proportionally,
 // so the last digit always stays inside the dark backing.
 function number(
@@ -74,8 +95,7 @@ function number(
     padding = Math.max(7, size * 0.19)
   const room = Math.max(16, width - padding * 2 - 4)
   c.save()
-  c.font = font(size)
-  const raw = Math.max(1, c.measureText(v).width)
+  const raw = measureWidth(c, font(size), v)
   const factor = Math.min(1, room / raw)
   const actual = Math.max(10, Math.floor(size * factor))
   const w = Math.min(width, Math.max(raw * factor + 2 * padding, actual * 1.13))
