@@ -278,6 +278,7 @@ export function mount(g: Stampede, k: Stage): Board {
   const fast = new Spring(),
     turn = new Spring(),
     zoom = new Spring()
+  let steered = false
   const skin = new T.MeshPhongMaterial({ vertexColors: true, shininess: 16, specular: 0x1e1911 })
   const lit = new T.MeshBasicMaterial({ toneMapped: false })
   const vision = new VisibilityMask()
@@ -1333,7 +1334,8 @@ export function mount(g: Stampede, k: Stage): Board {
           )
           digits(c, '−' + a.tier, cost.x, cost.y, cw * 0.347, '#ffffea', '', 0, cw * 0.93)
         } else if (vinyl) {
-          const f = clamp(size * 0.77, 33, 81) * (1 + 0.075 * flash)
+          const far = smooth((p.y - 160) / 180)
+          const f = clamp(size * (0.48 + 0.29 * far), 18, 81) * (1 + 0.075 * flash)
           const lettering = a.door === 'cats' || a.door === 'energy' || a.hp > 0 ? digits : text
           lettering(
             c,
@@ -1561,7 +1563,14 @@ export function mount(g: Stampede, k: Stage): Board {
     const laneOverlap =
       (g.dangerLane && g.warning) ||
       g.preview !== undefined ||
-      draw.some((a) => a.kind === 'gate' && a.at - clock < 0.716 && abs(laneAt(a, clock) - g.x) < 0.55)
+      draw.some((a) => {
+        const dt = a.at - clock
+        const gap = abs(laneAt(a, clock) - g.x)
+        if (a.kind === 'gate') return dt < 0.716 && gap < 0.55
+        if (a.kind === 'crowd' || a.kind === 'elite' || a.kind === 'box')
+          return dt > -0.15 && dt < 0.95 && gap < (a.kind === 'elite' ? 0.78 : 0.65)
+        return false
+      })
     const bonus = g.phase === 'bonus' || g.phase === 'draft'
     const offset = g.x > 0 ? (g.preview !== undefined ? -329 : -176) : 176
     const cx = bonus ? (g.mult > 1 ? 283 : 360) : clamp(p.x + (laneOverlap ? offset : 0), 91, 629),
@@ -1572,13 +1581,15 @@ export function mount(g: Stampede, k: Stage): Board {
     rect(c, cx - w * 0.5, y - 31, w, 66, 31, fill, '#093450', 5)
     line(c, cx - w * 0.29, y - 25, cx + w * 0.29, y - 25, '#eeffb894', 4)
     digits(c, g.cats, cx, y, 48 * expand, '#fffde9', '#064f53', 2.9, w * 0.87)
+    if (abs(g.x) >= 0.08 || abs(g.target) >= 0.08) steered = true
+    const showGuide = !g.started || (!steered && g.track.tutorial && g.elapsed < 3.2)
     if (!bonus) {
       crest(c, g, cx, y + 31)
-      if (g.started && g.elapsed > 1.55) strength(c, g, gateWords)
+      if (g.started && !showGuide) strength(c, g, gateWords)
     } else if (g.mult > 1) {
       digits(c, '×' + g.mult, 438, 154, 57, '#ffe357', '#78390c', 4, 141)
     }
-    if (!g.started || (g.elapsed < 1.55 && g.track.tutorial && abs(g.x) < 0.05)) {
+    if (showGuide) {
       const x = 360 + sin(now * 3) * 121
       arrow(c, 384, 959, 536, 959, '#fff', 10)
       arrow(c, 336, 959, 184, 959, '#fff', 10)
@@ -1704,9 +1715,15 @@ export function lite(g: Stampede, c: Canvas, t: number) {
   const bonus = g.phase === 'bonus' || g.phase === 'draft'
   const labelX = clamp(
     x +
-      (g.track.rows.some(
-        (a) => !a.done && a.kind === 'gate' && a.at - g.time < 0.69 && abs(laneAt(a, g.time) - g.x) < 0.55,
-      )
+      (g.track.rows.some((a) => {
+        if (a.done) return false
+        const dt = a.at - g.time
+        const gap = abs(laneAt(a, g.time) - g.x)
+        if (a.kind === 'gate') return dt < 0.69 && gap < 0.55
+        if (a.kind === 'crowd' || a.kind === 'elite' || a.kind === 'box')
+          return dt > -0.15 && dt < 0.9 && gap < (a.kind === 'elite' ? 0.78 : 0.65)
+        return false
+      })
         ? x > 360
           ? -137
           : 137
@@ -1718,10 +1735,19 @@ export function lite(g: Stampede, c: Canvas, t: number) {
   rect(c, labelX - w / 2, bonus ? 117 : 650, w, 57, 27, g.shield > 0 ? '#e4a51a' : '#01b985', '#123b55', 4)
   digits(c, g.cats, labelX, bonus ? 144 : 676, 43, '#fff', '#064f53', 3, w * 0.9)
   if (g.phase === 'boss') duel(c, g, (px, py, pz) => ({ x: 360 + px * 97, y: 811 + pz * 36 - py * 61 }))
+  const showGuide =
+    !g.started || (g.track.tutorial && g.elapsed < 3.2 && abs(g.x) < 0.08 && abs(g.target) < 0.08)
   if (!bonus) {
     crest(c, g, labelX, 707)
-    if (g.started) strength(c, g, gateWords)
+    if (g.started && !showGuide) strength(c, g, gateWords)
   }
-  if (!g.started) viralText(c, g.ctx.ui.tapToStart, 360, 1008, 44)
+  if (showGuide) {
+    const gx = 360 + sin(now * 3) * 121
+    arrow(c, 384, 952, 536, 952, '#fff', 10)
+    arrow(c, 336, 952, 184, 952, '#fff', 10)
+    disc(c, gx, 952, 28, '#ffffff77', 'white', 4)
+    disc(c, gx, 952, 16, '#ffe675', ink, 3)
+    viralText(c, g.started ? g.ctx.ui.aim : g.ctx.ui.tapToStart, 360, 1008, 44)
+  }
   c.restore()
 }

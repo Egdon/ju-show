@@ -413,3 +413,23 @@ test('a completed preview counts on its finish date, not the initial click date'
   assert.notEqual(g.offer('revive'), 'free')
   g.destroy()
 })
+
+test('game / quality tier upgrade remounts harvest cleanly while preserving run state', async () => {
+  const f = fixture(),
+    g = f.game
+  g.quality = 'low'
+  await g.boot(makeLevel('harvest', 1))
+  f.tick(45, true)
+  const before = g.mode as unknown as { clock: number; cash: number; sparks: unknown[] }
+  assert.equal(before.sparks.length, 48)
+  const { clock, cash } = before
+  g.save.options.quality = 'auto'
+  g.activate('option:quality')
+  assert.equal(g.quality, 'high')
+  const after = g.mode as unknown as { clock: number; cash: number; sparks: unknown[] }
+  assert.notEqual(after, before)
+  assert.equal(after.sparks.length, 120)
+  assert.equal(after.clock, clock)
+  assert.equal(after.cash, cash)
+  g.destroy()
+})

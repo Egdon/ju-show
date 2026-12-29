@@ -37,6 +37,7 @@ export const wetGlaze = `
 uniform vec4 sources[6];
 uniform float pilotX;
 float hashTile(vec2 p){
+   p=mod(p,128.);
    vec3 a=fract(p.xyx*vec3(.1371,.1573,.1769));
    a+=dot(a,a.zxy+21.62);
    return fract((a.x+a.y)*a.z);
@@ -48,17 +49,20 @@ float pebble(vec2 uv){
               mix(hashTile(p+vec2(0.,1.)),hashTile(p+1.),f.x),f.y);
 }
 vec3 wet(vec3 c,vec2 uv,float meters,float speed){
-   float pool=pebble(uv*vec2(1.7,2.8));
-   float ripple=pebble(uv*vec2(4.8,19.7))-.5;
+   vec2 wuv=vec2(uv.x,mod(uv.y,10.));
+   float pool=pebble(wuv*vec2(1.7,2.8));
+   float ripple=pebble(wuv*vec2(4.8,19.7))-.5;
    float varnish=.29+.68*smoothstep(.12,.9,pool+.18*ripple);
    c+=vec3(.04,.082,.108)*varnish*(.46+ripple);
+   vec3 glow=vec3(0.);
+   float sway=sin(mod(wuv.y,1.)*6.2831853);
    for(int i=0;i<6;++i){
       vec4 lamp=sources[i];
       if(lamp.z<=0.)continue;
       float behind=lamp.y-meters;
       if(behind<-.41||behind>5.35)continue;
       float touch=1.-smoothstep(.14,1.13,abs(lamp.x-pilotX));
-      float u=abs(uv.x-lamp.x+.096*ripple+.027*sin(uv.y*6.74));
+      float u=abs(uv.x-lamp.x+.096*ripple+.027*sway);
       float distance=max(0.,behind);
       float w=lamp.z+.035*distance;
       float edge=1.-smoothstep(w*.71,w+.17,u);
@@ -67,10 +71,13 @@ vec3 wet(vec3 c,vec2 uv,float meters,float speed){
       float rim=1.-smoothstep(.046,.155,abs(u-lamp.z*.9)+.042*distance);
       vec3 light=lamp.w<0.?vec3(1.,.022,.104):lamp.w>1.5?vec3(1.,.52,.031):vec3(.019,.496,1.);
       float flare=exp(-abs(behind)*8.2)*edge;
-      c+=light*(.23*halo+streak*(.56*edge+.63*rim)*varnish*(.75+.43*touch)+.52*flare);
-      c+=vec3(.44,.59,.55)*flare*.42;
+      glow+=light*(.23*halo+streak*(.56*edge+.63*rim)*varnish*(.75+.43*touch)+.52*flare);
+      glow+=vec3(.44,.59,.55)*flare*.42;
    }
-   return c;
+   float peak=max(glow.r,max(glow.g,glow.b));
+   c+=glow/(1.+peak*.85);
+   vec3 over=max(c-.88,vec3(0.));
+   return min(c,vec3(.88))+over/(vec3(1.)+over*4.);
 }
 `
 export function foregroundFog(mat: T.Material) {
@@ -264,12 +271,13 @@ export function skyway(k: Stage, g: Stampede) {
     #endif
     void main(){
       float x=abs(point.x), m=point.y+63., z=m+shift;
-      vec2 p=vec2(point.x,z);
+      float zTile=mod(z,100.);
+      vec2 p=vec2(point.x,zTile);
       float distanceFade=smoothstep(6.,27.,m);
-      float grain=(hashTile(floor(p*vec2(76.,48.)))-.5)*(1.-distanceFade);
+      float grain=(hashTile(floor(vec2(point.x,mod(z,16.))*vec2(76.,48.)))-.5)*(1.-distanceFade);
       vec3 slate=mix(vec3(.220,.267,.341),vec3(.286,.341,.431),.86-.21*x);
       #ifdef ROAD_SURFACE
-        vec2 tile=p*.25;
+        vec2 tile=vec2(point.x,mod(z,4.))*.25;
         vec3 pigment=texture2D(albedo,tile).rgb;
         vec2 relief=texture2D(normalMap,tile).xy*2.-1.;
         slate*=clamp(sqrt(pigment)/vec3(.445,.528,.614),vec3(.76),vec3(1.24));
@@ -280,7 +288,7 @@ export function skyway(k: Stage, g: Stampede) {
       #endif
       slate*=1.-.42*smoothstep(2.53,3.38,x);
       float aa=.009+.0016*max(m,0.);
-      float dash=1.-smoothstep(.197,.210+aa,abs(fract(z*.47)-.5));
+      float dash=1.-smoothstep(.197,.210+aa,abs(fract(zTile*.47)-.5));
       float divider=1.-smoothstep(.021,.021+aa,abs(x-1.095));
       slate=mix(slate,vec3(.81,.9,.99),divider*dash*.72);
       float verge=1.-smoothstep(.022,.022+aa,abs(x-3.125));
@@ -288,7 +296,7 @@ export function skyway(k: Stage, g: Stampede) {
       slate=mix(slate,vec3(.99,.715,.205),verge*.97);
       slate=mix(slate,vec3(.73,.88,.95),inset*.54);
       float streak=(1.-smoothstep(.0,.17,abs(x-2.91)))*rush;
-      slate+=vec3(.53,.238,.031)*streak*step(.36,fract(z*.26));
+      slate+=vec3(.53,.238,.031)*streak*step(.36,fract(zTile*.26));
       vec3 c=wet(slate,p,m,rush);
       gl_FragColor=vec4(mix(c,vec3(.72,.88,.97),smoothstep(10.,44.,m)),1.);
     }`,

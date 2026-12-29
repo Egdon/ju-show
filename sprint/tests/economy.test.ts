@@ -21,10 +21,12 @@ import {
   collect,
   cost,
   income,
+  modeBuff,
   owe,
   reward,
   upgrade,
 } from '../src/meta/cat-city'
+import { modes } from '../src/core/types'
 import { canWear, equipped, nextGift, signin } from '../src/meta/signin-skins'
 
 const hour = 3600000,
@@ -294,4 +296,15 @@ test('endless / wall payout and additional waves have independent caps, with no 
     reward(fresh(start), campaign(1), 50, start, 100),
     reward(fresh(start), campaign(1), 50, start),
   )
+})
+
+test('economy / city modeBuff starts at zero, scales from landmarks across all modes and caps at 10%', () => {
+  const s = fresh(start)
+  for (const id of modes) assert.equal(modeBuff(s, id), 0)
+  s.city.levels.garage = 4
+  assert.ok(modeBuff(s, 'bus') > 0 && modeBuff(s, 'tower') > 0 && modeBuff(s, 'screw') > 0)
+  s.city.levels.beacon = 5
+  assert.ok(modeBuff(s, 'rescue') > 0)
+  for (const id of landmarks) s.city.levels[id] = 10
+  for (const id of modes) assert.equal(modeBuff(s, id), 0.1)
 })

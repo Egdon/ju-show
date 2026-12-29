@@ -925,7 +925,7 @@ export class Stampede implements Mode {
     this.captain.armor = Math.min(12, this.captain.armor + loot.armor)
     this.captain.feed(loot.charge)
     this.earned += this.mult * 50
-    this.cats = Math.min(24, this.cats)
+    this.cats = Math.min(this.cats, Math.max(24, Math.min(72, Math.round(this.cats * 0.45))))
     this.addCats(loot.cats)
     this.time = this.next = this.casts = this.stun = this.slow = 0
     this.enraged = this.wallBlocked = this.inDanger = false

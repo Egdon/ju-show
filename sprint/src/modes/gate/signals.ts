@@ -1,5 +1,5 @@
 import type { Canvas, Point } from '../../core/types'
-import { ink, disc, text, star, rect, line, arrow, image } from '../../paint'
+import { ink, disc, text, star, rect, line, arrow, image, font } from '../../paint'
 import { number } from '../../core/copy'
 import type { Stampede } from './index'
 import { coreLane, worldZ } from './level'
@@ -23,7 +23,9 @@ export function digits(
   c.textAlign = 'center'
   c.textBaseline = 'middle'
   c.lineJoin = 'round'
-  c.font = '900 ' + Math.round(size) + 'px Arial, "Noto Sans", sans-serif'
+  c.font = /^[0-9+\-−×÷%.,:/\s]+$/.test(s)
+    ? '900 ' + Math.round(size) + 'px Arial, "Noto Sans", sans-serif'
+    : font(size)
   const fit = min(1, width / max(1, c.measureText(s).width))
   c.translate(x, y + size * 0.049)
   c.scale(fit, min(1, fit * 1.12))

@@ -65,7 +65,7 @@ function trimGeometry(look: Look) {
         const u = (2 * j) / 7 - 1
         const x = s * (0.01 + 0.206 * u),
           y = 0.08 + 0.014 * u - 0.114 * u * u,
-          z = 0.154 - 0.022 * u * u - 0.009 * u
+          z = 0.064 - 0.022 * u * u - 0.009 * u
         const a = Math.atan((0.014 - 0.228 * u) / 0.206)
         for (let n = 0; n < 5; n++) {
           const t = (n * 2 * PI) / 5,
@@ -78,7 +78,7 @@ function trimGeometry(look: Look) {
           positions.push(
             0.409 * s + px * cos(tilt) + pz * sin(tilt),
             0.047 + py,
-            0.696 + pz * cos(tilt) - px * sin(tilt),
+            0.684 + pz * cos(tilt) - px * sin(tilt),
           )
           normals.push(nx * cos(tilt) + nz * sin(tilt), ny, nz * cos(tilt) - nx * sin(tilt))
           colors.push(ink.r, ink.g, ink.b)
@@ -237,12 +237,12 @@ function waterGeometry(low: boolean) {
         } else {
           const x = 0.221 * u,
             y = -0.153 + 0.111 * u * u - 0.068 * a
-          const depth = 0.187 - 0.047 * u * u + 0.069 * z
+          const depth = 0.105 - 0.047 * u * u + 0.052 * z
           const angle = s * 0.367
           positions.push(
             0.409 * s + x * cos(angle) + depth * sin(angle),
             0.047 + y,
-            0.696 + depth * cos(angle) - x * sin(angle),
+            0.684 + depth * cos(angle) - x * sin(angle),
           )
           n.set(0.31 * u + u * (a + 0.425 * z), -a, z)
           n.applyAxisAngle(up, angle)
@@ -282,7 +282,7 @@ function waterMaterial() {
           float swell=smoothstep(0.,.14,t)*(1.-smoothstep(.74,1.,t));
           float stretch=.86+.51*t+.12*sin(13.*t);
           p*=vec3(1./sqrt(stretch),stretch,1.)*(.25+.75*swell);
-          p+=vec3(drop.x*(.632+.45*t),-.126+.41*t-.96*t*t,.861+.134*sin(t*3.14));
+          p+=vec3(drop.x*(.632+.45*t),-.126+.41*t-.96*t*t,.81+.12*sin(t*3.14));
           fade=swell;
         }else{
           p.y+=.007*sin(9.8*tick+12.*p.x);
@@ -349,9 +349,9 @@ export function createCat(kit: Kit, portrait = true): CatRig {
   let water: T.Mesh<T.BufferGeometry, T.ShaderMaterial> | undefined
   const limbs = side.map((s) => {
     const ear = joint('Ear', head, s * 0.652, 0.522, -0.001)
-    const eye = joint('Eye', head, 0.409 * s, 0.047, 0.696)
-    const pupil = joint('Pupil', eye, -s * 0.04, 0.005, 0.101)
-    const brow = joint('Brow', head, s * 0.464, 0.31, 0.837)
+    const eye = joint('Eye', head, 0.409 * s, 0.047, 0.684)
+    const pupil = joint('Pupil', eye, -s * 0.04, 0.005, 0.097)
+    const brow = joint('Brow', head, s * 0.464, 0.31, 0.618)
     const paw = joint('Paw', body),
       arm = joint('Sleeve', body),
       foot = joint('Snow boot', body),
@@ -615,16 +615,16 @@ export function createCat(kit: Kit, portrait = true): CatRig {
       ear.scale.set(1.001, 1.044, 1.06)
       const close = look === 'collar' ? max(bothClosed, s < 0 ? 0.96 * wave : 0) : 0
       eye.visible = !(look === 'lids' || (look === 'wink' && s < 0))
-      eye.rotation.set(0.01, s * 0.367, 0)
-      eye.scale.set(1.057, 1.034 * (1 - 0.92 * close) + worried * 0.09, 1)
-      if (panic) eye.scale.set(1.185, 1.185, 1)
-      if (sad) eye.scale.set(1.1, 1.075, 1)
+      eye.rotation.set(-0.14, s * 0.367, 0)
+      eye.scale.set(1.057, 1.034 * (1 - 0.92 * close) + worried * 0.09, 0.5)
+      if (panic) eye.scale.set(1.185, 1.185, 0.5)
+      if (sad) eye.scale.set(1.1, 1.075, 0.5)
       pupil.name = angry ? 'Hot eyes' : 'Pupil'
       pupil.visible = eye.visible
       pupil.position.set(
         -s * 0.03 + 0.024 * sin(t * 2.15 + 0.27) - 0.026 * wave - 0.006,
         0.002 + 0.012 * cos(t * 3.5) + (panic ? 0.112 + 0.016 * pulse : sad ? 0.05 : worried * 0.034),
-        0.102 + 0.022 * worried,
+        panic ? 0.118 : 0.097,
       )
       pupil.scale.setScalar(panic ? 0.31 : sad ? 1.012 : angry ? 1.07 : 1.044)
       brow.visible = true
@@ -635,15 +635,15 @@ export function createCat(kit: Kit, portrait = true): CatRig {
           0.046 * worried +
           0.027 * gesture +
           (s > 0 ? 0.013 : 0),
-        0.743 - 0.029 * worried,
+        (angry ? 0.654 : panic ? 0.562 : 0.618) - (panic || angry ? 0 : 0.018 * worried) - 0.014 * gesture,
       )
       brow.rotation.set(
-        0,
+        -0.22,
         s * 0.367,
         angry ? s * 0.56 : -s * (0.284 + worried * 0.355 + wave * 0.14 + laugh * 0.13),
       )
       // Eyebrows have their own rest offset; keep them outside the blink.
-      brow.scale.set(angry ? 0.96 : 0.816, angry ? 1.03 : 0.82, 1)
+      brow.scale.set(angry ? 0.96 : 0.816, angry ? 1.03 : 0.82, 0.82)
       const step = -s * stride,
         blend = min(1, max(0, run + laugh + wave + spring + worried)),
         lifted = s > 0 ? wave : 0

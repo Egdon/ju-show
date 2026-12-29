@@ -28,7 +28,7 @@ import { JuiceController, ZeroConfirmInputBus } from './core/juice'
 import { Spring } from './core/spring'
 import { type InterstitialGate, type RewardGateV2, type Placement } from './core/ad-manager'
 import { Telemetry } from './core/telemetry'
-import { boosts, cityGift, collect, owe, reward, upgrade, cost } from './meta/cat-city'
+import { boosts, cityGift, collect, modeBuff, owe, reward, upgrade, cost } from './meta/cat-city'
 import { card, codes, parseEntry } from './meta/province-rank'
 import { signin, canWear, equipped, nextGift } from './meta/signin-skins'
 import type { Platform } from './world/assets'
@@ -416,16 +416,7 @@ export class Game {
         theme: this.options.theme,
         reduce: this.options.reduce,
         skin: this.skin,
-        buff: regular
-          ? Math.min(
-              0.1,
-              (level.mode === 'harvest'
-                ? town.barracks
-                : level.mode === 'bus'
-                  ? town.garage
-                  : town.barracks) * 0.01,
-            )
-          : 0,
+        buff: regular ? modeBuff(this.save, level.mode) : 0,
         boosts: regular ? boosts(this.save) : undefined,
         kitchen: regular ? town.kitchen : 0,
         barracks: regular ? town.barracks : 0,
@@ -723,14 +714,24 @@ export class Game {
     if (!this.context || !this.mode) return
     const ctx = this.context
     ctx.quality = tier
-    // Rebuild pressure simulations with the correct rock/crowd budget.
+    // Rebuild pressure simulations with the correct rock/particle budget.
     // Never replace the terminal object: it owns the revive transaction.
-    if (this.page === 'play' && this.level.mode === 'rescue' && this.factory) {
+    if (
+      this.page === 'play' &&
+      (this.level.mode === 'rescue' || this.level.mode === 'harvest') &&
+      this.factory
+    ) {
       const snapshot = this.mode.save()
-      this.context = { ...ctx, saved: snapshot }
-      const next = this.factory.create(this.context)
-      this.mode.dispose?.()
-      this.mode = next
+      const nextCtx: Context = { ...ctx, saved: snapshot, restored: false }
+      const next = this.factory.create(nextCtx)
+      nextCtx.saved = undefined
+      if (nextCtx.restored) {
+        this.context = nextCtx
+        this.mode.dispose?.()
+        this.mode = next
+      } else {
+        next.dispose?.()
+      }
     }
   }
   memoryWarning(level: number) {
@@ -1075,7 +1076,7 @@ export class Game {
       this.adActive ||
       this.mode.draft ||
       p.y < 102 ||
-      (p.y > 1083 && this.mode.charge === undefined)
+      (p.y > 1083 && (this.mode.charge === undefined || p.x < 302 || p.x > 502))
     )
       return
     this.markPlaying()

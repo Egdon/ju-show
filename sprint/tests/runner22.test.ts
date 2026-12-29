@@ -449,3 +449,35 @@ test('runner / first and second core charge, fractional health and resonant voll
   assert.deepEqual(replay.save(), g.save())
   assert.equal(replay.use('smash'), false)
 })
+
+test('runner / endless continuation retains 45% army up to 72 and bottom-bar gaps never leak into steering', async () => {
+  const g = create(mockCtx('gate', 1))
+  g.phase = 'draft'
+  g.deck.offer(1, 1)
+  g.cats = 120
+  assert.ok(g.choose(0))
+  assert.ok(g.cats >= 54)
+  g.phase = 'draft'
+  g.deck.offer(2, 1)
+  g.cats = 300
+  assert.ok(g.choose(0))
+  assert.ok(g.cats >= 72)
+
+  const f = fixture(),
+    game = f.game
+  await game.boot(makeLevel('gate', 1))
+  f.draw()
+  const run = game.mode as Stampede
+  const before = run.target
+  for (const pt of [
+    { x: 152, y: 1165 },
+    { x: 4, y: 1165 },
+    { x: 714, y: 1165 },
+    { x: 298, y: 1200 },
+  ]) {
+    game.down(pt)
+    game.up(pt)
+    assert.equal(run.target, before)
+  }
+  game.destroy()
+})

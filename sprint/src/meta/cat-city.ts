@@ -1,7 +1,7 @@
 import { landmarks, lucky, type Landmark, type SaveDataV2 } from '../core/save'
 import { dayKey, awards, daily } from '../campaign/director'
 import { mix } from '../core/config'
-import { powers, type Boosts, type Level } from '../core/types'
+import { powers, type Boosts, type Level, type ModeId } from '../core/types'
 import { equipped } from './signin-skins'
 const hours = 3600000
 export const unlockAt = [0, 3, 5, 8, 12, 16]
@@ -47,6 +47,32 @@ export function boosts(s: SaveDataV2): Boosts {
     charge: initial / 100,
     cooldown: (100 - reduction) / 100,
   }
+}
+
+export function modeBuff(s: SaveDataV2, mode: ModeId) {
+  const town = s.city.levels
+  let score = 0
+  switch (mode) {
+    case 'gate':
+      score = town.barracks + town.palace * 0.5
+      break
+    case 'harvest':
+      score = town.barracks + town.garage * 0.5
+      break
+    case 'bus':
+      score = town.garage + town.palace * 0.5 + town.barracks * 0.5
+      break
+    case 'rescue':
+      score = town.beacon + town.palace + town.barracks * 0.5
+      break
+    case 'tower':
+      score = town.garage + town.beacon + town.palace * 0.5 + town.barracks * 0.5
+      break
+    case 'screw':
+      score = town.garage + town.palace * 0.5
+      break
+  }
+  return Math.min(0.1, Math.max(0, score * 0.01))
 }
 
 export function cost(s: SaveDataV2, i: number) {
