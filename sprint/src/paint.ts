@@ -86,56 +86,122 @@ export function line(c: Ctx, x: number, y: number, u: number, v: number, col: st
 // Canvas-only devices use the same silhouette and outfit IDs as the 3D rig.
 // Coordinates are relative to the point of contact with the ground.
 export function drawDario(c: Ctx, x: number, y: number, height: number, t: number, skin = 0, cheer = 0) {
-  const dark = '#391d17', orange = '#ee7840', small = height < 60
-  const stride = Math.sin(t * 13)
+  const dark = '#301c18',
+    black = '#211e23',
+    orange = '#ed752d',
+    small = height < 60
+  const stride = Math.sin(t * 12) * (1 - cheer)
   c.save()
   c.translate(x, y)
   c.scale(height / 100, height / 100)
-  if (skin === 5) rect(c, -33, -63, 66, 49, 13, '#c61c3b', '#ffbd36', 2)
-  // Opposite hands and feet pass each other on every stride.
-  for (const s of [-1, 1]) {
-    const footY = -5 - Math.max(0, stride * s) * 7
-    line(c, s * 11, -24, s * 11, footY, '#cf5b2c', 12)
-    disc(c, s * 11, footY, 6.7, orange)
-    const handY = -31 - cheer * 45 + stride * s * 6
-    const handX = s * (32 + 7 * cheer)
-    line(c, s * 22, -54, handX, handY, '#df6635', 12)
-    disc(c, handX, handY, 6.5, '#fa8a50')
+  if (skin === 5) {
+    c.beginPath()
+    c.moveTo(-19, -69)
+    c.lineTo(-35, -17)
+    c.quadraticCurveTo(0, -6, 35, -17)
+    c.lineTo(19, -69)
+    c.closePath()
+    draw(c, '#bf1937', '#ffc455', 2)
   }
-  c.translate(0, -2 * stride * stride)
-  if (small) disc(c, 0, -42, 28, orange)
-  else {
-    const bean = c.createRadialGradient(-13, -57, 1, 0, -43, 31)
-    bean.addColorStop(0, '#ffa167')
-    bean.addColorStop(.67, '#ee7840')
-    bean.addColorStop(1, '#bd4f27')
-    disc(c, 0, -42, 28, bean)
-  }
-  disc(c, 0, -76, 21, '#e97844', '#bf5226', 1)
-  for (let i = -3; i <= 3; i++)
-    disc(c, i * 5.3, -94 + i * i * .95, 6.1, i % 2 ? '#562c20' : dark)
-  line(c, -19, -79, 19, -79, dark, 1.6)
+  // Taper each leg from inside the body straight down into the boot.
   for (const s of [-1, 1]) {
-    disc(c, s * 7, -79, 6, skin === 2 ? '#141d38' : '#fff9ef', dark, 1.5)
-    disc(c, s * 7, -79, 3.5, dark)
-    disc(c, s * 7 - 1, -80, 1.2, '#fff')
+    const lift = Math.max(0, stride * s)
+    const ankle = 13 + 4 * lift,
+      sole = -8 * lift
+    c.save()
+    c.scale(s, 1)
+    c.beginPath()
+    c.moveTo(3, -26)
+    c.quadraticCurveTo(4, -11, ankle - 5, sole - 3)
+    c.lineTo(ankle + 5, sole - 3)
+    c.quadraticCurveTo(22 + 4 * lift, -15, 24, -30)
+    c.closePath()
+    draw(c, '#d85a1f')
+    rect(c, ankle - 6, sole - 7, 16, 7, 3.4, black)
+    if (!small) line(c, ankle + 3, sole - 5, ankle + 6, sole - 4, '#534850', 1.3)
+    c.restore()
+  }
+  c.translate(0, -1.4 * stride * stride)
+  c.rotate(.042 * stride)
+  let fur: Fill = orange
+  if (!small) {
+    fur = c.createRadialGradient(-11, -58, 4, 0, -48, 37)
+    fur.addColorStop(0, '#ff9942')
+    fur.addColorStop(.71, orange)
+    fur.addColorStop(1, '#ca501c')
   }
   c.beginPath()
-  c.arc(0, -72, 5, .27, Math.PI - .27)
-  c.fillStyle = dark
-  c.fill()
-  c.save()
-  c.translate(0, -58)
-  c.scale(1, .39)
-  disc(c, 0, 0, 17, '#ffe6cc')
-  c.restore()
-  for (let j = 0; j < 12; j++) {
-    const a = Math.PI * j / 6
-    line(c, 0, -38, Math.cos(a) * 10, -38 + Math.sin(a) * 10, skin === 3 ? '#ffe072' : '#fff8ef', 2.3)
+  c.moveTo(0, -77)
+  c.quadraticCurveTo(20, -77, 27, -52)
+  c.quadraticCurveTo(39, -13, 0, -13)
+  c.quadraticCurveTo(-39, -13, -27, -52)
+  c.quadraticCurveTo(-20, -77, 0, -77)
+  draw(c, fur)
+  c.beginPath()
+  c.moveTo(0, -66)
+  c.quadraticCurveTo(16, -66, 18, -43)
+  c.quadraticCurveTo(20, -26, 0, -26)
+  c.quadraticCurveTo(-20, -26, -18, -43)
+  c.quadraticCurveTo(-16, -66, 0, -66)
+  draw(c, '#ffe8cd')
+  for (const s of [-1, 1]) {
+    const swing = stride * s
+    const handX = 25 + 13 * cheer,
+      handY = -46 + 5 * swing - 36 * cheer
+    // One continuous curved sleeve from the shoulder to the glove.
+    c.save()
+    c.beginPath()
+    c.moveTo(s * 15, -65)
+    c.quadraticCurveTo(s * (38 + 2 * swing), -61 - 5 * cheer, s * (31 + 3 * cheer), -51 - 17 * cheer)
+    c.lineTo(s * handX, handY)
+    c.lineCap = c.lineJoin = 'round'
+    c.lineWidth = 10
+    c.strokeStyle = fur
+    c.stroke()
+    c.scale(s, 1)
+    c.translate(handX, handY)
+    c.rotate(.66 - 1.18 * cheer)
+    rect(c, -5.5, -5.6, 11, 12, 4.5, black)
+    if (!small) {
+      rect(c, -7, -3, 4, 7, 2, '#332f35')
+      line(c, -.5, -3, 2, -3, '#514950', 1.3)
+    }
+    c.restore()
   }
+  if (skin === 3) {
+    line(c, -12, -71, 0, -62, '#ffa824', 2.6)
+    line(c, 12, -71, 0, -62, '#ffa824', 2.6)
+    disc(c, 0, -62, 4, '#ffdf56', '#bf6813', 1)
+  }
+  c.translate(0, -84)
+  disc(c, 0, 1.5, 14, '#f48034', '#bf5322', .8)
+  for (let i = -3; i <= 3; i++) {
+    const hairY = -12 + i * i * 1.14 + (i % 2) * .55
+    disc(c, 4.1 * i, hairY, 4, i % 2 ? '#4b2920' : dark)
+    if (!small) {
+      c.beginPath()
+      c.arc(4.1 * i - .3, hairY, 2.1, 2.6, 5.7)
+      c.strokeStyle = '#744531'
+      c.lineWidth = 1
+      c.stroke()
+    }
+  }
+  line(c, -14, -1, 14, -1, black, 1.7)
+  for (const s of [-1, 1]) {
+    const eye = s * 6
+    rect(c, eye - 5.1, -3.7, 10.2, 8.8, 4, skin === 2 ? '#151931' : '#fffaf0', black, 1.6)
+    if (skin !== 2) disc(c, eye - .45 * s, .9, 2.8, dark)
+    if (!small) disc(c, eye - 1, -.1, 1, 'white')
+  }
+  c.beginPath()
+  c.moveTo(-6, 6.3)
+  c.quadraticCurveTo(0, 8.1, 6, 6.3)
+  c.quadraticCurveTo(0, 18.5, -6, 6.3)
+  draw(c, dark)
+  if (!small) line(c, -1.6, 10.4, 1.6, 10.4, '#ff736d', 2.2)
   if (skin === 7) {
-    rect(c, -9, -103, 18, 6, 2, '#ffbc1e')
-    for (let j = -1; j <= 1; j++) disc(c, 7 * j, -103 + Math.abs(j), 3.6, '#ffe16e')
+    rect(c, -9, -19, 18, 6, 2, '#ffbc1e')
+    for (let j = -1; j <= 1; j++) disc(c, 7 * j, -19 + Math.abs(j), 3.6, '#ffe16e')
   }
   c.restore()
 }

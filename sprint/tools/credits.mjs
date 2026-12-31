@@ -11,7 +11,7 @@ export async function credits() {
   )
   const notice = [
     '闪开！朕来通关 · 美术与声音来源',
-    'Dario 主角和迷你队员依照提供的达里奥桌宠参考图重新建模。造型参考：https://github.com/WcpDDD/dario-desktop-pet',
+    'Dario 主角和迷你队员由本项目重新建模。造型参考：l士干l 的达肥奥 https://www.bilibili.com/video/BV1uYk1ziErz/ 和达里奥桌宠 https://github.com/WcpDDD/dario-desktop-pet',
     '鱼灯巡游、四季花饰、云港楼阁、玉石宫桥、幼猫和灯光动画为本项目制作。',
     'Kenney Vleugels · https://kenney.nl/assets · CC0 1.0',
     'Quaternius / Tomás Laulhé · https://quaternius.com/ · CC0 1.0',

@@ -26,48 +26,68 @@ export function darioMesh(k: Kit, detail: Detail) {
 export function darioMaterial() {
   return new T.ShaderMaterial({
     uniforms: {
-      joints: { value: Array.from({ length: 17 }, () => new T.Matrix4()) },
+      jointQ: { value: Array.from({ length: 17 }, () => new T.Vector4()) },
+      jointD: { value: Array.from({ length: 17 }, () => new T.Vector4()) },
       mood: { value: new T.Vector4() }, // blink, smile, surprise, gaze
       costume: { value: 0 },
     },
     vertexShader: `
       attribute vec4 paint;
       uniform int costume;
-      #ifndef USE_INSTANCING
-        uniform mat4 joints[17];
-      #endif
       varying vec3 rest, facing, pigment;
       varying float part;
-      mat2 rot(float a){
-        float c=cos(a),s=sin(a);
-        return mat2(c,s,-s,c);
-      }
+      #ifndef USE_INSTANCING
+        uniform vec4 jointQ[17], jointD[17];
+        vec3 rotateBy(vec4 q, vec3 v) {
+          return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);
+        }
+      #endif
       void main(){
         vec3 p=position,n=normal;
-        part=paint.w;
-        pigment=paint.rgb/255.;
         rest=p;
+        part=paint.w;
+        bool suit=part<.5;
+        pigment=suit?vec3(.953,.459,.172):paint.rgb/255.;
+        float a=suit?paint.x:part;
+        float b=suit?a+(a<10.?4.:2.):part;
+        vec2 weights=suit?paint.yz/255.:vec2(1.,0.);
         #ifdef USE_INSTANCING
-          // The whole formation uses one draw. Each slot carries its own
-          // stride value and opposite limbs share a pivot and swing.
-          float side=mod(part,2.)>.5?-1.:1.;
-          float stepPhase=instanceColor.r*side;
-          if(part>=11. || part==5. || part==6. || part==9. || part==10.){
-            bool leg=part>=11.;
-            vec2 pivot=vec2(leg?.73:1.7,0.);
-            mat2 swing=rot(stepPhase*(leg?-.62:.68));
+          // Follow the same bind mesh with a cheap two-pivot gait in the crowd.
+          float limb=a, phase=instanceColor.r*sign(p.x);
+          if(limb>=5.){
+            bool leg=limb>=11.;
+            float influence=weights.x+weights.y;
+            if(!leg){
+              float tuck=-.38*sign(p.x)*influence;
+              mat2 bend=mat2(cos(tuck),sin(tuck),-sin(tuck),cos(tuck));
+              vec2 base=vec2(sign(p.x)*.672,1.94);
+              p.xy=base+bend*(p.xy-base);
+              n.xy=bend*n.xy;
+            }
+            vec2 pivot=vec2(leg?.73:1.94,0.);
+            float angle=phase*(leg?-.62:.68)*influence;
+            mat2 swing=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
             p.yz=pivot+swing*(p.yz-pivot);
-            if(leg)p.y+=.095*max(0.,stepPhase);
+            if(leg)p.y+=.09*max(0.,phase)*influence;
             n.yz=swing*n.yz;
           }
           p=(instanceMatrix*vec4(p/3.24,1.)).xyz;
           n=mat3(instanceMatrix)*n;
         #else
-          mat4 joint=joints[int(part)];
-          p=(joint*vec4(p,1.)).xyz;
-          n=mat3(joint)*n;
-          if((part==7. && costume!=7) || (part==8. && costume!=5))
-            p=vec3(0.,1.4,0.);
+          // A normalized dual quaternion keeps a soft elbow round even at
+          // full flexion. Pick the same hemisphere on both sides of the seam.
+          vec4 r0=jointQ[int(a)], r1=jointQ[int(b)];
+          float bodyWeight=1.-weights.x-weights.y;
+          if(dot(r0,r1)<0.) weights.y=-weights.y;
+          if(dot(r0,jointQ[0])<0.) bodyWeight=-bodyWeight;
+          vec4 r=weights.x*r0+weights.y*r1+bodyWeight*jointQ[0];
+          vec4 d=weights.x*jointD[int(a)]+weights.y*jointD[int(b)]+bodyWeight*jointD[0];
+          float inv=inversesqrt(dot(r,r));
+          r*=inv;
+          d*=inv;
+          p=rotateBy(r,p)+2.*(r.w*d.xyz-d.w*r.xyz+cross(r.xyz,d.xyz));
+          n=rotateBy(r,n);
+          if((part==7. && costume!=7) || (part==8. && costume!=5))p=vec3(0.,1.4,0.);
         #endif
         facing=normalMatrix*n;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
@@ -90,32 +110,37 @@ export function darioMaterial() {
         return disc(d,.039,aa);
       }
       vec3 face(vec3 c,vec2 p,float aa){
-        vec3 cocoa=vec3(.165,.074,.054);
+        vec3 cocoa=vec3(.118,.059,.043);
         vec2 q=vec2(abs(p.x),p.y);
-        vec2 eye=q-vec2(.18,.08);
-        vec2 aperture=vec2(eye.x,eye.y/max(.095,1.-mood.x));
-        float lid=disc(aperture,.105+.015*mood.z,aa);
-        vec3 iris=vec3(1.,.969,.903);
-        vec2 look=aperture+vec2(.015-sign(p.x)*mood.w,.008);
-        iris=mix(iris,vec3(.285,.131,.084),disc(look,.073,aa));
-        iris=mix(iris,vec3(.096,.048,.045),disc(look,.055,aa));
-        iris=mix(iris,vec3(1.),disc(look-vec2(-sign(p.x)*.022,.024),.019,aa));
+        vec2 eye=q-vec2(.19,.08);
+        vec2 aperture=vec2(eye.x,eye.y/max(.078,1.-mood.x));
+        float lid=disc(aperture,.118+.016*mood.z,aa);
+        vec3 iris=vec3(1.,.972,.915);
+        vec2 look=aperture+vec2(.008-sign(p.x)*mood.w,.004);
+        iris=mix(iris,vec3(.318,.163,.088),disc(look,.078,aa));
+        iris=mix(iris,vec3(.09,.05,.05),disc(look,.062,aa));
+        iris=mix(iris,vec3(1.),disc(look-vec2(-sign(p.x)*.022,.029),.021,aa));
         c=mix(c,iris,lid);
-        c=mix(c,vec3(.98,.34,.25),.36*disc((q-vec2(.291,-.059))*vec2(1.,1.8),.059,aa+.02));
-        float rim=length(eye*vec2(1.,1.04));
+        c=mix(c,vec3(1.,.33,.17),.34*disc((q-vec2(.292,-.076))*vec2(1.,1.8),.07,aa+.026));
+        float rim=length(eye*vec2(1.,1.06));
         #ifdef USE_INSTANCING
-          c=mix(c,cocoa,1.-smoothstep(.018,.045,abs(rim-.143)));
-          if(q.x<.039 && abs(p.y-.09)<.022)c=cocoa;
+          c=mix(c,cocoa,1.-smoothstep(.018,.049,abs(rim-.148)));
+          if(q.x<.057 && abs(p.y-.12)<.025)c=cocoa;
         #endif
         if(costume==2){
           vec3 lens=vec3(.086,.101,.164)+.20*disc(vec2((eye.x+eye.y*.46+.048)*4.,0.),.032,aa);
           c=mix(c,lens,1.-smoothstep(.136,.156,rim));
         }
-        float grin=mood.y;
-        float gap=.007+.046*max(grin,0.)+.045*mood.z;
-        vec2 mouth=vec2(p.x/(.112-.058*mood.z), (p.y+.12-grin*3.9*p.x*p.x)/gap);
-        float lips=1.-smoothstep(.85,1.12+aa/gap,length(mouth));
-        vec3 lip=mix(cocoa,vec3(1.,.49,.43),1.-smoothstep(-.55,-.3,mouth.y));
+        // Rounded open smile with independent curvature and aperture.
+        float joy=max(0.,mood.y), surprise=mood.z;
+        float width=.179+.026*joy-.108*surprise;
+        float u=p.x/width;
+        float depth=.01+.148*joy+.095*surprise;
+        float curve=1.-u*u;
+        float top=-.124+(.045*joy-.055*max(-mood.y,0.))*u*u;
+        float mouth=min(top-p.y, p.y-top+depth*curve);
+        float lips=smoothstep(-aa,aa,mouth);
+        vec3 lip=mix(cocoa,vec3(1.,.345,.309),smoothstep(-aa,aa,-.148-depth*.36-p.y-.049*u*u));
         return mix(c,lip,lips);
       }
       void main(){
@@ -125,39 +150,45 @@ export function darioMaterial() {
         #else
           float aa=.006;
         #endif
-        vec3 key=normalize(vec3(-.48,.81,.55));
+        vec3 key=normalize(vec3(-.46,.76,.57));
         float light=dot(n,key);
         float edge=pow(1.-clamp(n.z,0.,1.),2.);
         float occlusion=1.;
         if(part<.5){
-          vec2 printAt=rest.xy-vec2(0.,1.214);
-          if(abs(rest.z)>.41){
-            vec3 mark=costume==3?vec3(1.,.82,.21):vec3(1.,.99,.957);
-            c=mix(c,mark,emblem(printAt*1.23,aa));
+          // Pigment is evaluated before skinning: the pear-shaped cream
+          // panel and rear star wrap around the suit with no raised edges.
+          float h=(rest.y-1.543)/.674;
+          vec2 uv=vec2(rest.x/(.636-.093*h),h);
+          if(rest.z>.23){
+            c=mix(c,vec3(1.,.929,.813),1.-smoothstep(.98,1.02,length(uv)));
+            if(costume==3 && rest.y>1.73){
+              float chain=abs(rest.y-1.88-.57*rest.x*rest.x);
+              if(chain<.025||length(rest.xy-vec2(0.,1.86))<.118)c=vec3(1.,.74,.08);
+            }
+          }else if(rest.z<-.49){
+            c=mix(c,vec3(1.,.976,.926),emblem((rest.xy-vec2(0.,1.339))*1.33,aa));
           }
-          float under=length((rest-vec3(0.,1.848,.55))*vec3(1.55,3.55,1.85));
-          occlusion*=.79+.21*smoothstep(.66,1.07,under);
-        }else if(part<1.5){
-          occlusion*=.84+.16*smoothstep(.34,.89,rest.z);
-        }else if(part<2.5){
-          if(rest.z>.285)c=face(c,(rest.xy-vec2(0.,2.47))/vec2(1.28,1.21),aa);
-          occlusion*=1.-.27*smoothstep(2.68,2.97,rest.y);
-          occlusion*=.83+.17*smoothstep(.24,.60,rest.z);
+          float chin=length((rest-vec3(0.,2.62,.24))*vec3(1.,1.,.84));
+          occlusion*=.61+.39*smoothstep(.39,.675,chin);
+          occlusion*=.79+.21*smoothstep(.34,.74,rest.y);
+        }else if(part>1.5 && part<2.5){
+          if(rest.z>.412)c=face(c,(rest.xy-vec2(0.,2.712))/vec2(.884,.878),aa);
+          occlusion*=1.-.18*smoothstep(2.84,3.10,rest.y);
+          occlusion*=.88+.12*smoothstep(.27,.60,rest.z);
         }else if(part>3.5 && part<4.5 && costume==7)c=vec3(1.,.79,.19);
         if(part==8.){
-          float hem=rest.y-.476-.14*rest.x*rest.x;
+          float hem=rest.y-.532-.121*rest.x*rest.x;
           if(hem<.068 || abs(hem-.108)<.012)c=vec3(1.,.766,.25);
         }
-        if(part==5. || part==6.)occlusion*=.71+.29*smoothstep(.73,1.,abs(rest.x));
-        vec3 lit=c*(vec3(.85,.78,.73)+vec3(.245,.32,.375)*light)*occlusion;
-        lit+=edge*vec3(.155,.12,.115);
+        vec3 lit=c*(vec3(.832,.759,.72)+vec3(.241,.31,.366)*light)*occlusion;
+        float leather=step(8.5,part);
+        lit+=edge*vec3(.146,.108,.091);
         float gloss=pow(max(0.,dot(n,normalize(vec3(-.38,.58,1.)))),18.);
-        lit+=gloss*(part>2.5 && part<4.5?.135:.046);
+        lit+=gloss*(part>2.5 && part<4.5?.15:.034+.096*leather);
         #ifndef USE_INSTANCING
-          // Fine velvet grain in model space, fixed to the surface.
-          vec3 f=fract(floor(rest*179.)*vec3(.1031,.11369,.13787));
+          vec3 f=fract(floor(rest*220.)*vec3(.1031,.11369,.13787));
           f+=dot(f,f.yzx+19.19);
-          lit+=(fract((f.x+f.y)*f.z)-.5)*.027;
+          lit+=(fract((f.x+f.y)*f.z)-.5)*.032;
         #endif
         gl_FragColor=vec4(lit,1.);
       }`,
@@ -184,7 +215,7 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
   const mesh = new T.Mesh(darioMesh(k, detail), material)
   mesh.name = 'Dario ' + detail
   root.add(mesh)
-  const joints: T.Matrix4[] = material.uniforms.joints.value
+  const joints = Array.from({ length: 17 }, () => new T.Matrix4())
   const { mood, costume } = material.uniforms
   const rotation = new T.Euler()
   const torso = joints[0], head = joints[2]
@@ -201,7 +232,8 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
     const swing = max(0, (u - stance) / (1 - stance))
     const arc = sin(PI * swing) ** 2
     const z = (u < stance ? stance / 2 - u : -.5 * stance * cos(PI * swing)) * distance * gait
-    const ankle = .16 + .21 * arc * gait
+    const skip = (1 - gait) * (1 - cheer) * greeting * max(0, side * sin(2 * PI * last)) ** 4
+    const ankle = .16 + .21 * arc * gait + .19 * skip
     const hip = .73 + rise
     const d = Math.hypot(hip - ankle, z)
     const bend = Math.sqrt(max(0, .30 ** 2 - d ** 2 / 4))
@@ -218,16 +250,46 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
     foot.elements[14] += z
   }
 
+  const bind = new T.Vector3(), dest = new T.Vector3(), shoulder = new T.Vector3()
+  const elbow = new T.Vector3(), glove = new T.Vector3(), jointRotation = new T.Quaternion()
+  function segment(m: T.Matrix4, from: T.Vector3, to: T.Vector3, x: number, y: number, dx: number, dy: number, dz: number) {
+    bind.set(dx, dy, dz)
+    dest.subVectors(to, from).setLength(bind.length())
+    to.copy(from).add(dest)
+    jointRotation.setFromUnitVectors(bind.normalize(), dest.normalize())
+    m.makeRotationFromQuaternion(jointRotation)
+    m.setPosition(dest.set(x, y, 0).applyQuaternion(jointRotation).negate().add(from))
+    m.premultiply(torso)
+  }
+
   function arm(side: number, swing: number, kick: number, hit: number, wave: number) {
     const i = side < 0 ? 0 : 1
-    const upper = joints[5 + i], lower = joints[9 + i]
+    // Hands on hips at rest. Lead with the elbow when waving and keep
+    // the forearm clear of the belly when the cannons are in use.
     const aim = runner ? gait : 0
-    const lift = max(cheer * 2.32, wave)
-    const pitch = swing * (.76 - .48 * aim) - .3 * aim - kick * .17
-    rotation.set(pitch, 0, side * (lift + .05 + .26 * hit), 'ZXY')
-    hinge(upper.makeRotationFromEuler(rotation), side * .79, 1.7).premultiply(torso)
-    const elbow = -.19 - .84 * aim - .32 * Math.abs(swing) - hit * .4
-    hinge(lower.makeRotationX(elbow), side * .965, 1.286).premultiply(upper)
+    const lift = max(cheer, wave)
+    shoulder.set(side * .672, 1.94, 0)
+    elbow.set(side * (1.296 - .206 * gait), 1.71 - .33 * gait, -.13 - .223 * swing)
+    glove.set(side * (.955 + .275 * gait), 1.32 - .42 * gait + .54 * aim, .335 - .51 * swing + .107 * aim - .18 * kick)
+    elbow.lerp(dest.set(side * 1.254, 2.246, .165), lift)
+    glove.lerp(dest.set(side * (.964 + .29 * wave * sin(11 * last)), 2.816, .463), lift)
+    glove.y += hit * .28
+    segment(joints[5 + i], shoulder, elbow, side * .672, 1.94, side * .644, -.245, 0)
+    segment(joints[9 + i], elbow, glove, side * 1.316, 1.695, side * .209, -.648, .057)
+  }
+
+  // Upload a rigid transform as two quaternions. Only the suit blends
+  // adjacent joints. Glasses, curls, soles and gloves are rigid.
+  function uploadJoints() {
+    const rotations: T.Vector4[] = material.uniforms.jointQ.value
+    const translations: T.Vector4[] = material.uniforms.jointD.value
+    for (let i = 0; i < joints.length; i++) {
+      const { x, y, z, w } = jointRotation.setFromRotationMatrix(joints[i])
+      const e = joints[i].elements
+      const a = e[12] * .5, b = e[13] * .5, c = e[14] * .5
+      rotations[i].set(x, y, z, w)
+      translations[i].set(a*w + b*z - c*y, b*w + c*x - a*z, c*w + a*y - b*x, -a*x - b*y - c*z)
+    }
   }
 
   function pose(t: number, action: CatPose = 'idle', amount = 1) {
@@ -256,27 +318,29 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
     const kick = exp(-recoil * 22) * energy
     const pop = sin(PI * min(1, jump / .48)) * energy
     const idle = sin(t * 2.75) * energy
-    const roll = -.19 * lateral * energy + .085 * swing - .09 * hit
+    const roll = -.19 * lateral * energy + .085 * swing - .09 * hit + .036 * idle * (1 - gait)
     const rise = (-.06 + .064 * bob) * gait - .073 * hit
     const boost = .17 * cheer * Math.abs(sin(t * 6)) * energy + .36 * pop
     mesh.position.y = boost
     mesh.rotation.y = turn + (spin && !calm && jump < .48 ? PI * (1 - cos(PI * jump / .48)) : 0)
-    rotation.set(.135 * gait - .19 * hit - .085 * kick, .15 * swing, roll, 'YXZ')
+    rotation.set(.215 * gait - .19 * hit - .085 * kick, .15 * swing, roll, 'YXZ')
     hinge(torso.makeRotationFromEuler(rotation), 0, .73)
     torso.elements[13] += rise + .015 * idle
+    torso.elements[12] -= .058 * (1 - gait) * idle
     joints[1].copy(torso)
     joints[8].copy(torso)
-    rotation.set(-.125 * gait - .07 * cheer + .04 * idle, .13 * sin(t * 1.63) - .27 * lateral, .047 * idle - .09 * hit)
-    hinge(head.makeRotationFromEuler(rotation), 0, 2.13, .07).premultiply(torso)
+    rotation.set(-.196 * gait - .07 * cheer + .04 * idle, .13 * sin(t * 1.63) - .27 * lateral, .047 * idle - .09 * hit)
+    hinge(head.makeRotationFromEuler(rotation), 0, 2.396, .126).premultiply(torso)
     joints[3].copy(head)
     joints[4].copy(head)
     joints[7].copy(head)
     step(-1, phase, rise, distance)
     step(1, (phase + .5) % 1, rise, distance)
     arm(-1, swing, kick, hit, 0)
-    arm(1, -swing, kick, hit, greeting * (2.29 + .44 * sin(t * 10) * energy))
+    arm(1, -swing, kick, hit, greeting * energy)
+    uploadJoints()
     const blink = max(0, 1 - Math.abs((t + .75) % 3.6 - 1.95) / .09)
-    mood.value.set(blink, scared ? -.67 : .48 + .66 * cheer, expression === 'panic_roll' ? 1 : 0, .017 * sin(t * 1.8))
+    mood.value.set(blink, scared ? -.67 : .71 + .23 * cheer + .088 * idle, expression === 'panic_roll' ? 1 : 0, .017 * sin(t * 1.8))
     costume.value = k.skin
   }
   pose(0)
@@ -300,7 +364,7 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
         const i = name.endsWith('L') ? 1 : 0
         const side = i ? 1 : -1
         if (name.startsWith('foot')) out.set(side * .343, .16, 0).applyMatrix4(joints[15 + i])
-        else out.set(side * 1.018, .935, .071).applyMatrix4(joints[9 + i])
+        else out.set(side * 1.525, 1.047, .057).applyMatrix4(joints[9 + i])
       }
       return mesh.localToWorld(out)
     },

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import * as T from 'three'
 import { AssetBank } from '../src/world/assets'
 import { Kit } from '../src/world/kit'
+import { darioMesh } from '../src/world/dario'
 import { create } from '../src/modes/gate'
 import { mockCtx } from '../src/core/config'
 import { campaign } from '../src/campaign/director'
@@ -17,6 +18,40 @@ async function playerBank() {
     assert.equal(files[legacy], undefined)
   return new AssetBank(files, null, async (_, path) => new Uint8Array(readFileSync(path)).buffer)
 }
+
+test('Dario / belly, sleeves and legs form one closed surface at every detail level', async (t) => {
+  const bank = await playerBank()
+  t.after(() => bank.dispose())
+  await bank.ensure('gate')
+  const k = new Kit(720, 1280, 1, 'high', bank)
+  for (const detail of ['high', 'med', 'low', 'mini', 'tiny'] as const) {
+    const g = darioMesh(k, detail)
+    const paint = g.getAttribute('paint')
+    const indices = g.index!.array
+    const neighbors = new Map<number, number[]>()
+    const edges = new Map<number, number>()
+    const limbs = new Set<number>()
+    for (let i = 0; i < indices.length; i += 3) {
+      if (paint.getW(indices[i]) !== 0) continue
+      for (let j = 0; j < 3; j++) {
+        const a = indices[i + j], b = indices[i + (j + 1) % 3]
+        assert.equal(paint.getW(a), 0)
+        assert.ok(paint.getY(a) + paint.getZ(a) <= 255)
+        if (paint.getZ(a) > 0) limbs.add(paint.getX(a))
+        const key = Math.min(a,b) * paint.count + Math.max(a,b)
+        edges.set(key, (edges.get(key) ?? 0) + 1)
+        if (!neighbors.has(a)) neighbors.set(a, [])
+        neighbors.get(a)!.push(b)
+      }
+    }
+    assert.deepEqual(limbs, new Set([5, 6, 11, 12]))
+    for (const count of edges.values()) assert.equal(count, 2, detail + ' exposed edge')
+    const visited = new Set([indices[0]])
+    for (const v of visited) for (const other of neighbors.get(v)!) visited.add(other)
+    assert.equal(visited.size, neighbors.size, detail + ' disconnected limb')
+  }
+  k.dispose()
+})
 
 test('Dario / the shipped turntable and the 23 runner slots keep their models on a quality change', async (t) => {
   const bank = await playerBank()

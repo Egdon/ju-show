@@ -95,7 +95,14 @@ npm run test:retained
 
 ## Dario 模型和动作
 
-在 `sprint/` 内修改 `tools/dario-mesh.ts` 后运行 `node --import tsx tools/scene-bake.ts --dario`，再运行 `npm run build:fast`。三档主角和两档队员网格打包在 `assets/actors/dario.bin`。动作由 `src/world/dario.ts` 实时计算，二维兼容画面使用 `src/paint.ts` 的 `drawDario`。只改动作时无需重新生成网格。
+躯干、肩袖和腿在 `sprint/tools/dario-suit.ts` 中生成一张连续曲面，头部、卷发、眼镜、手套和鞋子由 `sprint/tools/dario-mesh.ts` 创建。修改造型后在 `sprint/` 内执行以下两条命令。
+
+```sh
+node --import tsx tools/scene-bake.ts --dario
+npm run build:fast
+```
+
+三档主角和两档队员网格打包在 `assets/actors/dario.bin`。动作由 `src/world/dario.ts` 实时计算，二维兼容画面使用 `src/paint.ts` 的 `drawDario`。只改动作时无需重新生成网格。
 
 以下任务和 Blender 流程适用于原版橘猫。
 

@@ -50,7 +50,7 @@ function compress(data: Buffer) {
 
 async function main() {
   if (!process.argv.includes('--check')) mkdirSync('assets/actors', { recursive: true })
-  saveTemplates('dario', 'assets/actors/dario.bin', darioMeshes())
+  saveTemplates('dario', 'assets/actors/dario.bin', await darioMeshes())
   if (process.argv.includes('--dario')) return
   const { resources } = await import(new URL('./catalog.mjs', import.meta.url).href)
   const catalog: Record<string, string> = {}

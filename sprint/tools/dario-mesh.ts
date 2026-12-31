@@ -1,13 +1,14 @@
 import * as T from 'three'
+import { suitBuilder } from './dario-suit'
 
 // Modelled from the supplied Dario reference. All parts share a single
 // indexed draw. The fourth paint channel identifies the articulated part.
 const enum Part { Body, Bib, Head, Hair, Frames, ArmL, ArmR, Crown, Cape, HandL, HandR, ThighL, ThighR, ShinL, ShinR, FootL, FootR }
-const orange = 0xeb7842, ivory = 0xffe5c5, ink = 0x281925
+const ink = 0x241c1d, leather = 0x242128
 const { sin, cos, PI } = Math
 type Level = 'high' | 'med' | 'low' | 'mini' | 'tiny'
 
-function sculpt(level: Level) {
+function sculpt(level: Level, suit: Awaited<ReturnType<typeof suitBuilder>>) {
   const mini = level === 'mini' || level === 'tiny'
   const segments = { high: 32, med: 22, low: 14, mini: 9, tiny: 6 }[level]
   const p: number[] = [], n: number[] = [], paint: number[] = [], index: number[] = []
@@ -19,7 +20,7 @@ function sculpt(level: Level) {
       v.fromBufferAttribute(position, i)
       const head = id === Part.Head || id === Part.Hair || id === Part.Frames || id === Part.Crown
       if (head) {
-        p.push(1.28 * (x + v.x), 2.47 + 1.21 * (y + v.y - 2.60), .085 + 1.28 * (z + v.z - .176))
+        p.push(.884 * (x + v.x), 2.712 + .878 * (y + v.y - 2.60), .227 + .915 * (z + v.z - .176))
       } else p.push(x + v.x, y + v.y, z + v.z)
       n.push(normal.getX(i), normal.getY(i), normal.getZ(i))
       paint.push(tint >> 16, (tint >> 8) & 255, tint & 255, id)
@@ -34,50 +35,33 @@ function sculpt(level: Level) {
     add(shape, id, rgb, x, y, z)
   }
 
-  // Broad, slightly bottom-heavy bean, flattened very gently at the base.
-  const body = new T.SphereGeometry(1, segments, mini ? 5 : Math.round(segments * .62))
-  const pos = body.getAttribute('position')
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i)
-    const r = (1 - .10 * y) * (1 + .14 * y * y)
-    pos.setXYZ(i, pos.getX(i) * .941 * r, (y + 1) * .821, pos.getZ(i) * .815 * r)
-  }
-  // Smooth the two poles and the UV seam analytically.
-  const normal = body.getAttribute('normal')
-  for (let i = 0; i < pos.count; i++) {
-    const t = pos.getY(i) / .821 - 1
-    const r = (1 - .1 * t) * (1 + .14 * t * t)
-    const slope = -.1 + .28 * t - .042 * t * t
-    v.set(pos.getX(i) / (.941 ** 2 * r), (t * r - (1 - t * t) * slope) / .821, pos.getZ(i) / (.815 ** 2 * r)).normalize()
-    normal.setXYZ(i, v.x, v.y, v.z)
-  }
-  add(body, Part.Body, orange, 0, .547, 0)
+  // The unbroken suit includes the torso, shoulders, sleeves, hips and legs.
+  suit({ high: 5250, med: 2440, low: 1170, mini: 214, tiny: 133 }[level], p, n, paint, index)
   const soft = mini ? 5 : Math.floor(segments * .72)
-  oval(Part.Bib, ivory, 0, 1.848, .546, .558, .204, .245, soft, 0, .49)
-  const limb = mini ? 4 : { high: 13, med: 9, low: 6 }[level as 'high' | 'med' | 'low']
+  const limb = mini ? 4 : Math.floor(segments * .48)
   for (const s of [-1, 1]) {
-    const upper = s < 0 ? Part.ArmL : Part.ArmR
     const hand = s < 0 ? Part.HandL : Part.HandR
     const foot = s < 0 ? Part.FootL : Part.FootR
-    // Rounded shoulder and elbow sockets overlap through the swing.
-    oval(upper, orange, s * .878, 1.49, 0, .207, .355, .206, limb, s * .395)
-    oval(hand, orange, s * .993, 1.111, .032, .189, .304, .19, limb, s * .137, -.15)
+    // One soft leather mitten, extending over the open end of the sleeve.
+    oval(hand, leather, s * 1.525, 1.047, .057, .179, .226, .19, limb, s * .265, -.12)
     if (!mini) {
-      oval(hand, 0xf68b50, s * 1.018, .935, .071, .207, .202, .226, limb)
-      oval(hand, 0xff9d65, s * .901, .987, .23, .09, .117, .093, 7, s * .26)
+      oval(hand, 0x302b31, s * 1.418, 1.077, .185, .084, .124, .079, 9, s * .30)
+      add(new T.CylinderGeometry(.16, .17, .095, limb).rotateZ(s*.29), hand, 0x17151b,
+        s * 1.476, 1.199, .036)
     }
-    if (!mini) {
-      oval(s < 0 ? Part.ThighL : Part.ThighR, 0xda6536, s * .343, .597, 0, .228, .312, .233, limb)
-      oval(s < 0 ? Part.ShinL : Part.ShinR, orange, s * .343, .296, 0, .203, .288, .201, limb)
-    } else {
-      oval(s < 0 ? Part.ThighL : Part.ThighR, orange, s * .343, .422, 0, .2, .4, .211, limb)
+    // Flatten the sole and extend the toe on a single closed shoe.
+    const shoe = new T.SphereGeometry(1, mini ? 6 : limb+3, mini ? 4 : limb)
+    const pos = shoe.getAttribute('position')
+    for (let i=0;i<pos.count;i++) {
+      const y=pos.getY(i), z=pos.getZ(i)
+      pos.setXYZ(i, pos.getX(i)*.213*(1+.1*z), y<0 ? .127*(y+1)**2 : .127+y*(.148-.054*z), .095+.333*z)
     }
-    oval(foot, 0xf58345, s * .343, .169, .095, .248, .169, .339, limb)
-    if (!mini) oval(foot, 0xc45531, s * .343, .067, .094, .231, .067, .315, limb)
+    shoe.computeVertexNormals()
+    add(shoe, foot, 0x211e23, s*.343, 0, 0)
   }
-  oval(Part.Head, 0xe57743, 0, 2.60, .176, .523, .475, .455, segments)
+  oval(Part.Head, 0xf27a30, 0, 2.60, .176, .523, .475, .455, segments)
   // A dark inner cap fills gaps between the individually swept curls.
-  oval(Part.Hair, 0x3a201a, -.014, 2.866, .069, .565, .30, .469, soft)
+  oval(Part.Hair, 0x342019, -.008, 2.79, .065, .533, .393, .43, soft)
   if (mini) {
     for (let i = -2; i <= 2; i++)
       oval(Part.Hair, i % 2 ? 0x572f23 : 0x3b221c, i * .193, 3.02 - .032 * i * i, .329, .167, .154, .188, 4)
@@ -89,10 +73,10 @@ function sculpt(level: Level) {
       const angle = i * 2.399963
       const top = (i + .5) / curls
       const r = Math.sqrt(1 - top * top)
-      const x = .519 * r * Math.sin(angle)
-      const z = .467 * r * Math.cos(angle)
-      const y = 2.817 + .302 * top + .11 * Math.cos(angle) * r + .043 * rand()
-      const color = [0x3e2118, 0x4c291c, 0x643829, 0x301b1a][i % 4]
+      const x = .526 * r * Math.sin(angle)
+      const z = .491 * r * Math.cos(angle)
+      const y = 2.724 + .395 * top + .185 * Math.cos(angle) * r + .048 * rand()
+      const color = [0x392219, 0x42261b, 0x503228, 0x291a19][i % 4]
       const radius = .062 + rand() * .035
       const tuft = new T.TorusGeometry(radius, .042 + .023 * rand(), level === 'high' ? 6 : 4,
         level === 'high' ? 11 : 7, 5.8)
@@ -101,16 +85,21 @@ function sculpt(level: Level) {
     }
     // Each rim wraps around the cheek, with a real bridge and temples.
     for (const s of [-1, 1]) {
-      const ring = new T.TorusGeometry(.156, .014, level === 'low' ? 4 : 6, segments)
-      ring.scale(1.04, .86, 1).rotateY(s * .34)
-      add(ring, Part.Frames, ink, s * .183, 2.683, .637)
+      const loop = Array.from({length: 24}, (_, i) => {
+        const t = i * PI / 12
+        const rounded = (x: number) => Math.sign(x) * Math.abs(x) ** .76
+        return new T.Vector3(.168 * rounded(cos(t)), .142 * rounded(sin(t)), 0)
+      })
+      const ring = new T.TubeGeometry(new T.CatmullRomCurve3(loop,true), segments, .021, level==='low'?4:6, true)
+      ring.rotateY(s * .34)
+      add(ring, Part.Frames, ink, s * .191, 2.683, .637)
       const temple = new T.CatmullRomCurve3([
-        new T.Vector3(s * .335, 2.713, .584),
+        new T.Vector3(s * .347, 2.736, .576),
         new T.Vector3(s * .49, 2.715, .446),
         new T.Vector3(s * .527, 2.694, .241),
         new T.Vector3(s * .505, 2.624, .094),
       ])
-      add(new T.TubeGeometry(temple, 9, .015, 5), Part.Frames, ink, 0, 0, 0)
+      add(new T.TubeGeometry(temple, 9, .022, 5), Part.Frames, ink, 0, 0, 0)
     }
     oval(Part.Frames, ink, 0, 2.72, .695, .055, .015, .02, 8)
     // Check-in accessories, hidden by the vertex shader on the basic skin.
@@ -126,9 +115,9 @@ function sculpt(level: Level) {
     const cloth = cape.getAttribute('position')
     for (let i = 0; i < cloth.count; i++) {
       const u = cloth.getX(i) * 2, t = .5 - cloth.getY(i)
-      const width = .666 + .401 * t
-      const drape = .61 + .47 * Math.sin(t * PI * .81) + t * .14
-      cloth.setXYZ(i, u * width, 2.016 - 1.54 * t + t * .16 * u * u,
+      const width = .728 + .425 * t
+      const drape = .68 + .5 * Math.sin(t * PI * .81) + t * .17
+      cloth.setXYZ(i, u * width, 2.102 - 1.57 * t + t * .16 * u * u,
         -drape + .42 * u * u + t * .037 * Math.cos(u * PI * 4))
     }
     // The camera normally sees the back of the garment.
@@ -150,7 +139,8 @@ function sculpt(level: Level) {
   return geo
 }
 
-export function darioMeshes() {
+export async function darioMeshes() {
+  const suit = await suitBuilder()
   const levels: Level[] = ['high', 'med', 'low', 'mini', 'tiny']
-  return new Map(levels.map((level) => [level, sculpt(level)]))
+  return new Map(levels.map((level) => [level, sculpt(level, suit)]))
 }
