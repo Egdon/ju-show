@@ -1,7 +1,7 @@
 // Authored low-tier environments for the opening tower boards. Both host
 // packages and web use the same art. Wider cameras or changed seeds compile
 // procedurally rather than stretching or reusing a different arrangement.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import type * as T from 'three'
@@ -11,6 +11,7 @@ import { Kit } from '../src/world/kit'
 import { AssetBank } from '../src/world/assets'
 import { decodeTemplates, fromTemplate } from '../src/world/templates'
 import { create } from '../src/modes/tower'
+import { darioMeshes } from './dario-mesh'
 
 function compress(data: Buffer) {
   const items: number[] = [],
@@ -48,10 +49,13 @@ function compress(data: Buffer) {
 }
 
 async function main() {
+  if (!process.argv.includes('--check')) mkdirSync('assets/actors', { recursive: true })
+  saveTemplates('dario', 'assets/actors/dario.bin', darioMeshes())
+  if (process.argv.includes('--dario')) return
   const { resources } = await import(new URL('./catalog.mjs', import.meta.url).href)
   const catalog: Record<string, string> = {}
   for (const r of await resources('wx', false)) {
-    if (r.dir === 'models' && !r.id.endsWith('_fixtures')) catalog[r.id] = 'assets/' + r.source
+    if ((r.dir === 'models' || r.dir === 'actors') && !r.id.endsWith('_fixtures')) catalog[r.id] = 'assets/' + r.source
   }
   const bank = new AssetBank(catalog, null, async (_, p) => new Uint8Array(readFileSync(p)).buffer)
   const geometry = new Map<string, T.BufferGeometry>()
@@ -71,6 +75,11 @@ async function main() {
     board.dispose?.()
     k.dispose()
   }
+  saveTemplates('tower', 'assets/models/tower_fixtures.bin', geometry)
+  bank.dispose()
+}
+
+function saveTemplates(label: string, path: string, geometry: Map<string, T.BufferGeometry>) {
   const records = [],
     blocks: Buffer[] = [],
     offsets = new Map<string, number>()
@@ -111,7 +120,7 @@ async function main() {
   const restored = decodeTemplates(new Uint8Array(packed).buffer)
   assert.equal(restored.size, geometry.size)
   for (const [id, g] of geometry) {
-    const copy = fromTemplate(restored.get(id)!, 'tower_fixtures')
+    const copy = fromTemplate(restored.get(id)!, label)
     for (const [name, a] of Object.entries(g.attributes))
       assert.deepEqual(copy.getAttribute(name).array, a.array, id + ' ' + name)
     assert.deepEqual(copy.index?.array, g.index?.array, id + ' index')
@@ -120,10 +129,8 @@ async function main() {
     assert.deepEqual(actual, meta, id + ' tags')
     copy.dispose()
   }
-  const path = 'assets/models/tower_fixtures.bin'
   if (process.argv.includes('--check')) assert.deepEqual(readFileSync(path), packed)
   else writeFileSync(path, packed)
-  bank.dispose()
-  console.log('Verified', restored.size, 'tower templates', length, 'raw bytes,', packed.length, 'stored')
+  console.log('Verified', restored.size, label, 'templates', length, 'raw bytes,', packed.length, 'stored')
 }
 void main()

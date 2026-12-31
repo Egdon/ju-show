@@ -23,6 +23,7 @@ import { clamp, laneAt, worldZ, type Target } from './level'
 import { Spring } from '../../core/spring'
 import { rng } from '../../core/config'
 import { kitten } from '../../world/kittens'
+import { darioMaterial, miniCrown } from '../../world/dario'
 import { market } from '../../world/market'
 import { commitInstances, stampYXZ } from '../../world/instances'
 import { ink, image, text, rect, line, disc, star, arrow, viralText, hanCount } from '../../paint'
@@ -320,8 +321,12 @@ export function mount(g: Stampede, k: Stage): Board {
   const vision = new VisibilityMask()
   vision.apply(lit)
   foregroundFog(skin)
-  const squadSkin = low ? skin : (k.lease?.('gate:squad-kitten', makeSquadSkin) ?? makeSquadSkin())
-  const squadUniforms = low
+  const minis = k.darioFollower?.(low)
+  const miniStride = new T.Color()
+  const squadSkin = minis
+    ? (k.lease?.('gate:dario', darioMaterial) ?? darioMaterial())
+    : low ? skin : (k.lease?.('gate:squad-kitten', makeSquadSkin) ?? makeSquadSkin())
+  const squadUniforms = low || minis
     ? undefined
     : (squadSkin.userData.squadUniforms as {
         uClock: { value: number }
@@ -330,11 +335,11 @@ export function mount(g: Stampede, k: Stage): Board {
   const troops = new Instances(
     k,
     'gate:gold squad',
-    k.cub?.(low ? 'tiny' : 'far') ?? kitten(low ? 'tiny' : 'far'),
+    minis ?? k.cub?.(low ? 'tiny' : 'far') ?? kitten(low ? 'tiny' : 'far'),
     squadSkin,
     maxCats,
   )
-  const vanguard = hi
+  const vanguard = hi && !minis
     ? new Instances(k, 'gate:front kittens', k.cub?.('near') ?? kitten('near'), squadSkin, 9)
     : undefined
   const red = low
@@ -358,7 +363,7 @@ export function mount(g: Stampede, k: Stage): Board {
   const helmets = new Instances(
     k,
     'gate:gold guard',
-    new T.SphereGeometry(1, low ? 6 : 10, low ? 3 : 4, 0, 2 * PI, 0, PI * 0.535),
+    minis ? miniCrown() : new T.SphereGeometry(1, low ? 6 : 10, low ? 3 : 4, 0, 2 * PI, 0, PI * 0.535),
     new T.MeshPhongMaterial({ emissive: 0x74350b, shininess: 82, specular: 0xffbd43 }),
     23,
   )
@@ -614,7 +619,7 @@ export function mount(g: Stampede, k: Stage): Board {
       const z = slot.z + 0.049 * sin(tick * 0.29) + 0.09 * spring
       const cycle = sin(tick)
       const bound = cycle * cycle
-      const y = 0.016 + rate * (bound * 0.136 + 0.47 * sin(PI * smooth(age / 0.35)))
+      const y = 0.016 + rate * (bound * (minis ? 0.043 : 0.136) + 0.47 * sin(PI * smooth(age / 0.35)))
       const s = size * (0.942 + 0.133 * random[1]) * max(0.09, smooth(age / 0.152))
       const squeeze = 1 + rate * (spring * 0.52 + 0.082 * (bound - 0.55))
       if (age < 0.31 && !g.ctx.reduce) {
@@ -632,23 +637,23 @@ export function mount(g: Stampede, k: Stage): Board {
         s / (sqrt(squeeze) * k.stretch),
         s * squeeze,
         s * 0.92,
-        i % 9 === 0 ? 0xffdb8e : 0xffffff,
+        minis ? miniStride.setRGB(g.started ? rate * cycle : 0, 0, 0) : i % 9 === 0 ? 0xffdb8e : 0xffffff,
         yaw,
         lean,
         pitch,
       )
       if (i < hats) {
-        // Resolve the crown point through the exact kitten transform. The
-        // rim rides the nape, below the ear tips, through every landing.
+        // Mount each upgrade on its owner's head through every stride.
         layer.mesh.getMatrixAt(layer.mesh.count - 1, kittenPose)
-        v.set(0, 0.71, 0.047).applyMatrix4(kittenPose)
+        if (minis) v.set(0, 0.931, 0.018).applyMatrix4(kittenPose)
+        else v.set(0, 0.71, 0.047).applyMatrix4(kittenPose)
         helmets.put(
           v.x,
           v.y,
           v.z,
-          (s * 0.392) / sqrt(squeeze),
-          s * 0.265 * squeeze,
-          s * 0.345,
+          (s * (minis ? 0.15 : 0.392)) / sqrt(squeeze),
+          s * (minis ? 0.125 : 0.265) * squeeze,
+          s * (minis ? 0.14 : 0.345),
           g.rank >= 12 ? 0xffc219 : 0xff9a09,
           yaw,
           lean,
@@ -700,7 +705,7 @@ export function mount(g: Stampede, k: Stage): Board {
       heroPivot.position.x = center
       hero.position.y = 0.018
       hero.position.z = 0
-      hero.rotation.set(0.46 * reveal, PI - steerVel * 0.1, 0, 'YXZ')
+      hero.rotation.set(minis ? 0 : 0.46 * reveal, PI - steerVel * 0.1, 0, 'YXZ')
       if (g.lastLoss > seenLoss && clock - g.lastLoss < 0.1) rig.hit()
       seenLoss = g.lastLoss
       rig.drive(clamp(steerVel / 0.9, -1, 1), road, g.ctx.reduce)

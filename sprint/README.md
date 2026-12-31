@@ -2,9 +2,9 @@
 
 ## 当前模型和渲染
 
-在本目录执行 `npm ci`、`npm run build:fast`，生成 `dist/index.html`、`dist/wxgame/` 和 `dist/bytedancegame/`。切换 Windows 和 Linux 后，先用当前系统的 npm 重新安装原生依赖。模型制作命令见[仓库说明](../README.md#重新生成橘猫)。
+在本目录执行 `npm ci`、`npm run build:fast`，生成 `dist/index.html`、`dist/wxgame/` 和 `dist/bytedancegame/`。切换 Windows 和 Linux 后，先用当前系统的 npm 重新安装原生依赖。模型制作命令见[仓库说明](../README.md#dario-模型和动作)。
 
-百猫狂飙在 WebGL 2 上使用 41 骨骼的 `hero_emperor_cat.glb`。高、中、低模分别为 24,406、11,208、5,457 个三角形，墨镜单独 1,316 个。60 Hz 动作保留在源场景里；打包时只导出游戏需要的骨骼轨迹，表情和眨眼由运行时驱动。大厅、其他玩法和 WebGL 1 回退使用 24 关节的 `mochi.meo2`。资源清单里的 `source` 指制作文件，`path` 指游戏包内路径。
+Dario 版在 WebGL 1 和 WebGL 2 上共用 `assets/actors/dario.bin`。高、中、低档主角分别有 15,308、6,080、3,048 个三角形。百猫狂飙的队员使用 392 面或 320 面的模型，最多 23 人共享一次实例化绘制。原版橘猫模型保留在源码仓库，三个发布包均只加载 Dario 主角。
 
 六个玩法通过 `src/world/instances.ts` 按实例数量更新矩阵和颜色。H5 在浏览器回调中估计刷新率，支持 144/165 Hz 屏幕；关卡暂停时仅重绘独立 HUD。微信和抖音维持原生 30/60 帧调度以及逐帧上屏。以上是实现和资源规格，整场帧率、内存和发热以当前设备实测为准。
 

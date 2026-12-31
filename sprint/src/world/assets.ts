@@ -212,6 +212,8 @@ export class AssetBank {
   // The slots are semantic (not per seed/level). A geometry is replaced on
   // a view or season change, never accumulated in a history of levels.
   private tower?: Templates
+  dario?: Templates
+  private darioLoad?: Promise<void>
   private generation = 0
   private async loadTower() {
     const id = 'tower_fixtures',
@@ -237,8 +239,9 @@ export class AssetBank {
   fixture(slot: string, version: string, build: () => T.BufferGeometry) {
     const current = this.fixtures.get(slot)
     if (current?.version === version) return current.mesh
-    const row = slot.startsWith('tower:') ? this.tower?.get(slot + '/' + version) : undefined
-    const mesh = shared(row ? fromTemplate(row, 'tower_fixtures') : build())
+    const actor = slot.startsWith('dario:')
+    const row = actor ? this.dario?.get(version) : this.tower?.get(slot + '/' + version)
+    const mesh = shared(row ? fromTemplate(row, actor ? 'dario' : 'tower_fixtures') : build())
     current?.mesh.dispose()
     this.fixtures.set(slot, { version, mesh })
     return mesh
@@ -552,6 +555,7 @@ export class AssetBank {
     return this.queue.get(path)
   }
   ready(mode: ModeId | 'home', quality: Quality) {
+    if (this.url('dario') && !this.dario) return false
     if (this.url('mochi') && !this.mascot) return false
     if (this.wantsHero(mode) && !this.hero) return false
     // The catalog and LOD choices are fixed for the lifetime of this bank.
@@ -567,6 +571,18 @@ export class AssetBank {
     if (this.obsolete) throw Error('Inactive asset bank')
     this.setQuality(quality)
     const pending: (Promise<void> | undefined)[] = []
+    if (!this.dario && this.url('dario')) {
+      this.darioLoad ??= this.read(this.api, this.url('dario'))
+        .then((bytes) => {
+          if (this.obsolete) return
+          const models = decodeTemplates(bytes)
+          for (const key of ['high', 'med', 'low', 'mini', 'tiny'])
+            if (!models.has(key)) throw Error('Missing Dario mesh: ' + key)
+          this.dario = models
+        })
+        .finally(() => { this.darioLoad = undefined })
+      pending.push(this.darioLoad)
+    }
     if (mode === 'tower' && quality === 'low') pending.push(this.loadTower())
     if (!this.mascot && this.url('mochi')) {
       this.mascotLoad ??= this.read(this.api, this.url('mochi'))
@@ -654,6 +670,7 @@ export class AssetBank {
   }
   dispose() {
     this.obsolete = true
+    this.dario = undefined
     this.trim()
     this.materials.dispose()
     this.decodedImages.clear()

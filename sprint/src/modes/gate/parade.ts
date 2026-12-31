@@ -2,7 +2,7 @@ import { station, helmetCount, victoryTurn } from './formation'
 // Portrait Canvas fallback. Keep this independent of WebGL and image decode.
 import { seasonFor } from '../../core/config'
 import type { Canvas } from '../../core/types'
-import { disc, line, rect, star, shadow, ink } from '../../paint'
+import { disc, drawDario, line, rect, star, shadow, ink } from '../../paint'
 import type { Stampede } from './index'
 import { clamp } from './level'
 const { sin, cos } = Math
@@ -225,88 +225,6 @@ export function palace(g: Stampede, c: Canvas, time: number) {
   }
 }
 
-function ginger(c: Canvas, x: number, y: number, r: number, hero: boolean, t: number, turn = 0) {
-  c.save()
-  c.translate(x, y)
-  c.scale((r / 50) * (1 - 0.46 * sin(turn * Math.PI)), r / 50)
-  const stroke = hero ? 3 : 4
-  if (!hero) {
-    disc(c, 0, 46, 28, '#ff9227', dark, 3)
-    disc(c, 0, 47, 20, '#ffeec6')
-    for (const d of [-1, 1]) disc(c, d * 20, 61 + d * sin(12 * t) * 7, 12, '#fff1d5', dark, 3)
-  }
-  if (hero) {
-    c.rotate(0.045 * sin(t * 5))
-    polygon(c, '#e42142', dark, 3, -26, 26, -77, 35, -82, 58, -59, 55, -33, 74, 26, 53)
-    disc(c, 0, 44, 32, '#ff9623', dark, 3)
-    disc(c, 0, 50, 25, '#fff5d9')
-    for (const d of [-1, 1]) disc(c, 24 * d, 66 + d * 5 * sin(13 * t), 15, '#fff6e4', dark, 2)
-  }
-  for (const d of [-1, 1]) {
-    polygon(c, '#ff9420', dark, stroke, d * 49, -7, d * 43, -52, d * 8, -29)
-    if (hero) polygon(c, '#ff7294', dark, 0, d * 43, -18, d * 39, -44, d * 19, -29)
-  }
-  c.save()
-  c.scale(1, 0.82)
-  if (hero) {
-    const fur = c.createRadialGradient(-19, -24, 2, 0, 0, 55)
-    fur.addColorStop(0, '#ffcf5c')
-    fur.addColorStop(0.6, '#ff9e29')
-    fur.addColorStop(1, '#ed681e')
-    disc(c, 0, 0, 50, fur, dark, stroke)
-  } else disc(c, 0, 0, 50, '#ff9e29', dark, stroke)
-  c.restore()
-  if (turn < 0.5) {
-    for (const d of [-1, 0, 1]) {
-      line(c, 16 * d, -33, 11 * d, -9 - Math.abs(d) * 7, '#be5619', 6)
-    }
-    if (hero) {
-      polygon(c, red, dark, 3, -28, 31, 26, 31, 39 + sin(t * 9) * 7, 71, -36, 76)
-      star(c, 0, 50, 11, gold)
-      polygon(c, gold, '#ac3e17', 2, -18, -34, -24, -61, -9, -50, 0, -68, 12, -49, 26, -61, 18, -34)
-    }
-    line(c, 17, 56, 43, 42 + sin(t * 9) * 8, '#ffad37', 12)
-    c.restore()
-    return
-  }
-  for (const d of [-1, 1]) {
-    disc(c, 16 * d, 17, 19, '#fff0d0')
-    disc(c, d * 19, -1, hero ? 10 : 8, ink)
-    disc(c, d * 19 - 2, -5, hero ? 4 : 3, 'white')
-    if (hero) {
-      disc(c, d * 35, 12, 6, '#ff6f74')
-      line(c, d * 8, -10, d * 29, -20, dark, 5)
-      line(c, d * 13, -33, d * 10, -26, '#c44821', 5)
-      line(c, d * 37, 18, d * 55, 21, dark, 2)
-      line(c, d * 38, 14, d * 55, 11, dark, 2)
-    }
-  }
-  disc(c, 0, 12, 4, dark)
-  if (hero) {
-    line(c, 0, -36, 0, -26, '#ce4c1b', 7)
-    c.beginPath()
-    c.moveTo(-11, 18)
-    c.quadraticCurveTo(0, 40, 11, 18)
-    c.fillStyle = dark
-    c.fill()
-    disc(c, 0, 24, 4, '#ff6e86')
-    disc(c, 0, 45, 12, '#007694', gold, 3)
-    star(c, 0, 45, 9, gold)
-    for (const d of [-1, 1]) {
-      const h = 41 + d * sin(t * 8) * 8
-      disc(c, d * 38, h, 15, '#fff8e4', dark, 2)
-      disc(c, d * 38, h + 3, 6, '#ff85a0')
-      for (let j = -1; j <= 1; j++) disc(c, d * 38 + j * 7, h - 6 + Math.abs(j) * 2, 3, '#ff85aa')
-    }
-    c.translate(-3, -39)
-    c.rotate(-0.1 + sin(t * 5) * 0.063)
-    polygon(c, gold, '#ac3e17', 2, -18, 5, -28, -24, -10, -12, 0, -32, 11, -11, 28, -24, 19, 5)
-    line(c, -17, 0, 18, 0, '#ff7921', 5)
-    for (const d of [-1, 0, 1]) disc(c, 28 * d, d ? -24 : -31, 5, '#ffe879', '#bd5021', 1)
-    polygon(c, '#16ecee', '#075160', 1, -6, -5, 0, -14, 7, -5, 0, 3)
-  }
-  c.restore()
-}
 export function parade(g: Stampede, c: Canvas, x: number, t: number) {
   const n = Math.max(0, Math.min(23, g.cats - 1))
   const hats = helmetCount(g.rank)
@@ -315,14 +233,13 @@ export function parade(g: Stampede, c: Canvas, x: number, t: number) {
     const at = 360 + slot.x * 99
     const h = 814 + slot.z * 79 + sin(t * 14 + i * 2.4) * 4
     shadow(c, at, h + 29, 23, 9)
-    ginger(c, at, h, 24, false, g.ctx.reduce ? 0 : t + i * 0.2)
-    if (i < hats) rect(c, at - 17, h - 31, 34, 16, 8, gold, ink, 2)
+    drawDario(c, at, h + 26, 51, g.ctx.reduce ? 0 : t + i * 0.2, i < hats ? 7 : 0)
   }
   if (g.cats <= 0) return
   const heroY = 833 + sin(9 * t) * 6
   if (g.shield > 0) disc(c, x, heroY, 113, '#f8ea3d3d', '#ffe769', 5)
   shadow(c, x, 931, 74, 24)
-  ginger(c, x, heroY, 67, true, t, victoryTurn(g))
+  drawDario(c, x, heroY + 96, 166, t, g.ctx.skin, victoryTurn(g))
 }
 
 export function guardian(

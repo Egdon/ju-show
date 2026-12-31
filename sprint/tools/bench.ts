@@ -6,7 +6,6 @@ import { pathToFileURL } from 'node:url'
 import { REVISION } from 'three'
 import { Image } from '@napi-rs/canvas'
 import { AssetBank, type Catalog } from '../src/world/assets'
-import { heroAtlas } from '../src/world/hero'
 import { Kit } from '../src/world/kit'
 import { lights, measures } from '../src/world/render'
 import { lobby } from '../src/world/lobby'
@@ -100,11 +99,8 @@ async function packedModels() {
   )
   const rows = await resources('wx', false)
   const catalog: Catalog = {}
-  // The captain of the gate run also needs its atlas decoded, or the bank
-  // falls back to the plush cat and the budget would measure the wrong hero.
-  for (const r of rows) if (r.dir === 'models' || r.id === heroAtlas) catalog[r.id] = 'assets/' + r.source
-  if (!catalog.mochi) throw Error('Packaged mochi.bin not found')
-  if (!catalog[heroAtlas]) throw Error('Packaged hero atlas not found')
+  for (const r of rows) if (r.dir === 'models' || r.dir === 'actors') catalog[r.id] = 'assets/' + r.source
+  if (!catalog.dario) throw Error('Missing packaged Dario meshes')
   return new AssetBank(
     catalog,
     { createImage: () => new Image() },
@@ -358,7 +354,7 @@ async function main() {
         const mode = modes.find((m) => m === id)
         const pack = mode ?? 'home'
         await bank.ensure(pack, q)
-        if (!bank.ready(pack, q) || !bank.mascot || (pack === 'gate' && !bank.hero))
+        if (!bank.ready(pack, q) || !bank.dario)
           throw Error('Missing assets for ' + pack + '/' + q)
         const first = samples.length
         for (const width of widths) {

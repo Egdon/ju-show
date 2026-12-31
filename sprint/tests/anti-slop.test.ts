@@ -214,7 +214,7 @@ test('T8 / shipped assets all reach consumers, with model provenance and runtime
   const audit = JSON.parse(
     execFileSync(process.execPath, ['--import', 'tsx', 'tools/asset_audit.mjs'], { encoding: 'utf8' }),
   )
-  assert.ok(audit.uses.mochi?.length && audit.uses.font?.length)
+  assert.ok(audit.uses.dario?.length && audit.uses.font?.length)
   for (const platform of ['wx', 'tt', 'web'])
     assert.equal(audit.platforms[platform], Object.keys(audit.uses).length)
   const manifest = JSON.parse(text('assets/models.json'))

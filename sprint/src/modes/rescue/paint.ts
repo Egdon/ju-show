@@ -1,5 +1,5 @@
 import type { Canvas } from '../../core/types'
-import { arrow, disc, image, line, rect, shadow, star, text } from '../../paint'
+import { arrow, disc, drawDario, image, line, rect, shadow, star, text } from '../../paint'
 import {
   BASE,
   CHUTE,
@@ -319,7 +319,6 @@ function treasury(c: Canvas, g: Rescue) {
 
 function royalCat(c: Canvas, g: Rescue) {
   const m = rescuePose(g)
-  const orange = ramp(c, -168, -15, '#ffcb3d', '#ff901a', '#f56412')
   const door = ease(g.elapsed / 0.2) * (m.win ? 1 : 0)
   for (const d of [-1, 1]) {
     c.save()
@@ -339,90 +338,7 @@ function royalCat(c: Canvas, g: Rescue) {
   c.translate(m.x, m.y)
   c.scale(m.size * (1 + 0.32 * m.dive - 0.18 * m.impact), m.size * (1 - 0.31 * m.dive + 0.18 * m.impact))
   c.rotate(-m.tilt - m.jump * 0.17)
-  for (const d of [-1, 1]) {
-    disc(c, 33 * d, -14, 16, '#ffdf90', ink, 4)
-    const y = -61 + Math.sin(g.ambient * 7 + d) * 10
-    line(c, 35 * d, -35, 66 * d, y, ink, 31)
-    line(c, 35 * d, -35, 66 * d, y, '#ff8523', 23)
-    disc(c, 67 * d, y, 14, '#ffdc9a', ink, 3)
-  }
-  disc(c, 0, -47, 45, '#ff9426', ink, 4)
-  disc(c, 0, -39, 29, '#fff4cf')
-  line(c, -32, -65, 29, -65, '#b91645', 13)
-  disc(c, 0, -56, 12, '#ffba09', ink, 3)
-  disc(c, -3, -60, 3, '#fff396')
-  for (const d of [-1, 1]) {
-    shape(
-      c,
-      [
-        [d * 64, -105],
-        [d * 60, -168],
-        [d * 19, -141],
-      ],
-      '#ff9e1c',
-      ink,
-      5,
-    )
-    shape(
-      c,
-      [
-        [d * 56, -125],
-        [d * 54, -155],
-        [d * 29, -136],
-      ],
-      '#ff6354',
-    )
-  }
-  rect(c, -67, -148, 134, 91, 39, orange, ink, 5)
-  for (const x of [-16, 0, 16]) line(c, x, -145, x * 0.82, -134 + (x ? 0 : 6), '#e66106', 8)
-  rect(c, -48, -98, 96, 40, 20, '#fff1c2')
-  for (const d of [-1, 1]) {
-    const x = d * 28
-    if (m.win || g.frozen) {
-      arc(c, x, -103, 15, Math.PI + 0.16, Math.PI * 2 - 0.16, ink, 6)
-    } else {
-      disc(c, x, -111, 20, '#fff', ink, 3.5)
-      disc(c, x + 4, -108, 9, ink)
-      disc(c, x + 6, -112, 3, milk)
-      line(c, x + 14 * d, -130, x - 10 * d, -138, '#72320b', 5)
-    }
-    line(c, d * 51, -95, d * 73, -99, '#643617', 3)
-    line(c, d * 50, -88, d * 72, -84, '#643617', 3)
-    line(c, d * 48, -101, d * 41, -97, '#ff7c68', 4)
-  }
-  if (m.win) arc(c, 0, -88, 14, 0, Math.PI, ink, 6)
-  else {
-    disc(c, 0, -81, 14 + 3 * Math.abs(Math.sin(g.ambient * 8)), ink)
-    disc(c, 0, -73, 8, '#fc4860')
-    rect(c, -8, -94, 16, 7, 2, milk)
-  }
-  shape(
-    c,
-    [
-      [-7, -100],
-      [0, -94],
-      [7, -100],
-    ],
-    ink,
-  )
-  c.rotate(-0.13)
-  shape(
-    c,
-    [
-      [-24, -148],
-      [-32, -176],
-      [-11, -165],
-      [0, -188],
-      [12, -165],
-      [33, -177],
-      [24, -148],
-    ],
-    amber,
-    ink,
-    4,
-  )
-  line(c, -23, -152, 23, -152, lemon, 6)
-  disc(c, 0, -163, 7, '#e7233b', milk, 3)
+  drawDario(c, 0, 0, 180, g.ambient, g.ctx.skin, m.win ? 1 : 0)
   c.restore()
 }
 

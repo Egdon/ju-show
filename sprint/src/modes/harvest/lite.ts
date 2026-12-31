@@ -1,5 +1,5 @@
 import type { Canvas } from '../../core/types'
-import { disc, image, line, rect, shadow, star } from '../../paint'
+import { disc, drawDario, image, line, rect, shadow, star } from '../../paint'
 import { clamp, pi, shop, tau, type Material, type Valley } from './sim'
 import {
   css,
@@ -385,27 +385,12 @@ function harvest(c: Canvas, s: Valley, time: number) {
   c.translate(x, y - bob)
   c.scale(h / 55, h / 55)
   c.rotate(-s.velocity.x * 0.034)
-  for (const sign of [-1, 1]) {
-    const t = sign * Math.cos(time * 13) * running(s) * 5
-    ellipse(c, sign * 16, -7 + t, 12, 8, '#ffad34', edge, 3)
-  }
-  ellipse(c, 0, -37, 28, 29, '#ff661a', edge, 4)
-  ellipse(c, 0, -30, 19, 15, '#fff2a6')
   for (let i = 0; i < s.stackCount; i++) {
     stack(s, i, time, point)
     const p = s.project(point.x, point.z, point.y)
     box(c, ((p.x - x) * 55) / h, ((p.y - y + bob) * 55) / h, point.kind, 48 * point.scale, point.tilt)
   }
-  catIcon(
-    c,
-    0,
-    -64,
-    88,
-    '#ff971d',
-    s.end === 'won' || s.clock - s.lastCash < 1,
-    s.axePower > 0 || s.end === 'won',
-  )
-  image(c, 'icon_crown_emperor', 0, -107, 55, 45, 0.15)
+  drawDario(c, 0, 0, 116, time, s.ctx.skin, s.end === 'won' ? 1 : 0)
   c.restore()
   for (const f of s.sparks) {
     if (f.age >= f.life || f.path === 'puff' || f.path === 'shot') continue

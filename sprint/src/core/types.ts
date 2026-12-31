@@ -125,6 +125,7 @@ export interface Stage {
   geometry(id: string, lod?: boolean): T.BufferGeometry // static merged vertex colors, bottom-centre at 0, height 1
   action(group: T.Group, name: string, fade?: number, loop?: boolean): void
   cub?(detail: 'near' | 'far' | 'tiny', paintable?: boolean): T.BufferGeometry
+  darioFollower?(tiny: boolean): T.BufferGeometry | undefined
   cat(): CatRig
   hero?(spare?: boolean): HeroRig | undefined // undefined without the asset; spare: one mesh step down
 }

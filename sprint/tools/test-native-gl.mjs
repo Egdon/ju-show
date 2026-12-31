@@ -43,7 +43,7 @@ for (const [channel, host] of platforms) {
           budgets(a, ids[i])
           assert.ok(a.trace.instances.length > 0, ids[i] + ' uses instances')
           assert.ok(a.surface.width <= 540)
-          assert.ok(a.files.has('assets/models/mochi.bin'))
+          assert.ok(a.files.has('assets/actors/dario.bin'))
           assert.ok(!a.files.has('assets/models/char_kenney_cat.glb'))
           await leave(a)
         }
@@ -141,7 +141,7 @@ for (const [channel, host] of platforms) {
       async () => {
         const a = await launch(channel, host, backend)
         const before = a.state()
-        assert.equal(a.files.has('assets/models/mochi.bin'), backend !== 'fallback')
+        assert.equal(a.files.has('assets/actors/dario.bin'), backend !== 'fallback')
         assert.ok(a.words.includes('桃花云港'))
         a.touch('Start', 348, 525)
         a.touch('Move', 549, 650)

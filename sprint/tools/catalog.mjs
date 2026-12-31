@@ -15,6 +15,9 @@ const mimes = {
 // assets/models. Only export the exact variants the live scene code draws.
 const offlineOnly = new Set([
   'mochi.bin',
+  'mochi.meo2',
+  'hero_emperor_cat.glb',
+  'tex_hero_emperor_albedo.jpg',
   'veh_bus_delivery_12seat.glb',
   'veh_car_hatchback_4seat.glb',
   'veh_car_police_special.glb',
@@ -38,6 +41,7 @@ export async function resources(platform = 'web', audio = true) {
   for (const dir of [
     'fonts',
     'models',
+    'actors',
     'vfx-ui',
     'matcaps',
     'textures',
@@ -45,10 +49,8 @@ export async function resources(platform = 'web', audio = true) {
     ...(audio ? ['sfx', 'bgm'] : []),
   ]) {
     for (const original of (await readdir('assets/' + dir)).sort()) {
-      if (dir === 'models' && offlineOnly.has(original)) continue
-      // The original MEOW mesh stays in the project. Export just MEO2 using
-      // the same asset id and file extension on all three targets.
-      const file = original === 'mochi.meo2' ? 'mochi.bin' : original
+      if (offlineOnly.has(original)) continue
+      const file = original
       const ext = extname(file)
       if (!mimes[ext] || ext === (platform === 'web' ? '.ttf' : '.woff2')) continue
       const id = dir === 'fonts' ? 'font' : ext === '.lod' ? file : basename(file, ext)

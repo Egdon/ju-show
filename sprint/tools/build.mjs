@@ -56,12 +56,11 @@ export function packFor(name) {
       'enemy_rat_minion_rigged',
       'enemy_rat_minion_rigged.detail',
       'vfx_flame_furnace',
-      'vfx_slash_whirl_wide',
     ].includes(name) ||
     name.startsWith('prop_axe_golden')
   )
     return 'harvest'
-  if (name === 'vfx_slash_arc_thin') return 'tower'
+  if (name === 'vfx_slash_arc_thin' || name === 'vfx_slash_whirl_wide') return 'tower'
   if (name.startsWith('veh_')) return 'bus'
   if (/^(char_redpanda|prop_screw_)/.test(name)) return 'screw'
   if (/^(char_shiba_|prop_(bonfire|tree|turret))/.test(name)) return 'harvest'
@@ -169,7 +168,7 @@ async function mini(target, features) {
     files.push({ owner, path, data: item.data })
     content[item.id] = path
     // Both packages must support cold links without loading a sibling's JS.
-    if (item.id === 'prop_axe_golden.lod' || item.id === 'vfx_slash_whirl_wide') {
+    if (item.id === 'prop_axe_golden.lod') {
       const alt = 'subpackages/tower/assets/' + item.path
       files.push({ owner: 'tower', path: alt, data: item.data })
       content['tower:' + item.id] = alt
@@ -251,18 +250,10 @@ async function h5() {
   return bytes(page)
 }
 try {
-  const spec = JSON.parse(await readFile('assets/mascot-v2.json', 'utf8'))
-  const model = await readFile('assets/models/mochi.meo2')
-  if (
-    model.length !== spec.bytes ||
-    model.toString('ascii', 0, 4) !== 'MEO2' ||
-    model.readUInt32LE(4) !== spec.vertices ||
-    model.readUInt32LE(12) !== spec.high * 3 ||
-    model.readUInt32LE(20) !== spec.low * 3 ||
-    model.readUInt32LE(28) !== spec.joints
-  )
-    throw Error('Unexpected cat model. Check assets/mascot-v2.json or run tools/mascot_bake.py')
   if (!process.argv.includes('--fast')) execFileSync('python', ['tools/prepare.py'], { stdio: 'inherit' })
+  const model = await readFile('assets/actors/dario.bin')
+  if (model.length < 8 || model.readUInt32LE(0) !== 0x324d544a || model.readUInt32LE(4) > 4000000)
+    throw Error('Invalid Dario model. Run node --import tsx tools/scene-bake.ts --dario')
   const features = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await feature(id)])))
   await write('LICENSES.txt', license)
   const web = await h5()

@@ -6,7 +6,6 @@ import { garland } from './flowers'
 import { market } from './market'
 import type { Game } from '../game'
 import type { Kit } from './kit'
-import { createCat } from './cat'
 import { applyMatcap } from './assets'
 import type { Board, Face } from '../core/types'
 import { Spring } from '../core/spring'
@@ -276,7 +275,7 @@ export function lobby(k: Kit, g: Game): Board {
   const layout = lobbyLayout(!end && !inTour && !showcase ? k.width : 720)
   if (layout.wide) k.camera.setViewOffset(k.width, k.height, layout.shift, 0, k.width, k.height)
   const stageScale = showcase ? 0.612 : inTour ? Math.min(1.43, (1.225 * k.width) / 720) : layout.zoom
-  const cat = createCat(k)
+  const cat = k.cat(true)
   const seat = new T.Group()
   seat.add(hall, cat.root)
   k.group.add(seat)

@@ -6,6 +6,7 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { createCat } from './cat'
 import { createHero } from './hero'
+import { createDario, darioMesh } from './dario'
 import type { Stage, Quality, Bucket, SurfaceKind, VisualTheme } from '../core/types'
 import { AnimatedActor, AssetBank, applyMatcap, bucketTexture } from './assets'
 export class Kit implements Stage {
@@ -166,11 +167,14 @@ export class Kit implements Stage {
   cub(detail: Detail, paintable = false) {
     return this.fixture('mochi' + detail + paintable, '', () => kitten(detail, paintable))
   }
-  cat() {
-    return createCat(this, false)
+  darioFollower(tiny: boolean) {
+    return this.bank?.dario ? darioMesh(this, tiny ? 'tiny' : 'mini') : undefined
+  }
+  cat(portrait = false) {
+    return this.bank?.dario ? createDario(this) : createCat(this, portrait)
   }
   hero(spare = false) {
-    return createHero(this, spare)
+    return this.bank?.dario ? createDario(this, true, spare) : createHero(this, spare)
   }
   // Flatten opaque, static primitives into one position/normal/color draw call.
   // Preserve indices. Work in the destination group's coordinate system.

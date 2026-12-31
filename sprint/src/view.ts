@@ -37,9 +37,10 @@ import { cost, owe, unlockAt } from './meta/cat-city'
 import { codes, localContributions, provinceName, provinces, rank } from './meta/province-rank'
 import { landmarks } from './core/save'
 import { simulationSeconds } from './core/ad-manager'
-import { powerIcon, brand, crown, dyes, gloss, icon, Interface, paw, polygon } from './controls'
+import { powerIcon, brand, crown, dyes, gloss, icon, Interface, paw } from './controls'
 import {
   startHUD,
+  drawDario,
   finishHUD,
   disc,
   image,
@@ -309,20 +310,7 @@ function flatHero(c: Ctx, g: Game) {
     }
   } else if (pic) image(c, id, 360, 640, 720, 1280)
   else {
-    const y = 565 + 11 * sin(3 * t)
-    for (const d of [-1, 1])
-      polygon(c, [354 + d * 57, y - 133, 360 + d * 148, y - 221, 360 + d * 172, y - 41], '#ff981e', ink, 10)
-    disc(c, 360, y, 173, '#ff8f15', ink, 7)
-    disc(c, 360, y + 55, 103, '#fff6e0')
-    for (const d of [-1, 1]) {
-      disc(c, 360 + d * 73, y - 16, 39, ink)
-      disc(c, 355 + d * 73, y - 26, 15, '#fff')
-      line(c, 355 + d * 47, y - 97, 361 + d * 104, y - 89, ink, 11)
-      for (let i = 0; i < 3; i++)
-        line(c, 360 + d * 87, y + 28 + i * 15, 360 + d * 194, y + 8 + i * 34, ink, 5)
-    }
-    disc(c, 360, y + 26, 19, '#6b2c3e')
-    crown(c, 360, y - 166, 91)
+    drawDario(c, 360, 755 + 6 * sin(t * 3), 386, t, g.skin)
   }
 }
 

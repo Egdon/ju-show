@@ -1,7 +1,7 @@
 import type { Canvas } from '../../core/types'
 import { seasonFor } from '../../core/config'
 import { guardianSpot, marketGrade } from './market'
-import { disc, image, line, star, text, font, rect } from '../../paint'
+import { disc, drawDario, image, line, star, text, font, rect } from '../../paint'
 import type { Tower } from './index'
 import { bit, canEat, foe, rank, powerText, type Room, type MapSpec } from './levels'
 
@@ -580,7 +580,22 @@ function litePiece(c: Canvas, g: Tower, r: Room | undefined) {
     (h * (1 - squash * 0.37 + flatten * 0.42)) / 100,
     (h * Math.max(0.2, 1 + squash + bob - flatten * 0.73)) / 100,
   )
-  if (gear) {
+  if (hero) {
+    drawDario(c, 0, 0, 100, t, g.ctx.skin)
+    c.translate(37, -13)
+    c.rotate(0.44 + g.poseTier * 0.063)
+    c.scale(1 + g.poseTier * 0.15 + g.equipPulse * 0.28, 1 + g.poseTier * 0.15 + g.equipPulse * 0.28)
+    line(c, 0, 0, 0, -55, gold, 7)
+    star(
+      c,
+      0,
+      -62,
+      16 + 4 * g.poseTier,
+      ['#da854d', gold, '#72edff', gold][g.poseTier],
+      4 + g.poseTier,
+      t * 0.71,
+    )
+  } else if (gear) {
     halo(c, 0, -49, 62, '#ffbc05', 0.67)
     c.rotate(-0.15)
     if (r!.type === 'relic') {
@@ -594,9 +609,9 @@ function litePiece(c: Canvas, g: Tower, r: Room | undefined) {
       star(c, 0, -45, 21, '#fff6a1')
     }
   } else {
-    const base = hero ? '#ff9121' : armor ? '#325669' : boss ? '#ae1642' : '#9c7abc'
-    const trim = hero ? '#ffce36' : armor ? '#ce385c' : boss ? '#ff5837' : '#d4b2cc'
-    const eye = hero ? ink : '#ff1744'
+    const base = armor ? '#325669' : boss ? '#ae1642' : '#9c7abc'
+    const trim = armor ? '#ce385c' : boss ? '#ff5837' : '#d4b2cc'
+    const eye = '#ff1744'
     if (boss)
       for (const side of [-1, 1]) {
         polygon(c, [24 * side, -61, 74 * side, -86, 55 * side, -25, 24 * side, -17], base, ink, 4)
@@ -611,12 +626,11 @@ function litePiece(c: Canvas, g: Tower, r: Room | undefined) {
       }
     oval(c, 0, -29, 35, 35, base, ink, 4)
     for (const dir of [-1, 1]) {
-      if (hero) polygon(c, [dir * 35, -57, dir * 43, -96, dir * 8, -77], base, ink, 4)
-      else if (!boss && !armor) disc(c, 36 * dir, -70, 17, trim, ink, 4)
+      if (!boss && !armor) disc(c, 36 * dir, -70, 17, trim, ink, 4)
       oval(c, dir * 24, -6, 15, 9, trim, ink, 4)
     }
     oval(c, 0, -56, 47, 33, base, ink, 4)
-    oval(c, 0, -39, 23, 14, hero ? '#fff3d5' : trim)
+    oval(c, 0, -39, 23, 14, trim)
     for (const dir of [-1, 1]) {
       disc(c, 21 * dir, -56, 9, '#fff7dd')
       disc(c, 20 * dir, -56, 6, eye)
@@ -630,22 +644,6 @@ function litePiece(c: Canvas, g: Tower, r: Room | undefined) {
         line(c, d * 16, -53, d * 27, -58, '#fffbd8', 4)
         polygon(c, [d * 12, -40, d * 23, -42, d * 15, -24], '#ffedc8')
       }
-    if (hero) {
-      image(c, 'icon_crown_emperor', 0, -85, 38, 32)
-      c.translate(37, -13)
-      c.rotate(0.44 + g.poseTier * 0.063)
-      c.scale(1 + g.poseTier * 0.15 + g.equipPulse * 0.28, 1 + g.poseTier * 0.15 + g.equipPulse * 0.28)
-      line(c, 0, 0, 0, -55, gold, 7)
-      star(
-        c,
-        0,
-        -62,
-        16 + 4 * g.poseTier,
-        ['#da854d', gold, '#72edff', gold][g.poseTier],
-        4 + g.poseTier,
-        t * 0.71,
-      )
-    }
   }
   c.restore()
 }

@@ -79,7 +79,7 @@ async function main() {
   if (location.search.includes('batch')) await capture('high')
   else {
     const el = document.createElement('button')
-    el.innerText = '橘猫验收截图'
+    el.innerText = 'Dario 验收截图'
     el.onclick = () => capture('high')
     document.querySelector('nav')!.appendChild(el)
     output.innerText = '已加载'

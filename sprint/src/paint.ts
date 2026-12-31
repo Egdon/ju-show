@@ -82,6 +82,64 @@ export function line(c: Ctx, x: number, y: number, u: number, v: number, col: st
   c.lineCap = 'round'
   c.stroke()
 }
+
+// Canvas-only devices use the same silhouette and outfit IDs as the 3D rig.
+// Coordinates are relative to the point of contact with the ground.
+export function drawDario(c: Ctx, x: number, y: number, height: number, t: number, skin = 0, cheer = 0) {
+  const dark = '#391d17', orange = '#ee7840', small = height < 60
+  const stride = Math.sin(t * 13)
+  c.save()
+  c.translate(x, y)
+  c.scale(height / 100, height / 100)
+  if (skin === 5) rect(c, -33, -63, 66, 49, 13, '#c61c3b', '#ffbd36', 2)
+  // Opposite hands and feet pass each other on every stride.
+  for (const s of [-1, 1]) {
+    const footY = -5 - Math.max(0, stride * s) * 7
+    line(c, s * 11, -24, s * 11, footY, '#cf5b2c', 12)
+    disc(c, s * 11, footY, 6.7, orange)
+    const handY = -31 - cheer * 45 + stride * s * 6
+    const handX = s * (32 + 7 * cheer)
+    line(c, s * 22, -54, handX, handY, '#df6635', 12)
+    disc(c, handX, handY, 6.5, '#fa8a50')
+  }
+  c.translate(0, -2 * stride * stride)
+  if (small) disc(c, 0, -42, 28, orange)
+  else {
+    const bean = c.createRadialGradient(-13, -57, 1, 0, -43, 31)
+    bean.addColorStop(0, '#ffa167')
+    bean.addColorStop(.67, '#ee7840')
+    bean.addColorStop(1, '#bd4f27')
+    disc(c, 0, -42, 28, bean)
+  }
+  disc(c, 0, -76, 21, '#e97844', '#bf5226', 1)
+  for (let i = -3; i <= 3; i++)
+    disc(c, i * 5.3, -94 + i * i * .95, 6.1, i % 2 ? '#562c20' : dark)
+  line(c, -19, -79, 19, -79, dark, 1.6)
+  for (const s of [-1, 1]) {
+    disc(c, s * 7, -79, 6, skin === 2 ? '#141d38' : '#fff9ef', dark, 1.5)
+    disc(c, s * 7, -79, 3.5, dark)
+    disc(c, s * 7 - 1, -80, 1.2, '#fff')
+  }
+  c.beginPath()
+  c.arc(0, -72, 5, .27, Math.PI - .27)
+  c.fillStyle = dark
+  c.fill()
+  c.save()
+  c.translate(0, -58)
+  c.scale(1, .39)
+  disc(c, 0, 0, 17, '#ffe6cc')
+  c.restore()
+  for (let j = 0; j < 12; j++) {
+    const a = Math.PI * j / 6
+    line(c, 0, -38, Math.cos(a) * 10, -38 + Math.sin(a) * 10, skin === 3 ? '#ffe072' : '#fff8ef', 2.3)
+  }
+  if (skin === 7) {
+    rect(c, -9, -103, 18, 6, 2, '#ffbc1e')
+    for (let j = -1; j <= 1; j++) disc(c, 7 * j, -103 + Math.abs(j), 3.6, '#ffe16e')
+  }
+  c.restore()
+}
+
 declare const PRODUCTION_BUILD: boolean
 function isProduction() {
   return typeof PRODUCTION_BUILD !== 'undefined' && Boolean(PRODUCTION_BUILD)

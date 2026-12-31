@@ -1,10 +1,10 @@
-# 闪开！朕来通关
+# 闪开！朕来通关 · Dario 版
 
-橘猫主角的休闲小游戏合集。TypeScript + Three.js，一套源码构建网页、微信小游戏和抖音小游戏三个版本。
+这个分支把主角和百猫狂飙的跟随队员换成了站立行走的 Dario，保留其他玩法中的小猫乘客和帮手。TypeScript + Three.js，一套源码构建网页、微信小游戏和抖音小游戏三个版本。
 
-**[在线试玩](https://egdon.github.io/ju-show/)**，手机和电脑浏览器都能打开。
+按下方步骤在本地试玩 Dario 版。[线上试玩](https://egdon.github.io/ju-show/)跟随 `main` 分支。
 
-[![大厅和百猫狂飙第一关](sprint/media/v3.1/网页版预览.jpg)](https://egdon.github.io/ju-show/)
+![Dario 站立、带队行走和迎战首领](sprint/media/dario.jpg)
 
 当前是离线体验版：广告是模拟的，没有接真实账号、排行榜和广告位，也没有在微信、抖音真机上测过。
 
@@ -40,7 +40,7 @@ npm test
 |---|---|
 | `sprint/src/` | 游戏源码。`game.ts` 管流程，`host.ts` 管平台适配，`sound.ts` 管声音 |
 | `sprint/src/modes/` | 六个玩法：`gate` 百猫狂飙、`screw` 3D 拆猫屋、`harvest` 猫王大丰收、`bus` 疯狂大堵车、`rescue` 密室救猫、`tower` 战力吞噬塔 |
-| `sprint/src/world/` | 3D 渲染、角色和素材加载。`hero.ts` 是百猫狂飙的 41 骨骼主角，`cat.ts` 是大厅及其他玩法的 24 关节橘猫 |
+| `sprint/src/world/` | 3D 渲染、角色和素材加载。`dario.ts` 控制主角和队员，`hero.ts` 和 `cat.ts` 保留原版橘猫实现 |
 | `sprint/assets/` | 游戏实际使用的模型、贴图、音乐、音效和文案 |
 | `sprint/tools/` | 构建、验收和素材制作脚本。`hero_*.py` 用来生成新橘猫 |
 | `sprint/tests/` | 单元测试 |
@@ -92,6 +92,12 @@ npm test
 npm run verify:budget
 npm run test:retained
 ```
+
+## Dario 模型和动作
+
+在 `sprint/` 内修改 `tools/dario-mesh.ts` 后运行 `node --import tsx tools/scene-bake.ts --dario`，再运行 `npm run build:fast`。三档主角和两档队员网格打包在 `assets/actors/dario.bin`。动作由 `src/world/dario.ts` 实时计算，二维兼容画面使用 `src/paint.ts` 的 `drawDario`。只改动作时无需重新生成网格。
+
+以下任务和 Blender 流程适用于原版橘猫。
 
 ## 后续要求
 
