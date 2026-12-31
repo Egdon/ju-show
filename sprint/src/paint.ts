@@ -106,18 +106,18 @@ export function drawDario(c: Ctx, x: number, y: number, height: number, t: numbe
   // Taper each leg from inside the body straight down into the boot.
   for (const s of [-1, 1]) {
     const lift = Math.max(0, stride * s)
-    const ankle = 13 + 4 * lift,
-      sole = -8 * lift
+    const ankle = 12 + 3 * lift,
+      sole = -6 * lift
     c.save()
     c.scale(s, 1)
     c.beginPath()
     c.moveTo(3, -26)
     c.quadraticCurveTo(4, -11, ankle - 5, sole - 3)
     c.lineTo(ankle + 5, sole - 3)
-    c.quadraticCurveTo(22 + 4 * lift, -15, 24, -30)
+    c.quadraticCurveTo(20 + 3 * lift, -15, 23, -30)
     c.closePath()
     draw(c, '#d85a1f')
-    rect(c, ankle - 6, sole - 7, 16, 7, 3.4, black)
+    rect(c, ankle - 6, sole - 8, 14, 8, 3.8, black)
     if (!small) line(c, ankle + 3, sole - 5, ankle + 6, sole - 4, '#534850', 1.3)
     c.restore()
   }
@@ -133,26 +133,26 @@ export function drawDario(c: Ctx, x: number, y: number, height: number, t: numbe
   c.beginPath()
   c.moveTo(0, -77)
   c.quadraticCurveTo(20, -77, 27, -52)
-  c.quadraticCurveTo(39, -13, 0, -13)
-  c.quadraticCurveTo(-39, -13, -27, -52)
+  c.quadraticCurveTo(39, -17, 0, -17)
+  c.quadraticCurveTo(-39, -17, -27, -52)
   c.quadraticCurveTo(-20, -77, 0, -77)
   draw(c, fur)
   c.beginPath()
   c.moveTo(0, -66)
-  c.quadraticCurveTo(16, -66, 18, -43)
-  c.quadraticCurveTo(20, -26, 0, -26)
-  c.quadraticCurveTo(-20, -26, -18, -43)
+  c.quadraticCurveTo(16, -66, 19, -43)
+  c.quadraticCurveTo(21, -27, 0, -27)
+  c.quadraticCurveTo(-21, -27, -19, -43)
   c.quadraticCurveTo(-16, -66, 0, -66)
   draw(c, '#ffe8cd')
   for (const s of [-1, 1]) {
     const swing = stride * s
-    const handX = 25 + 13 * cheer,
-      handY = -46 + 5 * swing - 36 * cheer
+    const handX = 29 + 3 * cheer,
+      handY = -42 + 5 * swing - 40 * cheer
     // One continuous curved sleeve from the shoulder to the glove.
     c.save()
     c.beginPath()
-    c.moveTo(s * 15, -65)
-    c.quadraticCurveTo(s * (38 + 2 * swing), -61 - 5 * cheer, s * (31 + 3 * cheer), -51 - 17 * cheer)
+    c.moveTo(s * 19, -62)
+    c.quadraticCurveTo(s * (42 + 2 * swing), -60 - 5 * cheer, s * 37, -54 - 16 * cheer)
     c.lineTo(s * handX, handY)
     c.lineCap = c.lineJoin = 'round'
     c.lineWidth = 10
@@ -173,7 +173,8 @@ export function drawDario(c: Ctx, x: number, y: number, height: number, t: numbe
     line(c, 12, -71, 0, -62, '#ffa824', 2.6)
     disc(c, 0, -62, 4, '#ffdf56', '#bf6813', 1)
   }
-  c.translate(0, -84)
+  c.translate(0, -83)
+  c.scale(1.06, 1.06)
   disc(c, 0, 1.5, 14, '#f48034', '#bf5322', .8)
   for (let i = -3; i <= 3; i++) {
     const hairY = -12 + i * i * 1.14 + (i % 2) * .55

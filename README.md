@@ -95,7 +95,7 @@ npm run test:retained
 
 ## Dario 模型和动作
 
-躯干、肩袖和腿在 `sprint/tools/dario-suit.ts` 中生成一张连续曲面，头部、卷发、眼镜、手套和鞋子由 `sprint/tools/dario-mesh.ts` 创建。修改造型后在 `sprint/` 内执行以下两条命令。
+躯干、肩袖和腿在 `sprint/tools/dario-suit.ts` 中生成一张连续曲面，头部、卷发、眼镜、手套和鞋子由 `sprint/tools/dario-mesh.ts` 创建。调整头身比例、站距或手臂关节位置时，修改建模和动画共用的 `sprint/src/world/dario-form.ts`。修改造型后在 `sprint/` 内执行以下两条命令。
 
 ```sh
 node --import tsx tools/scene-bake.ts --dario

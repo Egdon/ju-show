@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type { CatPose, Face, HeroRig, Quality } from '../core/types'
 import type { Kit } from './kit'
+import { shoulder as armBase, elbow as armBend, palm, stance as footX, headCenter, headScale, miniHeight } from './dario-form'
 
 type Detail = Quality | 'mini' | 'tiny'
 // Ten alternating high and low points form a small crown. Its origin
@@ -58,20 +59,20 @@ export function darioMaterial() {
             bool leg=limb>=11.;
             float influence=weights.x+weights.y;
             if(!leg){
-              float tuck=-.38*sign(p.x)*influence;
+              float tuck=-.56*sign(p.x)*influence;
               mat2 bend=mat2(cos(tuck),sin(tuck),-sin(tuck),cos(tuck));
-              vec2 base=vec2(sign(p.x)*.672,1.94);
+              vec2 base=vec2(sign(p.x)*${armBase.x},${armBase.y});
               p.xy=base+bend*(p.xy-base);
               n.xy=bend*n.xy;
             }
-            vec2 pivot=vec2(leg?.73:1.94,0.);
+            vec2 pivot=vec2(leg?.73:${armBase.y},0.);
             float angle=phase*(leg?-.62:.68)*influence;
             mat2 swing=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
             p.yz=pivot+swing*(p.yz-pivot);
             if(leg)p.y+=.09*max(0.,phase)*influence;
             n.yz=swing*n.yz;
           }
-          p=(instanceMatrix*vec4(p/3.24,1.)).xyz;
+          p=(instanceMatrix*vec4(p/${miniHeight},1.)).xyz;
           n=mat3(instanceMatrix)*n;
         #else
           // A normalized dual quaternion keeps a soft elbow round even at
@@ -157,8 +158,8 @@ export function darioMaterial() {
         if(part<.5){
           // Pigment is evaluated before skinning: the pear-shaped cream
           // panel and rear star wrap around the suit with no raised edges.
-          float h=(rest.y-1.543)/.674;
-          vec2 uv=vec2(rest.x/(.636-.093*h),h);
+          float h=(rest.y-1.50)/.626;
+          vec2 uv=vec2(rest.x/(.624-.078*h),h);
           if(rest.z>.23){
             c=mix(c,vec3(1.,.929,.813),1.-smoothstep(.98,1.02,length(uv)));
             if(costume==3 && rest.y>1.73){
@@ -168,11 +169,11 @@ export function darioMaterial() {
           }else if(rest.z<-.49){
             c=mix(c,vec3(1.,.976,.926),emblem((rest.xy-vec2(0.,1.339))*1.33,aa));
           }
-          float chin=length((rest-vec3(0.,2.62,.24))*vec3(1.,1.,.84));
-          occlusion*=.61+.39*smoothstep(.39,.675,chin);
+          float chin=length((rest-vec3(0.,${headCenter.y},${headCenter.z}))*vec3(1.,1.,.84));
+          occlusion*=.57+.43*smoothstep(.39,.705,chin);
           occlusion*=.79+.21*smoothstep(.34,.74,rest.y);
         }else if(part>1.5 && part<2.5){
-          if(rest.z>.412)c=face(c,(rest.xy-vec2(0.,2.712))/vec2(.884,.878),aa);
+          if(rest.z>${headCenter.z + .185})c=face(c,(rest.xy-vec2(0.,${headCenter.y}))/vec2(${headScale.x},${headScale.y}),aa);
           occlusion*=1.-.18*smoothstep(2.84,3.10,rest.y);
           occlusion*=.88+.12*smoothstep(.27,.60,rest.z);
         }else if(part>3.5 && part<4.5 && costume==7)c=vec3(1.,.79,.19);
@@ -233,10 +234,10 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
     const arc = sin(PI * swing) ** 2
     const z = (u < stance ? stance / 2 - u : -.5 * stance * cos(PI * swing)) * distance * gait
     const skip = (1 - gait) * (1 - cheer) * greeting * max(0, side * sin(2 * PI * last)) ** 4
-    const ankle = .16 + .21 * arc * gait + .19 * skip
+    const ankle = .16 + .18 * arc * gait + .17 * skip
     const hip = .73 + rise
     const d = Math.hypot(hip - ankle, z)
-    const bend = Math.sqrt(max(0, .30 ** 2 - d ** 2 / 4))
+    const bend = Math.sqrt(max(0, .29 ** 2 - d ** 2 / 4))
     const kneeY = (hip + ankle) / 2 + z / d * bend
     const kneeZ = z / 2 + (hip - ankle) / d * bend
     const thigh = joints[11 + i], shin = joints[13 + i], foot = joints[15 + i]
@@ -268,14 +269,16 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
     // the forearm clear of the belly when the cannons are in use.
     const aim = runner ? gait : 0
     const lift = max(cheer, wave)
-    shoulder.set(side * .672, 1.94, 0)
-    elbow.set(side * (1.296 - .206 * gait), 1.71 - .33 * gait, -.13 - .223 * swing)
-    glove.set(side * (.955 + .275 * gait), 1.32 - .42 * gait + .54 * aim, .335 - .51 * swing + .107 * aim - .18 * kick)
-    elbow.lerp(dest.set(side * 1.254, 2.246, .165), lift)
-    glove.lerp(dest.set(side * (.964 + .29 * wave * sin(11 * last)), 2.816, .463), lift)
+    shoulder.set(side * armBase.x, armBase.y, 0)
+    elbow.set(side * (1.228 - .148 * gait), 1.826 - .321 * gait, .062 - .197 * gait - .218 * swing)
+    glove.set(side * (.906 + .246 * gait), 1.201 - .298 * gait + .5 * aim, .515 - .255 * gait - .54 * swing + .39 * aim - .18 * kick)
+    elbow.lerp(dest.set(side * 1.19, 2.25, .196), lift)
+    glove.lerp(dest.set(side * (.93 + .218 * wave * sin(11 * last)), 2.83, .45), lift)
     glove.y += hit * .28
-    segment(joints[5 + i], shoulder, elbow, side * .672, 1.94, side * .644, -.245, 0)
-    segment(joints[9 + i], elbow, glove, side * 1.316, 1.695, side * .209, -.648, .057)
+    segment(joints[5 + i], shoulder, elbow, side * armBase.x, armBase.y,
+      side * (armBend.x - armBase.x), armBend.y - armBase.y, 0)
+    segment(joints[9 + i], elbow, glove, side * armBend.x, armBend.y,
+      side * (palm.x - armBend.x), palm.y - armBend.y, palm.z)
   }
 
   // Upload a rigid transform as two quaternions. Only the suit blends
@@ -319,18 +322,19 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
     const pop = sin(PI * min(1, jump / .48)) * energy
     const idle = sin(t * 2.75) * energy
     const roll = -.19 * lateral * energy + .085 * swing - .09 * hit + .036 * idle * (1 - gait)
-    const rise = (-.06 + .064 * bob) * gait - .073 * hit
+    const rise = (-.026 + .047 * bob) * gait - .073 * hit
     const boost = .17 * cheer * Math.abs(sin(t * 6)) * energy + .36 * pop
     mesh.position.y = boost
     mesh.rotation.y = turn + (spin && !calm && jump < .48 ? PI * (1 - cos(PI * jump / .48)) : 0)
-    rotation.set(.215 * gait - .19 * hit - .085 * kick, .15 * swing, roll, 'YXZ')
+    rotation.set(.143 * gait - .19 * hit - .085 * kick, .111 * swing, roll, 'YXZ')
     hinge(torso.makeRotationFromEuler(rotation), 0, .73)
     torso.elements[13] += rise + .015 * idle
-    torso.elements[12] -= .058 * (1 - gait) * idle
+    torso.elements[12] += .077 * swing - .046 * (1 - gait) * idle
+      - .108 * greeting * sin(2 * PI * t)
     joints[1].copy(torso)
     joints[8].copy(torso)
-    rotation.set(-.196 * gait - .07 * cheer + .04 * idle, .13 * sin(t * 1.63) - .27 * lateral, .047 * idle - .09 * hit)
-    hinge(head.makeRotationFromEuler(rotation), 0, 2.396, .126).premultiply(torso)
+    rotation.set(-.135 * gait - .07 * cheer + .04 * idle, .13 * sin(t * 1.63) - .27 * lateral, .047 * idle - .09 * hit)
+    hinge(head.makeRotationFromEuler(rotation), 0, 2.352, .228).premultiply(torso)
     joints[3].copy(head)
     joints[4].copy(head)
     joints[7].copy(head)
@@ -363,8 +367,8 @@ export function createDario(k: Kit, runner = false, spare = false): HeroRig & { 
       else {
         const i = name.endsWith('L') ? 1 : 0
         const side = i ? 1 : -1
-        if (name.startsWith('foot')) out.set(side * .343, .16, 0).applyMatrix4(joints[15 + i])
-        else out.set(side * 1.525, 1.047, .057).applyMatrix4(joints[9 + i])
+        if (name.startsWith('foot')) out.set(side * footX, .16, 0).applyMatrix4(joints[15 + i])
+        else out.set(side * palm.x, palm.y, palm.z).applyMatrix4(joints[9 + i])
       }
       return mesh.localToWorld(out)
     },

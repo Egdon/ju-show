@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { MarchingCubes } from 'three/examples/jsm/objects/MarchingCubes.js'
 import { MeshoptSimplifier } from 'meshoptimizer'
+import { shoulder, elbow, palm, stance } from '../src/world/dario-form'
 
 // The suit is one smooth surface from the shoulders through both sleeves,
 // belly, hips and ankles. All sampling and reduction happens at build time.
@@ -11,47 +12,52 @@ const join = (a: number, b: number, k: number) => {
   return min(a, b) - t * t / (4 * k)
 }
 
+// Fill out the lower belly without pushing the hips behind the heels.
 function jacket(x: number, y: number, z: number) {
-  const h = (y - 1.512) / .954
-  const waist = 1 - .252 * h + .04 * h * h
-  const depth = (z - .035 - .065 * h) / .926
-  return sqrt((x * x + depth * depth) / (waist * waist) + h * h) - 1
+  const h = (y - 1.50) / .949
+  const width = .951 - .204 * h - .065 * h * h
+  const depth = (z - .098 - .035 * h) / .963
+  return sqrt((x * x + depth * depth) / (width * width) + abs(h) ** (h > 0 ? 2.83 : 2.22)) - 1
 }
 
+// Tapered sleeves in a shallow A-pose. The arm can rotate at the
+// shoulder without pulling the side of the torso up to the wrist.
+const ux = elbow.x - shoulder.x, uy = elbow.y - shoulder.y
+const fx = palm.x - elbow.x, fy = palm.y - elbow.y, fz = palm.z
 function sleeve(x: number, y: number, z: number) {
-  // Bake with clearance at the armpit to leave enough cloth for a raised arm.
-  const t = min(1, max(0, ((x - .672) * .644 - (y - 1.94) * .245) / .474761))
-  const u = min(.875, max(0, ((x - 1.316) * .18 - (y - 1.695) * .56 + z * .04) / .3476))
-  const upper = sqrt((x - .672 - .644*t)**2 + (y - 1.94 + .245*t)**2 + z*z) - (.226 - .056*t)
-  const lower = sqrt((x - 1.316 - .18*u)**2 + (y - 1.695 + .56*u)**2 + (z - .04*u)**2) - (.17 - .034*u)
-  return join(upper, lower, .063)
+  const ax = x - shoulder.x, ay = y - shoulder.y
+  const bx = x - elbow.x, by = y - elbow.y
+  const t = min(1, max(0, (ax * ux + ay * uy) / (ux * ux + uy * uy)))
+  const u = min(.78, max(0, (bx * fx + by * fy + z * fz) / (fx * fx + fy * fy + fz * fz)))
+  const upper = sqrt((ax - ux*t)**2 + (ay - uy*t)**2 + z*z) - (.227 - .066*t)
+  const lower = sqrt((bx - fx*u)**2 + (by - fy*u)**2 + (z - fz*u)**2) - (.161 - .026*u)
+  return join(upper, lower, .055)
 }
 
 function leg(x: number, y: number, z: number) {
-  const t = min(1, max(0, (y - .175) / .575))
-  const r = .159 + .113*t
-  return sqrt((x - .343)**2 + (y - .175 - t*.575)**2 + z*z) - r
+  const t = min(1, max(0, (y - .165) / .635))
+  const radius = .154 + .109 * t
+  return sqrt((x - stance - .008*t)**2 + (y - .165 - t*.635)**2 + (z + .062*t)**2) - radius
 }
 
 function distance(px: number, y: number, z: number) {
   const x = abs(px)
-  return join(join(jacket(x,y,z), leg(x,y,z), .235), sleeve(x,y,z), .245 * smooth(y,1.46,1.94) + .018)
+  return join(join(jacket(x,y,z), leg(x,y,z), .28), sleeve(x,y,z), .023 + .144 * smooth(y,1.81,2.2))
 }
 
-// Pack a limb ID and its upper and lower weights. The torso gets the
-// remainder. Use proximity to the two actual surfaces, so raising one arm
-// never pulls the neighbouring side of the belly along with it.
+// The four limbs share a closed surface. Blend only across their own
+// transitions, never through the air between an elbow and the waist.
 function binding(px: number, y: number, z: number, paint: number[]) {
   const x = abs(px), side = px < 0 ? 0 : 1
   const body = jacket(x, y, z)
-  const arm = y > .74
-  const seam = .06 + .27 * smooth(y, 1.52, 1.95)
+  const arm = y > .83
+  const seam = .051 + .16 * smooth(y, 1.75, 2.12)
   const influence = arm
-    ? smooth(body - sleeve(x,y,z), -seam, seam) * smooth(x, .45, .85)
-    : smooth(body - leg(x,y,z), -.197, .216) * (1 - smooth(y,.477,.74))
+    ? smooth(body - sleeve(x,y,z), -seam, seam) * smooth(x, .46, .818)
+    : smooth(body - leg(x,y,z), -.24, .255) * (1 - smooth(y,.42,.83))
   const fold = arm
-    ? smooth((x - 1.316)*.74 - (y - 1.695)*.67, -.246, .246)
-    : 1 - smooth(y, .29, .565)
+    ? smooth((x - elbow.x)*.80 - (y - elbow.y)*.60, -.213, .213)
+    : 1 - smooth(y, .305, .592)
   const weight = Math.round(influence * 255)
   const lower = Math.round(weight * fold)
   paint.push((arm ? 5 : 11) + side, weight - lower, lower, 0)

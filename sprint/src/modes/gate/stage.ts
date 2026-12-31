@@ -24,6 +24,7 @@ import { Spring } from '../../core/spring'
 import { rng } from '../../core/config'
 import { kitten } from '../../world/kittens'
 import { darioMaterial, miniCrown } from '../../world/dario'
+import { crownSeat } from '../../world/dario-form'
 import { market } from '../../world/market'
 import { commitInstances, stampYXZ } from '../../world/instances'
 import { ink, image, text, rect, line, disc, star, arrow, viralText, hanCount } from '../../paint'
@@ -645,7 +646,7 @@ export function mount(g: Stampede, k: Stage): Board {
       if (i < hats) {
         // Mount each upgrade on its owner's head through every stride.
         layer.mesh.getMatrixAt(layer.mesh.count - 1, kittenPose)
-        if (minis) v.set(0, 0.931, 0.018).applyMatrix4(kittenPose)
+        if (minis) v.set(0, crownSeat.y, crownSeat.z).applyMatrix4(kittenPose)
         else v.set(0, 0.71, 0.047).applyMatrix4(kittenPose)
         helmets.put(
           v.x,

@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { suitBuilder } from './dario-suit'
+import { elbow, palm, stance, headCenter, headScale } from '../src/world/dario-form'
 
 // Modelled from the supplied Dario reference. All parts share a single
 // indexed draw. The fourth paint channel identifies the articulated part.
@@ -20,7 +21,8 @@ function sculpt(level: Level, suit: Awaited<ReturnType<typeof suitBuilder>>) {
       v.fromBufferAttribute(position, i)
       const head = id === Part.Head || id === Part.Hair || id === Part.Frames || id === Part.Crown
       if (head) {
-        p.push(.884 * (x + v.x), 2.712 + .878 * (y + v.y - 2.60), .227 + .915 * (z + v.z - .176))
+        p.push(headScale.x * (x + v.x), headCenter.y + headScale.y * (y + v.y - 2.60),
+          headCenter.z + headScale.z * (z + v.z - .176))
       } else p.push(x + v.x, y + v.y, z + v.z)
       n.push(normal.getX(i), normal.getY(i), normal.getZ(i))
       paint.push(tint >> 16, (tint >> 8) & 255, tint & 255, id)
@@ -43,21 +45,22 @@ function sculpt(level: Level, suit: Awaited<ReturnType<typeof suitBuilder>>) {
     const hand = s < 0 ? Part.HandL : Part.HandR
     const foot = s < 0 ? Part.FootL : Part.FootR
     // One soft leather mitten, extending over the open end of the sleeve.
-    oval(hand, leather, s * 1.525, 1.047, .057, .179, .226, .19, limb, s * .265, -.12)
+    const angle = Math.atan2(palm.x - elbow.x, elbow.y - palm.y)
+    oval(hand, leather, s * palm.x, palm.y, palm.z, .169, .204, .177, limb, s * angle, -.12)
     if (!mini) {
-      oval(hand, 0x302b31, s * 1.418, 1.077, .185, .084, .124, .079, 9, s * .30)
-      add(new T.CylinderGeometry(.16, .17, .095, limb).rotateZ(s*.29), hand, 0x17151b,
-        s * 1.476, 1.199, .036)
+      oval(hand, 0x302b31, s * (palm.x - .102), palm.y + .024, palm.z + .125, .077, .118, .078, 9, s * angle)
+      add(new T.CylinderGeometry(.151, .159, .078, limb).rotateZ(s * angle), hand, 0x17151b,
+        s * (palm.x - .145 * sin(angle)), palm.y + .145 * cos(angle), .042)
     }
     // Flatten the sole and extend the toe on a single closed shoe.
     const shoe = new T.SphereGeometry(1, mini ? 6 : limb+3, mini ? 4 : limb)
     const pos = shoe.getAttribute('position')
     for (let i=0;i<pos.count;i++) {
       const y=pos.getY(i), z=pos.getZ(i)
-      pos.setXYZ(i, pos.getX(i)*.213*(1+.1*z), y<0 ? .127*(y+1)**2 : .127+y*(.148-.054*z), .095+.333*z)
+      pos.setXYZ(i, pos.getX(i)*.214*(1+.10*z), y<0 ? .12*(y+1)**2 : .12+y*(.147-.052*z), .12+.365*z)
     }
     shoe.computeVertexNormals()
-    add(shoe, foot, 0x211e23, s*.343, 0, 0)
+    add(shoe, foot, 0x211e23, s * stance, 0, 0)
   }
   oval(Part.Head, 0xf27a30, 0, 2.60, .176, .523, .475, .455, segments)
   // A dark inner cap fills gaps between the individually swept curls.
