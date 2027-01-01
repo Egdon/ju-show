@@ -23,7 +23,7 @@ import { clamp, laneAt, worldZ, type Target } from './level'
 import { Spring } from '../../core/spring'
 import { rng } from '../../core/config'
 import { kitten } from '../../world/kittens'
-import { darioMaterial, miniCrown } from '../../world/dario'
+import { darioFollowerMaterial, miniCrown } from '../../world/dario'
 import { crownSeat } from '../../world/dario-form'
 import { market } from '../../world/market'
 import { commitInstances, stampYXZ } from '../../world/instances'
@@ -325,7 +325,7 @@ export function mount(g: Stampede, k: Stage): Board {
   const minis = k.darioFollower?.(low)
   const miniStride = new T.Color()
   const squadSkin = minis
-    ? (k.lease?.('gate:dario', darioMaterial) ?? darioMaterial())
+    ? (k.lease?.('gate:dario', darioFollowerMaterial) ?? darioFollowerMaterial())
     : low ? skin : (k.lease?.('gate:squad-kitten', makeSquadSkin) ?? makeSquadSkin())
   const squadUniforms = low || minis
     ? undefined

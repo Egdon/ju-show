@@ -38,7 +38,7 @@ function sculpt(level: Level, suit: Awaited<ReturnType<typeof suitBuilder>>) {
   }
 
   // The unbroken suit includes the torso, shoulders, sleeves, hips and legs.
-  suit({ high: 5250, med: 2440, low: 1170, mini: 214, tiny: 133 }[level], p, n, paint, index)
+  suit({ high: 6642, med: 2440, low: 1170, mini: 300, tiny: 200 }[level], p, n, paint, index)
   const soft = mini ? 5 : Math.floor(segments * .72)
   const limb = mini ? 4 : Math.floor(segments * .48)
   for (const s of [-1, 1]) {
@@ -46,11 +46,14 @@ function sculpt(level: Level, suit: Awaited<ReturnType<typeof suitBuilder>>) {
     const foot = s < 0 ? Part.FootL : Part.FootR
     // One soft leather mitten, extending over the open end of the sleeve.
     const angle = Math.atan2(palm.x - elbow.x, elbow.y - palm.y)
-    oval(hand, leather, s * palm.x, palm.y, palm.z, .169, .204, .177, limb, s * angle, -.12)
+    oval(hand, leather, s * palm.x, palm.y, palm.z, .173, .20, .18, limb, s * angle, -.14)
     if (!mini) {
       oval(hand, 0x302b31, s * (palm.x - .102), palm.y + .024, palm.z + .125, .077, .118, .078, 9, s * angle)
-      add(new T.CylinderGeometry(.151, .159, .078, limb).rotateZ(s * angle), hand, 0x17151b,
-        s * (palm.x - .145 * sin(angle)), palm.y + .145 * cos(angle), .042)
+      const cuffAxis = new T.Vector3(s * (elbow.x - palm.x), elbow.y - palm.y, -palm.z).normalize()
+      const cuff = new T.CylinderGeometry(.168, .162, .084, limb)
+      cuff.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), cuffAxis))
+      const center = cuffAxis.multiplyScalar(.118)
+      add(cuff, hand, 0x17151b, s * palm.x + center.x, palm.y + center.y, palm.z + center.z)
     }
     // Flatten the sole and extend the toe on a single closed shoe.
     const shoe = new T.SphereGeometry(1, mini ? 6 : limb+3, mini ? 4 : limb)
@@ -59,6 +62,7 @@ function sculpt(level: Level, suit: Awaited<ReturnType<typeof suitBuilder>>) {
       const y=pos.getY(i), z=pos.getZ(i)
       pos.setXYZ(i, pos.getX(i)*.214*(1+.10*z), y<0 ? .12*(y+1)**2 : .12+y*(.147-.052*z), .12+.365*z)
     }
+    shoe.rotateY(s * .22)
     shoe.computeVertexNormals()
     add(shoe, foot, 0x211e23, s * stance, 0, 0)
   }
@@ -82,7 +86,7 @@ function sculpt(level: Level, suit: Awaited<ReturnType<typeof suitBuilder>>) {
       const color = [0x392219, 0x42261b, 0x503228, 0x291a19][i % 4]
       const radius = .062 + rand() * .035
       const tuft = new T.TorusGeometry(radius, .042 + .023 * rand(), level === 'high' ? 6 : 4,
-        level === 'high' ? 11 : 7, 5.8)
+        level === 'high' ? 9 : 7, 5.8)
       tuft.rotateZ(rand() * 2 * PI).rotateX(-top * 1.25 + rand() * .6).rotateY(angle + rand() * .6)
       add(tuft, Part.Hair, color, x, y, z + .045)
     }

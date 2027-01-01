@@ -7,17 +7,32 @@ import { shoulder, elbow, palm, stance } from '../src/world/dario-form'
 // belly, hips and ankles. All sampling and reduction happens at build time.
 const { abs, sqrt, min, max } = Math
 const smooth = T.MathUtils.smoothstep
+// The cubic blend falls to zero with zero slope and curvature, so the
+// highlight stays continuous where a limb merges into the torso.
 const join = (a: number, b: number, k: number) => {
-  const t = max(0, k - abs(a - b))
-  return min(a, b) - t * t / (4 * k)
+  const t = max(0, 1 - abs(a - b) / k)
+  return min(a, b) - k * t * t * t / 6
 }
 
-// Fill out the lower belly without pushing the hips behind the heels.
+// Cross sections every .30 units, from the underside to the collar.
+// Interpolate squared radii so the profile rounds off at both poles.
+const sections = [0, .685, 1.035, 1.02, .842, .594, .317, 0]
+function radiusSquared(y: number) {
+  const u = (y - .40) / .30
+  const last = sections.length - 1
+  if (u <= 0) return .845 * u
+  if (u >= last) return .50 * (last - u)
+  const i = Math.floor(u), t = u - i
+  const a = sections[i], b = sections[i+1]
+  const left = i === 0 ? .845 : .5 * (b - sections[i-1])
+  const right = i+1 === last ? -.50 : .5 * (sections[i+2] - a)
+  return a + (b-a) * t*t * (3-2*t) + t * (1-t) * ((1-t)*left - t*right)
+}
+
 function jacket(x: number, y: number, z: number) {
-  const h = (y - 1.50) / .949
-  const width = .951 - .204 * h - .065 * h * h
-  const depth = (z - .098 - .035 * h) / .963
-  return sqrt((x * x + depth * depth) / (width * width) + abs(h) ** (h > 0 ? 2.83 : 2.22)) - 1
+  const center = .17 - .132 * smooth(y, 1.08, 2.29)
+  const depth = (z - center) / 1.018
+  return .5 * (x*x + depth*depth - radiusSquared(y))
 }
 
 // Tapered sleeves in a shallow A-pose. The arm can rotate at the
@@ -29,38 +44,42 @@ function sleeve(x: number, y: number, z: number) {
   const bx = x - elbow.x, by = y - elbow.y
   const t = min(1, max(0, (ax * ux + ay * uy) / (ux * ux + uy * uy)))
   const u = min(.78, max(0, (bx * fx + by * fy + z * fz) / (fx * fx + fy * fy + fz * fz)))
-  const upper = sqrt((ax - ux*t)**2 + (ay - uy*t)**2 + z*z) - (.227 - .066*t)
-  const lower = sqrt((bx - fx*u)**2 + (by - fy*u)**2 + (z - fz*u)**2) - (.161 - .026*u)
-  return join(upper, lower, .055)
+  const upper = sqrt((ax - ux*t)**2 + (ay - uy*t)**2 + z*z) - (.225 - .066*t)
+  const lower = sqrt((bx - fx*u)**2 + (by - fy*u)**2 + (z - fz*u)**2) - (.159 - .015*u)
+  return join(upper, lower, .084)
 }
 
 function leg(x: number, y: number, z: number) {
-  const t = min(1, max(0, (y - .165) / .635))
-  const radius = .154 + .109 * t
-  return sqrt((x - stance - .008*t)**2 + (y - .165 - t*.635)**2 + (z + .062*t)**2) - radius
+  const t = min(1, max(0, (y - .16) / .57))
+  const radius = .145 + .047 * t + .114 * t*t
+  return sqrt((x - stance + .172*t)**2 + (y - .16 - t*.57)**2 + (z + .047*t)**2) - radius
 }
 
 function distance(px: number, y: number, z: number) {
   const x = abs(px)
-  return join(join(jacket(x,y,z), leg(x,y,z), .28), sleeve(x,y,z), .023 + .144 * smooth(y,1.81,2.2))
+  // Keep the lower arc between the feet. Blend more broadly on the
+  // outside of each hip and across the top of each shoulder.
+  const hipBlend = .318 + .112 * smooth(x, .25, .74)
+  const shoulderBlend = .143 + .19 * smooth(y, 1.76, 2.25)
+  return join(join(jacket(x,y,z), leg(x,y,z), hipBlend), sleeve(x,y,z), shoulderBlend)
 }
 
 // The four limbs share a closed surface. Blend only across their own
 // transitions, never through the air between an elbow and the waist.
-function binding(px: number, y: number, z: number, paint: number[]) {
-  const x = abs(px), side = px < 0 ? 0 : 1
+const armBoundary = .83
+function binding(px: number, y: number, z: number, weights: Float32Array, offset: number) {
+  const x = abs(px)
   const body = jacket(x, y, z)
-  const arm = y > .83
-  const seam = .051 + .16 * smooth(y, 1.75, 2.12)
+  const arm = y > armBoundary
+  const seam = .267 + .07 * smooth(y, 1.75, 2.14)
   const influence = arm
-    ? smooth(body - sleeve(x,y,z), -seam, seam) * smooth(x, .46, .818)
-    : smooth(body - leg(x,y,z), -.24, .255) * (1 - smooth(y,.42,.83))
+    ? smooth(body - sleeve(x,y,z), -seam, seam) * smooth(x, .34, .764)
+    : smooth(body - leg(x,y,z), -.361, .278) * (1 - smooth(y,.355,.79))
   const fold = arm
-    ? smooth((x - elbow.x)*.80 - (y - elbow.y)*.60, -.213, .213)
-    : 1 - smooth(y, .305, .592)
-  const weight = Math.round(influence * 255)
-  const lower = Math.round(weight * fold)
-  paint.push((arm ? 5 : 11) + side, weight - lower, lower, 0)
+    ? smooth((x - elbow.x)*.80 - (y - elbow.y)*.60, -.283, .283)
+    : 1 - smooth(y, .263, .54)
+  weights[offset] = influence
+  weights[offset + 1] = influence * fold
 }
 
 export async function suitBuilder() {
@@ -83,8 +102,17 @@ export async function suitBuilder() {
     positions[i+2] *= 2
   }
   const welded = MeshoptSimplifier.generatePositionRemap(positions,3)
+  // A flat-looking patch in the bind pose can be a hinge in motion.
+  // Preserve changes in joint weights when reducing the mesh.
+  const weights = new Float32Array(welded.length * 2)
+  for (let i = 0; i < welded.length; i++) {
+    if (welded[i] !== i) continue
+    const j = i * 3
+    binding(positions[j], positions[j+1], positions[j+2], weights, i * 2)
+  }
   return (target: number, p: number[], n: number[], paint: number[], index: number[]) => {
-    const [faces] = MeshoptSimplifier.simplify(welded,positions,3,target*3,1,['Sparse','RegularizeLight'])
+    const [faces] = MeshoptSimplifier.simplifyWithAttributes(welded, positions, 3, weights, 2,
+      [.26, .19], null, target * 3, 1, ['Sparse', 'RegularizeLight'])
     if (!faces.length || faces.length > target * 3) throw Error('Dario suit reduction failed: '+faces.length/3)
     const [remap,count] = MeshoptSimplifier.compactMesh(faces)
     const v = new T.Vector3(), e = .0005
@@ -94,13 +122,20 @@ export async function suitBuilder() {
       p[to]=positions[j]
       p[to+1]=positions[j+1]
       p[to+2]=positions[j+2]
+      const joint = (positions[j+1] > armBoundary ? 5 : 11) + (positions[j] < 0 ? 0 : 1)
+      const influence = Math.round(weights[i*2] * 255)
+      const lower = Math.round(weights[i*2+1] * 255)
+      const at = remap[i] * 4
+      paint[at] = joint
+      paint[at+1] = influence - lower
+      paint[at+2] = lower
+      paint[at+3] = 0
     }
     for(let i=0;i<p.length;i+=3) {
       const x=p[i], y=p[i+1], z=p[i+2]
       v.set(distance(x+e,y,z)-distance(x-e,y,z),distance(x,y+e,z)-distance(x,y-e,z),
         distance(x,y,z+e)-distance(x,y,z-e)).normalize()
       n.push(v.x,v.y,v.z)
-      binding(x,y,z,paint)
     }
     for(const i of faces) index.push(i)
   }

@@ -53,6 +53,44 @@ test('Dario / belly, sleeves and legs form one closed surface at every detail le
   k.dispose()
 })
 
+test('Dario / low belly and gradual shoulder and hip weights survive mesh reduction', async (t) => {
+  const bank = await playerBank()
+  t.after(() => bank.dispose())
+  await bank.ensure('gate')
+  const k = new Kit(720, 1280, 1, 'high', bank)
+  t.after(() => k.dispose())
+  for (const detail of ['high', 'med', 'low', 'mini', 'tiny'] as const) {
+    const g = darioMesh(k, detail)
+    const p = g.getAttribute('position'), paint = g.getAttribute('paint')
+    const weight = (i: number) => paint.getY(i) + paint.getZ(i)
+    let bottom = Infinity, front = -Infinity, frontHeight = 0
+    const blended = new Set<number>()
+    for (let i = 0; i < p.count; i++) {
+      if (paint.getW(i) !== 0) continue
+      if (Math.abs(p.getX(i)) < .23) bottom = Math.min(bottom, p.getY(i))
+      if (p.getZ(i) > front) {
+        front = p.getZ(i)
+        frontHeight = p.getY(i)
+      }
+      if (weight(i) > 32 && weight(i) < 223) blended.add(paint.getX(i))
+    }
+    assert.ok(bottom > .32 && bottom < .49, detail + ' belly clearance')
+    assert.ok(frontHeight < 1.25 && frontHeight > .90, detail + ' height of fullest point')
+    assert.deepEqual(blended, new Set([5, 6, 11, 12]), detail + ' torso to limb transitions')
+    if (detail !== 'high') continue
+    // No single edge on the hero should carry more than half the
+    // transition between the torso and the arm or leg.
+    const indices = g.index!.array
+    for (let i = 0; i < indices.length; i += 3) {
+      if (paint.getW(indices[i]) !== 0) continue
+      for (let j = 0; j < 3; j++) {
+        const a = indices[i + j], b = indices[i + (j + 1) % 3]
+        assert.ok(Math.abs(weight(a) - weight(b)) <= 128, 'abrupt joint deformation')
+      }
+    }
+  }
+})
+
 test('Dario / the shipped turntable and the 23 runner slots keep their models on a quality change', async (t) => {
   const bank = await playerBank()
   t.after(() => bank.dispose())
@@ -78,6 +116,9 @@ test('Dario / the shipped turntable and the 23 runner slots keep their models on
     assert.equal(squad.count, 23)
     assert.equal(squad.geometry.name, quality === 'low' ? 'Dario tiny' : 'Dario mini')
     assert.equal(squad.geometry.userData.template, 'dario')
+    const face = squad.material as T.ShaderMaterial
+    assert.equal(face.uniforms.mood.value.w, 0, 'followers look straight ahead')
+    assert.equal(face.defines.DARIO_FOLLOWER, 1, 'followers use painted glasses')
     assert.ok(squad.instanceMatrix.array.every(Number.isFinite))
     assert.ok(new Set(squad.instanceColor!.array).size > 3)
     assert.ok((k.group.getObjectByName('gate:gold guard') as T.InstancedMesh).count > 0)

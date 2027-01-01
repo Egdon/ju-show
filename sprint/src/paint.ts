@@ -96,28 +96,28 @@ export function drawDario(c: Ctx, x: number, y: number, height: number, t: numbe
   c.scale(height / 100, height / 100)
   if (skin === 5) {
     c.beginPath()
-    c.moveTo(-19, -69)
-    c.lineTo(-35, -17)
-    c.quadraticCurveTo(0, -6, 35, -17)
-    c.lineTo(19, -69)
+    c.moveTo(-15, -68)
+    c.lineTo(-37, -17)
+    c.quadraticCurveTo(0, -7, 37, -17)
+    c.lineTo(15, -68)
     c.closePath()
     draw(c, '#bf1937', '#ffc455', 2)
   }
-  // Taper each leg from inside the body straight down into the boot.
+  // Splay the short legs out from behind the belly. Keep the planted sole at y = 0.
   for (const s of [-1, 1]) {
     const lift = Math.max(0, stride * s)
-    const ankle = 12 + 3 * lift,
-      sole = -6 * lift
+    const ankle = 16.75 + 3.5 * lift,
+      sole = -5 * lift
     c.save()
     c.scale(s, 1)
     c.beginPath()
-    c.moveTo(3, -26)
-    c.quadraticCurveTo(4, -11, ankle - 5, sole - 3)
+    c.moveTo(4, -29)
+    c.quadraticCurveTo(7, -15, ankle - 5, sole - 4)
     c.lineTo(ankle + 5, sole - 3)
-    c.quadraticCurveTo(20 + 3 * lift, -15, 23, -30)
+    c.quadraticCurveTo(21 + 3 * lift, -16, 22, -30)
     c.closePath()
-    draw(c, '#d85a1f')
-    rect(c, ankle - 6, sole - 8, 14, 8, 3.8, black)
+    draw(c, small ? orange : '#d85a1f')
+    rect(c, ankle - 6.5, sole - 7.5, 15, 7.5, 3.7, black)
     if (!small) line(c, ankle + 3, sole - 5, ankle + 6, sole - 4, '#534850', 1.3)
     c.restore()
   }
@@ -125,37 +125,31 @@ export function drawDario(c: Ctx, x: number, y: number, height: number, t: numbe
   c.rotate(.042 * stride)
   let fur: Fill = orange
   if (!small) {
-    fur = c.createRadialGradient(-11, -58, 4, 0, -48, 37)
+    fur = c.createRadialGradient(-10, -56, 4, 0, -46, 38)
     fur.addColorStop(0, '#ff9942')
-    fur.addColorStop(.71, orange)
-    fur.addColorStop(1, '#ca501c')
+    fur.addColorStop(.70, orange)
+    fur.addColorStop(1, '#cd501c')
   }
   c.beginPath()
-  c.moveTo(0, -77)
-  c.quadraticCurveTo(20, -77, 27, -52)
-  c.quadraticCurveTo(39, -17, 0, -17)
-  c.quadraticCurveTo(-39, -17, -27, -52)
-  c.quadraticCurveTo(-20, -77, 0, -77)
+  c.moveTo(0, -75)
+  c.bezierCurveTo(16, -75, 32.4, -52, 32.4, -33)
+  c.bezierCurveTo(32.4, -19, 16, -13, 0, -13)
+  c.bezierCurveTo(-16, -13, -32.4, -19, -32.4, -33)
+  c.bezierCurveTo(-32.4, -52, -16, -75, 0, -75)
   draw(c, fur)
-  c.beginPath()
-  c.moveTo(0, -66)
-  c.quadraticCurveTo(16, -66, 19, -43)
-  c.quadraticCurveTo(21, -27, 0, -27)
-  c.quadraticCurveTo(-21, -27, -19, -43)
-  c.quadraticCurveTo(-16, -66, 0, -66)
-  draw(c, '#ffe8cd')
   for (const s of [-1, 1]) {
     const swing = stride * s
-    const handX = 29 + 3 * cheer,
-      handY = -42 + 5 * swing - 40 * cheer
-    // One continuous curved sleeve from the shoulder to the glove.
+    const handX = 27 + 5 * cheer,
+      handY = -43 + 4 * swing - 39 * cheer
+    const elbowX = s * (33 + 4 * cheer),
+      elbowY = -53 - 15 * cheer
     c.save()
     c.beginPath()
-    c.moveTo(s * 19, -62)
-    c.quadraticCurveTo(s * (42 + 2 * swing), -60 - 5 * cheer, s * 37, -54 - 16 * cheer)
-    c.lineTo(s * handX, handY)
+    c.moveTo(s * 14, -64)
+    c.bezierCurveTo(s * 22, -61, elbowX, -58 - 4 * cheer, elbowX, elbowY)
+    c.quadraticCurveTo(elbowX, (handY + elbowY) / 2, s * handX, handY)
     c.lineCap = c.lineJoin = 'round'
-    c.lineWidth = 10
+    c.lineWidth = 11
     c.strokeStyle = fur
     c.stroke()
     c.scale(s, 1)
@@ -168,13 +162,20 @@ export function drawDario(c: Ctx, x: number, y: number, height: number, t: numbe
     }
     c.restore()
   }
+  // Paint the bib after the sleeves to keep the upper curve unbroken.
+  c.beginPath()
+  c.moveTo(0, -65)
+  c.bezierCurveTo(12, -65, 19.5, -55, 19.5, -44)
+  c.bezierCurveTo(19.5, -33, 11, -26, 0, -26)
+  c.bezierCurveTo(-11, -26, -19.5, -33, -19.5, -44)
+  c.bezierCurveTo(-19.5, -55, -12, -65, 0, -65)
+  draw(c, '#ffe8cd')
   if (skin === 3) {
     line(c, -12, -71, 0, -62, '#ffa824', 2.6)
     line(c, 12, -71, 0, -62, '#ffa824', 2.6)
     disc(c, 0, -62, 4, '#ffdf56', '#bf6813', 1)
   }
-  c.translate(0, -83)
-  c.scale(1.06, 1.06)
+  c.translate(0, -84)
   disc(c, 0, 1.5, 14, '#f48034', '#bf5322', .8)
   for (let i = -3; i <= 3; i++) {
     const hairY = -12 + i * i * 1.14 + (i % 2) * .55
